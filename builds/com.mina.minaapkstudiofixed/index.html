@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='54' fill='%23081529' stroke='%23d4af37' stroke-width='5'/%3E%3Crect x='28' y='26' width='64' height='50' rx='12' fill='%230f2747' stroke='%232dd4bf' stroke-width='4'/%3E%3Cpath d='M38 64 V37 L60 56 L82 37 V64' fill='none' stroke='%23fae4a0' stroke-width='8' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<title>Mina APK Studio | صانع تطبيقات الأندرويد</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;background:#081529;color:#e2edf8;font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+body.light{background:#f1f5f9;color:#1e293b}
+
+/* Header */
+.hdr{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(135deg,#071224 0%,#122b4d 100%);
+  border-bottom:2px solid rgba(212,175,55,.5);
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+.hdr-in{max-width:760px;margin:0 auto;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ico{width:38px;height:38px;border-radius:11px;background:#081529;border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-txt h1{margin:0;font-size:17px;font-weight:800;color:#fff;white-space:nowrap}
+.brand-txt span{display:block;font-size:11px;color:#5eead4;direction:ltr;text-align:right;font-weight:600}
+.hdr-btns{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.45);
+  color:#fae4a0;border-radius:10px;padding:7px 11px;font-family:inherit;
+  font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.icon-btn:active{transform:scale(.96);background:rgba(255,255,255,.2)}
+.conn-dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block}
+.conn-dot.ok{background:#2dd4bf;box-shadow:0 0 8px #2dd4bf}
+
+/* Tabs */
+.tabs{background:#0c1e38;border-bottom:1px solid #1e3a5f;position:sticky;top:62px;z-index:30}
+body.light .tabs{background:#fff;border-bottom-color:#cbd5e1}
+.tabs-in{max-width:760px;margin:0 auto;padding:8px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tab{
+  padding:9px 6px;border-radius:10px;border:1.5px solid #1e3a5f;background:#122947;
+  color:#b9cde4;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:center;transition:.15s;
+}
+body.light .tab{background:#f8fafc;border-color:#cbd5e1;color:#475569}
+.tab.active{background:linear-gradient(135deg,#0E7C86,#149aa6);border-color:#2dd4bf;color:#fff;box-shadow:0 4px 12px rgba(14,124,134,.3)}
+
+/* Container & Panels */
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 48px}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.panel{
+  background:#0f223d;border:1px solid #1e3a5f;border-radius:16px;
+  padding:14px 14px 16px;margin-bottom:13px;box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
+body.light .panel{background:#fff;border-color:#e2e8f0;box-shadow:0 3px 10px rgba(15,23,42,.05)}
+.sec-h{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.sec-num{
+  width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,#0E7C86,#d4af37);
+  color:#081529;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sec-h h2{margin:0;font-size:16px;font-weight:800;color:#fae4a0}
+body.light .sec-h h2{color:#1F3A5F}
+
+/* Form Elements */
+.field{display:block;margin-bottom:11px}
+.lab{display:block;font-size:13px;font-weight:700;color:#b9cde4;margin-bottom:5px}
+body.light .lab{color:#475569}
+.req{color:#f87171;font-weight:800}
+.box{
+  display:flex;align-items:center;min-height:46px;padding:0 12px;
+  border:1.5px solid #234168;border-radius:11px;background:#09172b;transition:.15s;
+}
+body.light .box{background:#f8fafc;border-color:#cbd5e1}
+.box:focus-within{border-color:#2dd4bf;box-shadow:0 0 0 2px rgba(45,212,191,.2)}
+.box input,.box select{
+  flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;
+  color:#f8fafc;font-family:inherit;font-size:15px;font-weight:600;padding:9px 0;
+}
+body.light .box input,body.light .box select{color:#0f172a}
+.box select option{background:#0f223d;color:#fff}
+body.light .box select option{background:#fff;color:#0f172a}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:420px){.pair{grid-template-columns:1fr}}
+
+/* Mode Switcher (Update vs New App) */
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.m-opt{
+  padding:11px 10px;border-radius:12px;border:1.5px solid #234168;background:#09172b;
+  color:#b9cde4;font-family:inherit;text-align:right;cursor:pointer;transition:.15s;
+}
+body.light .m-opt{background:#f8fafc;border-color:#cbd5e1;color:#475569}
+.m-opt b{display:block;font-size:13.5px;color:#fff}
+body.light .m-opt b{color:#1F3A5F}
+.m-opt small{display:block;font-size:11px;margin-top:2px;opacity:.85}
+.m-opt.active{
+  background:linear-gradient(135deg,rgba(14,124,134,.38),rgba(15,39,71,.9));
+  border-color:#2dd4bf;color:#fff;box-shadow:0 4px 14px rgba(14,124,134,.25);
+}
+body.light .m-opt.active{background:#eaf7f8;border-color:#0E7C86;color:#0f4c5c}
+.m-opt.active b{color:#5eead4}
+body.light .m-opt.active b{color:#0E7C86}
+
+/* File Drop / Picker Cards */
+.file-pick{
+  position:relative;border:1.5px dashed #2dd4bf;border-radius:13px;
+  background:rgba(14,124,134,.1);padding:13px 12px;text-align:center;cursor:pointer;
+  transition:.15s;margin-bottom:10px;
+}
+body.light .file-pick{background:#f4fbfb;border-color:#0E7C86}
+.file-pick:active{transform:scale(.99)}
+.file-pick input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-pick-t{font-size:14px;font-weight:800;color:#5eead4}
+body.light .file-pick-t{color:#0E7C86}
+.file-pick-s{font-size:12px;color:#9eb5cf;margin-top:3px}
+body.light .file-pick-s{color:#64748b}
+.file-ok{
+  display:none;margin-top:7px;padding:5px 10px;border-radius:999px;
+  background:rgba(22,163,74,.2);border:1px solid #4ade80;color:#86efac;
+  font-size:12px;font-weight:700;
+}
+body.light .file-ok{background:#dcfce7;color:#15803d;border-color:#86efac}
+
+/* Icon Live Preview */
+.ico-preview-row{
+  display:flex;align-items:center;gap:12px;background:#09172b;border:1px solid #1e3a5f;
+  border-radius:12px;padding:10px 12px;margin-top:8px;
+}
+body.light .ico-preview-row{background:#f8fafc;border-color:#e2e8f0}
+.ico-box{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ico-box img{width:54px;height:54px;object-fit:cover;border:1.5px solid #d4af37;background:#081529}
+.ico-box.sq img{border-radius:13px}
+.ico-box.rd img{border-radius:50%}
+.ico-box span{font-size:10px;color:#9eb5cf}
+
+/* Theme Color Swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.swatch{
+  width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.25);
+  cursor:pointer;transition:.15s;position:relative;
+}
+.swatch.active{border-color:#fae4a0;transform:scale(1.1);box-shadow:0 0 0 2px #0E7C86}
+.color-in{width:42px;height:34px;border:0;background:transparent;cursor:pointer;padding:0}
+
+/* Toggle Switches */
+.tog-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px solid #1c3556;
+}
+body.light .tog-row{border-bottom-color:#e2e8f0}
+.tog-row:last-child{border-bottom:0;padding-bottom:2px}
+.tog-row b{display:block;font-size:13.5px;color:#f1f5f9}
+body.light .tog-row b{color:#1e293b}
+.tog-row small{display:block;font-size:11.5px;color:#9eb5cf}
+body.light .tog-row small{color:#64748b}
+.sw{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
+.sw input{opacity:0;width:0;height:0}
+.sw-sl{position:absolute;cursor:pointer;inset:0;background:#234168;border-radius:999px;transition:.2s}
+body.light .sw-sl{background:#cbd5e1}
+.sw-sl:before{position:absolute;content:"";height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked + .sw-sl{background:#0E7C86}
+.sw input:checked + .sw-sl:before{transform:translateX(20px)}
+
+/* Buttons */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px 16px;margin:8px 0;border-radius:13px;border:0;
+  background:linear-gradient(135deg,#0E7C86 0%,#14a3b0 100%);
+  color:#fff;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 18px rgba(14,124,134,.32);transition:.15s;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(135deg,#b5891b,#d4af37);color:#081529}
+.btn.navy{background:#1F3A5F;border:1.5px solid #3b6ea5}
+.btn.wa{background:#128C7E}
+.btn.alt{background:transparent;border:1.5px solid #2dd4bf;color:#5eead4;box-shadow:none}
+body.light .btn.alt{border-color:#0E7C86;color:#0E7C86}
+.btn.danger{background:transparent;border:1.5px solid #f87171;color:#fca5a5;box-shadow:none}
+body.light .btn.danger{color:#dc2626}
+
+/* Live Build Progress Box */
+.build-box{
+  display:none;background:#09172b;border:1.5px solid #d4af37;border-radius:15px;
+  padding:14px;margin-top:12px;
+}
+body.light .build-box{background:#f8fafc;border-color:#0E7C86}
+.build-box.show{display:block;animation:fadeIn .25s ease}
+.prog-track{height:12px;border-radius:999px;background:#1e3a5f;overflow:hidden;margin:10px 0}
+body.light .prog-track{background:#e2e8f0}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0E7C86,#2dd4bf,#d4af37);transition:width .4s ease}
+.build-step{font-size:13.5px;font-weight:700;color:#fae4a0;text-align:center}
+body.light .build-step{color:#1F3A5F}
+.build-sub{font-size:12px;color:#9eb5cf;text-align:center;margin-top:4px}
+body.light .build-sub{color:#64748b}
+.apk-ready-card{
+  display:none;margin-top:12px;padding:14px;border-radius:13px;
+  background:rgba(22,163,74,.16);border:1.5px solid #4ade80;text-align:center;
+}
+body.light .apk-ready-card{background:#edf9f0;border-color:#1B8A3A}
+.apk-ready-card.show{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+
+/* Saved Apps Library Cards */
+.app-card{
+  background:#09172b;border:1px solid #1e3a5f;border-radius:13px;
+  padding:12px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+body.light .app-card{background:#f8fafc;border-color:#e2e8f0}
+.app-card-l{display:flex;align-items:center;gap:10px;min-width:0}
+.app-card-ico{width:46px;height:46px;border-radius:12px;border:1px solid #d4af37;object-fit:cover;flex-shrink:0;background:#081529}
+.app-card-info{min-width:0}
+.app-card-info b{display:block;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.light .app-card-info b{color:#1F3A5F}
+.app-card-info small{display:block;font-size:11.5px;color:#9eb5cf;direction:ltr;text-align:right}
+body.light .app-card-info small{color:#64748b}
+.app-card-btns{display:flex;gap:6px;flex-shrink:0}
+.sm-btn{
+  padding:7px 10px;border-radius:9px;border:0;font-family:inherit;
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+.sm-btn.upd{background:#0E7C86;color:#fff}
+.sm-btn.del{background:rgba(220,38,38,.2);color:#fca5a5;border:1px solid rgba(248,113,113,.4)}
+
+/* Setup Guide Banner */
+.info-banner{
+  background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.45);
+  border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:12.5px;color:#fae4a0;line-height:1.6;
+}
+body.light .info-banner{background:#fef9e7;border-color:#f0d78c;color:#7c5207}
+.foot{text-align:center;margin-top:18px;padding-top:12px;border-top:1px solid rgba(212,175,55,.22);font-size:12px;color:#9eb5cf}
+.foot b{color:#fae4a0;font-family:Georgia,serif;font-style:italic;letter-spacing:.8px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <div class="brand-ico">
+        <svg width="26" height="26" viewBox="0 0 120 120" fill="none">
+          <rect x="24" y="22" width="72" height="54" rx="14" fill="#0f2747" stroke="#2dd4bf" stroke-width="5"/>
+          <path d="M38 64 V35 L60 55 L82 35 V64" stroke="#fae4a0" stroke-width="9" stroke-linejoin="miter"/>
+          <text x="60" y="98" text-anchor="middle" fill="#d4af37" font-family="Arial" font-size="16" font-weight="700">APK</text>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <h1>Mina APK Studio</h1>
+        <span>Professional HTML → Android APK Builder</span>
+      </div>
+    </div>
+    <div class="hdr-btns">
+      <button type="button" class="icon-btn" onclick="switchTab('settings')">
+        <span class="conn-dot" id="hdr-dot"></span>
+        <span id="hdr-conn-txt">الإعدادات</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabs-in">
+    <button type="button" class="tab active" id="t-build" onclick="switchTab('build')">1. بناء APK</button>
+    <button type="button" class="tab" id="t-apps" onclick="switchTab('apps')">2. تطبيقاتي (<span id="apps-cnt">0</span>)</button>
+    <button type="button" class="tab" id="t-settings" onclick="switchTab('settings')">3. ربط GitHub</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ==================== TAB 1: BUILD APK ==================== -->
+  <div id="p-build" class="page active">
+
+    <div id="not-configured-alert" class="info-banner" style="display:none">
+      ⚠️ <b>خطوة واحدة للبدء:</b> اربط حسابك على GitHub من تبويب <b>«3. ربط GitHub»</b> (مرة واحدة فقط)، وبعدها تقدر تبني أي عدد من التطبيقات والتحديثات بضغطة زر!
+      <button type="button" class="btn gold" style="margin:8px 0 0;padding:9px;font-size:13px" onclick="switchTab('settings')">فتح إعدادات ربط GitHub الآن ←</button>
+    </div>
+
+    <!-- Step 1: New App vs Update Existing -->
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">1</span><h2>نوع العملية</h2></div>
+      <div class="mode-switch">
+        <button type="button" class="m-opt active" id="bm-new" onclick="setBuildMode('new')">
+          <b>✨ تطبيق جديد مستقل</b>
+          <small>ينزل كبرنامج منفصل على الموبايل</small>
+        </button>
+        <button type="button" class="m-opt" id="bm-upd" onclick="setBuildMode('upd')">
+          <b>🔄 تحديث تطبيق موجود</b>
+          <small>يركب فوق القديم ويحافظ على البيانات</small>
+        </button>
+      </div>
+
+      <div id="upd-select-wrap" style="display:none">
+        <label class="field" style="margin-bottom:0">
+          <span class="lab">اختر التطبيق المراد تحديثه <span class="req">*</span></span>
+          <span class="box"><select id="sel-existing-app" onchange="onSelectSavedApp()"></select></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 2: Select HTML & Icon -->
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">2</span><h2>ملف الـ HTML والأيقونة</h2></div>
+
+      <div class="file-pick">
+        <input type="file" id="in-html" accept=".html,.htm,text/html" onchange="onHtmlPicked(this)">
+        <div class="file-pick-t">📄 اضغط لاختيار ملف الـ HTML من جهازك <span class="req">*</span></div>
+        <div class="file-pick-s">يدعم أي تطبيق HTML متكامل مهما كان حجمه</div>
+        <div class="file-ok" id="html-picked-badge"></div>
+      </div>
+
+      <div id="preset-html-wrap" style="display:none;margin-bottom:10px">
+        <label class="field" style="margin-bottom:0">
+          <span class="lab">أو اختر ملف موجود مسبقاً في المصنع (اختياري)</span>
+          <span class="box">
+            <select id="sel-preset-html" onchange="onPresetHtmlChange()">
+              <option value="">-- رفع ملف HTML جديد من الموبايل/الكمبيوتر --</option>
+              <option value="web/index.html">النسخة السحابية (web/index.html)</option>
+              <option value="web/offline-edition.html">النسخة الأوفلاين (web/offline-edition.html)</option>
+              <option value="web/studio.html">Mina APK Studio (web/studio.html)</option>
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <div class="file-pick" style="margin-bottom:6px">
+        <input type="file" id="in-icon" accept="image/*" onchange="onIconPicked(this)">
+        <div class="file-pick-t">🖼️ اختر صورة أيقونة التطبيق (اختياري)</div>
+        <div class="file-pick-s">يتم ضبطها تلقائياً لكل مقاسات الأندرويد (مربعة ومدوّرة)</div>
+        <div class="file-ok" id="icon-picked-badge"></div>
+      </div>
+
+      <div class="ico-preview-row">
+        <div class="ico-box sq"><img id="prev-ico-sq" alt="Square"><span>مربعة</span></div>
+        <div class="ico-box rd"><img id="prev-ico-rd" alt="Round"><span>مدوّرة</span></div>
+        <div style="flex:1;font-size:12px;color:#9eb5cf">
+          <b style="display:block;color:#fae4a0;font-size:13px" id="prev-app-title">Mina Banking Suite</b>
+          <span dir="ltr" id="prev-app-id" style="font-size:11.5px">com.mina.bankingsuite</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: App Identity & Version -->
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">3</span><h2>اسم التطبيق والإصدار</h2></div>
+
+      <label class="field">
+        <span class="lab">اسم التطبيق (يظهر تحت الأيقونة على الموبايل) <span class="req">*</span></span>
+        <span class="box"><input id="f-app-name" type="text" placeholder="مثال: Mina Banking Suite" oninput="syncPreviewIdentity()"></span>
+      </label>
+
+      <label class="field">
+        <span class="lab">المعرّف الفريد (Package ID) <span class="req">*</span></span>
+        <span class="box"><input id="f-app-id" type="text" dir="ltr" placeholder="com.mina.myapp" oninput="syncPreviewIdentity()"></span>
+      </label>
+
+      <div class="pair">
+        <label class="field" style="margin-bottom:0">
+          <span class="lab">رقم الإصدار (Version Name) <span class="req">*</span></span>
+          <span class="box"><input id="f-ver-name" type="text" dir="ltr" value="1.0" placeholder="1.0"></span>
+        </label>
+        <label class="field" style="margin-bottom:0">
+          <span class="lab">رقم التحديث (Version Code) <span class="req">*</span></span>
+          <span class="box"><input id="f-ver-code" type="number" dir="ltr" value="1" min="1" step="1"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 4: Pro Native Options -->
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">4</span><h2>خصائص الأندرويد الاحترافية</h2></div>
+
+      <div class="field">
+        <span class="lab">لون شريط الحالة والخلفية الافتتاحية (Splash &amp; Status Bar)</span>
+        <div class="swatches" id="swatch-list">
+          <button type="button" class="swatch active" data-c="#081529" style="background:#081529" onclick="pickSwatch('#081529',this)" title="كحلي ملكي"></button>
+          <button type="button" class="swatch" data-c="#0E7C86" style="background:#0E7C86" onclick="pickSwatch('#0E7C86',this)" title="فيروزي"></button>
+          <button type="button" class="swatch" data-c="#1F3A5F" style="background:#1F3A5F" onclick="pickSwatch('#1F3A5F',this)" title="أزرق بنكي"></button>
+          <button type="button" class="swatch" data-c="#0F172A" style="background:#0F172A" onclick="pickSwatch('#0F172A',this)" title="ليلي داكن"></button>
+          <button type="button" class="swatch" data-c="#14532D" style="background:#14532D" onclick="pickSwatch('#14532D',this)" title="زمردي"></button>
+          <button type="button" class="swatch" data-c="#7C2D12" style="background:#7C2D12" onclick="pickSwatch('#7C2D12',this)" title="برونزي"></button>
+          <input type="color" id="f-theme-color" class="color-in" value="#081529" oninput="pickSwatch(this.value,null)">
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="lab">اتجاه الشاشة (Screen Orientation)</span>
+        <span class="box">
+          <select id="f-orient">
+            <option value="unspecified">تلقائي (يدعم الطولي والعرضي والشاشات القابلة للطي)</option>
+            <option value="portrait">عمودي فقط (Portrait)</option>
+            <option value="landscape">أفقي فقط (Landscape)</option>
+          </select>
+        </span>
+      </label>
+
+      <div class="tog-row">
+        <div>
+          <b>وضع ملء الشاشة (Full Screen)</b>
+          <small>إخفاء شريط الساعة والبطارية العلوي لتجربة غامرة</small>
+        </div>
+        <label class="sw"><input type="checkbox" id="f-fullscreen"><span class="sw-sl"></span></label>
+      </div>
+
+      <div class="tog-row">
+        <div>
+          <b>السماح بالتكبير والتصغير (Pinch Zoom)</b>
+          <small>تفعيل الزوم بإصبعين داخل التطبيق</small>
+        </div>
+        <label class="sw"><input type="checkbox" id="f-zoom"><span class="sw-sl"></span></label>
+      </div>
+
+      <div class="tog-row">
+        <div>
+          <b>إبقاء الشاشة مضاءة دائماً (Keep Screen On)</b>
+          <small>منع انطفاء الشاشة أثناء استخدام التطبيق</small>
+        </div>
+        <label class="sw"><input type="checkbox" id="f-wakelock"><span class="sw-sl"></span></label>
+      </div>
+    </div>
+
+    <button type="button" class="btn" id="btn-start-build" onclick="startApkBuild()">🚀 ابدأ بناء ملف الـ APK الآن</button>
+
+    <!-- Live Build Progress & Download -->
+    <div class="build-box" id="build-box">
+      <div class="build-step" id="build-step-txt">جاري التحضير...</div>
+      <div class="prog-track"><div class="prog-fill" id="build-prog-fill"></div></div>
+      <div class="build-sub" id="build-sub-txt">يرجى عدم إغلاق الصفحة أثناء البناء (~60–90 ثانية)</div>
+
+      <div class="apk-ready-card" id="apk-ready-card">
+        <div style="font-size:15.5px;font-weight:800;color:#4ade80;margin-bottom:4px" id="apk-ready-title">🎉 تم بناء الـ APK بنجاح!</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-bottom:8px" id="apk-ready-meta"></div>
+        <div class="grid2">
+          <button type="button" class="btn gold" style="margin:0;padding:11px 8px;font-size:13.5px" onclick="downloadBuiltApk()">📥 تنزيل الـ APK</button>
+          <button type="button" class="btn wa" style="margin:0;padding:11px 8px;font-size:13.5px" onclick="shareBuiltApk()">📲 تثبيت / مشاركة</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== TAB 2: MY APPS LIBRARY ==================== -->
+  <div id="p-apps" class="page">
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">📱</span><h2>مكتبة تطبيقاتي المحفوظة</h2></div>
+      <p style="font-size:12.5px;color:#9eb5cf;margin:0 0 12px">
+        كل تطبيق تبنيه بيتحفظ هنا تلقائياً ببياناته عشان لما تيجي تعملّه <b>تحديث</b> يزوّد رقم الإصدار أوتوماتيك وينزل فوق القديم من غير ما يمسح بيانات المستخدمين.
+      </p>
+      <div id="saved-apps-list"></div>
+      <button type="button" class="btn alt" style="margin-top:8px;padding:10px;font-size:13px" onclick="seedDefaultApps()">+ إضافة قوالب Mina Banking Suite الافتراضية</button>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: GITHUB SETTINGS ==================== -->
+  <div id="p-settings" class="page">
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">⚙️</span><h2>ربط مصنع GitHub (مرة واحدة فقط)</h2></div>
+
+      <div class="info-banner">
+        <b>إزاي تجيب مفتاح الاتصال (Token) في 30 ثانية:</b><br>
+        1. افتح GitHub ← اضغط على صورتك فوق يمين ← <b>Settings</b>.<br>
+        2. انزل تحت خالص واضغط <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Tokens (classic)</b>.<br>
+        3. اضغط <b>Generate new token (classic)</b>، اكتب أي اسم، علّم على <b>repo</b> و <b>workflow</b>، واضغط <b>Generate token</b> وانسخه هنا.
+      </div>
+
+      <label class="field">
+        <span class="lab">اسم المستخدم على GitHub (Username) <span class="req">*</span></span>
+        <span class="box"><input id="cfg-owner" type="text" dir="ltr" placeholder="مثال: minaegn"></span>
+      </label>
+
+      <label class="field">
+        <span class="lab">اسم المشروع (Repository Name) <span class="req">*</span></span>
+        <span class="box"><input id="cfg-repo" type="text" dir="ltr" value="Mina-Studio-Builder" placeholder="Mina-Studio-Builder"></span>
+      </label>
+
+      <label class="field">
+        <span class="lab">مفتاح الاتصال السري (Personal Access Token) <span class="req">*</span></span>
+        <span class="box"><input id="cfg-token" type="password" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"></span>
+      </label>
+
+      <div class="grid2">
+        <button type="button" class="btn" style="margin:0" onclick="saveAndTestGithub()">💾 حفظ واختبار الاتصال</button>
+        <button type="button" class="btn alt" style="margin:0" onclick="toggleTokenVis()">👁️ إظهار المفتاح</button>
+      </div>
+      <div id="cfg-status-msg" style="margin-top:10px;font-size:13px;font-weight:700;text-align:center"></div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-h"><span class="sec-num">🎨</span><h2>مظهر الأستوديو</h2></div>
+      <div class="tog-row">
+        <div>
+          <b>الوضع النهاري الفاتح (Light Mode)</b>
+          <small>تبديل ألوان واجهة الأستوديو بين الداكن والفاتح</small>
+        </div>
+        <label class="sw"><input type="checkbox" id="cfg-light" onchange="toggleStudioTheme(this.checked)"><span class="sw-sl"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Designed &amp; Engineered <b>By Mina Eid Nakhla</b> • Mina APK Studio v1.0
+  </div>
+</div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+
+/* Default Studio SVG Icon Data URL */
+var DEFAULT_ICON_SVG = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='#081529'/><circle cx='60' cy='60' r='52' fill='#0f2747' stroke='#d4af37' stroke-width='4'/><path d='M32 78 V36 L60 64 L88 36 V78' fill='none' stroke='#fae4a0' stroke-width='10' stroke-linejoin='miter'/><text x='60' y='98' text-anchor='middle' fill='#5eead4' font-family='Arial' font-size='12' font-weight='700'>Mina Eid</text></svg>");
+
+var BUILD_MODE = 'new'; /* 'new' | 'upd' */
+var PICKED_HTML_B64 = '';
+var PICKED_HTML_NAME = '';
+var PICKED_ICON_B64 = '';
+var PICKED_ICON_DATAURL = DEFAULT_ICON_SVG;
+var LAST_BUILT_APK_B64 = '';
+var LAST_BUILT_APK_BLOB = null;
+var LAST_BUILT_APK_NAME = '';
+
+function switchTab(t){
+  ['build','apps','settings'].forEach(function(k){
+    $('t-'+k).classList.toggle('active', k===t);
+    $('p-'+k).classList.toggle('active', k===t);
+  });
+  if(t==='apps') renderSavedAppsList();
+  window.scrollTo(0,0);
+}
+
+/* ===== SETTINGS STORAGE ===== */
+function getGhCfg(){
+  try{
+    var raw = localStorage.getItem('mina_studio_gh_v1');
+    return raw ? JSON.parse(raw) : {owner:'minaegn', repo:'Mina-Studio-Builder', token:'', light:false};
+  }catch(e){ return {owner:'minaegn', repo:'Mina-Studio-Builder', token:'', light:false}; }
+}
+function setGhCfg(o){
+  try{ localStorage.setItem('mina_studio_gh_v1', JSON.stringify(o)); }catch(e){}
+  syncConnBadge();
+}
+function syncConnBadge(){
+  var c = getGhCfg();
+  var ok = !!(c.owner && c.repo && c.token);
+  $('hdr-dot').classList.toggle('ok', ok);
+  $('hdr-conn-txt').textContent = ok ? 'متصل ✓' : 'ربط GitHub';
+  $('not-configured-alert').style.display = ok ? 'none' : 'block';
+}
+function toggleTokenVis(){
+  var inp = $('cfg-token');
+  inp.type = (inp.type === 'password') ? 'text' : 'password';
+}
+function toggleStudioTheme(isLight){
+  document.body.classList.toggle('light', !!isLight);
+  var c = getGhCfg(); c.light = !!isLight; setGhCfg(c);
+}
+
+function ghHeaders(token){
+  return {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Content-Type': 'application/json'
+  };
+}
+
+async function saveAndTestGithub(){
+  var owner = $('cfg-owner').value.trim();
+  var repo = $('cfg-repo').value.trim() || 'Mina-Studio-Builder';
+  var token = $('cfg-token').value.trim();
+  var msg = $('cfg-status-msg');
+  if(!owner || !repo || !token){
+    msg.style.color = '#f87171';
+    msg.textContent = 'من فضلك املأ اسم المستخدم واسم المشروع ومفتاح الاتصال.';
+    return;
+  }
+  msg.style.color = '#5eead4';
+  msg.textContent = 'جاري اختبار الاتصال بالمصنع على GitHub...';
+  try{
+    var r = await fetch('https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo), {
+      headers: ghHeaders(token)
+    });
+    if(!r.ok){
+      throw new Error(r.status === 404 ? 'المشروع غير موجود أو التوكن لا يملك صلاحية الوصول إليه.' : ('خطأ من GitHub: ' + r.status));
+    }
+    var repoInfo = await r.json();
+    var c = getGhCfg();
+    c.owner = owner; c.repo = repo; c.token = token; c.defaultBranch = repoInfo.default_branch || 'main';
+    setGhCfg(c);
+    msg.style.color = '#4ade80';
+    msg.textContent = '✓ تم الاتصال بنجاح بمشروع ' + repoInfo.full_name + '!';
+  }catch(err){
+    msg.style.color = '#f87171';
+    msg.textContent = '✗ ' + (err.message || 'تعذر الاتصال بالإنترنت');
+  }
+}
+
+/* ===== SAVED APPS LIBRARY ===== */
+function getSavedApps(){
+  try{
+    var raw = localStorage.getItem('mina_studio_apps_v1');
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function setSavedApps(arr){
+  try{ localStorage.setItem('mina_studio_apps_v1', JSON.stringify(arr)); }catch(e){}
+  $('apps-cnt').textContent = String(arr.length);
+  populateSavedAppsDropdown();
+}
+function seedDefaultApps(){
+  var list = getSavedApps();
+  var defaults = [
+    {
+      appId: 'com.mina.bankingsuite',
+      appName: 'Mina Banking Suite',
+      verName: '5.5',
+      verCode: 55,
+      presetHtml: 'web/index.html',
+      themeColor: '#081529',
+      orient: 'unspecified',
+      fullscreen: false, zoom: false, wakelock: false,
+      iconDataUrl: DEFAULT_ICON_SVG
+    },
+    {
+      appId: 'com.mina.bankingsuite.offline',
+      appName: 'Mina Banking Offline',
+      verName: '5.5',
+      verCode: 55,
+      presetHtml: 'web/offline-edition.html',
+      themeColor: '#081529',
+      orient: 'unspecified',
+      fullscreen: false, zoom: false, wakelock: false,
+      iconDataUrl: DEFAULT_ICON_SVG
+    }
+  ];
+  for(var i=0;i<defaults.length;i++){
+    if(!list.some(function(x){return x.appId === defaults[i].appId;})){
+      list.push(defaults[i]);
+    }
+  }
+  setSavedApps(list);
+  renderSavedAppsList();
+}
+
+function populateSavedAppsDropdown(){
+  var list = getSavedApps();
+  var sel = $('sel-existing-app');
+  if(!sel) return;
+  if(!list.length){
+    sel.innerHTML = '<option value="">-- لا توجد تطبيقات محفوظة بعد --</option>';
+    return;
+  }
+  var h = '';
+  for(var i=0;i<list.length;i++){
+    h += '<option value="' + esc(list[i].appId) + '">' + esc(list[i].appName) + ' (' + esc(list[i].appId) + ' • v' + esc(list[i].verName) + ')</option>';
+  }
+  sel.innerHTML = h;
+}
+
+function renderSavedAppsList(){
+  var list = getSavedApps();
+  var wrap = $('saved-apps-list');
+  if(!list.length){
+    wrap.innerHTML = '<div style="text-align:center;padding:22px 10px;color:#9eb5cf;font-size:13px">لا توجد تطبيقات محفوظة في مكتبتك بعد.<br>أي تطبيق تبنيه سيُحفظ هنا تلقائياً.</div>';
+    return;
+  }
+  var h = '';
+  for(var i=0;i<list.length;i++){
+    var a = list[i];
+    h += '<div class="app-card">';
+    h += '<div class="app-card-l"><img class="app-card-ico" src="' + (a.iconDataUrl || DEFAULT_ICON_SVG) + '" alt="">';
+    h += '<div class="app-card-info"><b>' + esc(a.appName) + '</b><small>' + esc(a.appId) + ' • v' + esc(a.verName) + ' (#' + a.verCode + ')</small></div></div>';
+    h += '<div class="app-card-btns"><button type="button" class="sm-btn upd" onclick="prepareUpdateForApp(\'' + esc(a.appId) + '\')">تحديث ↑</button>';
+    h += '<button type="button" class="sm-btn del" onclick="deleteSavedApp(\'' + esc(a.appId) + '\')">🗑️</button></div>';
+    h += '</div>';
+  }
+  wrap.innerHTML = h;
+}
+
+function deleteSavedApp(appId){
+  var list = getSavedApps().filter(function(x){return x.appId !== appId;});
+  setSavedApps(list);
+  renderSavedAppsList();
+}
+
+function bumpVersionStr(v){
+  var parts = String(v || '1.0').split('.');
+  var last = parseInt(parts[parts.length - 1], 10);
+  if(isFinite(last)){
+    parts[parts.length - 1] = String(last + 1);
+    return parts.join('.');
+  }
+  return v + '.1';
+}
+
+function prepareUpdateForApp(appId){
+  switchTab('build');
+  setBuildMode('upd');
+  $('sel-existing-app').value = appId;
+  onSelectSavedApp();
+}
+
+function setBuildMode(m){
+  BUILD_MODE = (m === 'upd') ? 'upd' : 'new';
+  $('bm-new').classList.toggle('active', BUILD_MODE === 'new');
+  $('bm-upd').classList.toggle('active', BUILD_MODE === 'upd');
+  $('upd-select-wrap').style.display = (BUILD_MODE === 'upd') ? 'block' : 'none';
+  if(BUILD_MODE === 'upd'){
+    populateSavedAppsDropdown();
+    onSelectSavedApp();
+  } else {
+    $('f-app-name').value = '';
+    $('f-app-id').value = 'com.mina.app' + Math.floor(100 + Math.random()*899);
+    $('f-ver-name').value = '1.0';
+    $('f-ver-code').value = '1';
+    syncPreviewIdentity();
+  }
+}
+
+function onSelectSavedApp(){
+  var appId = $('sel-existing-app').value;
+  var found = getSavedApps().find(function(x){return x.appId === appId;});
+  if(!found) return;
+  $('f-app-name').value = found.appName;
+  $('f-app-id').value = found.appId;
+  $('f-ver-name').value = bumpVersionStr(found.verName);
+  $('f-ver-code').value = String((parseInt(found.verCode, 10) || 1) + 1);
+  if(found.presetHtml && $('sel-preset-html')) $('sel-preset-html').value = found.presetHtml;
+  if(found.themeColor) pickSwatch(found.themeColor, null);
+  if(found.orient) $('f-orient').value = found.orient;
+  $('f-fullscreen').checked = !!found.fullscreen;
+  $('f-zoom').checked = !!found.zoom;
+  $('f-wakelock').checked = !!found.wakelock;
+  if(found.iconDataUrl){
+    PICKED_ICON_DATAURL = found.iconDataUrl;
+    $('prev-ico-sq').src = found.iconDataUrl;
+    $('prev-ico-rd').src = found.iconDataUrl;
+  }
+  syncPreviewIdentity();
+}
+
+/* ===== FILE & ICON PICKERS ===== */
+function arrayBufferToBase64(buf){
+  var bytes = new Uint8Array(buf), bin = '', chunk = 8192;
+  for(var i=0; i<bytes.length; i+=chunk){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i+chunk, bytes.length)));
+  }
+  return btoa(bin);
+}
+
+function onHtmlPicked(inp){
+  var f = inp.files && inp.files[0];
+  if(!f) return;
+  PICKED_HTML_NAME = f.name;
+  var r = new FileReader();
+  r.onload = function(){
+    PICKED_HTML_B64 = arrayBufferToBase64(r.result);
+    var b = $('html-picked-badge');
+    b.style.display = 'inline-block';
+    b.textContent = '✓ تم اختيار: ' + f.name + ' (' + Math.round(f.size/1024) + ' KB)';
+    if($('sel-preset-html')) $('sel-preset-html').value = '';
+    if(!$('f-app-name').value.trim()){
+      var cleanTitle = f.name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim();
+      $('f-app-name').value = cleanTitle;
+      if(BUILD_MODE === 'new'){
+        var slug = cleanTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if(slug.length >= 3) $('f-app-id').value = 'com.mina.' + slug.slice(0, 18);
+      }
+      syncPreviewIdentity();
+    }
+  };
+  r.readAsArrayBuffer(f);
+}
+
+function onPresetHtmlChange(){
+  var val = $('sel-preset-html').value;
+  if(val){
+    PICKED_HTML_B64 = '';
+    PICKED_HTML_NAME = '';
+    $('html-picked-badge').style.display = 'inline-block';
+    $('html-picked-badge').textContent = '✓ سيتم استخدام الملف الجاهز: ' + val;
+  } else {
+    $('html-picked-badge').style.display = 'none';
+  }
+}
+
+function onIconPicked(inp){
+  var f = inp.files && inp.files[0];
+  if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      /* Normalize icon to crisp 512x512 square PNG for fast upload & clean mipmaps */
+      var cv = document.createElement('canvas');
+      cv.width = 512; cv.height = 512;
+      var ctx = cv.getContext('2d');
+      var side = Math.min(img.width, img.height);
+      var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
+      var dataUrl = cv.toDataURL('image/png');
+      PICKED_ICON_DATAURL = dataUrl;
+      PICKED_ICON_B64 = dataUrl.split(',')[1];
+      $('prev-ico-sq').src = dataUrl;
+      $('prev-ico-rd').src = dataUrl;
+      var b = $('icon-picked-badge');
+      b.style.display = 'inline-block';
+      b.textContent = '✓ تم تجهيز الأيقونة (' + f.name + ')';
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function pickSwatch(hex, btn){
+  $('f-theme-color').value = hex;
+  var all = document.querySelectorAll('.swatch');
+  for(var i=0;i<all.length;i++) all[i].classList.remove('active');
+  if(btn) btn.classList.add('active');
+}
+
+function syncPreviewIdentity(){
+  $('prev-app-title').textContent = $('f-app-name').value.trim() || 'اسم التطبيق';
+  $('prev-app-id').textContent = $('f-app-id').value.trim() || 'com.mina.app';
+}
+
+/* ===== GITHUB CONTENTS & ACTIONS API HELPERS ===== */
+async function githubPutFile(cfg, repoPath, base64Content, commitMsg){
+  var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + repoPath;
+  var sha = null;
+  try{
+    var getR = await fetch(url + '?ref=' + encodeURIComponent(cfg.defaultBranch || 'main'), {headers: ghHeaders(cfg.token)});
+    if(getR.ok){
+      var info = await getR.json();
+      sha = info.sha;
+    }
+  }catch(e){}
+
+  var body = {message: commitMsg, content: base64Content, branch: cfg.defaultBranch || 'main'};
+  if(sha) body.sha = sha;
+
+  var putR = await fetch(url, {
+    method: 'PUT',
+    headers: ghHeaders(cfg.token),
+    body: JSON.stringify(body)
+  });
+  if(!putR.ok){
+    var errData = {};
+    try{ errData = await putR.json(); }catch(e){}
+    throw new Error('فشل رفع ' + repoPath + ': ' + (errData.message || putR.status));
+  }
+  return await putR.json();
+}
+
+/* Pure-JS ZIP Extractor (handles stored & deflate-raw entries with or without Data Descriptors) */
+async function extractFileFromZipBuffer(zipBuf, extFilter){
+  var view = new DataView(zipBuf);
+  var u8 = new Uint8Array(zipBuf);
+  /* Find End of Central Directory (0x06054b50) */
+  var eocd = -1;
+  for(var i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--){
+    if(view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if(eocd < 0) return null;
+  var cdOffset = view.getUint32(eocd + 16, true);
+  var totalEntries = view.getUint16(eocd + 10, true);
+  var ptr = cdOffset;
+
+  for(var e = 0; e < totalEntries; e++){
+    if(view.getUint32(ptr, true) !== 0x02014b50) break;
+    var method = view.getUint16(ptr + 10, true);
+    var compSize = view.getUint32(ptr + 20, true);
+    var uncompSize = view.getUint32(ptr + 24, true);
+    var nameLen = view.getUint16(ptr + 28, true);
+    var extraLen = view.getUint16(ptr + 30, true);
+    var commentLen = view.getUint16(ptr + 32, true);
+    var localOffset = view.getUint32(ptr + 42, true);
+    var fname = new TextDecoder().decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
+    ptr += 46 + nameLen + extraLen + commentLen;
+
+    if(fname.toLowerCase().endsWith(extFilter)){
+      var lNameLen = view.getUint16(localOffset + 26, true);
+      var lExtraLen = view.getUint16(localOffset + 28, true);
+      var dataStart = localOffset + 30 + lNameLen + lExtraLen;
+      var compSlice = u8.subarray(dataStart, dataStart + compSize);
+      if(method === 0){
+        return {name: fname.split('/').pop(), bytes: new Uint8Array(compSlice)};
+      } else if(method === 8 && typeof DecompressionStream !== 'undefined'){
+        var ds = new DecompressionStream('deflate-raw');
+        var writer = ds.writable.getWriter();
+        writer.write(compSlice);
+        writer.close();
+        var ab = await new Response(ds.readable).arrayBuffer();
+        return {name: fname.split('/').pop(), bytes: new Uint8Array(ab)};
+      }
+    }
+  }
+  return null;
+}
+
+function setProgress(pct, stepTxt, subTxt){
+  $('build-box').classList.add('show');
+  $('build-prog-fill').style.width = pct + '%';
+  $('build-step-txt').textContent = stepTxt;
+  if(subTxt !== undefined) $('build-sub-txt').textContent = subTxt;
+}
+
+async function startApkBuild(){
+  var cfg = getGhCfg();
+  if(!cfg.owner || !cfg.repo || !cfg.token){
+    alert('من فضلك اربط حساب GitHub أولاً من تبويب «3. ربط GitHub».');
+    switchTab('settings');
+    return;
+  }
+
+  var appName = $('f-app-name').value.trim();
+  var appId = $('f-app-id').value.trim();
+  var verName = $('f-ver-name').value.trim() || '1.0';
+  var verCode = String(parseInt($('f-ver-code').value, 10) || 1);
+  var presetHtml = $('sel-preset-html') ? $('sel-preset-html').value : '';
+  var themeColor = $('f-theme-color').value || '#081529';
+  var orient = $('f-orient').value || 'unspecified';
+  var flags = 'fullscreen=' + ($('f-fullscreen').checked ? '1' : '0')
+            + ',zoom=' + ($('f-zoom').checked ? '1' : '0')
+            + ',wakelock=' + ($('f-wakelock').checked ? '1' : '0');
+
+  if(!appName){ alert('اكتب اسم التطبيق أولاً.'); return; }
+  if(!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(appId)){
+    alert('صيغة المعرّف الفريد (Package ID) غير صحيحة. يجب أن تكون مثل: com.mina.myapp');
+    return;
+  }
+  if(!PICKED_HTML_B64 && !presetHtml){
+    alert('اختر ملف الـ HTML من جهازك (أو اختر ملفاً جاهزاً من القائمة).');
+    return;
+  }
+
+  var btn = $('btn-start-build');
+  btn.disabled = true;
+  $('apk-ready-card').classList.remove('show');
+  LAST_BUILT_APK_B64 = '';
+  LAST_BUILT_APK_BLOB = null;
+
+  var slug = appId.replace(/[^a-zA-Z0-9_.-]/g, '_');
+  var targetHtmlPath = presetHtml || ('builds/' + slug + '/index.html');
+  var targetIconPath = 'icon.png';
+
+  try{
+    /* 1. Upload HTML file if picked from device */
+    if(PICKED_HTML_B64){
+      setProgress(18, '1/4 جاري رفع ملف الـ HTML إلى المصنع...', PICKED_HTML_NAME);
+      await githubPutFile(cfg, targetHtmlPath, PICKED_HTML_B64, 'Upload HTML for ' + appId + ' v' + verName);
+    }
+
+    /* 2. Upload custom Icon if picked */
+    if(PICKED_ICON_B64){
+      setProgress(32, '2/4 جاري رفع أيقونة التطبيق...', '512×512 PNG');
+      targetIconPath = 'builds/' + slug + '/icon.png';
+      await githubPutFile(cfg, targetIconPath, PICKED_ICON_B64, 'Upload Icon for ' + appId);
+    }
+
+    /* 3. Trigger GitHub Actions workflow_dispatch */
+    setProgress(45, '3/4 جاري تشغيل محرك بناء الأندرويد...', 'GitHub Actions Cloud Builder');
+    var dispatchTime = Date.now() - 5000;
+    var dispUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/actions/workflows/build.yml/dispatches';
+    var dispR = await fetch(dispUrl, {
+      method: 'POST',
+      headers: ghHeaders(cfg.token),
+      body: JSON.stringify({
+        ref: cfg.defaultBranch || 'main',
+        inputs: {
+          app_name: appName,
+          app_id: appId,
+          version_name: verName,
+          version_code: verCode,
+          html_file: targetHtmlPath,
+          icon_file: targetIconPath,
+          theme_color: themeColor,
+          orientation: orient,
+          webview_flags: flags
+        }
+      })
+    });
+    if(!dispR.ok){
+      var de = {}; try{ de = await dispR.json(); }catch(e){}
+      throw new Error('تعذر تشغيل البناء: ' + (de.message || dispR.status));
+    }
+
+    /* Save / Update app in Library */
+    var apps = getSavedApps();
+    var idx = apps.findIndex(function(x){return x.appId === appId;});
+    var rec = {
+      appId: appId, appName: appName, verName: verName, verCode: parseInt(verCode, 10),
+      presetHtml: targetHtmlPath, themeColor: themeColor, orient: orient,
+      fullscreen: $('f-fullscreen').checked, zoom: $('f-zoom').checked, wakelock: $('f-wakelock').checked,
+      iconDataUrl: PICKED_ICON_DATAURL
+    };
+    if(idx >= 0) apps[idx] = rec; else apps.unshift(rec);
+    setSavedApps(apps);
+
+    /* 4. Poll workflow run until completed */
+    setProgress(55, '4/4 جاري بناء وتوقيع ملف الـ APK على السيرفر...', 'الوقت المتوقع: 60 – 90 ثانية');
+    var runsUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/actions/workflows/build.yml/runs?event=workflow_dispatch&per_page=5';
+    var targetRun = null;
+    var startWait = Date.now();
+
+    while(Date.now() - startWait < 420000){
+      await new Promise(function(res){ setTimeout(res, 5000); });
+      var elapsedSec = Math.round((Date.now() - startWait) / 1000);
+      var rResp = await fetch(runsUrl + '&_t=' + Date.now(), {headers: ghHeaders(cfg.token)});
+      if(!rResp.ok) continue;
+      var rData = await rResp.json();
+      var runs = rData.workflow_runs || [];
+      if(!targetRun){
+        targetRun = runs.find(function(run){ return new Date(run.created_at).getTime() >= dispatchTime; }) || runs[0];
+      } else {
+        targetRun = runs.find(function(run){ return run.id === targetRun.id; }) || targetRun;
+      }
+      if(!targetRun) continue;
+
+      if(targetRun.status !== 'completed'){
+        var simPct = Math.min(92, 55 + Math.round(elapsedSec * 0.45));
+        setProgress(simPct, '4/4 جاري تجميع وبناء الـ APK... (' + elapsedSec + ' ثانية)', 'الحالة: ' + (targetRun.status === 'in_progress' ? 'قيد التنفيذ الآن ⚙️' : 'في قائمة الانتظار ⏳'));
+      } else {
+        if(targetRun.conclusion !== 'success'){
+          throw new Error('فشل البناء على GitHub (' + targetRun.conclusion + '). راجع سجل Actions في GitHub.');
+        }
+        break;
+      }
+    }
+
+    if(!targetRun || targetRun.status !== 'completed'){
+      throw new Error('استغرق البناء وقتاً أطول من المعتاد — افتح Actions على GitHub لتحميل الملف.');
+    }
+
+    /* 5. Fetch & Extract Ready APK Artifact */
+    setProgress(96, 'جاري تحميل وفك ضغط ملف الـ APK الجاهز...', '');
+    var artResp = await fetch('https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/actions/runs/' + targetRun.id + '/artifacts', {
+      headers: ghHeaders(cfg.token)
+    });
+    var artData = await artResp.json();
+    var arts = artData.artifacts || [];
+
+    /* Auto-backup permanent keystore if generated on first run */
+    var ksArt = arts.find(function(a){ return a.name === 'release-keystore-save-once'; });
+    if(ksArt){
+      try{
+        var ksZipR = await fetch(ksArt.archive_download_url, {headers: ghHeaders(cfg.token)});
+        if(ksZipR.ok){
+          var ksZipBuf = await ksZipR.arrayBuffer();
+          var jksFile = await extractFileFromZipBuffer(ksZipBuf, '.jks');
+          if(jksFile){
+            await githubPutFile(cfg, 'keystore/release.jks', arrayBufferToBase64(jksFile.bytes.buffer), 'Auto-save permanent release keystore');
+          }
+        }
+      }catch(e){}
+    }
+
+    var apkArt = arts.find(function(a){ return a.name.indexOf('APK-') === 0; });
+    if(!apkArt) throw new Error('لم يتم العثور على ملف الـ APK في المخرجات.');
+
+    var zipR = await fetch(apkArt.archive_download_url, {headers: ghHeaders(cfg.token)});
+    if(!zipR.ok) throw new Error('تعذر تحميل ملف الـ APK من GitHub.');
+    var zipBuf = await zipR.arrayBuffer();
+    var extracted = await extractFileFromZipBuffer(zipBuf, '.apk');
+
+    if(extracted){
+      LAST_BUILT_APK_NAME = extracted.name;
+      LAST_BUILT_APK_BLOB = new Blob([extracted.bytes], {type: 'application/vnd.android.package-archive'});
+      LAST_BUILT_APK_B64 = arrayBufferToBase64(extracted.bytes.buffer);
+    } else {
+      LAST_BUILT_APK_NAME = appName.replace(/[^a-zA-Z0-9_-]/g, '-') + '-v' + verName + '.zip';
+      LAST_BUILT_APK_BLOB = new Blob([zipBuf], {type: 'application/zip'});
+      LAST_BUILT_APK_B64 = arrayBufferToBase64(zipBuf);
+    }
+
+    setProgress(100, '✓ اكتمل البناء بنجاح 100%!', '');
+    $('apk-ready-title').textContent = '🎉 ' + LAST_BUILT_APK_NAME + ' جاهز!';
+    $('apk-ready-meta').textContent = appId + ' • الإصدار v' + verName + ' • الحجم ' + (LAST_BUILT_APK_BLOB.size / (1024*1024)).toFixed(2) + ' MB';
+    $('apk-ready-card').classList.add('show');
+
+  }catch(err){
+    setProgress(100, '❌ حدث خطأ أثناء البناء', err.message || 'تأكد من الاتصال بالإنترنت وإعدادات GitHub.');
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function downloadBuiltApk(){
+  if(!LAST_BUILT_APK_BLOB) return;
+  var mime = LAST_BUILT_APK_NAME.endsWith('.apk') ? 'application/vnd.android.package-archive' : 'application/zip';
+  if(window.MinaNative && typeof window.MinaNative.saveBase64File === 'function'){
+    window.MinaNative.saveBase64File(LAST_BUILT_APK_B64, LAST_BUILT_APK_NAME, mime);
+    return;
+  }
+  var url = URL.createObjectURL(LAST_BUILT_APK_BLOB);
+  var a = document.createElement('a');
+  a.href = url; a.download = LAST_BUILT_APK_NAME;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 8000);
+}
+
+function shareBuiltApk(){
+  if(!LAST_BUILT_APK_BLOB) return;
+  var mime = LAST_BUILT_APK_NAME.endsWith('.apk') ? 'application/vnd.android.package-archive' : 'application/zip';
+  if(window.MinaNative && typeof window.MinaNative.shareBase64File === 'function'){
+    window.MinaNative.shareBase64File(LAST_BUILT_APK_B64, LAST_BUILT_APK_NAME, mime);
+    return;
+  }
+  if(navigator.share && navigator.canShare){
+    var f = new File([LAST_BUILT_APK_BLOB], LAST_BUILT_APK_NAME, {type: mime});
+    if(navigator.canShare({files:[f]})){
+      navigator.share({title: LAST_BUILT_APK_NAME, files:[f]}).catch(function(){});
+      return;
+    }
+  }
+  downloadBuiltApk();
+}
+
+/* Boot Studio */
+(function initStudio(){
+  var c = getGhCfg();
+  $('cfg-owner').value = c.owner || 'minaegn';
+  $('cfg-repo').value = c.repo || 'Mina-Studio-Builder';
+  $('cfg-token').value = c.token || '';
+  $('cfg-light').checked = !!c.light;
+  document.body.classList.toggle('light', !!c.light);
+  syncConnBadge();
+
+  setSavedApps(getSavedApps());
+
+  $('prev-ico-sq').src = DEFAULT_ICON_SVG;
+  $('prev-ico-rd').src = DEFAULT_ICON_SVG;
+  setBuildMode('new');
+})();
+</script>
+</body>
+</html>
