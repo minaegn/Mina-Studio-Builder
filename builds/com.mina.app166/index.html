@@ -1327,6 +1327,777 @@
       border-radius: 50%;
       object-fit: cover;
     }
+
+    /* =========================================================================
+       7. ADDITIONS FOR MULTI-SELECT PICKER, HYBRID AUDIO & ONLINE MEDIA FETCH
+          (MATCHES EXISTING DESIGN TOKENS 100%)
+       ========================================================================= */
+    .quick-scope-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+    }
+    .quick-scope-btn {
+      background: #f8fafc;
+      color: #475569;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .quick-scope-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      border-color: #5b21b6;
+      color: #ffffff;
+      box-shadow: 0 2px 0 #3730a3;
+    }
+
+    .modal-tabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 6px;
+      background: #f1f5f9;
+      border-bottom: 1.5px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .ms-top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #fff7ed;
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 9px;
+    }
+
+    .ms-view-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .ms-view-btn {
+      background: #ffffff;
+      color: #475569;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 900;
+      min-height: 38px;
+    }
+    .ms-view-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #c2410c;
+      color: #ffffff;
+    }
+
+    .ms-filter-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+
+    .ms-actions-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f5f3ff;
+      border: 2px solid #ddd6fe;
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .ms-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ms-word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ms-word-row {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .ms-word-row.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+    }
+    .ms-word-row.in-current {
+      border-right: 5px solid #10b981;
+    }
+
+    .ms-check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .ms-word-row.selected .ms-check-box {
+      background: #7c3aed;
+      border-color: #5b21b6;
+    }
+
+    .online-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .online-img-card {
+      background: #ffffff;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+    .online-img-card:active { transform: scale(0.96); }
+    .online-img-card.picked {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+    }
+    .online-img-card img {
+      width: 100%;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 9px;
+      background: #f8fafc;
+    }
+    .online-img-card span {
+      font-size: 10px;
+      font-weight: 800;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .mode-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mode-choice-card {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 9px 8px;
+      text-align: right;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mode-choice-card.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.16);
+    }
+
+    /* =========================================================================
+       8. COMPACT SINGLE-SCREEN LAYOUT (NO VERTICAL SCROLL) & 4 GAME MODES
+       ========================================================================= */
+    .top-header {
+      padding: 6px 9px;
+      gap: 5px;
+    }
+    .brand-title { font-size: 14.5px; }
+    .star-badge { padding: 2px 8px; font-size: 12.5px; }
+    .voice-pill, .settings-header-btn {
+      padding: 4px 8px;
+      border-radius: 11px;
+      font-size: 11px;
+      min-height: 30px;
+    }
+
+    .top-tabs {
+      padding: 4px 8px;
+      gap: 5px;
+    }
+    .nav-tab {
+      border-radius: 12px;
+      padding: 4px 2px;
+      gap: 1px;
+      font-size: 10px;
+      min-height: 41px;
+      box-shadow: 0 2px 0 #e2e8f0;
+    }
+    .nav-tab .tab-ico { font-size: 15px; }
+
+    .main-viewport {
+      padding: 6px 8px 8px;
+      overflow-y: hidden;
+      overflow-x: hidden;
+    }
+
+    .screen-panel {
+      gap: 6px;
+      height: 100%;
+    }
+
+    /* Compact Words Tab (100% single screen) */
+    .groups-hero-bar {
+      border-radius: 16px;
+      padding: 6px 7px;
+      gap: 5px;
+    }
+    .groups-hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-groups-prominent {
+      flex: 1;
+      font-size: 13.5px;
+      padding: 7px 10px;
+      border-radius: 13px;
+      min-height: 36px;
+      box-shadow: 0 3px 0 #be185d;
+    }
+    .case-toggle-btn {
+      padding: 4px 9px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      min-height: 36px;
+      flex-shrink: 0;
+    }
+    .quick-scope-switch { gap: 5px; }
+    .quick-scope-btn {
+      border-radius: 10px;
+      padding: 4px 6px;
+      font-size: 11px;
+      min-height: 30px;
+    }
+    .active-group-pill {
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      min-width: 0;
+    }
+
+    .word-stage-card {
+      flex: 1;
+      min-height: 0;
+      justify-content: center;
+      border-radius: 20px;
+      padding: 9px 10px;
+      gap: 7px;
+    }
+    .word-visual-row { gap: 10px; }
+    .word-media-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      font-size: 37px;
+      border-width: 2.5px;
+    }
+    .word-arabic { font-size: 22px; }
+    .word-sub-hint { font-size: 10px; margin-top: 2px; }
+
+    .whole-word-btn {
+      border-radius: 17px;
+      padding: 8px 12px;
+      gap: 10px;
+    }
+    .whole-word-text { font-size: 38px; }
+    .letters-hint-pill { font-size: 10px; padding: 2px 10px; }
+    .letters-row { gap: 6px; }
+    .letter-tile {
+      min-width: 46px;
+      height: 48px;
+      padding: 0 7px;
+      border-radius: 13px;
+      border-width: 2.5px;
+      font-size: 26px;
+    }
+
+    .words-actions-grid { gap: 7px; flex-shrink: 0; }
+    .action-big-btn {
+      padding: 8px 8px;
+      font-size: 13px;
+      border-radius: 14px;
+      min-height: 40px;
+    }
+    .words-nav-bar { gap: 7px; margin-top: 0; flex-shrink: 0; }
+    .nav-pos-pill {
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    /* Compact Alphabet A-Z (Fits cleanly on 1 screen on most phones) */
+    .abc-banner {
+      border-radius: 13px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+    .abc-grid {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding-bottom: 4px;
+      align-content: start;
+    }
+    @media (min-width: 520px) {
+      .abc-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .abc-card {
+      border-radius: 13px;
+      border-width: 2px;
+      padding: 5px 3px 4px;
+      gap: 1px;
+      min-height: 60px;
+    }
+    .abc-card .abc-letter { font-size: 21px; }
+    .abc-card .abc-emoji { font-size: 15px; }
+    .abc-card .abc-ex { font-size: 9.5px; }
+    .abc-trace-mini {
+      top: 3px;
+      right: 3px;
+      width: 19px;
+      height: 19px;
+      font-size: 10px;
+      border-radius: 6px;
+    }
+
+    /* Compact Drawing Board */
+    .board-panel { gap: 6px; height: 100%; }
+    .board-mode-bar { padding: 4px; gap: 5px; border-radius: 13px; flex-shrink: 0; }
+    .board-mode-btn { padding: 5px 4px; font-size: 11px; min-height: 30px; border-radius: 9px; }
+    .trace-strip { padding: 3px; border-radius: 11px; flex-shrink: 0; }
+    .trace-chip { min-width: 29px; height: 29px; font-size: 12.5px; border-radius: 8px; }
+    .canvas-stage { min-height: 140px; border-radius: 16px; }
+    .board-tools { padding: 6px; gap: 6px; border-radius: 14px; flex-shrink: 0; }
+    .color-swatch { width: 24px; height: 24px; }
+    .tool-mini-btn { padding: 4px 7px; font-size: 11px; min-height: 30px; border-radius: 9px; }
+
+    /* =========================================================================
+       9. GAMES HUB (4 MODES — COMPACT SINGLE-SCREEN ZERO SCROLL)
+       ========================================================================= */
+    .quiz-scope-bar {
+      padding: 4px;
+      gap: 5px;
+      border-radius: 13px;
+      flex-shrink: 0;
+    }
+    .quiz-scope-btn {
+      border-radius: 9px;
+      padding: 5px 6px;
+      font-size: 11px;
+      min-height: 30px;
+    }
+
+    .game-modes-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-radius: 15px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .game-mode-btn {
+      background: #fdf2f8;
+      border: 2px solid #f5d0fe;
+      border-radius: 11px;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-size: 9.8px;
+      font-weight: 900;
+      color: #6b21a8;
+      min-height: 44px;
+      line-height: 1.15;
+      transition: all 0.14s ease;
+    }
+    .game-mode-btn .gm-ico { font-size: 16px; line-height: 1; }
+    .game-mode-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #f97316, #ec4899);
+      border-color: #be185d;
+      color: #ffffff;
+      box-shadow: 0 2px 0 #9d174d;
+      transform: translateY(-1px);
+    }
+
+    .quiz-box {
+      flex: 1;
+      min-height: 0;
+      border-radius: 20px;
+      padding: 9px 10px;
+      gap: 7px;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .quiz-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .quiz-mini-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #5b21b6;
+      background: #f3e8ff;
+      padding: 4px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 48%;
+    }
+    .quiz-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .quiz-mini-btn {
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 900;
+      min-height: 28px;
+    }
+    .quiz-mini-btn.auto-on {
+      background: #10b981 !important;
+      color: #ffffff !important;
+      border-color: #059669 !important;
+    }
+
+    .game-stage-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    /* Mode 1: Listen & Pick */
+    .quiz-listen-btn {
+      border-radius: 15px;
+      padding: 8px 12px;
+      font-size: 14px;
+      gap: 10px;
+      min-height: 46px;
+      flex-shrink: 0;
+    }
+    .quiz-options-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 7px;
+    }
+    .quiz-opt-btn {
+      border-radius: 16px;
+      border-width: 2.5px;
+      padding: 6px 5px;
+      gap: 3px;
+      min-height: 0;
+      height: 100%;
+    }
+    .quiz-opt-btn .q-emoji { font-size: 36px; }
+    .quiz-opt-btn .q-img { width: 46px; height: 46px; border-radius: 11px; }
+    .quiz-opt-btn .q-word { font-size: 16px; }
+    .quiz-opt-btn .q-ar { font-size: 11px; }
+
+    /* Shared Prompt Card for Mode 2 (Missing) & Mode 3 (Build) */
+    .game-word-prompt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #f0f9ff, #faf5ff);
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 7px 10px;
+      flex-shrink: 0;
+    }
+    .game-prompt-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .game-media-sm {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 2.5px solid #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .game-media-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .game-slots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      direction: ltr;
+      padding: 4px 2px;
+      flex-shrink: 0;
+    }
+    .game-slot {
+      min-width: 44px;
+      height: 48px;
+      padding: 0 6px;
+      border-radius: 13px;
+      border: 2.5px solid #93c5fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-size: 26px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .game-slot.missing-target {
+      border: 3px dashed #f59e0b;
+      background: #fef3c7;
+      color: #d97706;
+      animation: popAnim 1.2s ease-in-out infinite;
+    }
+    .game-slot.empty-slot {
+      border: 2.5px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+    .game-slot.active-slot {
+      border: 3px solid #7c3aed;
+      background: #f3e8ff;
+      color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+    .game-slot.filled-ok {
+      border: 2.5px solid #10b981 !important;
+      background: #d1fae5 !important;
+      color: #047857 !important;
+      animation: none !important;
+    }
+
+    .game-hint-strip {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #6b21a8;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+
+    /* Mode 2: Missing Letter Choices */
+    .missing-choices-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      direction: ltr;
+    }
+    .missing-choice-btn {
+      background: linear-gradient(180deg, #ffffff, #f0f9ff);
+      border: 3px solid #38bdf8;
+      border-radius: 17px;
+      font-size: 32px;
+      font-weight: 900;
+      color: #0369a1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+    }
+    .missing-choice-btn.c1 { background: linear-gradient(180deg, #fff, #f3e8ff); border-color: #a855f7; color: #6b21a8; }
+    .missing-choice-btn.c2 { background: linear-gradient(180deg, #fff, #fef3c7); border-color: #f59e0b; color: #b45309; }
+    .missing-choice-btn.c3 { background: linear-gradient(180deg, #fff, #fce7f3); border-color: #ec4899; color: #9d174d; }
+    .missing-choice-btn.correct {
+      background: #d1fae5 !important;
+      border-color: #10b981 !important;
+      color: #047857 !important;
+    }
+
+    /* Mode 3: Build Word Bank */
+    .build-bank-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
+      gap: 8px;
+      direction: ltr;
+      background: #f8fafc;
+      border: 2px dashed #c4b5fd;
+      border-radius: 16px;
+      padding: 8px;
+    }
+    .build-tile-btn {
+      min-width: 50px;
+      height: 50px;
+      padding: 0 10px;
+      border-radius: 15px;
+      border: 3px solid #38bdf8;
+      background: #ffffff;
+      color: #0369a1;
+      font-size: 25px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .build-tile-btn.c1 { border-color: #a855f7; color: #6b21a8; background: #faf5ff; }
+    .build-tile-btn.c2 { border-color: #f59e0b; color: #b45309; background: #fffbeb; }
+    .build-tile-btn.c3 { border-color: #10b981; color: #047857; background: #ecfdf5; }
+    .build-tile-btn.c4 { border-color: #ec4899; color: #9d174d; background: #fdf2f8; }
+    .build-tile-btn.used {
+      opacity: 0.22;
+      pointer-events: none;
+      transform: scale(0.88);
+    }
+
+    /* Mode 4: Match Word to Picture */
+    .match-columns {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 0;
+    }
+    .match-col-hdr {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 9px;
+      padding: 3px 6px;
+      flex-shrink: 0;
+    }
+    .match-card {
+      flex: 1;
+      min-height: 0;
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 2.5px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #0f172a;
+      transition: all 0.14s ease;
+    }
+    .match-card.selected {
+      border-color: #7c3aed !important;
+      background: #ede9fe !important;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+      transform: scale(1.02);
+    }
+    .match-card.matched {
+      border-color: #10b981 !important;
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .match-word-txt { font-size: 20px; font-weight: 900; color: #3730a3; }
+    .match-pic-emoji { font-size: 34px; line-height: 1; }
+    .match-pic-img { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: #fff; border: 2px solid #fbbf24; }
+
+    /* Extra safety compression for very short screens (<= 660px height) */
+    @media (max-height: 660px) {
+      .top-header { padding: 4px 8px; }
+      .nav-tab { min-height: 36px; font-size: 9.5px; }
+      .nav-tab .tab-ico { font-size: 13.5px; }
+      .word-media-box { width: 54px; height: 54px; font-size: 31px; }
+      .word-arabic { font-size: 19px; }
+      .whole-word-text { font-size: 32px; }
+      .letter-tile { min-width: 40px; height: 42px; font-size: 22px; }
+      .action-big-btn { min-height: 36px; font-size: 12px; padding: 6px; }
+      .game-mode-btn { min-height: 38px; font-size: 9px; }
+      .game-mode-btn .gm-ico { font-size: 14px; }
+      .game-media-sm { width: 44px; height: 44px; font-size: 26px; }
+      .game-slot { min-width: 38px; height: 42px; font-size: 22px; }
+      .build-tile-btn { min-width: 44px; height: 44px; font-size: 21px; }
+      .quiz-opt-btn .q-emoji { font-size: 30px; }
+      .quiz-opt-btn .q-word { font-size: 14.5px; }
+      .match-pic-emoji { font-size: 28px; }
+      .match-word-txt { font-size: 17px; }
+    }
   </style>
 </head>
 <body>
@@ -1380,22 +2151,34 @@
       <!-- ============== TAB 1: WORDS (الكلمات) ============== -->
       <section id="screen_words" class="screen-panel">
 
-        <!-- PROMINENT "اختر كلمات / المجموعات" BAR AT THE VERY TOP -->
+        <!-- PROMINENT COMPACT "اختر كلمات / المجموعات" BAR -->
         <div class="groups-hero-bar">
-          <button class="btn-toy btn-groups-prominent" onclick="openGroupsModal('select')">
-            <span>📚</span>
-            <span>اختر كلمات / المجموعات</span>
-          </button>
-
-          <div class="active-group-strip">
-            <div class="active-group-pill">
-              <span id="activeGroupPillIcon">📅</span>
-              <span id="activeGroupPillText">المجموعة الشغالة: كلمات الأسبوع الأول • 1 / 11</span>
-            </div>
+          <div class="groups-hero-top-row">
+            <button class="btn-toy btn-groups-prominent" onclick="openGroupsModal('multi')">
+              <span>📚</span>
+              <span>اختر كلمات / المجموعات</span>
+            </button>
             <button class="btn-toy case-toggle-btn" onclick="toggleLetterCase()" title="تبديل الحروف الكبيرة والصغيرة">
               <span dir="ltr" class="font-en" id="caseBadge">ABC</span>
               <span>⇄</span>
             </button>
+          </div>
+
+          <!-- Internal Quick Switch: Current Set vs All Words -->
+          <div class="quick-scope-switch">
+            <button id="qbar_current" class="quick-scope-btn active" onclick="quickSwitchToScope('current_set')">
+              <span>⭐</span>
+              <span id="qbarCurrentLabel">المجموعة الحالية (11)</span>
+            </button>
+            <button id="qbar_all" class="quick-scope-btn" onclick="quickSwitchToScope('all')">
+              <span>🌟</span>
+              <span id="qbarAllLabel">كل الكلمات (21)</span>
+            </button>
+          </div>
+
+          <div class="active-group-pill">
+            <span id="activeGroupPillIcon">⭐</span>
+            <span id="activeGroupPillText">الشغّال: المجموعة الحالية • 1 / 11</span>
           </div>
         </div>
 
@@ -1405,7 +2188,7 @@
             <div id="wordMediaBox" class="word-media-box" onclick="speakCurrentEnglishWord()">🐘</div>
             <div class="word-meta">
               <div id="wordArabicText" class="word-arabic">كبيرة</div>
-              <div class="word-sub-hint">🔊 اضغط على الصورة أو الكلمة للنطق الإنجليزي</div>
+              <div id="wordAudioHint" class="word-sub-hint">🔊 اضغط على الصورة أو الكلمة للنطق الإنجليزي</div>
             </div>
           </div>
 
@@ -1458,9 +2241,9 @@
         <div id="abcGrid" class="abc-grid"></div>
       </section>
 
-      <!-- ============== TAB 3: QUIZ GAME (العب واكسب نجوم) ============== -->
+      <!-- ============== TAB 3: 4 FUN GAMES HUB (العب واكسب نجوم) ============== -->
       <section id="screen_quiz" class="screen-panel hidden">
-        <!-- Toggle: Current Group vs All Words -->
+        <!-- Scope Toggle: Active Group vs All Words -->
         <div class="quiz-scope-bar">
           <button id="qscope_group" class="quiz-scope-btn active" onclick="setQuizScope('group')">
             📂 المجموعة الشغالة
@@ -1470,36 +2253,104 @@
           </button>
         </div>
 
+        <!-- 4 Game Modes Bar (Always visible, 1-tap switch) -->
+        <div class="game-modes-bar">
+          <button id="gmode_listen" class="game-mode-btn active" onclick="selectGameMode('listen', true)">
+            <span class="gm-ico">🔊</span>
+            <span>اسمع واختار</span>
+          </button>
+          <button id="gmode_missing" class="game-mode-btn" onclick="selectGameMode('missing', true)">
+            <span class="gm-ico">🧩</span>
+            <span>الحرف الناقص</span>
+          </button>
+          <button id="gmode_build" class="game-mode-btn" onclick="selectGameMode('build', true)">
+            <span class="gm-ico">🔤</span>
+            <span>كوّن الكلمة</span>
+          </button>
+          <button id="gmode_match" class="game-mode-btn" onclick="selectGameMode('match', true)">
+            <span class="gm-ico">🔗</span>
+            <span>وصّل بالصورة</span>
+          </button>
+        </div>
+
         <div class="quiz-box">
-          <!-- Start View -->
-          <div id="quizStartView" class="quiz-start-card">
-            <div style="font-size:62px;line-height:1;">🏆</div>
-            <div style="font-size:21px;font-weight:900;color:#4c1d95;">جاهز تلعب وتكسب نجوم يا كيرو؟</div>
-            <div id="quizScopeInfo" style="font-size:12.5px;font-weight:800;color:#0284c7;background:#f0f9ff;padding:5px 12px;border-radius:12px;">
-              الاختبار على: كلمات الأسبوع الأول (11 كلمة)
+          <!-- Top Meta Controls -->
+          <div class="quiz-top-meta">
+            <span id="quizActiveGroupTag" class="quiz-mini-pill">🎯 المجموعة الحالية (11)</span>
+            <div class="quiz-ctrl-group">
+              <button id="autoRotateGamesBtn" class="btn-toy quiz-mini-btn" style="background:#f1f5f9;color:#475569;border:1.5px solid #cbd5e1;" onclick="toggleAutoRotateGames()" title="تبديل تلقائي بين الـ 4 ألعاب بعد كل نجمة">
+                🎲 متنوع
+              </button>
+              <button class="btn-toy sh-amber quiz-mini-btn" style="background:#f59e0b;color:#fff;" onclick="loadNextGameRound(true)">
+                🔄 جديد
+              </button>
             </div>
-            <button class="btn-toy sh-green action-big-btn" style="width:100%;max-width:290px;font-size:17.5px;padding:14px;background:linear-gradient(135deg,#10b981,#059669);" onclick="startQuizGame()">
-              <span>🚀</span>
-              <span>يلا نبدأ يا كيرو!</span>
-            </button>
           </div>
 
-          <!-- Active Question View -->
-          <div id="quizPlayView" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span id="quizActiveGroupTag" style="font-size:12px;font-weight:900;color:#5b21b6;background:#f3e8ff;padding:5px 11px;border-radius:12px;">🎯 اختار الصورة الصح</span>
-              <button class="btn-toy sh-amber" style="background:#f59e0b;color:#fff;padding:6px 12px;font-size:12px;" onclick="loadNextQuizQuestion()">سؤال جديد 🔄</button>
-            </div>
-
+          <!-- GAME 1: LISTEN & PICK -->
+          <div id="gameView_listen" class="game-stage-wrap">
             <button class="btn-toy sh-indigo quiz-listen-btn" onclick="replayQuizWord()">
-              <span style="font-size:30px;">🔊</span>
+              <span style="font-size:24px;">🔊</span>
               <div style="text-align:right;">
-                <div style="font-size:16px;font-weight:900;">اسمع الكلمة تاني</div>
-                <div style="font-size:11px;opacity:0.9;">اضغط هنا لسماع الكلمة بالإنجليزي</div>
+                <div style="font-size:14px;font-weight:900;">اسمع الكلمة واختار الصح</div>
+                <div style="font-size:10px;opacity:0.9;">اضغط هنا لسماع الكلمة بالإنجليزي تاني</div>
               </div>
             </button>
-
             <div id="quizOptionsGrid" class="quiz-options-grid"></div>
+          </div>
+
+          <!-- GAME 2: MISSING LETTER -->
+          <div id="gameView_missing" class="game-stage-wrap hidden">
+            <div class="game-word-prompt">
+              <div class="game-prompt-left">
+                <div id="missingMediaBox" class="game-media-sm" onclick="replayQuizWord()">🐶</div>
+                <div>
+                  <div id="missingArText" style="font-size:19px;font-weight:900;color:#0f172a;line-height:1.15;">كلب</div>
+                  <div style="font-size:10px;font-weight:800;color:#0284c7;">🔊 اضغط الصورة أو الزر للسماع</div>
+                </div>
+              </div>
+              <button class="btn-toy sh-sky" style="background:#0284c7;color:#fff;padding:7px 11px;font-size:13px;" onclick="replayQuizWord()">🔊 اسمع</button>
+            </div>
+
+            <div id="missingSlotsRow" class="game-slots-row"></div>
+            <div class="game-hint-strip">🧩 اختار الحرف الناقص الصح من الاختيارات تحت:</div>
+            <div id="missingChoicesGrid" class="missing-choices-grid"></div>
+          </div>
+
+          <!-- GAME 3: BUILD WORD FROM MULTIPLE LETTERS -->
+          <div id="gameView_build" class="game-stage-wrap hidden">
+            <div class="game-word-prompt">
+              <div class="game-prompt-left">
+                <div id="buildMediaBox" class="game-media-sm" onclick="replayQuizWord()">🐱</div>
+                <div>
+                  <div id="buildArText" style="font-size:19px;font-weight:900;color:#0f172a;line-height:1.15;">قطة</div>
+                  <div style="font-size:10px;font-weight:800;color:#0284c7;">🔊 اسمعها وكوّن حروفها</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="btn-toy" style="background:#fef3c7;color:#92400e;border:1.5px solid #fcd34d;padding:6px 8px;font-size:11.5px;" onclick="resetBuildProgress()">↩️</button>
+                <button class="btn-toy sh-sky" style="background:#0284c7;color:#fff;padding:6px 10px;font-size:12.5px;" onclick="replayQuizWord()">🔊</button>
+              </div>
+            </div>
+
+            <div id="buildSlotsRow" class="game-slots-row"></div>
+            <div class="game-hint-strip">🔤 اختار الحروف الصح بالترتيب عشان تكوّن الكلمة:</div>
+            <div id="buildBankWrap" class="build-bank-wrap"></div>
+          </div>
+
+          <!-- GAME 4: MATCH WORD TO PICTURE -->
+          <div id="gameView_match" class="game-stage-wrap hidden">
+            <div class="game-hint-strip">🔗 اضغط على الكلمة (هتنطقها) وبعدين اضغط على صورتها الصح!</div>
+            <div class="match-columns">
+              <div class="match-col">
+                <div class="match-col-hdr">📝 الكلمات</div>
+                <div id="matchWordsCol" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;"></div>
+              </div>
+              <div class="match-col">
+                <div class="match-col-hdr">🖼️ الصور</div>
+                <div id="matchPicsCol" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1555,7 +2406,7 @@
 
   </div>
 
-  <!-- ==================== MODAL 1: WORD GROUPS MANAGER ==================== -->
+  <!-- ==================== MODAL 1: WORD GROUPS & MULTI-SELECT MANAGER ==================== -->
   <div id="groupsModal" class="modal-backdrop hidden" onclick="closeGroupsIfBackdrop(event)">
     <div class="sheet-modal" onclick="event.stopPropagation()">
       <div class="modal-header orange">
@@ -1563,46 +2414,130 @@
         <button class="close-circle-btn" onclick="closeGroupsModal()">✕</button>
       </div>
 
-      <div class="modal-tabs-2">
-        <button id="gtab_select" class="mtab-btn active-orange" onclick="switchGroupsTab('select')">📂 اختيار المجموعة</button>
-        <button id="gtab_add" class="mtab-btn" onclick="switchGroupsTab('add')">➕ إضافة كلمات ومجموعات</button>
+      <div class="modal-tabs-3">
+        <button id="gtab_multi" class="mtab-btn active-orange" onclick="switchGroupsTab('multi')">☑️ اختيار متعدد<br>(الحالية ⇄ الكل)</button>
+        <button id="gtab_select" class="mtab-btn" onclick="switchGroupsTab('select')">📂 المجموعات<br>والأسابيع</button>
+        <button id="gtab_add" class="mtab-btn" onclick="switchGroupsTab('add')">➕ إضافة كلمة<br>(نت + أوفلاين)</button>
       </div>
 
       <div class="modal-body">
 
-        <!-- GROUPS TAB 1: SELECT GROUP -->
-        <div id="gpanel_select" style="display:flex;flex-direction:column;gap:10px;">
+        <!-- GROUPS TAB 1: MULTI-SELECT PICKER (CURRENT SET <-> ALL WORDS) -->
+        <div id="gpanel_multi" style="display:flex;flex-direction:column;gap:10px;">
+
+          <div class="ms-top-bar">
+            <div style="font-size:11.5px;font-weight:800;color:#9a3412;">
+              ⭐ بدّل بين <b>المجموعة الحالية</b> (اللي كيرو بيقلب فيها بالتالي والسابق) و<b>كل الكلمات</b>، وحدد أكتر من كلمة براحتك عشان تنقلهم من هنا لهنا!
+            </div>
+
+            <div class="ms-view-toggle">
+              <button id="msView_current" class="ms-view-btn active" onclick="setMultiSelectView('current')">
+                ⭐ المجموعة الحالية (0)
+              </button>
+              <button id="msView_all" class="ms-view-btn" onclick="setMultiSelectView('all')">
+                🌟 كل الكلمات (0)
+              </button>
+            </div>
+
+            <div class="ms-filter-row">
+              <input id="msSearchInput" type="text" class="text-input" style="padding:7px 10px;font-size:12px;" placeholder="🔍 ابحث بكلمة إنجليزي أو عربي..." oninput="renderMultiSelectList()" />
+              <select id="msGroupFilter" class="select-input" style="width:auto;max-width:145px;padding:7px 8px;font-size:11.5px;" onchange="renderMultiSelectList()"></select>
+            </div>
+          </div>
+
+          <!-- Batch Actions Bar -->
+          <div class="ms-actions-bar">
+            <div class="ms-actions-row">
+              <span id="msSelectedCountText" style="font-size:12px;font-weight:900;color:#4c1d95;">محدد: 0 كلمة</span>
+              <div style="display:flex;gap:5px;">
+                <button class="btn-toy" style="background:#ffffff;border:1.5px solid #c4b5fd;color:#4c1d95;padding:4px 9px;font-size:11px;" onclick="msSelectAllVisible()">تحديد الكل ☑️ </button>
+                <button class="btn-toy" style="background:#ffffff;border:1.5px solid #cbd5e1;color:#475569;padding:4px 9px;font-size:11px;" onclick="msClearSelection()">إلغاء التحديد</button>
+              </div>
+            </div>
+
+            <!-- Buttons when viewing ALL WORDS -->
+            <div id="msActionsAll" class="hidden" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="btn-toy sh-green" style="background:#10b981;color:#ffffff;padding:8px 6px;font-size:11.5px;" onclick="msAddSelectedToCurrent(false)">
+                ➕ ضيف المحدد للحالية
+              </button>
+              <button class="btn-toy sh-purple" style="background:#7c3aed;color:#ffffff;padding:8px 6px;font-size:11.5px;" onclick="msAddSelectedToCurrent(true)">
+                ⭐ اجعل المحدد هو الحالية
+              </button>
+            </div>
+
+            <!-- Buttons when viewing CURRENT SET -->
+            <div id="msActionsCurrent" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="btn-toy sh-rose" style="background:#f43f5e;color:#ffffff;padding:8px 6px;font-size:11.5px;" onclick="msRemoveSelectedFromCurrent()">
+                ➖ إزالة المحدد من الحالية
+              </button>
+              <button class="btn-toy sh-green" style="background:#059669;color:#ffffff;padding:8px 6px;font-size:11.5px;" onclick="activateCurrentSetAndClose()">
+                ▶️ شغّل الحالية دلوقتي
+              </button>
+            </div>
+          </div>
+
+          <div id="msWordsContainer" class="ms-word-list"></div>
+        </div>
+
+        <!-- GROUPS TAB 2: SELECT GROUP / WEEKS -->
+        <div id="gpanel_select" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
           <div style="font-size:12px;font-weight:800;color:#475569;background:#fff7ed;border:1.5px solid #fed7aa;padding:8px 10px;border-radius:12px;">
-            👆 اضغط على أي مجموعة عشان أزرار <b>السابق</b> و<b>التالي</b> تقلّب فيها بس، أو اضغط على أي كلمة جوه المجموعة تروح لها فوراً!
+            👆 اضغط على أي مجموعة عشان أزرار <b>السابق</b> و<b>التالي</b> تقلّب فيها، أو اضغط <b>«حملها للحالية»</b> عشان تعدّل عليها بالاختيار المتعدد!
           </div>
           <div id="groupsCardsContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
 
-        <!-- GROUPS TAB 2: ADD WORDS & CUSTOM GROUPS -->
+        <!-- GROUPS TAB 3: ADD WORDS (ONLINE CARTOON IMAGE + AUDIO + OFFLINE SAVE) -->
         <div id="gpanel_add" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
 
           <div class="card-box card-amber">
             <div class="card-title-row" style="color:#92400e;">
-              <span>➕ إضافة كلمة جديدة (تحفظ أوفلاين للأبد)</span>
+              <span>➕ إضافة كلمة إنجليزي جديدة (تحفظ أوفلاين للأبد)</span>
             </div>
 
             <div>
               <label class="form-label" for="addEnInput">الكلمة بالإنجليزي (English):</label>
               <div class="input-row">
-                <input id="addEnInput" type="text" dir="ltr" maxlength="20" class="text-input font-en" style="text-transform:uppercase;font-size:15px;" placeholder="مثال: FISH أو STAR أو BOOK" />
+                <input id="addEnInput" type="text" dir="ltr" maxlength="24" class="text-input font-en" style="text-transform:uppercase;font-size:15px;" placeholder="مثال: LION أو APPLE أو FISH" oninput="onAddEnInputTyped()" />
                 <button class="btn-toy sh-sky" style="background:#0284c7;color:#fff;padding:9px 12px;font-size:12px;white-space:nowrap;" onclick="testNewWordPronunciation()">
-                  🔊 جرّب النطق
+                  🔊 اسمعها
                 </button>
               </div>
             </div>
 
-            <div>
-              <label class="form-label" for="addArInput">المعنى بالعربي:</label>
-              <input id="addArInput" type="text" maxlength="30" class="text-input" placeholder="مثال: سمكة، نجمة، كتاب" />
+            <!-- ONLINE FETCH BUTTON: CARTOON IMAGES + ENGLISH AUDIO + ARABIC MEANING -->
+            <button id="fetchOnlineWordBtn" class="btn-toy sh-indigo" style="width:100%;background:linear-gradient(135deg,#0284c7,#4f46e5,#7c3aed);color:#ffffff;padding:11px 10px;font-size:13px;" onclick="fetchOnlineAssetsForNewWord()">
+              <span>🌐</span>
+              <span id="fetchOnlineWordBtnText">جلب صور كرتون + صوت الكلمة + المعنى من النت</span>
+            </button>
+
+            <!-- Online Fetch Status & Audio Preview -->
+            <div id="onlineFetchStatusBox" class="diag-box hidden" style="font-size:11.5px;padding:8px 10px;"></div>
+
+            <div id="fetchedAudioRow" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:7px 10px;">
+              <span id="fetchedAudioLabel" style="font-size:11.5px;font-weight:900;color:#065f46;">🔊 تم تحميل صوت الكلمة الأصلي (جاهز أوفلاين ✓)</span>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="btn-toy" style="background:#10b981;color:#fff;padding:5px 9px;font-size:11px;" onclick="previewPendingDownloadedAudio()">▶️ اسمع</button>
+                <button class="btn-toy" style="background:#fff1f2;color:#be123c;padding:5px 8px;font-size:11px;" onclick="clearPendingWordAudio()">✕</button>
+              </div>
+            </div>
+
+            <!-- Online Cartoon Images Picker Gallery -->
+            <div id="onlineGalleryWrap" class="hidden" style="background:#ffffff;border:2px solid #bae6fd;border-radius:14px;padding:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                <span style="font-size:11.5px;font-weight:900;color:#0369a1;">🎨 اختار صورة كرتونية للكلمة (هتتحفظ أوفلاين):</span>
+                <button class="btn-toy" style="background:#f3e8ff;color:#6b21a8;padding:4px 8px;font-size:10.5px;" onclick="generateAiCartoonForWord()">✨ رسم كرتون بالذكاء</button>
+              </div>
+              <div id="onlineGalleryGrid" class="online-gallery-grid"></div>
             </div>
 
             <div>
-              <label class="form-label" for="addEmojiInput">الإيموجي أو صورة (اختياري):</label>
+              <label class="form-label" for="addArInput">المعنى بالعربي:</label>
+              <input id="addArInput" type="text" maxlength="34" class="text-input" placeholder="مثال: أسد، تفاحة، سمكة (بيتملأ تلقائي من النت لو سبته فاضي)" />
+            </div>
+
+            <div>
+              <label class="form-label" for="addEmojiInput">الإيموجي أو صورة من جهازك:</label>
               <div class="input-row">
                 <input id="addEmojiInput" type="text" maxlength="6" class="text-input" style="max-width:95px;text-align:center;font-size:20px;" placeholder="⭐" value="⭐" />
                 <label class="btn-toy sh-purple" style="flex:1;background:#7c3aed;color:#fff;padding:9px 10px;font-size:12px;cursor:pointer;">
@@ -1612,10 +2547,10 @@
                 </label>
               </div>
 
-              <!-- Preview of uploaded word image -->
+              <!-- Preview of selected/uploaded word image -->
               <div id="addWordImgPreviewRow" class="hidden" style="display:flex;align-items:center;gap:8px;margin-top:6px;background:#ffffff;border:1.5px solid #ddd6fe;border-radius:12px;padding:6px 8px;">
-                <img id="addWordImgPreview" src="" alt="معاينة" style="width:46px;height:46px;border-radius:10px;object-fit:cover;border:2px solid #fbbf24;" />
-                <span style="flex:1;font-size:11.5px;font-weight:800;color:#4c1d95;">تم تجهيز الصورة للكلمة (أوفلاين) ✅</span>
+                <img id="addWordImgPreview" src="" alt="معاينة" style="width:50px;height:50px;border-radius:10px;object-fit:contain;background:#f8fafc;border:2px solid #fbbf24;" />
+                <span id="addWordImgStatusText" style="flex:1;font-size:11.5px;font-weight:800;color:#4c1d95;">تم تجهيز الصورة للكلمة (أوفلاين) ✅</span>
                 <button class="btn-toy" style="background:#fff1f2;color:#be123c;padding:4px 8px;font-size:11px;" onclick="clearNewWordImage()">حذف ✕</button>
               </div>
 
@@ -1634,9 +2569,14 @@
               <input id="newGroupNameInput" type="text" maxlength="32" class="text-input" placeholder="مثال: كلمات الأسبوع الثالث" />
             </div>
 
+            <label class="toggle-row" style="border-color:#fde68a;background:#ffffff;">
+              <span>⭐ أضف الكلمة دي تلقائياً للمجموعة الحالية</span>
+              <input id="addAlsoToCurrentSet" type="checkbox" checked style="width:18px;height:18px;accent-color:#10b981;" />
+            </label>
+
             <button class="btn-toy sh-green" style="width:100%;background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;padding:12px;font-size:15px;" onclick="saveNewCustomWord()">
               <span>💾</span>
-              <span>حفظ الكلمة</span>
+              <span>حفظ الكلمة (الصورة + الصوت أوفلاين)</span>
             </button>
           </div>
 
@@ -1675,19 +2615,37 @@
         <!-- SETTINGS TAB 1: VOICE & OFFLINE -->
         <div id="spanel_audio" style="display:flex;flex-direction:column;gap:11px;">
 
-          <div class="card-box card-green" style="padding:10px 12px;gap:4px;">
+          <div class="card-box card-green" style="padding:10px 12px;gap:5px;">
             <div style="font-size:12.5px;font-weight:900;color:#065f46;">
-              ✅ الإنجليزي (كل الحروف + كل الكلمات الأساسية والمضافة): أوفلاين 100% محلياً بدون مفتاح
+              ✅ الإنجليزي (كل الحروف والكلمات التعليمية): شغال أوفلاين 100% فوراً (بدون مفتاح)
             </div>
-            <div style="font-size:11px;font-weight:700;color:#047857;">
-              العربي شغال دايماً بالصوت المحلي الافتراضي (عمره ما يسكت)، ولما تحط مفتاح Gemini بيترقى للصوت المصري القاهري بصوتي الميس والمستر.
+            <div style="font-size:11px;font-weight:700;color:#047857;line-height:1.45;">
+              مفتاح Gemini مخصص <b>فقط</b> للأزرار والكلمات التشجيعية لكيرو باللهجة المصرية (الميس / المستر) بنظام هجين (أوفلاين + أونلاين)، ولو مفيش نت أو مفتاح بيشتغل صوت الجهاز الافتراضي فوراً بدون أي صمت.
+            </div>
+          </div>
+
+          <!-- HYBRID MODE SWITCH (FOR ARABIC UI & CHEERS ONLY) -->
+          <div class="card-box card-amber" style="padding:10px 12px;">
+            <div class="card-title-row" style="color:#92400e;">
+              <span>⚡ نظام تشغيل صوت الأزرار والتشجيع (عربي):</span>
+              <span id="arabicModeBadge" class="status-pill pill-green">هجين ذكي</span>
+            </div>
+            <div class="mode-choice-grid">
+              <button id="modeCard_hybrid" class="mode-choice-card active" onclick="setArabicMode('hybrid')">
+                <div style="font-size:12.5px;font-weight:900;color:#065f46;">🔄 هجين (مصري + أوفلاين)</div>
+                <div style="font-size:10.5px;font-weight:700;color:#475569;">يشغّل المصري المحفوظ، ولو فيه مفتاح ونت يجيب المصري ويحفظه، وإلا المحلي فوراً</div>
+              </button>
+              <button id="modeCard_offline" class="mode-choice-card" onclick="setArabicMode('offline')">
+                <div style="font-size:12.5px;font-weight:900;color:#0369a1;">📴 أوفلاين فوري فقط</div>
+                <div style="font-size:10.5px;font-weight:700;color:#475569;">بدون اتصال بالنت نهائياً (يشغّل الكاش المصري المحفوظ أو صوت الجهاز فوراً)</div>
+              </button>
             </div>
           </div>
 
           <!-- Voice Picker -->
           <div class="card-box card-sky">
             <div class="card-title-row" style="color:#0c4a6e;">
-              <span>اختار الصوت المصري (عربي):</span>
+              <span>اختار الصوت المصري (للأزرار والتشجيع فقط):</span>
               <span id="activeVoiceBadge" class="status-pill pill-green">👩‍🏫 الميس</span>
             </div>
             <div class="voice-choice-grid">
@@ -1711,18 +2669,18 @@
           <!-- Arabic Offline Cache & Batch Downloader -->
           <div class="card-box card-green">
             <div class="card-title-row" style="color:#064e3b;">
-              <span>💾 كاش الأصوات المصرية (عربي فقط)</span>
-              <span class="status-pill pill-green" id="arabicTotalBadge">35 جملة</span>
+              <span>💾 كاش الأصوات المصرية (أزرار وتشجيع كيرو فقط)</span>
+              <span class="status-pill pill-green" id="arabicTotalBadge">38 جملة</span>
             </div>
 
             <div class="cache-grid">
               <div class="cache-stat-card">
                 <div style="font-size:12px;font-weight:900;color:#6b21a8;">👩‍🏫 الميس</div>
-                <div id="cacheStatMiss" style="font-size:13px;font-weight:900;color:#047857;margin-top:2px;">0 / 35 محفوظ</div>
+                <div id="cacheStatMiss" style="font-size:13px;font-weight:900;color:#047857;margin-top:2px;">0 / 38 محفوظ</div>
               </div>
               <div class="cache-stat-card">
                 <div style="font-size:12px;font-weight:900;color:#0369a1;">👨‍🏫 المستر</div>
-                <div id="cacheStatMister" style="font-size:13px;font-weight:900;color:#047857;margin-top:2px;">0 / 35 محفوظ</div>
+                <div id="cacheStatMister" style="font-size:13px;font-weight:900;color:#047857;margin-top:2px;">0 / 38 محفوظ</div>
               </div>
             </div>
 
@@ -1749,7 +2707,7 @@
 
             <div>
               <button class="btn-toy" style="width:100%;background:#fff1f2;color:#be123c;border:1.5px solid #fecdd3;padding:8px;font-size:11.5px;" onclick="toggleClearCacheConfirm(true)">
-                🗑️ مسح كاش الأصوات المحفوظة
+                🗑️ مسح كاش الأصوات المصرية المحفوظة
               </button>
               <div id="clearCacheConfirm" class="inline-confirm hidden" style="margin-top:6px;">
                 <span>متأكد تمسح كاش الأصوات المحفوظة؟</span>
@@ -1764,7 +2722,7 @@
           <!-- Gemini API Key & Diagnostics -->
           <div class="card-box card-purple">
             <div class="card-title-row" style="color:#4c1d95;">
-              <span>🔑 مفتاح Gemini API (للصوت المصري)</span>
+              <span>🔑 مفتاح Gemini API (للصوت المصري فقط)</span>
               <span id="apiKeyBadge" class="status-pill pill-amber">غير محفوظ</span>
             </div>
 
@@ -1775,16 +2733,16 @@
             </div>
 
             <div style="display:grid;grid-template-columns:1fr;gap:7px;">
-              <button class="btn-toy sh-purple" style="background:#ffffff;color:#5b21b6;border:2px solid #a855f7;padding:10px;font-size:12.5px;" onclick="runEgyptianVoiceTest()">
-                اختبار الصوت المصري (عربي) 🔊
+              <button class="btn-toy sh-purple" style="background:#ffffff;color:#5b21b6;border:2px solid #a855f7;padding:10px;font-size:12.5px;" onclick="runEgyptianVoiceTest(true)">
+                🔑 فحص المفتاح + اختبار الصوت المصري (أونلاين) 🔊
               </button>
-              <button class="btn-toy sh-sky" style="background:#ffffff;color:#0369a1;border:2px solid #38bdf8;padding:10px;font-size:12.5px;" onclick="runLocalEnglishTest()">
-                اختبار الإنجليزي المحلي (BIG: B-I-G) 🔊
+              <button class="btn-toy sh-sky" style="background:#ffffff;color:#0369a1;border:2px solid #38bdf8;padding:10px;font-size:12.5px;" onclick="runLocalOfflineFullTest()">
+                📴 اختبار أصوات الجهاز الأوفلاين (إنجليزي + عربي) 🔊
               </button>
             </div>
 
             <div id="diagBox" class="diag-box">
-              📋 <b>حالة التشخيص:</b> جاهز للاختبار. اضغط على أي زر اختبار للتأكد من الصوت ومعرفة أي كود خطأ بالتفصيل.
+              📋 <b>حالة التشخيص:</b> جاهز للاختبار. اضغط على أي زر اختبار للتأكد من الصوت المحلي أو فحص مفتاح Gemini بالتفصيل.
             </div>
           </div>
         </div>
@@ -1841,7 +2799,7 @@
         <div id="spanel_transfer" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
           <div class="card-box card-sky">
             <div style="font-size:12px;font-weight:800;color:#0c4a6e;line-height:1.5;">
-              📲 انقل الكلمات والمجموعات المضافة، النجوم، الإعدادات، صور التشجيع، وتسجيلات العائلة لتليفون تاني في ملف واحد!
+              📲 انقل الكلمات والمجموعات المضافة، المجموعة الحالية، الصور والأصوات المحمّلة، النجوم، الإعدادات، صور التشجيع، وتسجيلات العائلة لتليفون تاني في ملف واحد!
             </div>
 
             <div class="transfer-stats">
@@ -1900,7 +2858,7 @@
               أو لصق كود النسخة الاحتياطية يدوياً ⬇️
             </button>
             <div id="pasteImportBox" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
-              <textarea id="pasteImportTextarea" rows="3" dir="ltr" class="text-input" placeholder='{"app":"kiro_hero_v2"...}'></textarea>
+              <textarea id="pasteImportTextarea" rows="3" dir="ltr" class="text-input" placeholder='{"app":"kiro_hero_v3"...}'></textarea>
               <button class="btn-toy sh-green" style="background:#0d9488;color:#ffffff;padding:9px;font-size:12px;" onclick="importBackupFromPaste()">
                 📥 استيراد من الكود المنسوخ
               </button>
@@ -1930,9 +2888,12 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* =========================================================================
-       1. BUILT-IN CURRICULUM: WEEK 1 (11), WEEK 2 (10), A–Z (26), 35 ARABIC PHRASES
+       1. BUILT-IN CURRICULUM, SMART EMOJI DICTIONARY & 35 ARABIC PHRASES
        ========================================================================= */
-    const GEMINI_TTS_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
+    const GEMINI_TTS_MODELS = [
+      'gemini-2.5-flash-preview-tts',
+      'gemini-2.5-pro-preview-tts'
+    ];
 
     const VOICES = {
       miss:   { key: 'miss',   voiceName: 'Aoede', label: 'الميس', emoji: '👩‍🏫' },
@@ -1973,6 +2934,31 @@
 
     const QUICK_EMOJIS = ['🐟', '⭐', '📖', '🦁', '🍎', '⚽', '🚗', '🏠', '🎈', '🚀', '👑', '🐶', '🐱', '🦋', '🐸', '🍕'];
 
+    // Offline smart emoji + Arabic dictionary for common kid words
+    const SMART_WORD_HINTS = {
+      LION: ['🦁', 'أسد'], TIGER: ['🐯', 'نمر'], ELEPHANT: ['🐘', 'فيل'], MONKEY: ['🐒', 'قرد'],
+      RABBIT: ['🐰', 'أرنب'], BUNNY: ['🐰', 'أرنب'], BEAR: ['🐻', 'دب'], PANDA: ['🐼', 'باندا'],
+      ZEBRA: ['🦓', 'حمار وحشي'], GIRAFFE: ['🦒', 'زرافة'], HORSE: ['🐴', 'حصان'], COW: ['🐮', 'بقرة'],
+      SHEEP: ['🐑', 'خروف'], GOAT: ['🐐', 'معزة'], DUCK: ['🦆', 'بطة'], BIRD: ['🐦', 'عصفورة'],
+      FISH: ['🐟', 'سمكة'], FROG: ['🐸', 'ضفدع'], TURTLE: ['🐢', 'سلحفاة'], SNAKE: ['🐍', 'ثعبان'],
+      BEE: ['🐝', 'نحلة'], BUTTERFLY: ['🦋', 'فراشة'], WHALE: ['🐳', 'حوت'], SHARK: ['🦈', 'قرش'],
+      OCTOPUS: ['🐙', 'أخطبوط'], CAMEL: ['🐪', 'جمل'], CHICKEN: ['🐔', 'فرخة'], MOUSE: ['🐭', 'فأر'],
+      APPLE: ['🍎', 'تفاحة'], BANANA: ['🍌', 'موزة'], ORANGE: ['🍊', 'برتقالة'], GRAPES: ['🍇', 'عنب'],
+      MANGO: ['🥭', 'مانجو'], STRAWBERRY: ['🍓', 'فراولة'], WATERMELON: ['🍉', 'بطيخ'],
+      CAKE: ['🎂', 'كيكة'], MILK: ['🥛', 'لبن'], BREAD: ['🍞', 'عيش'], PIZZA: ['🍕', 'بيتزا'],
+      WATER: ['💧', 'ميه'], ICE: ['🍦', 'أيس كريم'], BOOK: ['📖', 'كتاب'], PENCIL: ['✏️', 'قلم رصاص'],
+      SCHOOL: ['🏫', 'مدرسة'], HOUSE: ['🏠', 'بيت'], HOME: ['🏠', 'بيت'], DOOR: ['🚪', 'باب'],
+      CHAIR: ['🪑', 'كرسي'], TABLE: ['🪑', 'ترابيزة'], BALL: ['⚽', 'كرة'], BIKE: ['🚲', 'عجلة'],
+      TRAIN: ['🚆', 'قطر'], PLANE: ['✈️', 'طيارة'], BOAT: ['⛵', 'مركب'], SHIP: ['🚢', 'سفينة'],
+      ROCKET: ['🚀', 'صاروخ'], STAR: ['⭐', 'نجمة'], MOON: ['🌙', 'قمر'], TREE: ['🌳', 'شجرة'],
+      FLOWER: ['🌸', 'وردة'], RAIN: ['🌧️', 'مطر'], CLOUD: ['☁️', 'سحابة'], FIRE: ['🔥', 'نار'],
+      KEY: ['🔑', 'مفتاح'], CLOCK: ['⏰', 'ساعة'], PHONE: ['📱', 'تليفون'], SHOE: ['👟', 'جزمة'],
+      BLUE: ['🔵', 'أزرق'], GREEN: ['🟢', 'أخضر'], YELLOW: ['🟡', 'أصفر'], BLACK: ['⚫', 'أسود'],
+      WHITE: ['⚪', 'أبيض'], PINK: ['🩷', 'بمبي'], GIRL: ['👧', 'بنت'], BABY: ['👶', 'بيبي'],
+      KING: ['👑', 'ملك'], QUEEN: ['👑', 'ملكة'], HAND: ['✋', 'إيد'], EYE: ['👁️', 'عين'],
+      NOSE: ['👃', 'مناخير'], EAR: ['👂', 'ودن'], MOUTH: ['👄', 'بق'], HEART: ['❤️', 'قلب']
+    };
+
     const ALPHABET_DATA = [
       { l: 'A', emoji: '🍎', ex: 'Apple' },  { l: 'B', emoji: '⚽', ex: 'Ball' },
       { l: 'C', emoji: '🐱', ex: 'Cat' },    { l: 'D', emoji: '🐶', ex: 'Dog' },
@@ -1989,7 +2975,7 @@
       { l: 'Y', emoji: '💛', ex: 'Yellow' }, { l: 'Z', emoji: '🦓', ex: 'Zebra' }
     ];
 
-    // 35 Fixed Egyptian Cairene Arabic Phrases (UI, Navigation, Quiz & Celebrations)
+    // 35 Fixed Egyptian Cairene Arabic Phrases (ONLY for UI Buttons & Kiro's Cheer Phrases)
     const ARABIC_PHRASES = {
       WELCOME:       'يلا نبدأ يا كيرو! أهلاً بيك يا بطل!',
       TAB_WORDS:     'يلا نتعلم الكلمات الإنجليزي يا كيرو!',
@@ -2002,6 +2988,9 @@
       PREV_WORD:     'الكلمة اللي قبلها يا بطل!',
       SPELL_INTRO:   'يلا نتهجّى الكلمة حرف حرف يا بطل!',
       QUIZ_START:    'يلا نبدأ يا كيرو! اسمع الكلمة واختار الصورة الصح!',
+      GAME_MISSING:  'اختار الحرف الناقص عشان نكمّل الكلمة يا كيرو!',
+      GAME_BUILD:    'يلا نكوّن الكلمة حرف حرف بالترتيب يا بطل!',
+      GAME_MATCH:    'يلا نوصّل كل كلمة بالصورة الصح بتاعتها يا شاطر!',
       BOARD_CLEAR:   'مسحنا السبورة! يلا نرسم من الأول يا بطل!',
       BOARD_DONE:    'تسلم إيدك يا كيرو يا بطل! خطك جميل أوي!',
       VOICE_MISS:    'أهلاً يا كيرو يا حبيبي! أنا الميس بتاعتك!',
@@ -2048,10 +3037,12 @@
     const LS_KEYS = {
       STARS: 'kiro_v2_stars',
       VOICE: 'kiro_v2_voice',
+      ARABIC_MODE: 'kiro_v2_arabic_mode',
       API_KEY: 'kiro_v2_gemini_key',
       USE_FAMILY: 'kiro_v2_use_family',
       UPPERCASE: 'kiro_v2_uppercase',
       ACTIVE_GROUP: 'kiro_v2_active_group',
+      CURRENT_SET_IDS: 'kiro_v2_current_set_ids',
       WORD_IDX: 'kiro_v2_word_idx',
       CUSTOM_GROUPS: 'kiro_v2_custom_groups',
       CUSTOM_WORDS: 'kiro_v2_custom_words'
@@ -2064,31 +3055,45 @@
       stars: 0,
       activeTab: 'words',
       activeVoice: 'miss',
+      arabicMode: 'hybrid', // 'hybrid' | 'offline'
       apiKey: '',
       useFamilyAudio: true,
       isUppercase: true,
 
-      // Word Groups & Flashcard State
-      activeGroupId: 'week1', // 'all' | 'week1' | 'week2' | custom group id
+      // Word Groups, Current Working Set & Multi-Select State
+      activeGroupId: 'current_set', // 'current_set' | 'all' | 'week1' | 'week2' | custom
+      currentSetIds: BUILTIN_WORDS.filter(w => w.groupId === 'week1').map(w => w.id),
       wordIdx: 0,
       customGroups: [], // [{ id, name, icon }]
-      customWords: [],  // [{ id, en, ar, emoji, imgDataUrl, groupId }]
+      customWords: [],  // [{ id, en, ar, emoji, imgDataUrl?, hasIdbImg?, hasDownloadedAudio?, groupId }]
       pendingNewWordImg: '',
+      pendingNewWordAudioBlob: null,
       pendingDeleteGroupId: null,
+      onlineGalleryItems: [],
 
-      // Audio Control
+      // Multi-Select Modal State
+      msView: 'current', // 'current' | 'all'
+      msSelectedIds: new Set(),
+
+      // Audio Control (Hardened for Android / APK / WebView)
       audioCtx: null,
       playSeqId: 0,
       activeAbort: null,
       activeBufferSrc: null,
       activeHtmlAudio: null,
       activeObjectUrl: null,
+      activeUtterance: null, // prevents GC killing speechSynthesis on Chrome/Android
       speechTimer: null,
+      lastTtsCancelAt: 0,
       speechVoices: [],
+      audioUnlocked: false,
 
-      // Caches
-      ramArabicBlobs: new Map(), // `${voiceKey}::${phraseId}` -> Blob
+      // Caches (RAM mirrors of IndexedDB)
+      ramArabicBlobs: new Map(),   // `${voiceKey}::${phraseId}` -> Blob
       ramArabicBuffers: new Map(),
+      ramEnglishAudio: new Map(),  // UPPERCASE_WORD -> Blob
+      ramEnglishBuffers: new Map(),
+      ramWordImages: new Map(),    // word.id -> dataUrl
       photos: [],
       familyRecs: [],
 
@@ -2096,12 +3101,28 @@
       isDownloading: false,
       downloadPaused: false,
 
-      // Quiz
+      // Games Hub (4 modes)
       quizScope: 'group', // 'group' | 'all'
+      gameMode: 'listen', // 'listen' | 'missing' | 'build' | 'match'
+      autoRotateGames: false,
       quizStarted: false,
       quizTarget: null,
       quizOptions: [],
       quizLocked: false,
+      // Missing Letter mode state
+      missingIdx: 0,
+      missingChar: '',
+      missingChoices: [],
+      // Build Word mode state
+      buildLetters: [],
+      buildProgress: 0,
+      buildBank: [],
+      // Match Word-Picture mode state
+      matchWords: [],
+      matchPics: [],
+      matchSelWordId: null,
+      matchSelPicId: null,
+      matchSolvedIds: new Set(),
 
       // Celebration
       celebTimer: null,
@@ -2132,12 +3153,15 @@
     };
 
     /* =========================================================================
-       3. INDEXEDDB STORAGE (KiroHeroAudioDB)
+       3. INDEXEDDB STORAGE (KiroHeroAudioDB v2 — BACKWARD COMPATIBLE)
        ========================================================================= */
     const DB_NAME = 'KiroHeroAudioDB';
+    const DB_VERSION = 2;
     const STORE_AUDIO = 'audioCache';
     const STORE_PHOTOS = 'photos';
     const STORE_FAMILY = 'familyRecordings';
+    const STORE_EN_AUDIO = 'englishAudioCache';
+    const STORE_WORD_IMGS = 'wordImages';
     let dbPromise = null;
 
     function openDB() {
@@ -2145,12 +3169,14 @@
       dbPromise = new Promise((resolve) => {
         try {
           if (!('indexedDB' in window)) return resolve(null);
-          const req = indexedDB.open(DB_NAME, 1);
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(STORE_AUDIO)) db.createObjectStore(STORE_AUDIO);
             if (!db.objectStoreNames.contains(STORE_PHOTOS)) db.createObjectStore(STORE_PHOTOS);
             if (!db.objectStoreNames.contains(STORE_FAMILY)) db.createObjectStore(STORE_FAMILY);
+            if (!db.objectStoreNames.contains(STORE_EN_AUDIO)) db.createObjectStore(STORE_EN_AUDIO);
+            if (!db.objectStoreNames.contains(STORE_WORD_IMGS)) db.createObjectStore(STORE_WORD_IMGS);
           };
           req.onsuccess = (e) => resolve(e.target.result);
           req.onerror = () => resolve(null);
@@ -2232,46 +3258,105 @@
         if (b) state.ramArabicBlobs.set(String(k), b);
       }
 
+      const enEntries = await idbGetAllEntries(STORE_EN_AUDIO);
+      state.ramEnglishAudio.clear();
+      for (const [k, v] of enEntries) {
+        const b = v instanceof Blob ? v : (v && v.blob instanceof Blob ? v.blob : null);
+        if (b) state.ramEnglishAudio.set(String(k).toUpperCase(), b);
+      }
+
+      const imgEntries = await idbGetAllEntries(STORE_WORD_IMGS);
+      state.ramWordImages.clear();
+      for (const [k, v] of imgEntries) {
+        const url = typeof v === 'string' ? v : (v && v.dataUrl ? v.dataUrl : '');
+        if (url) state.ramWordImages.set(String(k), url);
+      }
+
       const photoEntries = await idbGetAllEntries(STORE_PHOTOS);
       state.photos = photoEntries.map(([, v]) => v).filter(p => p && p.dataUrl).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
       const famEntries = await idbGetAllEntries(STORE_FAMILY);
       state.familyRecs = famEntries.map(([, v]) => v).filter(r => r && r.blob instanceof Blob).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
+      renderWordsSection();
       updateCacheCountersUI();
       updateTransferStatsUI();
     }
 
     /* =========================================================================
-       4. WORD GROUPS HELPERS (SINGLE SOURCE OF TRUTH)
+       4. WORD GROUPS & CURRENT WORKING SET HELPERS
        ========================================================================= */
     function getAllWords() {
       return [...BUILTIN_WORDS, ...state.customWords];
     }
 
+    function getWordImageSrc(w) {
+      if (!w) return '';
+      return state.ramWordImages.get(w.id) || w.imgDataUrl || '';
+    }
+
+    function hasWordDownloadedAudio(w) {
+      if (!w || !w.en) return false;
+      return state.ramEnglishAudio.has(String(w.en).trim().toUpperCase());
+    }
+
     function getAllSelectableGroups() {
       return [
+        { id: 'current_set', name: 'المجموعة الحالية (شغل الفترة دي)', icon: '⭐', builtin: true, virtual: true },
         { id: 'all', name: 'كل الكلمات', icon: '🌟', builtin: true, virtual: true },
         ...BUILTIN_GROUPS,
         ...state.customGroups
       ];
     }
 
+    function getCurrentSetWords() {
+      const allMap = new Map(getAllWords().map(w => [w.id, w]));
+      const result = [];
+      const seen = new Set();
+      for (const id of state.currentSetIds) {
+        if (allMap.has(id) && !seen.has(id)) {
+          result.push(allMap.get(id));
+          seen.add(id);
+        }
+      }
+      return result;
+    }
+
+    function isWordInCurrentSet(wordId) {
+      return state.currentSetIds.includes(wordId);
+    }
+
+    function persistCurrentSetIds() {
+      // Remove orphaned IDs & duplicates cleanly
+      const validIds = new Set(getAllWords().map(w => w.id));
+      const clean = [];
+      const seen = new Set();
+      for (const id of state.currentSetIds) {
+        if (validIds.has(id) && !seen.has(id)) {
+          clean.push(id);
+          seen.add(id);
+        }
+      }
+      state.currentSetIds = clean;
+      try {
+        localStorage.setItem(LS_KEYS.CURRENT_SET_IDS, JSON.stringify(state.currentSetIds));
+      } catch {}
+    }
+
     function getWordsInGroup(groupId) {
       const all = getAllWords();
       if (groupId === 'all') return all;
-      const filtered = all.filter(w => w.groupId === groupId);
-      return filtered;
+      if (groupId === 'current_set') return getCurrentSetWords();
+      return all.filter(w => w.groupId === groupId);
     }
 
     function getGroupById(groupId) {
-      return getAllSelectableGroups().find(g => g.id === groupId) || BUILTIN_GROUPS[0];
+      return getAllSelectableGroups().find(g => g.id === groupId) || getAllSelectableGroups()[0];
     }
 
     function getActiveWordsList() {
       const list = getWordsInGroup(state.activeGroupId);
       if (list.length > 0) return list;
-      // If a custom group became empty after deleting its words, gracefully fall back to 'all'
       state.activeGroupId = 'all';
       saveLS(LS_KEYS.ACTIVE_GROUP, 'all');
       return getAllWords();
@@ -2289,13 +3374,13 @@
         localStorage.setItem(LS_KEYS.CUSTOM_WORDS, JSON.stringify(state.customWords));
         return true;
       } catch {
-        showToast('المساحة ممتلئة — جرب تقليل صور الكلمات المضافة');
+        showToast('مساحة الذاكرة ممتلئة — جرب مسح بعض الصور القديمة');
         return false;
       }
     }
 
     /* =========================================================================
-       5. SHARED AUDIO CONTEXT, SFX, & STOP CONTROL
+       5. BULLETPROOF AUDIO CONTEXT, SFX & STOP CONTROL (ANDROID / APK SAFE)
        ========================================================================= */
     function ensureAudioCtx() {
       if (!state.audioCtx) {
@@ -2306,6 +3391,19 @@
         state.audioCtx.resume().catch(() => {});
       }
       return state.audioCtx;
+    }
+
+    function unlockAudioEverywhere() {
+      ensureAudioCtx();
+      refreshSpeechVoices();
+      if (!state.audioUnlocked) {
+        state.audioUnlocked = true;
+        try {
+          if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+        } catch {}
+      }
     }
 
     function playSfx(type = 'pop') {
@@ -2355,6 +3453,17 @@
       pill.classList.remove('hidden');
     }
 
+    function safeCancelSpeechSynthesis() {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+          state.lastTtsCancelAt = Date.now();
+        }
+      } catch {}
+      state.activeUtterance = null;
+    }
+
     function stopAllPlayback() {
       state.playSeqId++;
       if (state.speechTimer) { clearTimeout(state.speechTimer); state.speechTimer = null; }
@@ -2364,159 +3473,228 @@
         state.activeBufferSrc = null;
       }
       if (state.activeHtmlAudio) {
-        try { state.activeHtmlAudio.onended = null; state.activeHtmlAudio.onerror = null; state.activeHtmlAudio.pause(); state.activeHtmlAudio.currentTime = 0; } catch {}
+        try {
+          state.activeHtmlAudio.onended = null;
+          state.activeHtmlAudio.onerror = null;
+          state.activeHtmlAudio.pause();
+          state.activeHtmlAudio.currentTime = 0;
+        } catch {}
         state.activeHtmlAudio = null;
       }
       if (state.activeObjectUrl) {
         try { URL.revokeObjectURL(state.activeObjectUrl); } catch {}
         state.activeObjectUrl = null;
       }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch {}
-      }
+      safeCancelSpeechSynthesis();
       setSpeakingIndicator(false);
     }
 
     /* =========================================================================
-       6. HYBRID AUDIO ENGINE
-          PART A: 100% LOCAL OFFLINE ENGLISH (NEVER USES GEMINI API)
+       6. HARDENED HYBRID AUDIO ENGINE
+          PART A: 100% INSTANT OFFLINE ENGLISH (DOWNLOADED AUDIO OR DEVICE TTS)
        ========================================================================= */
     function refreshSpeechVoices() {
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) return [];
       try {
         const list = window.speechSynthesis.getVoices();
         if (list && list.length) state.speechVoices = list;
       } catch {}
+      return state.speechVoices || [];
     }
 
     function pickLocalVoice(langPrefs) {
-      refreshSpeechVoices();
-      const voices = state.speechVoices || [];
+      const voices = refreshSpeechVoices();
+      if (!voices.length) return null;
       for (const pref of langPrefs) {
-        const low = pref.toLowerCase();
-        const exact = voices.find(v => (v.lang || '').toLowerCase() === low);
+        const low = pref.toLowerCase().replace('_', '-');
+        // Prefer localService voices first for guaranteed 0ms offline speed
+        const exactLocal = voices.find(v => v.localService && (v.lang || '').toLowerCase().replace('_', '-') === low);
+        if (exactLocal) return exactLocal;
+        const exact = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-') === low);
         if (exact) return exact;
-        const partial = voices.find(v => (v.lang || '').toLowerCase().startsWith(low));
+        const partialLocal = voices.find(v => v.localService && (v.lang || '').toLowerCase().replace('_', '-').startsWith(low));
+        if (partialLocal) return partialLocal;
+        const partial = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(low));
         if (partial) return partial;
       }
       return null;
     }
 
-    function speakEnglishLocal(text, { isLetter = false, seqIdOverride = null } = {}) {
+    function speakViaDeviceTTS({ text, lang, langPrefs, rate, pitch, indicatorLabel, indicatorEmoji, seqId, timeoutMs }) {
       return new Promise((resolve) => {
-        let mySeq;
-        if (seqIdOverride !== null) {
-          mySeq = seqIdOverride;
-          if (mySeq !== state.playSeqId) return resolve(false);
-        } else {
-          stopAllPlayback();
-          mySeq = state.playSeqId;
+        if (seqId !== state.playSeqId) return resolve(false);
+
+        // Optional Android WebView native TTS bridge support if packaged inside a custom APK wrapper
+        try {
+          if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+            setSpeakingIndicator(true, indicatorLabel, indicatorEmoji);
+            window.AndroidTTS.speak(text, lang);
+            setTimeout(() => {
+              if (seqId === state.playSeqId) setSpeakingIndicator(false);
+              resolve(true);
+            }, Math.min(timeoutMs, 1600));
+            return;
+          }
+        } catch {}
+
+        if (!('speechSynthesis' in window)) {
+          return resolve(false);
         }
 
-        if (!('speechSynthesis' in window)) return resolve(false);
-        const clean = String(text || '').trim();
-        if (!clean) return resolve(false);
+        setSpeakingIndicator(true, indicatorLabel, indicatorEmoji);
 
-        const spokenText = isLetter ? clean.toUpperCase() : clean.toLowerCase();
-        setSpeakingIndicator(true, isLetter ? `إنجليزي أوفلاين: ${spokenText}` : 'إنجليزي أوفلاين 🔤', '🔤');
+        const elapsedSinceCancel = Date.now() - state.lastTtsCancelAt;
+        const waitMs = elapsedSinceCancel < 70 ? (70 - elapsedSinceCancel) : 0;
 
-        const launch = () => {
-          if (mySeq !== state.playSeqId) return resolve(false);
+        let retriedBare = false;
+        let settled = false;
+        let safetyTimer = null;
+
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(safetyTimer);
+          if (seqId === state.playSeqId) {
+            state.activeUtterance = null;
+            setSpeakingIndicator(false);
+          }
+          resolve(ok);
+        };
+
+        const runSpeak = (useVoiceObj) => {
+          if (seqId !== state.playSeqId || settled) return finish(false);
           try {
-            window.speechSynthesis.cancel();
-            const utt = new SpeechSynthesisUtterance(spokenText);
-            utt.lang = 'en-US';
-            utt.rate = 0.85;
-            utt.pitch = 1.0;
+            if (window.speechSynthesis.paused) {
+              try { window.speechSynthesis.resume(); } catch {}
+            }
+            const utt = new SpeechSynthesisUtterance(text);
+            utt.lang = lang;
+            utt.rate = rate;
+            utt.pitch = pitch;
             utt.volume = 1.0;
 
-            const enVoice = pickLocalVoice(['en-US', 'en_US', 'en-GB', 'en']);
-            if (enVoice) utt.voice = enVoice;
+            if (useVoiceObj) {
+              const v = pickLocalVoice(langPrefs);
+              if (v) utt.voice = v;
+            }
 
-            let doneFlag = false;
-            const done = () => {
-              if (doneFlag) return;
-              doneFlag = true;
-              clearTimeout(safety);
-              if (mySeq === state.playSeqId) setSpeakingIndicator(false);
-              resolve(true);
+            // Hold global reference to avoid Chrome/Android GC bug
+            state.activeUtterance = utt;
+
+            utt.onend = () => finish(true);
+            utt.onerror = (ev) => {
+              const errCode = ev && ev.error ? ev.error : '';
+              if (errCode === 'canceled' || errCode === 'interrupted') return finish(false);
+              // Retry once without explicit voice object (crucial for some Android WebViews)
+              if (!retriedBare && useVoiceObj && seqId === state.playSeqId) {
+                retriedBare = true;
+                setTimeout(() => runSpeak(false), 60);
+              } else {
+                finish(false);
+              }
             };
-            const safety = setTimeout(done, isLetter ? 1300 : 2400);
-            utt.onend = done;
-            utt.onerror = done;
+
+            clearTimeout(safetyTimer);
+            safetyTimer = setTimeout(() => finish(true), timeoutMs);
             window.speechSynthesis.speak(utt);
           } catch {
-            if (mySeq === state.playSeqId) setSpeakingIndicator(false);
-            resolve(false);
+            finish(false);
           }
         };
 
-        try { window.speechSynthesis.cancel(); } catch {}
-        state.speechTimer = setTimeout(launch, 20);
+        if (waitMs > 0) {
+          state.speechTimer = setTimeout(() => runSpeak(true), waitMs);
+        } else {
+          runSpeak(true);
+        }
+      });
+    }
+
+    async function speakEnglishLocal(text, { isLetter = false, seqIdOverride = null, preferDownloaded = true } = {}) {
+      unlockAudioEverywhere();
+      let mySeq;
+      if (seqIdOverride !== null) {
+        mySeq = seqIdOverride;
+        if (mySeq !== state.playSeqId) return false;
+      } else {
+        stopAllPlayback();
+        mySeq = state.playSeqId;
+      }
+
+      const clean = String(text || '').trim();
+      if (!clean) return false;
+
+      // 1) If whole word AND user downloaded real offline pronunciation audio -> play it instantly!
+      if (!isLetter && preferDownloaded) {
+        const key = clean.toUpperCase();
+        let enBlob = state.ramEnglishAudio.get(key);
+        if (!enBlob) {
+          const rec = await idbGet(STORE_EN_AUDIO, key);
+          if (mySeq !== state.playSeqId) return false;
+          enBlob = rec instanceof Blob ? rec : (rec && rec.blob instanceof Blob ? rec.blob : null);
+          if (enBlob) state.ramEnglishAudio.set(key, enBlob);
+        }
+        if (enBlob) {
+          setSpeakingIndicator(true, '🔊 نطق إنجليزي محفوظ أوفلاين', '🔤');
+          const ok = await playAudioBlob(enBlob, 'EN::' + key, mySeq, state.ramEnglishBuffers);
+          if (mySeq === state.playSeqId) setSpeakingIndicator(false);
+          if (ok) return true;
+        }
+      }
+
+      if (mySeq !== state.playSeqId) return false;
+
+      // 2) Instant 100% offline device English TTS (never calls Gemini API)
+      const spokenText = isLetter ? clean.toUpperCase() : clean.toLowerCase();
+      return await speakViaDeviceTTS({
+        text: spokenText,
+        lang: 'en-US',
+        langPrefs: ['en-US', 'en-GB', 'en'],
+        rate: isLetter ? 0.85 : 0.86,
+        pitch: 1.0,
+        indicatorLabel: isLetter ? `حرف إنجليزي: ${spokenText}` : 'إنجليزي أوفلاين 🔤',
+        indicatorEmoji: '🔤',
+        seqId: mySeq,
+        timeoutMs: isLetter ? 1500 : 2800
       });
     }
 
     /* =========================================================================
-       PART B: 2-TIER HYBRID ARABIC (TIER 1 LOCAL FALLBACK + TIER 2 GEMINI EGYPTIAN)
+       PART B: HYBRID EGYPTIAN ARABIC (ONLY FOR UI BUTTONS & KIRO'S CHEERS)
        ========================================================================= */
     function makeArabicCacheKey(voiceKey, phraseId) {
       return `${voiceKey}::${phraseId}`;
     }
 
     function speakArabicLocalFallback(phraseText, seqId) {
-      return new Promise((resolve) => {
-        if (seqId !== state.playSeqId || !('speechSynthesis' in window)) return resolve(false);
-        const vInfo = VOICES[state.activeVoice] || VOICES.miss;
-        setSpeakingIndicator(true, 'عربي محلي 🔊', vInfo.emoji);
-
-        const launch = () => {
-          if (seqId !== state.playSeqId) return resolve(false);
-          try {
-            window.speechSynthesis.cancel();
-            const utt = new SpeechSynthesisUtterance(phraseText);
-            utt.lang = 'ar-EG';
-            utt.rate = 0.95;
-            utt.pitch = state.activeVoice === 'mister' ? 0.9 : 1.08;
-            utt.volume = 1.0;
-
-            const arVoice = pickLocalVoice(['ar-EG', 'ar_EG', 'ar-SA', 'ar_SA', 'ar']);
-            if (arVoice) utt.voice = arVoice;
-
-            let doneFlag = false;
-            const done = () => {
-              if (doneFlag) return;
-              doneFlag = true;
-              clearTimeout(safety);
-              if (seqId === state.playSeqId) setSpeakingIndicator(false);
-              resolve(true);
-            };
-            const safety = setTimeout(done, Math.max(2500, phraseText.length * 95));
-            utt.onend = done;
-            utt.onerror = done;
-            window.speechSynthesis.speak(utt);
-          } catch {
-            if (seqId === state.playSeqId) setSpeakingIndicator(false);
-            resolve(false);
-          }
-        };
-
-        try { window.speechSynthesis.cancel(); } catch {}
-        state.speechTimer = setTimeout(launch, 20);
+      const vInfo = VOICES[state.activeVoice] || VOICES.miss;
+      return speakViaDeviceTTS({
+        text: phraseText,
+        lang: 'ar-EG',
+        langPrefs: ['ar-EG', 'ar-SA', 'ar-XA', 'ar'],
+        rate: 0.96,
+        pitch: state.activeVoice === 'mister' ? 0.9 : 1.06,
+        indicatorLabel: 'عربي أوفلاين 🔊',
+        indicatorEmoji: vInfo.emoji,
+        seqId,
+        timeoutMs: Math.max(2600, phraseText.length * 105)
       });
     }
 
     function buildWavBlobFromBase64(base64Data, mimeType = 'audio/L16;rate=24000') {
       const cleanB64 = String(base64Data || '').replace(/\s+/g, '');
       const bin = atob(cleanB64);
-      const len = bin.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      const rawLen = bin.length;
+      const bytes = new Uint8Array(rawLen);
+      for (let i = 0; i < rawLen; i++) bytes[i] = bin.charCodeAt(i);
 
       const lower = String(mimeType || '').toLowerCase();
       if (lower.includes('wav') || lower.includes('mpeg') || lower.includes('mp3') || lower.includes('ogg')) {
         return new Blob([bytes], { type: mimeType.split(';')[0] });
       }
 
+      // Ensure 16-bit PCM byte length is even
+      const len = rawLen - (rawLen % 2);
       const rateMatch = lower.match(/rate=(\d+)/);
       const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
       const channels = 1, bitsPerSample = 16;
@@ -2534,88 +3712,104 @@
       dv.setUint32(28, byteRate, true); dv.setUint16(32, blockAlign, true);
       dv.setUint16(34, bitsPerSample, true); wStr(36, 'data');
       dv.setUint32(40, len, true);
-      new Uint8Array(wav, 44).set(bytes);
+      new Uint8Array(wav, 44).set(bytes.subarray(0, len));
 
       return new Blob([wav], { type: 'audio/wav' });
     }
 
-    async function fetchGeminiEgyptianAudio(phraseText, voiceKey, { timeoutMs = 5000, externalSignal = null } = {}) {
+    async function fetchGeminiEgyptianAudio(phraseText, voiceKey, { timeoutMs = 4500, externalSignal = null } = {}) {
       const key = (state.apiKey || '').trim();
-      if (!key) return { ok: false, blob: null, status: 0, errorMsg: 'لا يوجد مفتاح Gemini API محفوظ.' };
+      if (!key) return { ok: false, blob: null, status: 0, model: '', errorMsg: 'لا يوجد مفتاح Gemini API محفوظ.' };
 
       const vInfo = VOICES[voiceKey] || VOICES.miss;
-      const url = `${GEMINI_TTS_BASE}?key=${encodeURIComponent(key)}`;
-      const payload = {
-        contents: [{
-          parts: [{
-            text: 'انطق الجملة التالية باللهجة المصرية القاهرية الدافئة والمبهجة لطفل صغير اسمه كيرو، انطق الجملة فقط بدون أي مقدمات: ' + phraseText
-          }]
-        }],
-        generationConfig: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: vInfo.voiceName }
+      let lastFail = { ok: false, blob: null, status: 0, model: '', errorMsg: 'تعذر الاتصال.' };
+
+      for (const modelName of GEMINI_TTS_MODELS) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`;
+        const payload = {
+          contents: [{
+            parts: [{
+              text: 'انطق الجملة التالية باللهجة المصرية القاهرية الدافئة والمبهجة لطفل صغير اسمه كيرو، انطق الجملة فقط بدون أي مقدمات: ' + phraseText
+            }]
+          }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: vInfo.voiceName }
+              }
             }
           }
-        }
-      };
+        };
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      const onExtAbort = () => controller.abort();
-      if (externalSignal) {
-        if (externalSignal.aborted) { clearTimeout(timer); return { ok: false, blob: null, status: 0, errorMsg: 'تم الإلغاء' }; }
-        externalSignal.addEventListener('abort', onExtAbort, { once: true });
-      }
-
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-
-        if (!res.ok) {
-          let errDetail = res.statusText || 'خطأ من السيرفر';
-          try {
-            const j = await res.json();
-            if (j && j.error && j.error.message) errDetail = j.error.message;
-          } catch {}
-          return { ok: false, blob: null, status: res.status, errorMsg: errDetail };
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        const onExtAbort = () => controller.abort();
+        if (externalSignal) {
+          if (externalSignal.aborted) { clearTimeout(timer); return { ok: false, blob: null, status: 0, model: modelName, errorMsg: 'تم الإلغاء' }; }
+          externalSignal.addEventListener('abort', onExtAbort, { once: true });
         }
 
-        const json = await res.json();
-        const parts = json?.candidates?.[0]?.content?.parts || [];
-        const audioPart = parts.find(p => p.inlineData && p.inlineData.data);
-        if (!audioPart) return { ok: false, blob: null, status: 500, errorMsg: 'لم يرجع السيرفر ببيانات صوتية.' };
+        try {
+          const t0 = Date.now();
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
 
-        const blob = buildWavBlobFromBase64(audioPart.inlineData.data, audioPart.inlineData.mimeType || 'audio/L16;rate=24000');
-        return { ok: true, blob, status: 200, errorMsg: '' };
-      } catch (err) {
-        clearTimeout(timer);
-        if (err && err.name === 'AbortError') return { ok: false, blob: null, status: 408, errorMsg: 'انتهت مهلة الاتصال (Timeout).' };
-        return { ok: false, blob: null, status: 0, errorMsg: 'تعذر الاتصال بالإنترنت أو بالسيرفر.' };
-      } finally {
-        if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
+          if (!res.ok) {
+            let errDetail = res.statusText || 'خطأ من السيرفر';
+            try {
+              const j = await res.json();
+              if (j && j.error && j.error.message) errDetail = j.error.message;
+            } catch {}
+            lastFail = { ok: false, blob: null, status: res.status, model: modelName, errorMsg: errDetail };
+            // On 404 or 503 try next fallback TTS model; on auth/quota error stop immediately
+            if (res.status === 404 || res.status === 503) continue;
+            return lastFail;
+          }
+
+          const json = await res.json();
+          const parts = json?.candidates?.[0]?.content?.parts || [];
+          const audioPart = parts.find(p => p.inlineData && p.inlineData.data);
+          if (!audioPart) {
+            lastFail = { ok: false, blob: null, status: 500, model: modelName, errorMsg: 'لم يرجع السيرفر ببيانات صوتية.' };
+            continue;
+          }
+
+          const blob = buildWavBlobFromBase64(audioPart.inlineData.data, audioPart.inlineData.mimeType || 'audio/L16;rate=24000');
+          return { ok: true, blob, status: 200, model: modelName, ms: Date.now() - t0, errorMsg: '' };
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') {
+            return { ok: false, blob: null, status: 408, model: modelName, errorMsg: 'انتهت مهلة الاتصال (Timeout).' };
+          }
+          return { ok: false, blob: null, status: 0, model: modelName, errorMsg: 'تعذر الاتصال بالإنترنت أو بالسيرفر.' };
+        } finally {
+          if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
+        }
       }
+      return lastFail;
     }
 
-    async function playAudioBlob(blob, cacheKey, seqId) {
+    // 3-Layer Blob Audio Player (WebAudio -> ObjectURL -> DataURL for APK WebView compatibility)
+    async function playAudioBlob(blob, cacheKey, seqId, bufferCacheMap = state.ramArabicBuffers) {
       if (seqId !== state.playSeqId || !blob) return false;
       const ctx = ensureAudioCtx();
 
+      // Layer 1: Web Audio API (fast, lowest latency, works great offline)
       if (ctx) {
         try {
           if (ctx.state === 'suspended') await ctx.resume();
-          let buf = cacheKey ? state.ramArabicBuffers.get(cacheKey) : null;
+          let buf = cacheKey && bufferCacheMap ? bufferCacheMap.get(cacheKey) : null;
           if (!buf) {
             const ab = await blob.arrayBuffer();
             if (seqId !== state.playSeqId) return false;
             buf = await ctx.decodeAudioData(ab.slice(0));
-            if (cacheKey) state.ramArabicBuffers.set(cacheKey, buf);
+            if (cacheKey && bufferCacheMap) bufferCacheMap.set(cacheKey, buf);
           }
           if (seqId !== state.playSeqId) return false;
           return await new Promise((resolve) => {
@@ -2632,21 +3826,24 @@
         } catch {}
       }
 
-      if (seqId !== state.playSeqId) return false;
-      return await new Promise((resolve) => {
-        const objUrl = URL.createObjectURL(blob);
-        state.activeObjectUrl = objUrl;
+      // Layer 2: HTML5 Audio via Object URL
+      const tryHtmlAudio = (srcUrl, revokeAfter) => new Promise((resolve) => {
+        if (seqId !== state.playSeqId) return resolve(false);
         const audio = new Audio();
         audio.preload = 'auto';
-        audio.src = objUrl;
+        audio.src = srcUrl;
         state.activeHtmlAudio = audio;
+        if (revokeAfter) state.activeObjectUrl = srcUrl;
 
         let settled = false;
         const done = (ok) => {
           if (settled) return;
           settled = true;
           if (state.activeHtmlAudio === audio) state.activeHtmlAudio = null;
-          if (state.activeObjectUrl === objUrl) { try { URL.revokeObjectURL(objUrl); } catch {} state.activeObjectUrl = null; }
+          if (revokeAfter && state.activeObjectUrl === srcUrl) {
+            try { URL.revokeObjectURL(srcUrl); } catch {}
+            state.activeObjectUrl = null;
+          }
           resolve(ok);
         };
         audio.onended = () => done(true);
@@ -2654,9 +3851,25 @@
         const p = audio.play();
         if (p && typeof p.then === 'function') p.catch(() => done(false));
       });
+
+      try {
+        const objUrl = URL.createObjectURL(blob);
+        const okObj = await tryHtmlAudio(objUrl, true);
+        if (okObj || seqId !== state.playSeqId) return okObj;
+      } catch {}
+
+      // Layer 3: HTML5 Audio via Base64 Data URL (fallback for strict Android WebViews)
+      try {
+        const dUrl = await blobToDataUrl(blob);
+        if (seqId !== state.playSeqId) return false;
+        return await tryHtmlAudio(dUrl, false);
+      } catch {
+        return false;
+      }
     }
 
     async function speakArabicHybrid(phraseIdOrText, { seqIdOverride = null, tryLive = true } = {}) {
+      unlockAudioEverywhere();
       const isDictKey = Object.prototype.hasOwnProperty.call(ARABIC_PHRASES, phraseIdOrText);
       const phraseId = isDictKey ? phraseIdOrText : ('TXT_' + String(phraseIdOrText).slice(0, 32));
       const phraseText = isDictKey ? ARABIC_PHRASES[phraseIdOrText] : String(phraseIdOrText || '').trim();
@@ -2676,7 +3889,7 @@
 
       const cacheKey = makeArabicCacheKey(voiceKey, phraseId);
 
-      // 1) RAM / IndexedDB Offline Cache
+      // Tier 1: Cached Egyptian Audio from RAM / IndexedDB (0ms, 100% offline!)
       let blob = state.ramArabicBlobs.get(cacheKey);
       if (!blob) {
         const rec = await idbGet(STORE_AUDIO, cacheKey);
@@ -2687,16 +3900,17 @@
 
       if (blob) {
         setSpeakingIndicator(true, `⚡ مصري أوفلاين (${vInfo.label})`, vInfo.emoji);
-        const ok = await playAudioBlob(blob, cacheKey, mySeq);
+        const ok = await playAudioBlob(blob, cacheKey, mySeq, state.ramArabicBuffers);
         if (mySeq === state.playSeqId) setSpeakingIndicator(false);
         if (ok) return { source: 'cached', status: 200 };
       }
 
-      // 2) Live Gemini TTS (auto-caches to IndexedDB)
-      if (tryLive && state.apiKey.trim() && navigator.onLine !== false) {
+      // Tier 2: Live Gemini Egyptian TTS (ONLY if mode === 'hybrid' AND key exists AND online)
+      const allowLive = tryLive && state.arabicMode === 'hybrid' && state.apiKey.trim() && navigator.onLine !== false;
+      if (allowLive) {
         const ac = new AbortController();
         state.activeAbort = ac;
-        const res = await fetchGeminiEgyptianAudio(phraseText, voiceKey, { timeoutMs: 4800, externalSignal: ac.signal });
+        const res = await fetchGeminiEgyptianAudio(phraseText, voiceKey, { timeoutMs: 3800, externalSignal: ac.signal });
         if (state.activeAbort === ac) state.activeAbort = null;
         if (mySeq !== state.playSeqId) return { source: 'aborted' };
 
@@ -2705,13 +3919,13 @@
           idbPut(STORE_AUDIO, cacheKey, { blob: res.blob, voiceKey, phraseId, updatedAt: Date.now() })
             .then(() => updateCacheCountersUI());
           setSpeakingIndicator(true, `🌐 مصري Gemini (${vInfo.label})`, vInfo.emoji);
-          const ok = await playAudioBlob(res.blob, cacheKey, mySeq);
+          const ok = await playAudioBlob(res.blob, cacheKey, mySeq, state.ramArabicBuffers);
           if (mySeq === state.playSeqId) setSpeakingIndicator(false);
           if (ok) return { source: 'live', status: 200 };
         }
       }
 
-      // 3) Tier 1 Local Arabic Fallback (NEVER silent)
+      // Tier 3: Instant Offline Local Arabic Device Voice (NEVER SILENT!)
       if (mySeq !== state.playSeqId) return { source: 'aborted' };
       await speakArabicLocalFallback(phraseText, mySeq);
       return { source: 'fallback', status: 0 };
@@ -2723,9 +3937,9 @@
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     function formatKeyErrorAr(status, msg) {
-      const clean = String(msg || '').slice(0, 140);
+      const clean = String(msg || '').slice(0, 150);
       if (status === 400 || status === 401 || status === 403) {
-        return `❌ كود الخطأ (${status}): المفتاح مرفوض أو غير صالح! تأكد إنه مفتاح Gemini API قياسي (يبدأ بـ AIzaSy) ومفعّل.\nالتفاصيل: ${clean}\n🔊 تم تشغيل الصوت العربي المحلي تلقائياً.`;
+        return `❌ كود الخطأ (${status}): المفتاح مرفوض أو غير صالح! تأكد إنه مفتاح Gemini API قياسي (يبدأ بـ AIzaSy) ومفعّل من Google AI Studio.\nالتفاصيل: ${clean}\n🔊 تم تشغيل الصوت العربي المحلي تلقائياً.`;
       }
       if (status === 429) {
         return `⏳ كود الخطأ (429): ضغط مؤقت أو انتهاء حصة الدقيقة المجانية. استنى شوية وجرّب تاني.\nالتفاصيل: ${clean}\n🔊 تم تشغيل الصوت العربي المحلي تلقائياً.`;
@@ -2743,35 +3957,48 @@
       box.innerHTML = text.replace(/\n/g, '<br>');
     }
 
-    async function runEgyptianVoiceTest() {
+    async function runEgyptianVoiceTest(forceLiveCheck = false) {
+      unlockAudioEverywhere();
       const vInfo = VOICES[state.activeVoice] || VOICES.miss;
       const cacheKey = makeArabicCacheKey(state.activeVoice, 'TEST_EGYPT');
 
-      if (!state.apiKey.trim() && !state.ramArabicBlobs.has(cacheKey)) {
-        setDiagBox('warn', 'ℹ️ لا يوجد مفتاح Gemini API محفوظ — جاري تشغيل الصوت العربي المحلي الافتراضي 🔊');
-        await speakArabicHybrid('TEST_EGYPT', { tryLive: false });
+      if (!state.apiKey.trim()) {
+        if (state.ramArabicBlobs.has(cacheKey)) {
+          setDiagBox('ok', `✅ مفيش مفتاح محفوظ، لكن الصوت المصري محفوظ أوفلاين بصوت (${vInfo.label}) وشغال ⚡`);
+          await speakArabicHybrid('TEST_EGYPT', { tryLive: false });
+        } else {
+          setDiagBox('warn', 'ℹ️ لا يوجد مفتاح Gemini API محفوظ — جاري تشغيل الصوت العربي المحلي الافتراضي أوفلاين 🔊');
+          await speakArabicHybrid('TEST_EGYPT', { tryLive: false });
+        }
         return;
       }
 
-      if (state.ramArabicBlobs.has(cacheKey)) {
+      if (!forceLiveCheck && state.ramArabicBlobs.has(cacheKey)) {
         setDiagBox('ok', `✅ جاري تشغيل الصوت المصري المحفوظ أوفلاين بصوت (${vInfo.label}) ⚡`);
         await speakArabicHybrid('TEST_EGYPT', { tryLive: false });
         return;
       }
 
-      setDiagBox('warn', `⏳ جاري الاتصال بـ Gemini لاختبار صوت (${vInfo.label})...`);
+      if (navigator.onLine === false) {
+        setDiagBox('warn', '📴 الجهاز بدون إنترنت حالياً — جاري التشغيل أوفلاين من الكاش أو صوت الجهاز.');
+        await speakArabicHybrid('TEST_EGYPT', { tryLive: false });
+        return;
+      }
+
+      setDiagBox('warn', `⏳ جاري فحص المفتاح والاتصال بـ Gemini لصوت (${vInfo.label})...`);
       stopAllPlayback();
       const mySeq = state.playSeqId;
-      const res = await fetchGeminiEgyptianAudio(ARABIC_PHRASES.TEST_EGYPT, state.activeVoice, { timeoutMs: 8500 });
+      const res = await fetchGeminiEgyptianAudio(ARABIC_PHRASES.TEST_EGYPT, state.activeVoice, { timeoutMs: 9000 });
       if (mySeq !== state.playSeqId) return;
 
       if (res.ok && res.blob) {
         state.ramArabicBlobs.set(cacheKey, res.blob);
+        state.ramArabicBuffers.delete(cacheKey);
         await idbPut(STORE_AUDIO, cacheKey, { blob: res.blob, voiceKey: state.activeVoice, phraseId: 'TEST_EGYPT', updatedAt: Date.now() });
         updateCacheCountersUI();
-        setDiagBox('ok', `✅ ممتاز! الصوت المصري شغال بنجاح بصوت (${vInfo.label}) وتم حفظه أوفلاين 🎉`);
+        setDiagBox('ok', `✅ المفتاح شغال 100% وعملي! صوت (${vInfo.label}) المصري رد في ${res.ms || 0} مللي ثانية (${res.model}) وتم حفظه أوفلاين 🎉`);
         setSpeakingIndicator(true, `🌐 مصري Gemini (${vInfo.label})`, vInfo.emoji);
-        await playAudioBlob(res.blob, cacheKey, mySeq);
+        await playAudioBlob(res.blob, cacheKey, mySeq, state.ramArabicBuffers);
         if (mySeq === state.playSeqId) setSpeakingIndicator(false);
       } else {
         setDiagBox('err', formatKeyErrorAr(res.status, res.errorMsg));
@@ -2779,20 +4006,35 @@
       }
     }
 
-    async function runLocalEnglishTest() {
+    async function runLocalOfflineFullTest() {
+      unlockAudioEverywhere();
       stopAllPlayback();
       const mySeq = state.playSeqId;
-      setDiagBox('ok', '🔤 جاري اختبار الإنجليزي المحلي (BIG: B - I - G) أوفلاين 100% بدون مفتاح...');
+
+      const voices = refreshSpeechVoices();
+      const enV = pickLocalVoice(['en-US', 'en-GB', 'en']);
+      const arV = pickLocalVoice(['ar-EG', 'ar-SA', 'ar']);
+      const supportTxt = ('speechSynthesis' in window)
+        ? `محرك الجهاز: متاح ✅ | أصوات مكتشفة: ${voices.length} | إنجليزي: ${enV ? enV.lang : 'افتراضي'} | عربي: ${arV ? arV.lang : 'افتراضي'}`
+        : '⚠️ المتصفح لا يدعم speechSynthesis المحلي';
+
+      setDiagBox('ok', `📴 جاري اختبار الصوت الأوفلاين (إنجليزي BIG: B-I-G ثم عربي)...\n${supportTxt}`);
+
       for (const ch of ['B', 'I', 'G']) {
         if (mySeq !== state.playSeqId) return;
-        await speakEnglishLocal(ch, { isLetter: true, seqIdOverride: mySeq });
+        await speakEnglishLocal(ch, { isLetter: true, seqIdOverride: mySeq, preferDownloaded: false });
         if (mySeq !== state.playSeqId) return;
-        await sleep(220);
+        await sleep(200);
       }
       if (mySeq !== state.playSeqId) return;
-      await speakEnglishLocal('BIG', { isLetter: false, seqIdOverride: mySeq });
+      await speakEnglishLocal('BIG', { isLetter: false, seqIdOverride: mySeq, preferDownloaded: false });
+      if (mySeq !== state.playSeqId) return;
+      await sleep(260);
+      if (mySeq !== state.playSeqId) return;
+      await speakArabicLocalFallback('برافو يا كيرو! الصوت الأوفلاين شغال تمام!', mySeq);
+
       if (mySeq === state.playSeqId) {
-        setDiagBox('ok', '✅ تم اختبار الإنجليزي المحلي بنجاح (BIG: B-I-G) أوفلاين 100%!');
+        setDiagBox('ok', `✅ اكتمل اختبار الأوفلاين (إنجليزي + عربي) بنجاح!\n${supportTxt}`);
       }
     }
 
@@ -2886,7 +4128,6 @@
             updateCacheCountersUI();
             break;
           }
-          // Immediate stop on invalid key (400/401/403)
           if (res.status === 400 || res.status === 401 || res.status === 403) {
             fatalAuth = res;
             state.downloadPaused = true;
@@ -2944,15 +4185,16 @@
       state.ramArabicBlobs.clear();
       state.ramArabicBuffers.clear();
       updateCacheCountersUI();
-      showToast('تم مسح كاش الأصوات المحفوظة 🗑️');
+      showToast('تم مسح كاش الأصوات المصرية المحفوظة 🗑️');
     }
 
     /* =========================================================================
-       8. MAIN WORD GROUPS MANAGER MODAL ("📚 اختر كلمات / المجموعات")
+       8. WORD GROUPS, MULTI-SELECT PICKER & ONLINE CARTOON + AUDIO ADDER
        ========================================================================= */
-    function openGroupsModal(tab = 'select') {
+    function openGroupsModal(tab = 'multi') {
       playSfx('pop');
       state.pendingDeleteGroupId = null;
+      state.msSelectedIds.clear();
       document.getElementById('groupsModal').classList.remove('hidden');
       switchGroupsTab(tab);
     }
@@ -2966,18 +4208,264 @@
     }
 
     function switchGroupsTab(tab) {
-      const isSel = tab === 'select';
-      document.getElementById('gpanel_select').classList.toggle('hidden', !isSel);
-      document.getElementById('gpanel_add').classList.toggle('hidden', isSel);
-      document.getElementById('gtab_select').className = 'mtab-btn ' + (isSel ? 'active-orange' : '');
-      document.getElementById('gtab_add').className = 'mtab-btn ' + (!isSel ? 'active-orange' : '');
+      ['multi', 'select', 'add'].forEach(t => {
+        document.getElementById(`gpanel_${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`gtab_${t}`).className = 'mtab-btn ' + (t === tab ? 'active-orange' : '');
+      });
 
-      if (isSel) {
+      if (tab === 'multi') {
+        populateMsGroupFilter();
+        renderMultiSelectList();
+      } else if (tab === 'select') {
         renderGroupsSelectorCards();
       } else {
         populateTargetGroupDropdown();
         renderCustomWordsList();
       }
+    }
+
+    /* --- Internal Quick Scope Switch on Main Words Screen --- */
+    function quickSwitchToScope(scopeId) {
+      const list = getWordsInGroup(scopeId);
+      if (scopeId === 'current_set' && list.length === 0) {
+        showToast('المجموعة الحالية فاضية — اختار لها كلمات من هنا ☑️');
+        openGroupsModal('multi');
+        setMultiSelectView('all');
+        return;
+      }
+      playSfx('pop');
+      state.activeGroupId = scopeId;
+      state.wordIdx = 0;
+      saveLS(LS_KEYS.ACTIVE_GROUP, scopeId);
+      saveLS(LS_KEYS.WORD_IDX, 0);
+      renderWordsSection();
+      updateQuizScopeLabels();
+      speakCurrentEnglishWord();
+    }
+
+    /* --- TAB 1: MULTI-SELECT PICKER (CURRENT SET <-> ALL WORDS) --- */
+    function populateMsGroupFilter() {
+      const sel = document.getElementById('msGroupFilter');
+      if (!sel) return;
+      const prev = sel.value || 'all';
+      sel.innerHTML = '<option value="all">كل المجموعات</option>';
+      BUILTIN_GROUPS.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = g.name;
+        sel.appendChild(opt);
+      });
+      state.customGroups.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = g.name;
+        sel.appendChild(opt);
+      });
+      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : 'all';
+    }
+
+    function setMultiSelectView(view) {
+      playSfx('pop');
+      state.msView = view;
+      state.msSelectedIds.clear();
+      document.getElementById('msView_current').classList.toggle('active', view === 'current');
+      document.getElementById('msView_all').classList.toggle('active', view === 'all');
+      document.getElementById('msActionsAll').classList.toggle('hidden', view !== 'all');
+      document.getElementById('msActionsCurrent').classList.toggle('hidden', view !== 'current');
+      renderMultiSelectList();
+    }
+
+    function getMultiSelectVisibleWords() {
+      const base = state.msView === 'current' ? getCurrentSetWords() : getAllWords();
+      const q = (document.getElementById('msSearchInput')?.value || '').trim().toLowerCase();
+      const grpF = document.getElementById('msGroupFilter')?.value || 'all';
+
+      return base.filter(w => {
+        if (grpF !== 'all' && w.groupId !== grpF) return false;
+        if (q) {
+          return w.en.toLowerCase().includes(q) || w.ar.toLowerCase().includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderMultiSelectList() {
+      const currCount = getCurrentSetWords().length;
+      const allCount = getAllWords().length;
+      document.getElementById('msView_current').textContent = `⭐ المجموعة الحالية (${currCount})`;
+      document.getElementById('msView_all').textContent = `🌟 كل الكلمات (${allCount})`;
+      document.getElementById('msSelectedCountText').textContent = `محدد: ${state.msSelectedIds.size} كلمة`;
+
+      const container = document.getElementById('msWordsContainer');
+      const list = getMultiSelectVisibleWords();
+      container.innerHTML = '';
+
+      if (!list.length) {
+        container.innerHTML = state.msView === 'current'
+          ? '<div style="text-align:center;font-size:12.5px;font-weight:800;color:#64748b;padding:22px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:16px;">المجموعة الحالية فاضية دلوقتي — اضغط على <b>«🌟 كل الكلمات»</b> فوق وحدد الكلمات اللي عايز تشتغل عليها ☑️</div>'
+          : '<div style="text-align:center;font-size:12.5px;font-weight:800;color:#64748b;padding:22px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:16px;">مفيش كلمات مطابقة للبحث ده 🔍</div>';
+        return;
+      }
+
+      list.forEach((w) => {
+        const isSel = state.msSelectedIds.has(w.id);
+        const inCurr = isWordInCurrentSet(w.id);
+        const imgSrc = getWordImageSrc(w);
+        const grp = getGroupById(w.groupId);
+
+        const row = document.createElement('div');
+        row.className = `ms-word-row ${isSel ? 'selected' : ''} ${inCurr ? 'in-current' : ''}`;
+        row.onclick = () => toggleMsWordSelect(w.id);
+
+        const visual = imgSrc
+          ? `<img src="${imgSrc}" style="width:38px;height:38px;border-radius:10px;object-fit:contain;background:#f8fafc;border:2px solid #fbbf24;flex-shrink:0;" alt="" />`
+          : `<span style="font-size:28px;flex-shrink:0;width:38px;text-align:center;">${w.emoji || '⭐'}</span>`;
+
+        const quickBtnHtml = inCurr
+          ? `<button class="btn-toy" style="background:#d1fae5;color:#065f46;padding:5px 8px;font-size:11px;" onclick="quickToggleWordInCurrent(event, '${w.id}')" title="إزالة من المجموعة الحالية">✓ في الحالية</button>`
+          : `<button class="btn-toy" style="background:#eef2ff;color:#3730a3;padding:5px 8px;font-size:11px;" onclick="quickToggleWordInCurrent(event, '${w.id}')" title="إضافة للمجموعة الحالية">➕ للحالية</button>`;
+
+        row.innerHTML = `
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <div class="ms-check-box">${isSel ? '✓' : ''}</div>
+            ${visual}
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span dir="ltr" class="font-en" style="font-size:15px;font-weight:900;color:#4338ca;">${escapeHtml(fmtCase(w.en))}</span>
+                <span style="font-size:13px;font-weight:800;color:#0f172a;">— ${escapeHtml(w.ar)}</span>
+              </div>
+              <div style="font-size:10.5px;font-weight:700;color:#64748b;">
+                ${escapeHtml(grp.name)} ${hasWordDownloadedAudio(w) ? '• 🔊 صوت أصلي' : ''}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <button class="btn-toy" style="background:#e0f2fe;color:#0369a1;padding:6px 8px;font-size:12px;" onclick="playWordFromPicker(event, '${escapeAttr(w.en)}')">🔊</button>
+            ${quickBtnHtml}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function playWordFromPicker(e, enWord) {
+      e.stopPropagation();
+      speakEnglishLocal(enWord, { isLetter: false });
+    }
+
+    function toggleMsWordSelect(wordId) {
+      playSfx('pop');
+      if (state.msSelectedIds.has(wordId)) state.msSelectedIds.delete(wordId);
+      else state.msSelectedIds.add(wordId);
+      renderMultiSelectList();
+    }
+
+    function msSelectAllVisible() {
+      playSfx('pop');
+      getMultiSelectVisibleWords().forEach(w => state.msSelectedIds.add(w.id));
+      renderMultiSelectList();
+    }
+
+    function msClearSelection() {
+      playSfx('pop');
+      state.msSelectedIds.clear();
+      renderMultiSelectList();
+    }
+
+    function quickToggleWordInCurrent(e, wordId) {
+      e.stopPropagation();
+      playSfx('pop');
+      if (isWordInCurrentSet(wordId)) {
+        state.currentSetIds = state.currentSetIds.filter(id => id !== wordId);
+        showToast('تمت الإزالة من المجموعة الحالية (موجودة في كل الكلمات)');
+      } else {
+        state.currentSetIds.push(wordId);
+        showToast('تمت الإضافة للمجموعة الحالية ⭐');
+      }
+      persistCurrentSetIds();
+      renderMultiSelectList();
+      renderWordsSection();
+      updateQuizScopeLabels();
+    }
+
+    function msAddSelectedToCurrent(replaceExisting = false) {
+      if (state.msSelectedIds.size === 0) {
+        showToast('حدد كلمة أو أكتر الأول بالضغط عليها ☑️');
+        return;
+      }
+      playSfx('win');
+      const picked = Array.from(state.msSelectedIds);
+      if (replaceExisting) {
+        state.currentSetIds = picked;
+        state.activeGroupId = 'current_set';
+        state.wordIdx = 0;
+        saveLS(LS_KEYS.ACTIVE_GROUP, 'current_set');
+        saveLS(LS_KEYS.WORD_IDX, 0);
+      } else {
+        picked.forEach(id => {
+          if (!state.currentSetIds.includes(id)) state.currentSetIds.push(id);
+        });
+      }
+      persistCurrentSetIds();
+      state.msSelectedIds.clear();
+      renderMultiSelectList();
+      renderWordsSection();
+      updateQuizScopeLabels();
+
+      if (replaceExisting) {
+        closeGroupsModal();
+        showToast(`تم تفعيل المجموعة الحالية (${state.currentSetIds.length} كلمة) ⭐`);
+        speakArabicHybrid('GROUP_CHOSEN');
+      } else {
+        showToast(`تمت إضافة ${picked.length} كلمة للمجموعة الحالية ⭐`);
+      }
+    }
+
+    function msRemoveSelectedFromCurrent() {
+      if (state.msSelectedIds.size === 0) {
+        showToast('حدد الكلمات اللي عايز تشيلها من المجموعة الحالية ☑️');
+        return;
+      }
+      playSfx('pop');
+      const count = state.msSelectedIds.size;
+      state.currentSetIds = state.currentSetIds.filter(id => !state.msSelectedIds.has(id));
+      state.msSelectedIds.clear();
+      persistCurrentSetIds();
+      renderMultiSelectList();
+      renderWordsSection();
+      updateQuizScopeLabels();
+      showToast(`تمت إزالة ${count} كلمة من المجموعة الحالية (باقية في كل الكلمات) ✅`);
+    }
+
+    function activateCurrentSetAndClose() {
+      if (getCurrentSetWords().length === 0) {
+        showToast('المجموعة الحالية فاضية — اختار كلمات من "كل الكلمات" الأول ☑️');
+        setMultiSelectView('all');
+        return;
+      }
+      selectWordGroup('current_set', 0, false);
+    }
+
+    /* --- TAB 2: GROUPS & WEEKS SELECTOR --- */
+    function loadGroupIntoCurrentSet(e, groupId) {
+      e.stopPropagation();
+      const words = getWordsInGroup(groupId);
+      if (!words.length) {
+        showToast('المجموعة دي فاضية حالياً');
+        return;
+      }
+      playSfx('win');
+      state.currentSetIds = words.map(w => w.id);
+      persistCurrentSetIds();
+      state.activeGroupId = 'current_set';
+      state.wordIdx = 0;
+      saveLS(LS_KEYS.ACTIVE_GROUP, 'current_set');
+      saveLS(LS_KEYS.WORD_IDX, 0);
+      renderGroupsSelectorCards();
+      renderWordsSection();
+      updateQuizScopeLabels();
+      const grp = getGroupById(groupId);
+      showToast(`تم تحميل "${grp.name}" في المجموعة الحالية (${words.length} كلمة) ⭐`);
     }
 
     function renderGroupsSelectorCards() {
@@ -2995,26 +4483,25 @@
         card.onclick = () => selectWordGroup(group.id, 0);
 
         const isConfirmingDelete = !group.builtin && state.pendingDeleteGroupId === group.id;
+        const canLoadToCurrent = group.id !== 'current_set' && words.length > 0;
 
-        const headerHtml = `
+        card.innerHTML = `
           <div class="group-card-head">
             <div class="group-card-title-wrap">
               <div class="group-icon-box">${group.icon || '📁'}</div>
               <div>
-                <div style="font-size:15px;font-weight:900;color:#0f172a;">${escapeHtml(group.name)}</div>
+                <div style="font-size:14.5px;font-weight:900;color:#0f172a;">${escapeHtml(group.name)}</div>
                 <div style="font-size:11.5px;font-weight:800;color:#64748b;">${words.length} كلمة</div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              ${isActive ? '<span class="status-pill pill-green">شغّالة دلوقتي ✓</span>' : '<span class="status-pill pill-indigo">اختيار</span>'}
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+              ${canLoadToCurrent ? `<button class="btn-toy" style="background:#fef3c7;color:#92400e;border:1.5px solid #fcd34d;padding:5px 8px;font-size:10.5px;" onclick="loadGroupIntoCurrentSet(event, '${group.id}')">📥 حملها للحالية</button>` : ''}
+              ${isActive ? '<span class="status-pill pill-green">شغّالة ✓</span>' : '<span class="status-pill pill-indigo">تشغيل</span>'}
               ${!group.builtin ? `<button class="btn-toy" style="background:#fff1f2;color:#be123c;padding:6px 8px;font-size:13px;" onclick="requestDeleteCustomGroup(event, '${group.id}')" title="حذف المجموعة">🗑️</button>` : ''}
             </div>
           </div>
         `;
 
-        card.innerHTML = headerHtml;
-
-        // Inline delete confirmation for custom groups (no confirm())
         if (isConfirmingDelete) {
           const conf = document.createElement('div');
           conf.className = 'inline-confirm';
@@ -3029,7 +4516,6 @@
           card.appendChild(conf);
         }
 
-        // Preview word chips (tapping any chip selects that group & jumps directly to that word!)
         const chipsWrap = document.createElement('div');
         chipsWrap.className = 'group-preview-chips';
         if (words.length === 0) {
@@ -3043,8 +4529,9 @@
               e.stopPropagation();
               selectWordGroup(group.id, idx, true);
             };
-            const iconPart = w.imgDataUrl
-              ? `<img src="${w.imgDataUrl}" style="width:18px;height:18px;border-radius:5px;object-fit:cover;" alt="" />`
+            const imgSrc = getWordImageSrc(w);
+            const iconPart = imgSrc
+              ? `<img src="${imgSrc}" style="width:18px;height:18px;border-radius:5px;object-fit:contain;background:#fff;" alt="" />`
               : `<span>${w.emoji || '⭐'}</span>`;
             chip.innerHTML = `${iconPart}<span dir="ltr" class="font-en">${fmtCase(w.en)}</span><span style="color:#64748b;font-size:11px;">${escapeHtml(w.ar)}</span>`;
             chipsWrap.appendChild(chip);
@@ -3064,7 +4551,7 @@
     function selectWordGroup(groupId, startIndex = 0, speakWordDirectly = false) {
       const words = getWordsInGroup(groupId);
       if (words.length === 0) {
-        showToast('المجموعة دي فاضية — ضيف لها كلمات من تبويب "إضافة كلمات" ➕');
+        showToast('المجموعة دي فاضية — ضيف لها كلمات الأول ➕');
         return;
       }
 
@@ -3099,11 +4586,17 @@
       renderGroupsSelectorCards();
     }
 
-    function confirmDeleteCustomGroup(groupId) {
+    async function confirmDeleteCustomGroup(groupId) {
+      const removedWords = state.customWords.filter(w => w.groupId === groupId);
+      for (const rw of removedWords) {
+        await idbDelete(STORE_WORD_IMGS, rw.id);
+        state.ramWordImages.delete(rw.id);
+      }
       state.customGroups = state.customGroups.filter(g => g.id !== groupId);
       state.customWords = state.customWords.filter(w => w.groupId !== groupId);
+      persistCurrentSetIds();
       if (state.activeGroupId === groupId) {
-        state.activeGroupId = 'week1';
+        state.activeGroupId = 'current_set';
         state.wordIdx = 0;
         saveLS(LS_KEYS.ACTIVE_GROUP, state.activeGroupId);
         saveLS(LS_KEYS.WORD_IDX, 0);
@@ -3117,7 +4610,7 @@
       showToast('تم حذف المجموعة بنجاح 🗑️');
     }
 
-    /* --- Groups Modal Tab 2: Add Custom Words & Groups --- */
+    /* --- TAB 3: ADD WORD + ONLINE CARTOON IMAGES & ENGLISH PRONUNCIATION AUDIO --- */
     function initQuickEmojiBar() {
       const bar = document.getElementById('quickEmojiBar');
       bar.innerHTML = '';
@@ -3135,9 +4628,358 @@
       });
     }
 
+    function onAddEnInputTyped() {
+      const raw = (document.getElementById('addEnInput').value || '').replace(/[^a-zA-Z\s-]/g, '').trim().toUpperCase();
+      if (SMART_WORD_HINTS[raw]) {
+        const [em, arHint] = SMART_WORD_HINTS[raw];
+        if (!state.pendingNewWordImg) document.getElementById('addEmojiInput').value = em;
+        const arInp = document.getElementById('addArInput');
+        if (!arInp.value.trim()) arInp.placeholder = `مثال: ${arHint}`;
+      }
+    }
+
+    function setOnlineFetchStatus(type, msg) {
+      const box = document.getElementById('onlineFetchStatusBox');
+      if (!box) return;
+      if (!msg) { box.classList.add('hidden'); return; }
+      box.className = 'diag-box ' + (type === 'ok' ? 'diag-ok' : type === 'err' ? 'diag-err' : 'diag-warn');
+      box.innerHTML = msg;
+      box.classList.remove('hidden');
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 6500) {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ac.signal });
+        clearTimeout(t);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        clearTimeout(t);
+        return null;
+      }
+    }
+
+    async function fetchBlobWithTimeout(url, timeoutMs = 8000) {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ac.signal, mode: 'cors' });
+        clearTimeout(t);
+        if (!res.ok) return null;
+        return await res.blob();
+      } catch {
+        clearTimeout(t);
+        return null;
+      }
+    }
+
+    async function imageUrlToCompressedOfflineDataUrl(imgUrl, maxDim = 240) {
+      // Method 1: Fetch as CORS blob -> compress on canvas -> offline DataURL
+      const blob = await fetchBlobWithTimeout(imgUrl, 9000);
+      if (blob && blob.type.startsWith('image/')) {
+        try {
+          const dataUrl = await compressBlobImageToDataUrl(blob, maxDim, 0.82);
+          if (dataUrl) return dataUrl;
+        } catch {}
+        try {
+          return await blobToDataUrl(blob);
+        } catch {}
+      }
+      // Method 2: Image element with crossOrigin='anonymous' -> canvas
+      return await new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        const timer = setTimeout(() => resolve(''), 8000);
+        img.onload = () => {
+          clearTimeout(timer);
+          try {
+            let w = img.naturalWidth || maxDim, h = img.naturalHeight || maxDim;
+            if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const cx = c.getContext('2d');
+            cx.fillStyle = '#ffffff';
+            cx.fillRect(0, 0, w, h);
+            cx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.82));
+          } catch {
+            resolve('');
+          }
+        };
+        img.onerror = () => { clearTimeout(timer); resolve(''); };
+        img.src = imgUrl;
+      });
+    }
+
+    function compressBlobImageToDataUrl(blob, maxDim = 240, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(objUrl);
+          let w = img.naturalWidth || maxDim, h = img.naturalHeight || maxDim;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const cx = c.getContext('2d');
+          cx.fillStyle = '#ffffff';
+          cx.fillRect(0, 0, w, h);
+          cx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => { URL.revokeObjectURL(objUrl); reject(); };
+        img.src = objUrl;
+      });
+    }
+
+    async function fetchEnglishAudioFromInternet(wordLower) {
+      // Source 1: Free Dictionary API (real US/UK human pronunciation MP3!)
+      const dictData = await fetchJsonWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(wordLower)}`, 6000);
+      if (Array.isArray(dictData)) {
+        const audioUrls = [];
+        for (const entry of dictData) {
+          for (const ph of (entry.phonetics || [])) {
+            if (ph && ph.audio && typeof ph.audio === 'string' && ph.audio.startsWith('http')) {
+              audioUrls.push(ph.audio);
+            }
+          }
+        }
+        // Prefer US pronunciation first
+        audioUrls.sort((a, b) => (b.includes('-us.') ? 1 : 0) - (a.includes('-us.') ? 1 : 0));
+        for (const aUrl of audioUrls) {
+          const blob = await fetchBlobWithTimeout(aUrl, 7000);
+          if (blob && blob.size > 400) return { blob, source: 'القاموس الصوتي الإنجليزي' };
+        }
+      }
+
+      // Source 2: Wikimedia Commons US Pronunciation Audio
+      const capWord = wordLower.charAt(0).toUpperCase() + wordLower.slice(1);
+      const wmUrl = `https://commons.wikimedia.org/w/api.php?origin=*&action=query&titles=File:En-us-${encodeURIComponent(wordLower)}.ogg|File:En-us-${encodeURIComponent(capWord)}.ogg&prop=imageinfo&iiprop=url&format=json`;
+      const wmData = await fetchJsonWithTimeout(wmUrl, 5500);
+      const pages = wmData?.query?.pages || {};
+      for (const p of Object.values(pages)) {
+        const fileUrl = p?.imageinfo?.[0]?.url;
+        if (fileUrl) {
+          const blob = await fetchBlobWithTimeout(fileUrl, 7000);
+          if (blob && blob.size > 400) return { blob, source: 'ويكيميديا الصوتي' };
+        }
+      }
+      return null;
+    }
+
+    async function fetchCartoonImagesFromInternet(wordLower) {
+      const results = [];
+      const seen = new Set();
+
+      const addCandidate = (url, label) => {
+        if (!url || seen.has(url)) return;
+        const low = url.toLowerCase();
+        if (low.endsWith('.ogg') || low.endsWith('.mp3') || low.endsWith('.pdf') || low.endsWith('.tif') || low.endsWith('.tiff')) return;
+        seen.add(url);
+        results.push({ url, label });
+      };
+
+      // Source 1: Wikimedia Commons Cartoon / Clipart / Illustration (CORS-safe, free)
+      const q1 = `${wordLower} cartoon OR clipart OR drawing OR icon`;
+      const u1 = `https://commons.wikimedia.org/w/api.php?origin=*&action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q1)}&prop=imageinfo&iiprop=url|mime&iiurlwidth=300&format=json`;
+      const d1 = await fetchJsonWithTimeout(u1, 6500);
+      const p1 = Object.values(d1?.query?.pages || {});
+      p1.sort((a, b) => (a.index || 99) - (b.index || 99));
+      for (const p of p1) {
+        const info = p?.imageinfo?.[0];
+        if (!info) continue;
+        const mime = (info.mime || '').toLowerCase();
+        if (!mime.startsWith('image/')) continue;
+        const thumb = info.thumburl || info.url;
+        addCandidate(thumb, 'كرتون / رسم');
+        if (results.length >= 5) break;
+      }
+
+      // Source 2: Wikipedia Page Thumbnails (great for animals & everyday objects!)
+      if (results.length < 5) {
+        const u2 = `https://en.wikipedia.org/w/api.php?origin=*&action=query&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(wordLower)}&prop=pageimages&pithumbsize=300&format=json`;
+        const d2 = await fetchJsonWithTimeout(u2, 5500);
+        const p2 = Object.values(d2?.query?.pages || {});
+        p2.sort((a, b) => (a.index || 99) - (b.index || 99));
+        for (const p of p2) {
+          const thumb = p?.thumbnail?.source;
+          if (thumb) addCandidate(thumb, p.title || 'صورة');
+          if (results.length >= 6) break;
+        }
+      }
+
+      return results.slice(0, 6);
+    }
+
+    async function fetchArabicTranslationFromInternet(wordLower) {
+      const upper = wordLower.toUpperCase();
+      if (SMART_WORD_HINTS[upper]) return SMART_WORD_HINTS[upper][1];
+      const d = await fetchJsonWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(wordLower)}&langpair=en|ar`, 5000);
+      const tr = d?.responseData?.translatedText;
+      if (tr && typeof tr === 'string' && !tr.toLowerCase().includes('mymemory') && tr.trim().length <= 32) {
+        return tr.trim();
+      }
+      return '';
+    }
+
+    async function fetchOnlineAssetsForNewWord() {
+      const enRaw = (document.getElementById('addEnInput').value || '').replace(/[^a-zA-Z\s-]/g, '').trim();
+      if (!enRaw) {
+        showToast('اكتب الكلمة بالإنجليزي الأول (مثال: LION أو APPLE) 🔤');
+        document.getElementById('addEnInput').focus();
+        return;
+      }
+
+      if (navigator.onLine === false) {
+        setOnlineFetchStatus('warn', '📴 مفيش إنترنت حالياً — تقدر تختار إيموجي أو صورة من جهازك، والنطق الإنجليزي شغال أوفلاين بمحرك الجهاز ✅');
+        return;
+      }
+
+      const wordLower = enRaw.toLowerCase();
+      const btn = document.getElementById('fetchOnlineWordBtn');
+      const btnTxt = document.getElementById('fetchOnlineWordBtnText');
+      btn.disabled = true;
+      btnTxt.textContent = '⏳ جاري تحميل الصور الكرتونية والصوت والمعنى...';
+      setOnlineFetchStatus('warn', `⏳ جاري البحث عن صور كرتونية وصوت إنجليزي لكلمة <b>${escapeHtml(enRaw.toUpperCase())}</b>...`);
+
+      clearPendingWordAudio();
+      document.getElementById('onlineGalleryWrap').classList.add('hidden');
+
+      const [images, audioRes, arMeaning] = await Promise.all([
+        fetchCartoonImagesFromInternet(wordLower),
+        fetchEnglishAudioFromInternet(wordLower),
+        document.getElementById('addArInput').value.trim() ? Promise.resolve('') : fetchArabicTranslationFromInternet(wordLower)
+      ]);
+
+      btn.disabled = false;
+      btnTxt.textContent = 'جلب صور كرتون + صوت الكلمة + المعنى من النت';
+
+      // 1) Fill Arabic meaning if empty
+      if (arMeaning && !document.getElementById('addArInput').value.trim()) {
+        document.getElementById('addArInput').value = arMeaning;
+      }
+      // Smart emoji hint
+      if (SMART_WORD_HINTS[enRaw.toUpperCase()]) {
+        document.getElementById('addEmojiInput').value = SMART_WORD_HINTS[enRaw.toUpperCase()][0];
+      }
+
+      // 2) Audio result
+      let audioMsg = '';
+      if (audioRes && audioRes.blob) {
+        state.pendingNewWordAudioBlob = audioRes.blob;
+        document.getElementById('fetchedAudioLabel').textContent = `🔊 تم تحميل الصوت الأصلي (${audioRes.source}) — جاهز للحفظ أوفلاين ✓`;
+        document.getElementById('fetchedAudioRow').classList.remove('hidden');
+        audioMsg = '🔊 تم تحميل صوت الكلمة الأصلي أوفلاين ✓';
+      } else {
+        audioMsg = '🔊 النطق الإنجليزي جاهز أوفلاين بمحرك الجهاز ✓';
+      }
+
+      // 3) Cartoon images gallery
+      state.onlineGalleryItems = images;
+      renderOnlineCartoonGallery(images);
+
+      if (images.length > 0) {
+        setOnlineFetchStatus('ok', `✅ لقينا ${images.length} صورة كرتون/توضيحية! اضغط على الصورة اللي تعجبك عشان تتحفظ أوفلاين.<br>${audioMsg}`);
+        // Auto-pick first cartoon image for fast 1-click workflow!
+        pickOnlineCartoonImage(0, true);
+      } else {
+        setOnlineFetchStatus('warn', `لم نجد صوراً جاهزة في البحث السريع — اضغط <b>«✨ رسم كرتون بالذكاء»</b> تحت أو اختار إيموجي.<br>${audioMsg}`);
+        document.getElementById('onlineGalleryWrap').classList.remove('hidden');
+      }
+    }
+
+    function renderOnlineCartoonGallery(items) {
+      const wrap = document.getElementById('onlineGalleryWrap');
+      const grid = document.getElementById('onlineGalleryGrid');
+      grid.innerHTML = '';
+      wrap.classList.remove('hidden');
+
+      items.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.id = `ogCard_${idx}`;
+        card.className = 'online-img-card';
+        card.onclick = () => pickOnlineCartoonImage(idx, false);
+        card.innerHTML = `
+          <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}" loading="lazy" />
+          <span>${escapeHtml(item.label)}</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function pickOnlineCartoonImage(idx, silent = false) {
+      const item = state.onlineGalleryItems[idx];
+      if (!item) return;
+
+      document.querySelectorAll('.online-img-card').forEach((c, i) => c.classList.toggle('picked', i === idx));
+      if (!silent) showToast('⏳ جاري حفظ الصورة المختارة أوفلاين...');
+
+      const dataUrl = await imageUrlToCompressedOfflineDataUrl(item.url, 240);
+      if (dataUrl) {
+        state.pendingNewWordImg = dataUrl;
+        document.getElementById('addWordImgPreview').src = dataUrl;
+        document.getElementById('addWordImgStatusText').textContent = 'تم حفظ الصورة الكرتونية أوفلاين بنجاح ✅';
+        document.getElementById('addWordImgPreviewRow').classList.remove('hidden');
+        document.getElementById('addWordImgBtnText').textContent = 'تغيير الصورة';
+        if (!silent) { playSfx('pop'); showToast('تم تجهيز الصورة الكرتونية أوفلاين ✅'); }
+      } else {
+        // Fallback: keep direct URL if server blocked canvas copy
+        state.pendingNewWordImg = item.url;
+        document.getElementById('addWordImgPreview').src = item.url;
+        document.getElementById('addWordImgStatusText').textContent = 'تم اختيار الصورة من الإنترنت ✅';
+        document.getElementById('addWordImgPreviewRow').classList.remove('hidden');
+        if (!silent) showToast('تم اختيار الصورة ✅');
+      }
+    }
+
+    async function generateAiCartoonForWord() {
+      const enRaw = (document.getElementById('addEnInput').value || '').replace(/[^a-zA-Z\s-]/g, '').trim();
+      if (!enRaw) { showToast('اكتب الكلمة بالإنجليزي الأول 🔤'); return; }
+      if (navigator.onLine === false) { showToast('لازم إنترنت لتوليد صورة كرتون جديدة 📶'); return; }
+
+      const prompt = `cute colorful 2d cartoon illustration of a ${enRaw.toLowerCase()}, kids educational flashcard style, clean white background, friendly, no text`;
+      const seed = Math.floor(Math.random() * 9999);
+      const aiUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=320&height=320&nologo=true&seed=${seed}`;
+
+      setOnlineFetchStatus('warn', `🎨 جاري رسم صورة كرتونية مخصصة لكلمة <b>${escapeHtml(enRaw.toUpperCase())}</b> (ثواني بسيطة)...`);
+      const dataUrl = await imageUrlToCompressedOfflineDataUrl(aiUrl, 240);
+
+      if (dataUrl) {
+        state.pendingNewWordImg = dataUrl;
+        document.getElementById('addWordImgPreview').src = dataUrl;
+        document.getElementById('addWordImgStatusText').textContent = 'تم رسم وحفظ الصورة الكرتونية أوفلاين 🎨✅';
+        document.getElementById('addWordImgPreviewRow').classList.remove('hidden');
+        setOnlineFetchStatus('ok', '✅ تم رسم الصورة الكرتونية وحفظها أوفلاين بنجاح!');
+        playSfx('win');
+      } else {
+        setOnlineFetchStatus('warn', '⚠️ تعذر توليد الصورة حالياً بسبب الشبكة — اختار صورة من المعرض أو ارفع صورة من جهازك.');
+      }
+    }
+
+    function previewPendingDownloadedAudio() {
+      if (!state.pendingNewWordAudioBlob) return;
+      stopAllPlayback();
+      const mySeq = state.playSeqId;
+      setSpeakingIndicator(true, '🔊 معاينة الصوت المحمّل', '🔤');
+      playAudioBlob(state.pendingNewWordAudioBlob, null, mySeq, null).then(() => {
+        if (mySeq === state.playSeqId) setSpeakingIndicator(false);
+      });
+    }
+
+    function clearPendingWordAudio() {
+      state.pendingNewWordAudioBlob = null;
+      const row = document.getElementById('fetchedAudioRow');
+      if (row) row.classList.add('hidden');
+    }
+
     function populateTargetGroupDropdown(preferredId = null) {
       const sel = document.getElementById('addGroupSelect');
-      const currentVal = preferredId || sel.value || (state.activeGroupId !== 'all' ? state.activeGroupId : 'week1');
+      const currentVal = preferredId || sel.value || (state.activeGroupId !== 'all' && state.activeGroupId !== 'current_set' ? state.activeGroupId : 'week1');
       sel.innerHTML = '';
 
       BUILTIN_GROUPS.forEach(g => {
@@ -3159,11 +5001,7 @@
       createOpt.textContent = '+ إنشاء مجموعة / أسبوع جديد';
       sel.appendChild(createOpt);
 
-      if (Array.from(sel.options).some(o => o.value === currentVal)) {
-        sel.value = currentVal;
-      } else {
-        sel.value = 'week1';
-      }
+      sel.value = Array.from(sel.options).some(o => o.value === currentVal) ? currentVal : 'week1';
       onTargetGroupSelectChange();
     }
 
@@ -3177,6 +5015,10 @@
     }
 
     function testNewWordPronunciation() {
+      if (state.pendingNewWordAudioBlob) {
+        previewPendingDownloadedAudio();
+        return;
+      }
       const raw = (document.getElementById('addEnInput').value || '').trim();
       if (!raw) {
         showToast('اكتب الكلمة بالإنجليزي الأول عشان تسمع نطقها 🔤');
@@ -3189,10 +5031,10 @@
       const file = event.target.files?.[0];
       if (!file) return;
       try {
-        // Compress lightly so localStorage stays fast & safe offline
-        const dataUrl = await compressImageToDataUrl(file, 220, 0.72);
+        const dataUrl = await compressImageToDataUrl(file, 240, 0.8);
         state.pendingNewWordImg = dataUrl;
         document.getElementById('addWordImgPreview').src = dataUrl;
+        document.getElementById('addWordImgStatusText').textContent = 'تم تجهيز الصورة للكلمة (أوفلاين) ✅';
         document.getElementById('addWordImgPreviewRow').classList.remove('hidden');
         document.getElementById('addWordImgBtnText').textContent = 'تغيير الصورة';
         showToast('تم تجهيز صورة الكلمة ✅');
@@ -3210,12 +5052,13 @@
       document.getElementById('addWordImgBtnText').textContent = 'أو ارفع صورة من الجهاز';
     }
 
-    function saveNewCustomWord() {
+    async function saveNewCustomWord() {
       const enInput = document.getElementById('addEnInput');
       const arInput = document.getElementById('addArInput');
       const emInput = document.getElementById('addEmojiInput');
       const grpSel = document.getElementById('addGroupSelect');
       const newGrpInp = document.getElementById('newGroupNameInput');
+      const addToCurrent = document.getElementById('addAlsoToCurrentSet')?.checked !== false;
 
       const enClean = (enInput.value || '').replace(/[^a-zA-Z\s-]/g, '').trim().toUpperCase();
       const arClean = (arInput.value || '').trim();
@@ -3251,12 +5094,31 @@
         newGrpInp.value = '';
       }
 
+      const wordId = 'cw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+
+      // Save image in IndexedDB (keeps localStorage lightweight & supports unlimited cartoon images!)
+      let savedInIdbImg = false;
+      if (state.pendingNewWordImg) {
+        savedInIdbImg = await idbPut(STORE_WORD_IMGS, wordId, { dataUrl: state.pendingNewWordImg, updatedAt: Date.now() });
+        state.ramWordImages.set(wordId, state.pendingNewWordImg);
+      }
+
+      // Save downloaded English audio Blob in IndexedDB (100% offline playback!)
+      let savedAudio = false;
+      if (state.pendingNewWordAudioBlob) {
+        savedAudio = await idbPut(STORE_EN_AUDIO, enClean, { blob: state.pendingNewWordAudioBlob, word: enClean, updatedAt: Date.now() });
+        state.ramEnglishAudio.set(enClean, state.pendingNewWordAudioBlob);
+        state.ramEnglishBuffers.delete('EN::' + enClean);
+      }
+
       const newWord = {
-        id: 'cw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        id: wordId,
         en: enClean,
         ar: arClean,
         emoji: emojiClean,
-        imgDataUrl: state.pendingNewWordImg || '',
+        imgDataUrl: savedInIdbImg ? '' : (state.pendingNewWordImg || ''),
+        hasIdbImg: savedInIdbImg,
+        hasDownloadedAudio: savedAudio,
         groupId: targetGroupId,
         builtin: false
       };
@@ -3267,11 +5129,20 @@
         return;
       }
 
-      // Clear inputs so parent can quickly add multiple words in a row
+      if (addToCurrent && !state.currentSetIds.includes(wordId)) {
+        state.currentSetIds.push(wordId);
+        persistCurrentSetIds();
+      }
+
+      // Reset form for fast consecutive entry
       enInput.value = '';
       arInput.value = '';
       emInput.value = '⭐';
       clearNewWordImage();
+      clearPendingWordAudio();
+      state.onlineGalleryItems = [];
+      document.getElementById('onlineGalleryWrap').classList.add('hidden');
+      setOnlineFetchStatus('', '');
 
       populateTargetGroupDropdown(targetGroupId);
       renderCustomWordsList();
@@ -3281,12 +5152,15 @@
 
       playSfx('win');
       const grp = getGroupById(targetGroupId);
-      showToast(`تم حفظ "${enClean}" (${arClean}) في ${grp.name} ✅`);
+      showToast(`تم حفظ "${enClean}" (${arClean}) في ${grp.name}${addToCurrent ? ' + المجموعة الحالية ⭐' : ''} ✅`);
       speakArabicHybrid('WORD_ADDED');
     }
 
-    function deleteCustomWord(wordId) {
+    async function deleteCustomWord(wordId) {
+      await idbDelete(STORE_WORD_IMGS, wordId);
+      state.ramWordImages.delete(wordId);
       state.customWords = state.customWords.filter(w => w.id !== wordId);
+      persistCurrentSetIds();
       persistCustomLibrary();
       renderCustomWordsList();
       renderWordsSection();
@@ -3301,17 +5175,18 @@
       badge.textContent = `${state.customWords.length} كلمة`;
 
       if (!state.customWords.length) {
-        listEl.innerHTML = '<div style="text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:12px;">لم تضف أي كلمات مخصصة بعد — استخدم النموذج اللي فوق لإضافة كلمات جديدة ➕</div>';
+        listEl.innerHTML = '<div style="text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:12px;">لم تضف أي كلمات مخصصة بعد — اكتب كلمة إنجليزي فوق واضغط "جلب صور كرتون + صوت" ➕</div>';
         return;
       }
 
       listEl.innerHTML = '';
       state.customWords.slice().reverse().forEach(w => {
         const grp = getGroupById(w.groupId);
+        const imgSrc = getWordImageSrc(w);
         const row = document.createElement('div');
         row.className = 'custom-word-row';
-        const thumb = w.imgDataUrl
-          ? `<img src="${w.imgDataUrl}" style="width:36px;height:36px;border-radius:10px;object-fit:cover;border:2px solid #fbbf24;flex-shrink:0;" alt="" />`
+        const thumb = imgSrc
+          ? `<img src="${imgSrc}" style="width:38px;height:38px;border-radius:10px;object-fit:contain;background:#f8fafc;border:2px solid #fbbf24;flex-shrink:0;" alt="" />`
           : `<span style="font-size:26px;flex-shrink:0;">${w.emoji || '⭐'}</span>`;
 
         row.innerHTML = `
@@ -3322,7 +5197,9 @@
                 <span dir="ltr" class="font-en" style="font-size:15px;font-weight:900;color:#4338ca;">${escapeHtml(w.en)}</span>
                 <span style="font-size:13px;font-weight:800;color:#0f172a;">— ${escapeHtml(w.ar)}</span>
               </div>
-              <div style="font-size:10.5px;font-weight:800;color:#64748b;">📁 ${escapeHtml(grp.name)}</div>
+              <div style="font-size:10.5px;font-weight:800;color:#64748b;">
+                📁 ${escapeHtml(grp.name)} ${hasWordDownloadedAudio(w) ? '• 🔊 صوت محفوظ' : ''} ${isWordInCurrentSet(w.id) ? '• ⭐ في الحالية' : ''}
+              </div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -3371,7 +5248,7 @@
       saveLS(LS_KEYS.UPPERCASE, state.isUppercase);
       renderWordsSection();
       renderAlphabetGrid();
-      if (state.quizStarted) renderQuizOptions();
+      if (state.quizStarted) renderCurrentGameView();
     }
 
     function renderWordsSection() {
@@ -3380,26 +5257,46 @@
       const w = list[state.wordIdx];
       const grp = getGroupById(state.activeGroupId);
 
+      // Update Quick Scope Bar (Current Set vs All)
+      const currCount = getCurrentSetWords().length;
+      const allCount = getAllWords().length;
+      const qCurr = document.getElementById('qbar_current');
+      const qAll = document.getElementById('qbar_all');
+      if (qCurr && qAll) {
+        qCurr.classList.toggle('active', state.activeGroupId === 'current_set');
+        qAll.classList.toggle('active', state.activeGroupId === 'all');
+        document.getElementById('qbarCurrentLabel').textContent = `المجموعة الحالية (${currCount})`;
+        document.getElementById('qbarAllLabel').textContent = `كل الكلمات (${allCount})`;
+      }
+
       // Update active group pill & bottom position indicator
       document.getElementById('activeGroupPillIcon').textContent = grp.icon || '📅';
       document.getElementById('activeGroupPillText').textContent =
-        `المجموعة الشغالة: ${grp.name} • ${state.wordIdx + 1} / ${list.length}`;
+        `الشغّال: ${grp.name} • ${state.wordIdx + 1} / ${list.length}`;
       document.getElementById('wordPositionPill').textContent = `${state.wordIdx + 1} من ${list.length}`;
       document.getElementById('caseBadge').textContent = state.isUppercase ? 'ABC' : 'abc';
 
-      // Media box (uploaded image OR emoji)
+      // Media box (cartoon/uploaded image OR emoji)
       const mediaBox = document.getElementById('wordMediaBox');
-      if (w.imgDataUrl) {
-        mediaBox.innerHTML = `<img src="${w.imgDataUrl}" alt="${escapeHtml(w.en)}" />`;
+      const imgSrc = getWordImageSrc(w);
+      if (imgSrc) {
+        mediaBox.innerHTML = `<img src="${imgSrc}" style="object-fit:contain;background:#ffffff;" alt="${escapeHtml(w.en)}" />`;
       } else {
         mediaBox.textContent = w.emoji || '⭐';
       }
 
       document.getElementById('wordArabicText').textContent = w.ar;
+      const audioHint = document.getElementById('wordAudioHint');
+      if (audioHint) {
+        audioHint.textContent = hasWordDownloadedAudio(w)
+          ? '🔊 نطق إنجليزي أصلي محفوظ أوفلاين • اضغط للاستماع'
+          : '🔊 اضغط على الصورة أو الكلمة للنطق الإنجليزي الفوري';
+      }
+
       const displayWord = fmtCase(w.en);
       const wordDispEl = document.getElementById('wholeWordDisplay');
       wordDispEl.textContent = displayWord;
-      wordDispEl.style.fontSize = displayWord.length > 7 ? '34px' : (displayWord.length > 5 ? '42px' : '50px');
+      wordDispEl.style.fontSize = displayWord.length > 7 ? '28px' : (displayWord.length > 5 ? '33px' : '38px');
 
       // Individual tappable letter tiles
       const row = document.getElementById('wordLettersRow');
@@ -3430,6 +5327,7 @@
     }
 
     async function spellCurrentWord() {
+      unlockAudioEverywhere();
       stopAllPlayback();
       const mySeq = state.playSeqId;
       const w = getCurrentWord();
@@ -3449,7 +5347,7 @@
         if (tile) tile.classList.add('spell-lit');
         await speakEnglishLocal(chars[i], { isLetter: true, seqIdOverride: mySeq });
         if (mySeq !== state.playSeqId) { clearLit(); return; }
-        await sleep(260);
+        await sleep(240);
       }
 
       clearLit();
@@ -3465,7 +5363,6 @@
       state.wordIdx = (state.wordIdx + delta + list.length) % list.length;
       saveLS(LS_KEYS.WORD_IDX, state.wordIdx);
       renderWordsSection();
-      // Immediately pronounce the new English word offline for crisp, snappy flipping
       speakCurrentEnglishWord();
     }
 
@@ -3495,7 +5392,7 @@
       const mySeq = state.playSeqId;
       await speakEnglishLocal(item.l, { isLetter: true, seqIdOverride: mySeq });
       if (mySeq !== state.playSeqId) return;
-      await sleep(180);
+      await sleep(160);
       if (mySeq !== state.playSeqId) return;
       await speakEnglishLocal(item.ex, { isLetter: false, seqIdOverride: mySeq });
     }
@@ -3512,8 +5409,10 @@
     }
 
     /* =========================================================================
-       11. TAB 3: QUIZ GAME (ACTIVE GROUP OR ALL WORDS)
+       11. TAB 3: 4 INTERACTIVE GAMES HUB (LISTEN / MISSING / BUILD / MATCH)
        ========================================================================= */
+    const GAME_MODES_ORDER = ['listen', 'missing', 'build', 'match'];
+
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -3523,13 +5422,23 @@
       return a;
     }
 
+    function getCleanWordLetters(wordObj) {
+      return String(wordObj?.en || 'CAT').replace(/[^a-zA-Z]/g, '').toUpperCase().split('');
+    }
+
+    function pickDistinctDistractorLetters(excludeSet, count) {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(ch => !excludeSet.has(ch));
+      return shuffle(alphabet).slice(0, count);
+    }
+
     function setQuizScope(scope) {
       playSfx('pop');
       state.quizScope = scope;
       document.getElementById('qscope_group').classList.toggle('active', scope === 'group');
       document.getElementById('qscope_all').classList.toggle('active', scope === 'all');
       updateQuizScopeLabels();
-      if (state.quizStarted) loadNextQuizQuestion();
+      state.quizStarted = true;
+      loadNextGameRound(true);
     }
 
     function getQuizWordPool() {
@@ -3537,67 +5446,160 @@
     }
 
     function updateQuizScopeLabels() {
+      if (state.activeTab !== 'quiz') state.quizStarted = false;
       const grp = getGroupById(state.activeGroupId);
       const grpWords = getActiveWordsList();
       const allWords = getAllWords();
 
-      const info = document.getElementById('quizScopeInfo');
-      if (info) {
-        if (state.quizScope === 'group') {
-          info.textContent = `الاختبار على: ${grp.name} (${grpWords.length} كلمة)`;
-        } else {
-          info.textContent = `الاختبار على: كل الكلمات (${allWords.length} كلمة)`;
-        }
-      }
       const tag = document.getElementById('quizActiveGroupTag');
       if (tag) {
-        tag.textContent = state.quizScope === 'group' ? `🎯 ${grp.name}` : '🎯 كل الكلمات';
+        tag.textContent = state.quizScope === 'group'
+          ? `🎯 ${grp.name} (${grpWords.length})`
+          : `🎯 كل الكلمات (${allWords.length})`;
       }
     }
 
-    async function startQuizGame() {
+    function toggleAutoRotateGames() {
+      playSfx('pop');
+      state.autoRotateGames = !state.autoRotateGames;
+      const btn = document.getElementById('autoRotateGamesBtn');
+      if (btn) btn.classList.toggle('auto-on', state.autoRotateGames);
+      showToast(state.autoRotateGames
+        ? '🎲 الوضع المتنوع شغال — هيبدّل بين الـ 4 ألعاب تلقائياً بعد كل نجمة!'
+        : 'تم تثبيت اللعبة الحالية');
+    }
+
+    async function selectGameMode(mode, speakIntro = false) {
+      if (!GAME_MODES_ORDER.includes(mode)) return;
       playSfx('pop');
       stopAllPlayback();
       const mySeq = state.playSeqId;
+
+      state.gameMode = mode;
       state.quizStarted = true;
-      document.getElementById('quizStartView').classList.add('hidden');
-      document.getElementById('quizPlayView').classList.remove('hidden');
+      updateGameModeButtonsUI();
 
-      pickNewQuizData();
-      renderQuizOptions();
+      setupCurrentGameRound();
+      renderCurrentGameView();
 
-      await speakArabicHybrid('QUIZ_START', { seqIdOverride: mySeq });
-      if (mySeq !== state.playSeqId) return;
-      await sleep(220);
-      if (mySeq !== state.playSeqId) return;
-      await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+      if (speakIntro) {
+        const phraseMap = {
+          listen: 'QUIZ_START',
+          missing: 'GAME_MISSING',
+          build: 'GAME_BUILD',
+          match: 'GAME_MATCH'
+        };
+        await speakArabicHybrid(phraseMap[mode], { seqIdOverride: mySeq });
+        if (mySeq !== state.playSeqId) return;
+        if (mode !== 'match' && state.quizTarget) {
+          await sleep(180);
+          if (mySeq !== state.playSeqId) return;
+          await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+        }
+      } else if (mode !== 'match' && state.quizTarget) {
+        await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+      }
     }
 
-    function pickNewQuizData() {
+    function updateGameModeButtonsUI() {
+      GAME_MODES_ORDER.forEach(m => {
+        const b = document.getElementById(`gmode_${m}`);
+        if (b) b.classList.toggle('active', state.gameMode === m);
+        const v = document.getElementById(`gameView_${m}`);
+        if (v) v.classList.toggle('hidden', state.gameMode !== m);
+      });
+    }
+
+    function pickTargetWordFromPool() {
       const targetPool = getQuizWordPool();
       const prevId = state.quizTarget ? state.quizTarget.id : null;
       const candidates = targetPool.length > 1 ? targetPool.filter(w => w.id !== prevId) : targetPool;
-      const target = candidates[Math.floor(Math.random() * candidates.length)];
-
-      // Prefer distractors from same pool, pad from all words if group has < 4 words
-      let distractors = shuffle(targetPool.filter(w => w.id !== target.id)).slice(0, 3);
-      if (distractors.length < 3) {
-        const usedIds = new Set([target.id, ...distractors.map(d => d.id)]);
-        const extras = shuffle(getAllWords().filter(w => !usedIds.has(w.id))).slice(0, 3 - distractors.length);
-        distractors = [...distractors, ...extras];
-      }
-
-      state.quizTarget = target;
-      state.quizOptions = shuffle([target, ...distractors]);
-      state.quizLocked = false;
+      return candidates[Math.floor(Math.random() * candidates.length)] || BUILTIN_WORDS[0];
     }
 
-    async function loadNextQuizQuestion() {
+    function setupCurrentGameRound() {
+      state.quizLocked = false;
+      updateGameModeButtonsUI();
+
+      if (state.gameMode === 'listen') {
+        const targetPool = getQuizWordPool();
+        const target = pickTargetWordFromPool();
+        let distractors = shuffle(targetPool.filter(w => w.id !== target.id)).slice(0, 3);
+        if (distractors.length < 3) {
+          const usedIds = new Set([target.id, ...distractors.map(d => d.id)]);
+          const extras = shuffle(getAllWords().filter(w => !usedIds.has(w.id))).slice(0, 3 - distractors.length);
+          distractors = [...distractors, ...extras];
+        }
+        state.quizTarget = target;
+        state.quizOptions = shuffle([target, ...distractors]);
+      } else if (state.gameMode === 'missing') {
+        const target = pickTargetWordFromPool();
+        const letters = getCleanWordLetters(target);
+        const mIdx = Math.floor(Math.random() * letters.length);
+        const mChar = letters[mIdx];
+        const distractors = pickDistinctDistractorLetters(new Set([mChar]), 3);
+        state.quizTarget = target;
+        state.missingIdx = mIdx;
+        state.missingChar = mChar;
+        state.missingChoices = shuffle([mChar, ...distractors]);
+      } else if (state.gameMode === 'build') {
+        const target = pickTargetWordFromPool();
+        const letters = getCleanWordLetters(target);
+        const extraCount = letters.length <= 6 ? 2 : 1;
+        const extras = pickDistinctDistractorLetters(new Set(letters), extraCount);
+        const bankRaw = [
+          ...letters.map((ch, idx) => ({ id: `bt_w_${idx}`, ch, used: false })),
+          ...extras.map((ch, idx) => ({ id: `bt_x_${idx}`, ch, used: false }))
+        ];
+        state.quizTarget = target;
+        state.buildLetters = letters;
+        state.buildProgress = 0;
+        state.buildBank = shuffle(bankRaw);
+      } else if (state.gameMode === 'match') {
+        const targetPool = getQuizWordPool();
+        let picked = shuffle(targetPool).slice(0, 3);
+        if (picked.length < 3) {
+          const usedIds = new Set(picked.map(w => w.id));
+          const extras = shuffle(getAllWords().filter(w => !usedIds.has(w.id))).slice(0, 3 - picked.length);
+          picked = [...picked, ...extras];
+        }
+        state.quizTarget = picked[0] || BUILTIN_WORDS[0];
+        state.matchWords = shuffle([...picked]);
+        state.matchPics = shuffle([...picked]);
+        // Avoid exact identical order when possible for more fun
+        if (picked.length >= 2 && state.matchWords.every((w, i) => w.id === state.matchPics[i].id)) {
+          state.matchPics.push(state.matchPics.shift());
+        }
+        state.matchSelWordId = null;
+        state.matchSelPicId = null;
+        state.matchSolvedIds = new Set();
+      }
+    }
+
+    function renderCurrentGameView() {
+      updateGameModeButtonsUI();
+      if (state.gameMode === 'listen') renderQuizOptions();
+      else if (state.gameMode === 'missing') renderMissingGame();
+      else if (state.gameMode === 'build') renderBuildGame();
+      else if (state.gameMode === 'match') renderMatchGame();
+    }
+
+    async function loadNextGameRound(speakWord = true) {
       stopAllPlayback();
       const mySeq = state.playSeqId;
-      pickNewQuizData();
-      renderQuizOptions();
-      await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+      setupCurrentGameRound();
+      renderCurrentGameView();
+      if (speakWord && state.gameMode !== 'match' && state.quizTarget) {
+        await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+      }
+    }
+
+    function advanceAfterGameWin() {
+      if (state.autoRotateGames) {
+        const nextIdx = (GAME_MODES_ORDER.indexOf(state.gameMode) + 1) % GAME_MODES_ORDER.length;
+        state.gameMode = GAME_MODES_ORDER[nextIdx];
+      }
+      loadNextGameRound(true);
     }
 
     function replayQuizWord() {
@@ -3605,15 +5607,25 @@
       speakEnglishLocal(state.quizTarget.en, { isLetter: false });
     }
 
+    function triggerGameWrongFeedback(el) {
+      playSfx('wrong');
+      wiggleEl(el);
+      if (!state.retryBag.length) state.retryBag = shuffle(RETRY_KEYS);
+      speakArabicHybrid(state.retryBag.pop());
+    }
+
+    /* --- MODE 1: LISTEN & PICK --- */
     function renderQuizOptions() {
       const grid = document.getElementById('quizOptionsGrid');
+      if (!grid) return;
       grid.innerHTML = '';
       state.quizOptions.forEach((w, idx) => {
         const btn = document.createElement('button');
         btn.id = `qopt_${idx}`;
         btn.className = 'btn-toy sh-slate quiz-opt-btn';
-        const visual = w.imgDataUrl
-          ? `<img src="${w.imgDataUrl}" class="q-img" alt="${escapeHtml(w.en)}" />`
+        const imgSrc = getWordImageSrc(w);
+        const visual = imgSrc
+          ? `<img src="${imgSrc}" class="q-img" style="object-fit:contain;background:#ffffff;" alt="${escapeHtml(w.en)}" />`
           : `<span class="q-emoji">${w.emoji || '⭐'}</span>`;
         btn.innerHTML = `
           ${visual}
@@ -3633,12 +5645,247 @@
         state.quizLocked = true;
         if (btn) btn.classList.add('correct');
         playSfx('win');
-        celebrateKiro(true, () => loadNextQuizQuestion());
+        celebrateKiro(true, () => advanceAfterGameWin());
       } else {
+        triggerGameWrongFeedback(btn);
+      }
+    }
+
+    /* --- MODE 2: MISSING LETTER --- */
+    function setMiniPromptMedia(boxId, arId, wordObj) {
+      const box = document.getElementById(boxId);
+      const arEl = document.getElementById(arId);
+      if (box) {
+        const imgSrc = getWordImageSrc(wordObj);
+        if (imgSrc) box.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(wordObj.en)}" />`;
+        else box.textContent = wordObj.emoji || '⭐';
+      }
+      if (arEl) arEl.textContent = wordObj.ar || '';
+    }
+
+    function renderMissingGame() {
+      if (!state.quizTarget) return;
+      setMiniPromptMedia('missingMediaBox', 'missingArText', state.quizTarget);
+
+      const letters = getCleanWordLetters(state.quizTarget);
+      const slotsRow = document.getElementById('missingSlotsRow');
+      slotsRow.innerHTML = '';
+      letters.forEach((ch, idx) => {
+        const slot = document.createElement('div');
+        slot.id = `mslot_${idx}`;
+        slot.className = 'font-en game-slot ' + (idx === state.missingIdx ? 'missing-target' : '');
+        slot.textContent = idx === state.missingIdx ? '?' : fmtCase(ch);
+        slotsRow.appendChild(slot);
+      });
+
+      const grid = document.getElementById('missingChoicesGrid');
+      grid.innerHTML = '';
+      const cls = ['', 'c1', 'c2', 'c3'];
+      state.missingChoices.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `mchoice_${idx}`;
+        btn.className = `btn-toy sh-slate font-en missing-choice-btn ${cls[idx % cls.length]}`;
+        btn.textContent = fmtCase(ch);
+        btn.onclick = () => onMissingLetterChoice(ch, idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    async function onMissingLetterChoice(ch, idx) {
+      if (state.quizLocked || !state.quizTarget) return;
+      const btn = document.getElementById(`mchoice_${idx}`);
+      if (ch === state.missingChar) {
+        state.quizLocked = true;
+        if (btn) btn.classList.add('correct');
+        const slot = document.getElementById(`mslot_${state.missingIdx}`);
+        if (slot) {
+          slot.textContent = fmtCase(ch);
+          slot.classList.remove('missing-target');
+          slot.classList.add('filled-ok');
+          popEl(slot);
+        }
+        playSfx('win');
+        stopAllPlayback();
+        const mySeq = state.playSeqId;
+        await speakEnglishLocal(ch, { isLetter: true, seqIdOverride: mySeq });
+        if (mySeq === state.playSeqId) {
+          await sleep(140);
+          await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+        }
+        celebrateKiro(true, () => advanceAfterGameWin());
+      } else {
+        triggerGameWrongFeedback(btn);
+      }
+    }
+
+    /* --- MODE 3: BUILD WORD FROM MULTIPLE LETTERS --- */
+    function renderBuildGame() {
+      if (!state.quizTarget) return;
+      setMiniPromptMedia('buildMediaBox', 'buildArText', state.quizTarget);
+
+      const slotsRow = document.getElementById('buildSlotsRow');
+      slotsRow.innerHTML = '';
+      state.buildLetters.forEach((ch, idx) => {
+        const slot = document.createElement('div');
+        slot.id = `bslot_${idx}`;
+        if (idx < state.buildProgress) {
+          slot.className = 'font-en game-slot filled-ok';
+          slot.textContent = fmtCase(ch);
+        } else if (idx === state.buildProgress) {
+          slot.className = 'font-en game-slot active-slot';
+          slot.textContent = '_';
+        } else {
+          slot.className = 'font-en game-slot empty-slot';
+          slot.textContent = '•';
+        }
+        slotsRow.appendChild(slot);
+      });
+
+      const bank = document.getElementById('buildBankWrap');
+      bank.innerHTML = '';
+      const cls = ['', 'c1', 'c2', 'c3', 'c4'];
+      state.buildBank.forEach((tile, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `btile_${idx}`;
+        btn.className = `btn-toy sh-slate font-en build-tile-btn ${cls[idx % cls.length]} ${tile.used ? 'used' : ''}`;
+        btn.textContent = fmtCase(tile.ch);
+        btn.onclick = () => onBuildTileTap(idx);
+        bank.appendChild(btn);
+      });
+    }
+
+    function resetBuildProgress() {
+      if (state.quizLocked) return;
+      playSfx('pop');
+      state.buildProgress = 0;
+      state.buildBank.forEach(t => { t.used = false; });
+      renderBuildGame();
+      replayQuizWord();
+    }
+
+    async function onBuildTileTap(tileIdx) {
+      if (state.quizLocked || !state.quizTarget) return;
+      const tile = state.buildBank[tileIdx];
+      if (!tile || tile.used) return;
+      const expected = state.buildLetters[state.buildProgress];
+      const btn = document.getElementById(`btile_${tileIdx}`);
+
+      if (tile.ch === expected) {
+        tile.used = true;
+        const filledIdx = state.buildProgress;
+        state.buildProgress++;
+        playSfx('pop');
+        renderBuildGame();
+        popEl(document.getElementById(`bslot_${filledIdx}`));
+
+        if (state.buildProgress >= state.buildLetters.length) {
+          state.quizLocked = true;
+          stopAllPlayback();
+          const mySeq = state.playSeqId;
+          await speakEnglishLocal(tile.ch, { isLetter: true, seqIdOverride: mySeq });
+          if (mySeq === state.playSeqId) {
+            await sleep(160);
+            await speakEnglishLocal(state.quizTarget.en, { isLetter: false, seqIdOverride: mySeq });
+          }
+          celebrateKiro(true, () => advanceAfterGameWin());
+        } else {
+          speakEnglishLocal(tile.ch, { isLetter: true });
+        }
+      } else {
+        triggerGameWrongFeedback(btn);
+      }
+    }
+
+    /* --- MODE 4: MATCH WORD TO PICTURE --- */
+    function renderMatchGame() {
+      const wCol = document.getElementById('matchWordsCol');
+      const pCol = document.getElementById('matchPicsCol');
+      if (!wCol || !pCol) return;
+      wCol.innerHTML = '';
+      pCol.innerHTML = '';
+
+      state.matchWords.forEach((w) => {
+        const solved = state.matchSolvedIds.has(w.id);
+        const sel = state.matchSelWordId === w.id;
+        const btn = document.createElement('button');
+        btn.id = `mword_${w.id}`;
+        btn.className = `btn-toy sh-slate match-card ${solved ? 'matched' : (sel ? 'selected' : '')}`;
+        btn.innerHTML = `
+          <span dir="ltr" class="font-en match-word-txt">${escapeHtml(fmtCase(w.en))}</span>
+          <span style="font-size:15px;">${solved ? '✅' : '🔊'}</span>
+        `;
+        btn.onclick = () => onMatchWordTap(w);
+        wCol.appendChild(btn);
+      });
+
+      state.matchPics.forEach((w) => {
+        const solved = state.matchSolvedIds.has(w.id);
+        const sel = state.matchSelPicId === w.id;
+        const imgSrc = getWordImageSrc(w);
+        const visual = imgSrc
+          ? `<img src="${imgSrc}" class="match-pic-img" alt="${escapeHtml(w.en)}" />`
+          : `<span class="match-pic-emoji">${w.emoji || '⭐'}</span>`;
+
+        const btn = document.createElement('button');
+        btn.id = `mpic_${w.id}`;
+        btn.className = `btn-toy sh-slate match-card ${solved ? 'matched' : (sel ? 'selected' : '')}`;
+        btn.innerHTML = `
+          ${visual}
+          <span style="font-size:12px;font-weight:900;color:#334155;">${escapeHtml(w.ar)}</span>
+          ${solved ? '<span style="font-size:14px;">✅</span>' : ''}
+        `;
+        btn.onclick = () => onMatchPicTap(w);
+        pCol.appendChild(btn);
+      });
+    }
+
+    function onMatchWordTap(wordObj) {
+      if (state.quizLocked || state.matchSolvedIds.has(wordObj.id)) return;
+      playSfx('pop');
+      state.matchSelWordId = wordObj.id;
+      speakEnglishLocal(wordObj.en, { isLetter: false });
+      renderMatchGame();
+      if (state.matchSelPicId) evaluateMatchPair();
+    }
+
+    function onMatchPicTap(wordObj) {
+      if (state.quizLocked || state.matchSolvedIds.has(wordObj.id)) return;
+      playSfx('pop');
+      state.matchSelPicId = wordObj.id;
+      renderMatchGame();
+      if (state.matchSelWordId) evaluateMatchPair();
+    }
+
+    function evaluateMatchPair() {
+      const wId = state.matchSelWordId;
+      const pId = state.matchSelPicId;
+      if (!wId || !pId) return;
+
+      if (wId === pId) {
+        state.matchSolvedIds.add(wId);
+        state.matchSelWordId = null;
+        state.matchSelPicId = null;
+        playSfx('win');
+        renderMatchGame();
+
+        const matchedWord = state.matchWords.find(w => w.id === wId);
+        if (state.matchSolvedIds.size >= state.matchWords.length) {
+          state.quizLocked = true;
+          celebrateKiro(true, () => advanceAfterGameWin());
+        } else if (matchedWord) {
+          speakEnglishLocal(matchedWord.en, { isLetter: false });
+        }
+      } else {
+        const wBtn = document.getElementById(`mword_${wId}`);
+        const pBtn = document.getElementById(`mpic_${pId}`);
+        state.matchSelWordId = null;
+        state.matchSelPicId = null;
         playSfx('wrong');
-        wiggleEl(btn);
+        wiggleEl(wBtn);
+        wiggleEl(pBtn);
         if (!state.retryBag.length) state.retryBag = shuffle(RETRY_KEYS);
         speakArabicHybrid(state.retryBag.pop());
+        setTimeout(() => renderMatchGame(), 360);
       }
     }
 
@@ -3693,7 +5940,7 @@
       if (state.useFamilyAudio && state.familyRecs.length > 0) {
         const rec = state.familyRecs[Math.floor(Math.random() * state.familyRecs.length)];
         setSpeakingIndicator(true, `🎙️ ${rec.label || 'صوت العائلة'}`, '❤️');
-        const ok = await playAudioBlob(rec.blob, null, mySeq);
+        const ok = await playAudioBlob(rec.blob, null, mySeq, null);
         if (mySeq === state.playSeqId) setSpeakingIndicator(false);
         if (ok) return;
       }
@@ -3714,7 +5961,7 @@
     }
 
     /* =========================================================================
-       13. TAB 4: DRAWING & TRACING BOARD (CURRENT WORD / LETTERS A–Z / FREE DRAW)
+       13. TAB 4: DRAWING & TRACING BOARD
        ========================================================================= */
     const drawCanvas = document.getElementById('drawCanvas');
     const drawCtx = drawCanvas.getContext('2d');
@@ -3865,7 +6112,6 @@
 
       drawCtx.clearRect(0, 0, w, h);
 
-      // Notebook guide lines
       drawCtx.save();
       [0.24, 0.5, 0.76].forEach((ratio, idx) => {
         drawCtx.setLineDash(idx === 1 ? [8, 6] : []);
@@ -3878,7 +6124,6 @@
       });
       drawCtx.setLineDash([]);
 
-      // Faint traceable watermark (current word OR selected letter)
       const watermarkText = state.boardMode === 'word'
         ? fmtCase(getCurrentWord().en)
         : (state.boardMode === 'letter' ? fmtCase(state.traceLetter) : '');
@@ -3901,7 +6146,6 @@
       }
       drawCtx.restore();
 
-      // Draw user strokes smoothly
       drawCtx.lineCap = 'round';
       drawCtx.lineJoin = 'round';
       for (const s of state.strokes) {
@@ -3928,7 +6172,7 @@
     }
 
     /* =========================================================================
-       14. SETTINGS, PHOTOS, FAMILY VOICE, & EXPORT/IMPORT
+       14. SETTINGS, HYBRID MODE, PHOTOS, FAMILY VOICE, & EXPORT/IMPORT
        ========================================================================= */
     let toastTimer = null;
     function showToast(msg) {
@@ -3941,11 +6185,36 @@
 
     function saveLS(k, v) { try { localStorage.setItem(k, String(v)); } catch {} }
 
+    function setArabicMode(mode) {
+      playSfx('pop');
+      state.arabicMode = mode === 'offline' ? 'offline' : 'hybrid';
+      saveLS(LS_KEYS.ARABIC_MODE, state.arabicMode);
+      updateArabicModeUI();
+      showToast(state.arabicMode === 'hybrid'
+        ? 'تم تفعيل الوضع الهجين (مصري بالمفتاح + أوفلاين فوري) 🔄'
+        : 'تم تفعيل وضع الأوفلاين الفوري فقط 📴');
+    }
+
+    function updateArabicModeUI() {
+      const isHyb = state.arabicMode === 'hybrid';
+      const mH = document.getElementById('modeCard_hybrid');
+      const mO = document.getElementById('modeCard_offline');
+      const badge = document.getElementById('arabicModeBadge');
+      if (mH) mH.classList.toggle('active', isHyb);
+      if (mO) mO.classList.toggle('active', !isHyb);
+      if (badge) {
+        badge.textContent = isHyb ? 'هجين ذكي' : 'أوفلاين فقط';
+        badge.className = 'status-pill ' + (isHyb ? 'pill-green' : 'pill-indigo');
+      }
+    }
+
     function loadSettingsFromLS() {
       try {
         state.stars = parseInt(localStorage.getItem(LS_KEYS.STARS) || '0', 10) || 0;
         const v = localStorage.getItem(LS_KEYS.VOICE);
         if (v && VOICES[v]) state.activeVoice = v;
+        const am = localStorage.getItem(LS_KEYS.ARABIC_MODE);
+        if (am === 'offline' || am === 'hybrid') state.arabicMode = am;
         state.apiKey = (localStorage.getItem(LS_KEYS.API_KEY) || '').trim();
         const uf = localStorage.getItem(LS_KEYS.USE_FAMILY);
         if (uf !== null) state.useFamilyAudio = uf === 'true';
@@ -3963,6 +6232,13 @@
           if (Array.isArray(parsed)) state.customWords = parsed;
         }
 
+        const csRaw = localStorage.getItem(LS_KEYS.CURRENT_SET_IDS);
+        if (csRaw) {
+          const parsed = JSON.parse(csRaw);
+          if (Array.isArray(parsed)) state.currentSetIds = parsed;
+        }
+        persistCurrentSetIds();
+
         const ag = localStorage.getItem(LS_KEYS.ACTIVE_GROUP);
         if (ag && getAllSelectableGroups().some(g => g.id === ag)) {
           state.activeGroupId = ag;
@@ -3973,6 +6249,7 @@
 
       updateStarsUI(false);
       updateVoiceUI();
+      updateArabicModeUI();
       updateApiKeyUI();
     }
 
@@ -4051,13 +6328,13 @@
       updateApiKeyUI();
       if (trimmed) {
         if (!trimmed.startsWith('AIza')) {
-          setDiagBox('warn', '⚠️ تم حفظ المفتاح، لكن لاحظ إنه لا يبدأ بـ AIzaSy. اضغط "اختبار الصوت المصري" للتحقق من قبوله.');
+          setDiagBox('warn', '⚠️ تم حفظ المفتاح، لكن لاحظ إنه لا يبدأ بـ AIzaSy. اضغط "فحص المفتاح + اختبار الصوت المصري" للتحقق.');
         } else {
-          setDiagBox('ok', '✅ تم حفظ المفتاح بنجاح! اضغط على "اختبار الصوت المصري (عربي) 🔊" للتجربة.');
+          setDiagBox('ok', '✅ تم حفظ المفتاح بنجاح! اضغط "🔑 فحص المفتاح + اختبار الصوت المصري" للتأكد إنه شغال.');
         }
         showToast('تم حفظ مفتاح Gemini API ✓');
       } else {
-        setDiagBox('warn', 'تم مسح المفتاح — التطبيق يعمل محلياً أوفلاين بالصوت الإنجليزي والعربي الافتراضي.');
+        setDiagBox('warn', 'تم مسح المفتاح — التطبيق شغال أوفلاين بالكامل بالصوت الإنجليزي والعربي المحلي.');
         showToast('تم مسح المفتاح');
       }
     }
@@ -4072,7 +6349,15 @@
         document.getElementById(`tab_${t}`).classList.toggle('active', t === tabName);
       });
 
-      if (tabName === 'quiz') updateQuizScopeLabels();
+      if (tabName === 'quiz') {
+        updateQuizScopeLabels();
+        if (!state.quizStarted) {
+          state.quizStarted = true;
+          loadNextGameRound(false);
+        } else {
+          renderCurrentGameView();
+        }
+      }
       if (tabName === 'board') setTimeout(resizeBoardCanvas, 40);
 
       if (speakPrompt) {
@@ -4087,6 +6372,7 @@
       document.getElementById('useFamilyToggle').checked = state.useFamilyAudio;
       updateApiKeyUI();
       updateVoiceUI();
+      updateArabicModeUI();
       updateCacheCountersUI();
       switchSettingsTab(tab);
     }
@@ -4181,7 +6467,7 @@
       });
     }
 
-    /* --- Settings Tab 3: Family Voice (Record OR Upload Audio File) --- */
+    /* --- Settings Tab 3: Family Voice --- */
     function toggleUseFamilyAudio(checked) {
       state.useFamilyAudio = !!checked;
       saveLS(LS_KEYS.USE_FAMILY, state.useFamilyAudio);
@@ -4292,7 +6578,7 @@
       stopAllPlayback();
       const mySeq = state.playSeqId;
       setSpeakingIndicator(true, `🎙️ ${item.label}`, '❤️');
-      await playAudioBlob(item.blob, null, mySeq);
+      await playAudioBlob(item.blob, null, mySeq, null);
       if (mySeq === state.playSeqId) setSpeakingIndicator(false);
     }
 
@@ -4328,7 +6614,7 @@
       });
     }
 
-    /* --- Settings Tab 4: Export / Import JSON --- */
+    /* --- Settings Tab 4: Export / Import JSON (v3, compatible with v2) --- */
     function updateTransferStatsUI() {
       const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setTxt('tsCustom', state.customWords.length);
@@ -4373,18 +6659,32 @@
         } catch {}
       }
 
+      const exportedWordImages = {};
+      for (const [id, dataUrl] of state.ramWordImages.entries()) {
+        exportedWordImages[id] = dataUrl;
+      }
+
+      const exportedEnAudio = {};
+      for (const [word, blob] of state.ramEnglishAudio.entries()) {
+        try { exportedEnAudio[word] = await blobToDataUrl(blob); } catch {}
+      }
+
       return JSON.stringify({
-        app: 'kiro_hero_v2',
-        version: 2,
+        app: 'kiro_hero_v3',
+        version: 3,
         exportedAt: new Date().toISOString(),
         stars: state.stars,
         activeVoice: state.activeVoice,
+        arabicMode: state.arabicMode,
         activeGroupId: state.activeGroupId,
+        currentSetIds: state.currentSetIds,
         useFamilyAudio: state.useFamilyAudio,
         isUppercase: state.isUppercase,
         apiKey: includeKey ? state.apiKey : '',
         customGroups: state.customGroups,
         customWords: state.customWords,
+        wordImages: exportedWordImages,
+        englishAudio: exportedEnAudio,
         photos: state.photos,
         familyRecs: exportedFamily
       });
@@ -4467,6 +6767,7 @@
       try {
         if (typeof data.stars === 'number') { state.stars = Math.max(0, Math.floor(data.stars)); saveLS(LS_KEYS.STARS, state.stars); }
         if (data.activeVoice && VOICES[data.activeVoice]) { state.activeVoice = data.activeVoice; saveLS(LS_KEYS.VOICE, state.activeVoice); }
+        if (data.arabicMode === 'hybrid' || data.arabicMode === 'offline') { state.arabicMode = data.arabicMode; saveLS(LS_KEYS.ARABIC_MODE, state.arabicMode); }
         if (typeof data.useFamilyAudio === 'boolean') { state.useFamilyAudio = data.useFamilyAudio; saveLS(LS_KEYS.USE_FAMILY, state.useFamilyAudio); }
         if (typeof data.isUppercase === 'boolean') { state.isUppercase = data.isUppercase; saveLS(LS_KEYS.UPPERCASE, state.isUppercase); }
         if (data.apiKey && String(data.apiKey).trim()) { state.apiKey = String(data.apiKey).trim(); saveLS(LS_KEYS.API_KEY, state.apiKey); }
@@ -4475,9 +6776,34 @@
         if (Array.isArray(data.customWords)) state.customWords = data.customWords;
         persistCustomLibrary();
 
+        if (Array.isArray(data.currentSetIds)) {
+          state.currentSetIds = data.currentSetIds;
+          persistCurrentSetIds();
+        }
+
         if (data.activeGroupId && getAllSelectableGroups().some(g => g.id === data.activeGroupId)) {
           state.activeGroupId = data.activeGroupId;
           saveLS(LS_KEYS.ACTIVE_GROUP, state.activeGroupId);
+        }
+
+        if (data.wordImages && typeof data.wordImages === 'object') {
+          for (const [id, dataUrl] of Object.entries(data.wordImages)) {
+            if (dataUrl) {
+              await idbPut(STORE_WORD_IMGS, id, { dataUrl, updatedAt: Date.now() });
+              state.ramWordImages.set(id, dataUrl);
+            }
+          }
+        }
+
+        if (data.englishAudio && typeof data.englishAudio === 'object') {
+          for (const [word, dUrl] of Object.entries(data.englishAudio)) {
+            const blob = dataUrlToBlob(dUrl, 'audio/mpeg');
+            if (blob) {
+              const key = String(word).toUpperCase();
+              await idbPut(STORE_EN_AUDIO, key, { blob, word: key, updatedAt: Date.now() });
+              state.ramEnglishAudio.set(key, blob);
+            }
+          }
         }
 
         if (Array.isArray(data.photos)) {
@@ -4507,6 +6833,7 @@
 
         updateStarsUI(true);
         updateVoiceUI();
+        updateArabicModeUI();
         updateApiKeyUI();
         renderWordsSection();
         renderAlphabetGrid();
@@ -4548,13 +6875,16 @@
        15. BOOTSTRAP
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
-      const unlock = () => ensureAudioCtx();
-      document.addEventListener('pointerdown', unlock, { passive: true, once: true });
-      document.addEventListener('touchstart', unlock, { passive: true, once: true });
+      document.addEventListener('pointerdown', unlockAudioEverywhere, { passive: true });
+      document.addEventListener('touchstart', unlockAudioEverywhere, { passive: true });
+      document.addEventListener('click', unlockAudioEverywhere, { passive: true });
 
       if ('speechSynthesis' in window) {
         refreshSpeechVoices();
         window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+        // Android WebView sometimes populates voices slightly after load
+        setTimeout(refreshSpeechVoices, 500);
+        setTimeout(refreshSpeechVoices, 1500);
       }
 
       loadSettingsFromLS();
