@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Mina Calc</title>
+  <style>
+    /* =========================================
+       DESIGN TOKENS & THEMES (100% OFFLINE)
+       ========================================= */
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: rgba(18, 26, 44, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-highlight: rgba(255, 255, 255, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+
+      /* Default Theme: Cyber Cyan */
+      --accent: #00f0ff;
+      --accent-2: #0077ff;
+      --accent-glow: rgba(0, 240, 255, 0.45);
+      --accent-soft: rgba(0, 240, 255, 0.14);
+      --orb-1: rgba(0, 240, 255, 0.28);
+      --orb-2: rgba(0, 119, 255, 0.25);
+      --danger: #ff4d6d;
+      --danger-soft: rgba(255, 77, 109, 0.16);
+      --danger-glow: rgba(255, 77, 109, 0.4);
+    }
+
+    /* Theme 2: Royal Gold */
+    [data-theme="gold"] {
+      --bg-base: #0c0a06;
+      --bg-surface: rgba(34, 27, 14, 0.68);
+      --accent: #fbbf24;
+      --accent-2: #d97706;
+      --accent-glow: rgba(251, 191, 36, 0.45);
+      --accent-soft: rgba(251, 191, 36, 0.15);
+      --orb-1: rgba(251, 191, 36, 0.26);
+      --orb-2: rgba(217, 119, 6, 0.24);
+    }
+
+    /* Theme 3: Neon Purple */
+    [data-theme="purple"] {
+      --bg-base: #0b0714;
+      --bg-surface: rgba(28, 18, 48, 0.68);
+      --accent: #c084fc;
+      --accent-2: #7e22ce;
+      --accent-glow: rgba(192, 132, 252, 0.5);
+      --accent-soft: rgba(192, 132, 252, 0.16);
+      --orb-1: rgba(192, 132, 252, 0.28);
+      --orb-2: rgba(126, 34, 206, 0.26);
+    }
+
+    /* =========================================
+       RESET & MOBILE-FIRST VIEWPORT
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      touch-action: manipulation;
+      transition: background-color 0.45s ease;
+    }
+
+    /* =========================================
+       ANIMATED FLOATING BACKGROUND ORBS
+       ========================================= */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.85;
+      transition: background 0.5s ease;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: var(--orb-1);
+      top: -60px;
+      right: -50px;
+      animation: floatOrb1 11s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--orb-2);
+      bottom: -80px;
+      left: -60px;
+      animation: floatOrb2 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-45px, 60px) scale(1.15); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -55px) scale(1.12); }
+    }
+
+    /* =========================================
+       MAIN APP CONTAINER
+       ========================================= */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) 16px;
+      gap: 12px;
+    }
+
+    /* =========================================
+       TOP HEADER BAR
+       ========================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-glow);
+      transition: all 0.35s ease;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .icon-pill:active {
+      transform: scale(0.92);
+    }
+
+    .icon-pill.sound-off {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .icon-pill svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================
+       GLASSMORPHIC DISPLAY PANEL
+       ========================================= */
+    .display-card {
+      flex: 1;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding: 18px 20px;
+      border-radius: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 14px 32px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .history-line {
+      width: 100%;
+      text-align: right;
+      font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+      color: var(--text-muted);
+      min-height: 1.5em;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      letter-spacing: 0.5px;
+    }
+
+    .history-line::-webkit-scrollbar {
+      display: none;
+    }
+
+    .result-line {
+      width: 100%;
+      text-align: right;
+      font-size: clamp(2.4rem, 11vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      transition: font-size 0.18s ease, color 0.25s ease;
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+    }
+
+    .result-line::-webkit-scrollbar {
+      display: none;
+    }
+
+    .result-line.error-text {
+      color: var(--danger);
+      font-size: clamp(1.4rem, 6vw, 1.9rem);
+    }
+
+    /* =========================================
+       KEYPAD GRID & UNIQUE BUTTON SHAPES
+       ========================================= */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, minmax(56px, 1fr));
+      gap: 11px;
+      flex: 2.3;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+      font-weight: 600;
+      color: var(--text-main);
+      transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    /* Spring Press Animation */
+    .btn:active,
+    .btn.pressed {
+      transform: scale(0.91);
+    }
+
+    /* 1) 3D Tactile Glassmorphic Squircles (Numbers & Dot) */
+    .btn-squircle {
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        0 6px 14px rgba(0, 0, 0, 0.3),
+        0 2px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-squircle:active {
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.45),
+        0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 2) Utility Squircles (Backspace, +/-, %) */
+    .btn-util {
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+      font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+      box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Clear Button (Danger Neon Accent) */
+    .btn-clear {
+      border-radius: 20px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-glow);
+      color: var(--danger);
+      font-weight: 700;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        0 0 16px rgba(255, 77, 109, 0.18);
+    }
+
+    /* 3) Glowing Circular Operator Buttons (+, -, ×, ÷) */
+    .btn-op {
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      justify-self: center;
+      align-self: center;
+      width: 100%;
+      max-width: 74px;
+      max-height: 74px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: clamp(1.45rem, 6vw, 1.8rem);
+      box-shadow:
+        0 0 18px var(--accent-glow),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-op.active-op {
+      background: var(--accent);
+      color: #050811;
+      box-shadow: 0 0 26px var(--accent-glow);
+    }
+
+    /* 4) Pill-Shaped Horizontal '0' Button */
+    .btn-zero {
+      grid-column: span 2;
+      border-radius: 999px;
+      justify-content: flex-start;
+      padding-left: 28px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 5) Wide Glowing Pill '=' Button */
+    .btn-equals {
+      grid-column: span 4;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050811;
+      font-size: clamp(1.6rem, 6.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      box-shadow:
+        0 8px 26px var(--accent-glow),
+        inset 0 2px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-equals:active {
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    /* =========================================
+       GLOWING TOUCH RIPPLE EFFECT
+       ========================================= */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, var(--accent-glow) 60%, transparent 100%);
+      animation: rippleAnim 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.4);
+        opacity: 0;
+      }
+    }
+
+    /* Inline SVG inside buttons */
+    .btn svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body data-theme="cyan">
+
+  <!-- Animated Floating Glow Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Main Mobile Calculator Shell -->
+  <main class="app-shell">
+
+    <!-- Header: App Name + Theme Switcher + Sound Toggle -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">Mina Calc</span>
+        <span class="brand-badge">OFFLINE</span>
+      </div>
+
+      <div class="controls">
+        <!-- 1-Tap Theme Switcher -->
+        <button class="icon-pill" id="themeBtn" type="button" aria-label="تغيير الثيم">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <span id="themeLabel">سماوي</span>
+        </button>
+
+        <!-- Offline Web Audio Click Toggle -->
+        <button class="icon-pill" id="soundBtn" type="button" aria-label="تفعيل أو كتم الصوت">
+          <svg id="soundIconOn" viewBox="0 0 24 24">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" viewBox="0 0 24 24" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Display Area -->
+    <section class="display-card" aria-live="polite">
+      <div class="history-line" id="historyDisplay"></div>
+      <div class="result-line" id="mainDisplay">0</div>
+    </section>
+
+    <!-- Keypad -->
+    <section class="keypad" id="keypad">
+      <!-- Row 1 -->
+      <button class="btn btn-clear" data-action="clear">C</button>
+      <button class="btn btn-util" data-action="backspace" aria-label="حذف">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+          <line x1="18" y1="9" x2="12" y2="15"></line>
+          <line x1="12" y1="9" x2="18" y2="15"></line>
+        </svg>
+      </button>
+      <button class="btn btn-util" data-action="sign">±</button>
+      <button class="btn btn-op" data-action="operator" data-value="÷">÷</button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-squircle" data-action="number" data-value="7">7</button>
+      <button class="btn btn-squircle" data-action="number" data-value="8">8</button>
+      <button class="btn btn-squircle" data-action="number" data-value="9">9</button>
+      <button class="btn btn-op" data-action="operator" data-value="×">×</button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-squircle" data-action="number" data-value="4">4</button>
+      <button class="btn btn-squircle" data-action="number" data-value="5">5</button>
+      <button class="btn btn-squircle" data-action="number" data-value="6">6</button>
+      <button class="btn btn-op" data-action="operator" data-value="-">−</button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-squircle" data-action="number" data-value="1">1</button>
+      <button class="btn btn-squircle" data-action="number" data-value="2">2</button>
+      <button class="btn btn-squircle" data-action="number" data-value="3">3</button>
+      <button class="btn btn-op" data-action="operator" data-value="+">+</button>
+
+      <!-- Row 5 -->
+      <button class="btn btn-zero" data-action="number" data-value="0">0</button>
+      <button class="btn btn-squircle" data-action="decimal">.</button>
+      <button class="btn btn-util" data-action="percent">%</button>
+
+      <!-- Row 6: Wide Glowing Pill Equals -->
+      <button class="btn btn-equals" data-action="equals">=</button>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         DOM ELEMENTS
+         ========================================= */
+      const mainDisplay = document.getElementById('mainDisplay');
+      const historyDisplay = document.getElementById('historyDisplay');
+      const keypad = document.getElementById('keypad');
+      const themeBtn = document.getElementById('themeBtn');
+      const themeLabel = document.getElementById('themeLabel');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const opButtons = document.querySelectorAll('.btn-op');
+
+      /* =========================================
+         CALCULATOR STATE
+         ========================================= */
+      const state = {
+        current: '0',
+        previous: '',
+        operator: null,
+        shouldReset: false,
+        isError: false
+      };
+
+      /* =========================================
+         THEME SWITCHER (1-TAP)
+         ========================================= */
+      const themes = [
+        { id: 'cyan', label: 'سماوي', meta: '#070b14' },
+        { id: 'gold', label: 'ذهبي', meta: '#0c0a06' },
+        { id: 'purple', label: 'بنفسجي', meta: '#0b0714' }
+      ];
+      let currentThemeIndex = 0;
+
+      function applyTheme(index) {
+        const theme = themes[index];
+        document.body.setAttribute('data-theme', theme.id);
+        themeLabel.textContent = theme.label;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme.meta);
+        try {
+          localStorage.setItem('mina_calc_theme', String(index));
+        } catch (e) {}
+      }
+
+      // Restore saved theme if available
+      try {
+        const savedTheme = parseInt(localStorage.getItem('mina_calc_theme'), 10);
+        if (!isNaN(savedTheme) && savedTheme >= 0 && savedTheme < themes.length) {
+          currentThemeIndex = savedTheme;
+          applyTheme(currentThemeIndex);
+        }
+      } catch (e) {}
+
+      themeBtn.addEventListener('click', () => {
+        currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+        applyTheme(currentThemeIndex);
+        playClickSound('util');
+      });
+
+      /* =========================================
+         OFFLINE WEB AUDIO API SOFT CLICK SOUND
+         ========================================= */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playClickSound(type) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          // Different subtle frequencies for tactile feedback
+          let freq = 520;
+          if (type === 'operator') freq = 660;
+          else if (type === 'equals') freq = 780;
+          else if (type === 'clear') freq = 360;
+          else if (type === 'util') freq = 600;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + 0.045);
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } catch (e) {
+          // Silently ignore audio errors on restricted WebViews
+        }
+      }
+
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+        soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+        soundBtn.classList.toggle('sound-off', !soundEnabled);
+        if (soundEnabled) playClickSound('util');
+      });
+
+      /* =========================================
+         GLOWING TOUCH RIPPLE EFFECT
+         ========================================= */
+      function createRipple(button, event) {
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = `${size}px`;
+
+        const clientX = event.clientX ?? (rect.left + rect.width / 2);
+        const clientY = event.clientY ?? (rect.top + rect.height / 2);
+
+        ripple.style.left = `${clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${clientY - rect.top - size / 2}px`;
+
+        button.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 580);
+      }
+
+      /* =========================================
+         NUMBER FORMATTING & DISPLAY UPDATE
+         ========================================= */
+      function formatNumber(numStr) {
+        if (numStr === '' || numStr === '-') return numStr;
+        if (numStr.includes('e') || numStr.includes('E')) return numStr;
+
+        const parts = numStr.split('.');
+        const intPart = parts[0];
+        const decPart = parts[1];
+
+        const isNeg = intPart.startsWith('-');
+        const cleanInt = isNeg ? intPart.slice(1) : intPart;
+        const formattedInt = cleanInt.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+        const result = (isNeg ? '-' : '') + formattedInt;
+        return decPart !== undefined ? `${result}.${decPart}` : result;
+      }
+
+      function updateActiveOperatorUI() {
+        opButtons.forEach((btn) => {
+          const isMatch = state.operator && btn.dataset.value === state.operator && state.shouldReset;
+          btn.classList.toggle('active-op', Boolean(isMatch));
+        });
+      }
+
+      function updateDisplay() {
+        mainDisplay.classList.toggle('error-text', state.isError);
+
+        if (state.isError) {
+          mainDisplay.textContent = state.current;
+        } else {
+          const formatted = formatNumber(state.current);
+          mainDisplay.textContent = formatted;
+
+          // Auto-scale font size for long numbers
+          const len = formatted.length;
+          if (len > 13) mainDisplay.style.fontSize = 'clamp(1.6rem, 7vw, 2.2rem)';
+          else if (len > 9) mainDisplay.style.fontSize = 'clamp(2rem, 8.8vw, 2.8rem)';
+          else mainDisplay.style.fontSize = '';
+        }
+
+        if (state.previous && state.operator) {
+          historyDisplay.textContent = `${formatNumber(state.previous)} ${state.operator}`;
+        }
+
+        updateActiveOperatorUI();
+      }
+
+      /* =========================================
+         CORE CALCULATOR OPERATIONS
+         ========================================= */
+      function resetAll() {
+        state.current = '0';
+        state.previous = '';
+        state.operator = null;
+        state.shouldReset = false;
+        state.isError = false;
+        historyDisplay.textContent = '';
+        updateDisplay();
+      }
+
+      function inputNumber(digit) {
+        if (state.isError) resetAll();
+
+        if (state.shouldReset) {
+          state.current = digit;
+          state.shouldReset = false;
+        } else {
+          if (state.current.replace('-', '').replace('.', '').length >= 15) return;
+          state.current = state.current === '0' ? digit : state.current + digit;
+        }
+        updateDisplay();
+      }
+
+      function inputDecimal() {
+        if (state.isError) resetAll();
+
+        if (state.shouldReset) {
+          state.current = '0.';
+          state.shouldReset = false;
+        } else if (!state.current.includes('.')) {
+          state.current += '.';
+        }
+        updateDisplay();
+      }
+
+      function toggleSign() {
+        if (state.isError || state.current === '0') return;
+        state.current = state.current.startsWith('-')
+          ? state.current.slice(1)
+          : '-' + state.current;
+        updateDisplay();
+      }
+
+      function inputPercent() {
+        if (state.isError) return;
+        const val = parseFloat(state.current);
+        if (isNaN(val)) return;
+        state.current = String(parseFloat((val / 100).toPrecision(12)));
+        updateDisplay();
+      }
+
+      function backspace() {
+        if (state.isError) {
+          resetAll();
+          return;
+        }
+        if (state.shouldReset) return;
+
+        if (state.current.length <= 1 || (state.current.length === 2 && state.current.startsWith('-'))) {
+          state.current = '0';
+        } else {
+          state.current = state.current.slice(0, -1);
+        }
+        updateDisplay();
+      }
+
+      function compute(aStr, bStr, op) {
+        const a = parseFloat(aStr);
+        const b = parseFloat(bStr);
+        if (isNaN(a) || isNaN(b)) return '0';
+
+        let res = 0;
+        switch (op) {
+          case '+': res = a + b; break;
+          case '-': res = a - b; break;
+          case '×': res = a * b; break;
+          case '÷':
+            if (b === 0) return 'DIV_ZERO';
+            res = a / b;
+            break;
+          default:
+            return bStr;
+        }
+
+        if (!isFinite(res)) return 'OVERFLOW';
+        return String(parseFloat(res.toPrecision(12)));
+      }
+
+      function chooseOperator(op) {
+        if (state.isError) resetAll();
+
+        if (state.operator && !state.shouldReset) {
+          const result = compute(state.previous, state.current, state.operator);
+          if (result === 'DIV_ZERO' || result === 'OVERFLOW') {
+            state.current = result === 'DIV_ZERO' ? 'لا يمكن القسمة على 0' : 'خطأ في العملية';
+            state.isError = true;
+            state.previous = '';
+            state.operator = null;
+            historyDisplay.textContent = '';
+            updateDisplay();
+            return;
+          }
+          state.current = result;
+        }
+
+        state.previous = state.current;
+        state.operator = op;
+        state.shouldReset = true;
+        updateDisplay();
+      }
+
+      function evaluate() {
+        if (state.isError || !state.operator || !state.previous) return;
+
+        const exprText = `${formatNumber(state.previous)} ${state.operator} ${formatNumber(state.current)} =`;
+        const result = compute(state.previous, state.current, state.operator);
+
+        if (result === 'DIV_ZERO' || result === 'OVERFLOW') {
+          state.current = result === 'DIV_ZERO' ? 'لا يمكن القسمة على 0' : 'خطأ في العملية';
+          state.isError = true;
+          historyDisplay.textContent = exprText;
+        } else {
+          historyDisplay.textContent = exprText;
+          state.current = result;
+        }
+
+        state.previous = '';
+        state.operator = null;
+        state.shouldReset = true;
+        updateDisplay();
+      }
+
+      /* =========================================
+         EVENT DELEGATION (TOUCH & MOUSE)
+         ========================================= */
+      keypad.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.btn');
+        if (!btn) return;
+        createRipple(btn, e);
+      });
+
+      keypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn');
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        const value = btn.dataset.value;
+
+        switch (action) {
+          case 'number':
+            playClickSound('number');
+            inputNumber(value);
+            break;
+          case 'decimal':
+            playClickSound('number');
+            inputDecimal();
+            break;
+          case 'operator':
+            playClickSound('operator');
+            chooseOperator(value);
+            break;
+          case 'equals':
+            playClickSound('equals');
+            evaluate();
+            break;
+          case 'clear':
+            playClickSound('clear');
+            resetAll();
+            break;
+          case 'backspace':
+            playClickSound('util');
+            backspace();
+            break;
+          case 'sign':
+            playClickSound('util');
+            toggleSign();
+            break;
+          case 'percent':
+            playClickSound('util');
+            inputPercent();
+            break;
+        }
+      });
+
+      // Physical keyboard support (for desktop testing too)
+      window.addEventListener('keydown', (e) => {
+        if (e.key >= '0' && e.key <= '9') {
+          playClickSound('number');
+          inputNumber(e.key);
+        } else if (e.key === '.') {
+          playClickSound('number');
+          inputDecimal();
+        } else if (e.key === '+' || e.key === '-') {
+          playClickSound('operator');
+          chooseOperator(e.key);
+        } else if (e.key === '*') {
+          playClickSound('operator');
+          chooseOperator('×');
+        } else if (e.key === '/') {
+          e.preventDefault();
+          playClickSound('operator');
+          chooseOperator('÷');
+        } else if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          playClickSound('equals');
+          evaluate();
+        } else if (e.key === 'Backspace') {
+          playClickSound('util');
+          backspace();
+        } else if (e.key === 'Escape') {
+          playClickSound('clear');
+          resetAll();
+        } else if (e.key === '%') {
+          playClickSound('util');
+          inputPercent();
+        }
+      });
+
+      updateDisplay();
+    })();
+  </script>
+</body>
+</html>
