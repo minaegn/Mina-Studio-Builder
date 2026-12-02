@@ -128,11 +128,24 @@ body.light .file-ok{background:#dcfce7;color:#15803d;border-color:#86efac}
   border-radius:12px;padding:10px 12px;margin-top:8px;
 }
 body.light .ico-preview-row{background:#f8fafc;border-color:#e2e8f0}
-.ico-box{display:flex;flex-direction:column;align-items:center;gap:4px}
-.ico-box img{width:54px;height:54px;object-fit:cover;border:1.5px solid #d4af37;background:#081529}
+.ico-box{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:6px 8px;border-radius:12px;border:1.5px solid #1e3a5f;background:rgba(15,34,61,.55);
+  cursor:pointer;font-family:inherit;transition:.16s;min-width:70px;
+}
+body.light .ico-box{background:#fff;border-color:#cbd5e1}
+.ico-box:active{transform:scale(.96)}
+.ico-box.active{
+  border-color:#2dd4bf;background:rgba(14,124,134,.25);
+  box-shadow:0 0 0 2px rgba(45,212,191,.22);
+}
+body.light .ico-box.active{background:#eaf7f8;border-color:#0E7C86}
+.ico-box img{width:52px;height:52px;object-fit:cover;border:1.5px solid #d4af37;background:#081529;display:block}
 .ico-box.sq img{border-radius:13px}
 .ico-box.rd img{border-radius:50%}
-.ico-box span{font-size:10px;color:#9eb5cf}
+.ico-box span{font-size:11px;font-weight:700;color:#9eb5cf}
+.ico-box.active span{color:#5eead4}
+body.light .ico-box.active span{color:#0E7C86}
 
 /* Theme Color Swatches */
 .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
@@ -201,6 +214,17 @@ body.light .build-sub{color:#64748b}
 body.light .apk-ready-card{background:#edf9f0;border-color:#1B8A3A}
 .apk-ready-card.show{display:block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.apk-ready-card a.btn{text-decoration:none}
+.apk-action-status{display:none;margin-top:10px;padding:9px 11px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.55;text-align:center}
+.apk-action-status.show{display:block;animation:fadeIn .2s ease}
+.apk-action-status.ok{background:rgba(22,163,74,.2);border:1px solid #4ade80;color:#86efac}
+body.light .apk-action-status.ok{background:#dcfce7;border-color:#4ade80;color:#15803d}
+.apk-action-status.info{background:rgba(14,124,134,.22);border:1px solid #2dd4bf;color:#5eead4}
+body.light .apk-action-status.info{background:#e6f7f8;border-color:#0E7C86;color:#0f4c5c}
+.apk-action-status.warn{background:rgba(212,175,55,.18);border:1px solid #d4af37;color:#fae4a0}
+body.light .apk-action-status.warn{background:#fef9e7;border-color:#d4af37;color:#7c5207}
+.apk-action-status.err{background:rgba(220,38,38,.2);border:1px solid #f87171;color:#fca5a5}
+body.light .apk-action-status.err{background:#fee2e2;border-color:#f87171;color:#b91c1c}
 
 /* Saved Apps Library Cards */
 .app-card{
@@ -332,11 +356,18 @@ body.light .info-banner{background:#fef9e7;border-color:#f0d78c;color:#7c5207}
       </div>
 
       <div class="ico-preview-row">
-        <div class="ico-box sq"><img id="prev-ico-sq" alt="Square"><span>مربعة</span></div>
-        <div class="ico-box rd"><img id="prev-ico-rd" alt="Round"><span>مدوّرة</span></div>
-        <div style="flex:1;font-size:12px;color:#9eb5cf">
-          <b style="display:block;color:#fae4a0;font-size:13px" id="prev-app-title">Mina Banking Suite</b>
-          <span dir="ltr" id="prev-app-id" style="font-size:11.5px">com.mina.bankingsuite</span>
+        <button type="button" class="ico-box sq active" id="ico-shape-sq" onclick="setIconShape('square')" title="اختيار الأيقونة مربعة">
+          <img id="prev-ico-sq" alt="Square">
+          <span id="ico-lbl-sq">✓ مربعة</span>
+        </button>
+        <button type="button" class="ico-box rd" id="ico-shape-rd" onclick="setIconShape('round')" title="اختيار الأيقونة مدوّرة">
+          <img id="prev-ico-rd" alt="Round">
+          <span id="ico-lbl-rd">مدوّرة</span>
+        </button>
+        <div style="flex:1;min-width:0;font-size:12px;color:#9eb5cf">
+          <b style="display:block;color:#fae4a0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="prev-app-title">Mina Banking Suite</b>
+          <span dir="ltr" id="prev-app-id" style="font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis">com.mina.bankingsuite</span>
+          <span id="prev-ico-shape-note" style="display:block;font-size:11px;color:#5eead4;margin-top:3px;font-weight:700">الشكل المختار: مربعة (اضغط للتبديل)</span>
         </div>
       </div>
     </div>
@@ -432,9 +463,15 @@ body.light .info-banner{background:#fef9e7;border-color:#f0d78c;color:#7c5207}
         <div style="font-size:15.5px;font-weight:800;color:#4ade80;margin-bottom:4px" id="apk-ready-title">🎉 تم بناء الـ APK بنجاح!</div>
         <div style="font-size:12px;color:#cbd5e1;margin-bottom:8px" id="apk-ready-meta"></div>
         <div class="grid2">
-          <button type="button" class="btn gold" style="margin:0;padding:11px 8px;font-size:13.5px" onclick="downloadBuiltApk()">📥 تنزيل الـ APK</button>
-          <button type="button" class="btn wa" style="margin:0;padding:11px 8px;font-size:13.5px" onclick="shareBuiltApk()">📲 تثبيت / مشاركة</button>
+          <button type="button" class="btn gold" style="margin:0;padding:11px 8px;font-size:13.5px" onclick="downloadBuiltApk()">📥 تنزيل / تثبيت APK</button>
+          <button type="button" class="btn wa" style="margin:0;padding:11px 8px;font-size:13.5px" onclick="shareBuiltApk()">📲 مشاركة / واتساب</button>
         </div>
+        <div class="grid2" style="margin-top:8px">
+          <a id="apk-direct-link" class="btn navy" style="margin:0;padding:9px 8px;font-size:12.5px" href="#" rel="noopener noreferrer" onclick="onDirectLinkTap(event)">🌐 فتح رابط التنزيل</a>
+          <button type="button" class="btn alt" style="margin:0;padding:9px 8px;font-size:12.5px" onclick="copyBuiltApkLink()">📋 نسخ رابط الـ APK</button>
+        </div>
+        <button type="button" id="btn-native-save" class="btn alt" style="display:none;margin:8px 0 0;padding:8px;font-size:12px" onclick="tryNativeSaveApk()">💾 حفظ داخلي عبر النظام (Native)</button>
+        <div class="apk-action-status" id="apk-action-status"></div>
       </div>
     </div>
 
@@ -499,7 +536,7 @@ body.light .info-banner{background:#fef9e7;border-color:#f0d78c;color:#7c5207}
   </div>
 
   <div class="foot">
-    Designed &amp; Engineered <b>By Mina Eid Nakhla</b> • Mina APK Studio v1.0
+    Designed &amp; Engineered <b>By Mina Eid Nakhla</b> • Mina APK Studio v1.2
   </div>
 </div>
 
@@ -515,9 +552,97 @@ var PICKED_HTML_B64 = '';
 var PICKED_HTML_NAME = '';
 var PICKED_ICON_B64 = '';
 var PICKED_ICON_DATAURL = DEFAULT_ICON_SVG;
+var PICKED_ICON_SRC_IMG = null;
+var PICKED_ICON_SHAPE = 'square'; /* 'square' | 'round' */
 var LAST_BUILT_APK_B64 = '';
 var LAST_BUILT_APK_BLOB = null;
 var LAST_BUILT_APK_NAME = '';
+var LAST_BUILT_APK_DIRECT_URL = '';
+var LAST_BUILT_RUN_URL = '';
+var LAST_BUILT_IS_DIRECT_APK = false;
+var LAST_BUILT_APP_NAME = '';
+var LAST_BUILT_VER_NAME = '';
+
+function isAndroidWebView(){
+  var ua = navigator.userAgent || '';
+  return !!window.MinaNative || /; wv\)/i.test(ua) || (/\bAndroid\b/i.test(ua) && /\bVersion\/\d+\.\d+\b/i.test(ua));
+}
+
+function setActionStatus(msg, kind){
+  var el = $('apk-action-status');
+  if(!el) return;
+  if(!msg){
+    el.className = 'apk-action-status';
+    el.textContent = '';
+    return;
+  }
+  el.className = 'apk-action-status show ' + (kind || 'info');
+  el.textContent = msg;
+}
+
+function copyTextSafe(text){
+  return new Promise(function(resolve){
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      navigator.clipboard.writeText(text).then(function(){ resolve(true); }).catch(function(){
+        resolve(fallbackCopyText(text));
+      });
+    } else {
+      resolve(fallbackCopyText(text));
+    }
+  });
+}
+
+function fallbackCopyText(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){
+    return false;
+  }
+}
+
+function openExternalUrl(url, downloadName){
+  if(!url) return false;
+  try{
+    if(window.MinaNative && typeof window.MinaNative.openUrl === 'function'){
+      window.MinaNative.openUrl(url);
+      return true;
+    }
+  }catch(e){}
+  /* Inside Android WebView, target="_blank" is often silently dropped unless onCreateWindow is implemented.
+     Navigating via an <a> without target="_blank" triggers DownloadListener / shouldOverrideUrlLoading reliably! */
+  var inWv = isAndroidWebView();
+  try{
+    var a = document.createElement('a');
+    a.href = url;
+    if(!inWv){
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    if(downloadName) a.download = downloadName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return true;
+  }catch(e){
+    try{
+      if(inWv) window.location.href = url;
+      else window.open(url, '_blank');
+      return true;
+    }catch(e2){ return false; }
+  }
+}
 
 function switchTab(t){
   ['build','apps','settings'].forEach(function(k){
@@ -555,6 +680,13 @@ function toggleStudioTheme(isLight){
   var c = getGhCfg(); c.light = !!isLight; setGhCfg(c);
 }
 
+function ghGetHeaders(token){
+  return {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
 function ghHeaders(token){
   return {
     'Authorization': 'Bearer ' + token,
@@ -577,15 +709,18 @@ async function saveAndTestGithub(){
   msg.style.color = '#5eead4';
   msg.textContent = 'جاري اختبار الاتصال بالمصنع على GitHub...';
   try{
-    var r = await fetch('https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo), {
-      headers: ghHeaders(token)
+    var r = await fetch('https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '?_t=' + Date.now(), {
+      headers: ghGetHeaders(token),
+      cache: 'no-store'
     });
     if(!r.ok){
       throw new Error(r.status === 404 ? 'المشروع غير موجود أو التوكن لا يملك صلاحية الوصول إليه.' : ('خطأ من GitHub: ' + r.status));
     }
     var repoInfo = await r.json();
     var c = getGhCfg();
-    c.owner = owner; c.repo = repo; c.token = token; c.defaultBranch = repoInfo.default_branch || 'main';
+    c.owner = owner; c.repo = repo; c.token = token;
+    c.defaultBranch = repoInfo.default_branch || 'main';
+    c.isPrivate = !!repoInfo.private;
     setGhCfg(c);
     msg.style.color = '#4ade80';
     msg.textContent = '✓ تم الاتصال بنجاح بمشروع ' + repoInfo.full_name + '!';
@@ -732,6 +867,7 @@ function onSelectSavedApp(){
   $('f-fullscreen').checked = !!found.fullscreen;
   $('f-zoom').checked = !!found.zoom;
   $('f-wakelock').checked = !!found.wakelock;
+  setIconShape(found.iconShape || 'square', true);
   if(found.iconDataUrl){
     PICKED_ICON_DATAURL = found.iconDataUrl;
     $('prev-ico-sq').src = found.iconDataUrl;
@@ -742,7 +878,8 @@ function onSelectSavedApp(){
 
 /* ===== FILE & ICON PICKERS ===== */
 function arrayBufferToBase64(buf){
-  var bytes = new Uint8Array(buf), bin = '', chunk = 8192;
+  var bytes = (buf instanceof Uint8Array) ? buf : new Uint8Array(buf);
+  var bin = '', chunk = 8192;
   for(var i=0; i<bytes.length; i+=chunk){
     bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i+chunk, bytes.length)));
   }
@@ -785,6 +922,47 @@ function onPresetHtmlChange(){
   }
 }
 
+function renderNormalizedIcon(img, shape){
+  var cv = document.createElement('canvas');
+  cv.width = 512; cv.height = 512;
+  var ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, 512, 512);
+  ctx.save();
+  if(shape === 'round'){
+    ctx.beginPath();
+    ctx.arc(256, 256, 252, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+  }
+  var side = Math.min(img.width, img.height);
+  var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+  ctx.drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
+  ctx.restore();
+  return cv.toDataURL('image/png');
+}
+
+function setIconShape(shape, skipRebuild){
+  PICKED_ICON_SHAPE = (shape === 'round') ? 'round' : 'square';
+  var isRd = (PICKED_ICON_SHAPE === 'round');
+  var sqBtn = $('ico-shape-sq'), rdBtn = $('ico-shape-rd');
+  if(sqBtn) sqBtn.classList.toggle('active', !isRd);
+  if(rdBtn) rdBtn.classList.toggle('active', isRd);
+  if($('ico-lbl-sq')) $('ico-lbl-sq').textContent = isRd ? 'مربعة' : '✓ مربعة';
+  if($('ico-lbl-rd')) $('ico-lbl-rd').textContent = isRd ? '✓ مدوّرة' : 'مدوّرة';
+  if($('prev-ico-shape-note')){
+    $('prev-ico-shape-note').textContent = 'الشكل المختار: ' + (isRd ? 'مدوّرة (دائرية)' : 'مربعة') + ' ✓';
+  }
+  if(!skipRebuild && PICKED_ICON_SRC_IMG){
+    var dataUrl = renderNormalizedIcon(PICKED_ICON_SRC_IMG, PICKED_ICON_SHAPE);
+    PICKED_ICON_DATAURL = dataUrl;
+    PICKED_ICON_B64 = dataUrl.split(',')[1];
+    var b = $('icon-picked-badge');
+    if(b && b.style.display !== 'none'){
+      b.textContent = '✓ تم تجهيز الأيقونة (' + (isRd ? 'مدوّرة' : 'مربعة') + ')';
+    }
+  }
+}
+
 function onIconPicked(inp){
   var f = inp.files && inp.files[0];
   if(!f) return;
@@ -792,21 +970,16 @@ function onIconPicked(inp){
   r.onload = function(){
     var img = new Image();
     img.onload = function(){
-      /* Normalize icon to crisp 512x512 square PNG for fast upload & clean mipmaps */
-      var cv = document.createElement('canvas');
-      cv.width = 512; cv.height = 512;
-      var ctx = cv.getContext('2d');
-      var side = Math.min(img.width, img.height);
-      var sx = (img.width - side) / 2, sy = (img.height - side) / 2;
-      ctx.drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
-      var dataUrl = cv.toDataURL('image/png');
-      PICKED_ICON_DATAURL = dataUrl;
-      PICKED_ICON_B64 = dataUrl.split(',')[1];
-      $('prev-ico-sq').src = dataUrl;
-      $('prev-ico-rd').src = dataUrl;
+      PICKED_ICON_SRC_IMG = img;
+      var sqUrl = renderNormalizedIcon(img, 'square');
+      var chosenUrl = renderNormalizedIcon(img, PICKED_ICON_SHAPE);
+      PICKED_ICON_DATAURL = chosenUrl;
+      PICKED_ICON_B64 = chosenUrl.split(',')[1];
+      $('prev-ico-sq').src = sqUrl;
+      $('prev-ico-rd').src = sqUrl;
       var b = $('icon-picked-badge');
       b.style.display = 'inline-block';
-      b.textContent = '✓ تم تجهيز الأيقونة (' + f.name + ')';
+      b.textContent = '✓ تم تجهيز الأيقونة (' + f.name + ' • ' + (PICKED_ICON_SHAPE === 'round' ? 'مدوّرة' : 'مربعة') + ')';
     };
     img.src = r.result;
   };
@@ -826,31 +999,94 @@ function syncPreviewIdentity(){
 }
 
 /* ===== GITHUB CONTENTS & ACTIONS API HELPERS ===== */
-async function githubPutFile(cfg, repoPath, base64Content, commitMsg){
-  var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + repoPath;
-  var sha = null;
+function encodeRepoPath(p){
+  return String(p || '').split('/').filter(Boolean).map(encodeURIComponent).join('/');
+}
+
+async function ensureRepoBranch(cfg){
+  if(cfg.defaultBranch) return cfg.defaultBranch;
   try{
-    var getR = await fetch(url + '?ref=' + encodeURIComponent(cfg.defaultBranch || 'main'), {headers: ghHeaders(cfg.token)});
-    if(getR.ok){
-      var info = await getR.json();
-      sha = info.sha;
+    var r = await fetch('https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '?_t=' + Date.now(), {
+      headers: ghGetHeaders(cfg.token),
+      cache: 'no-store'
+    });
+    if(r.ok){
+      var info = await r.json();
+      cfg.defaultBranch = info.default_branch || 'main';
+      cfg.isPrivate = !!info.private;
+      setGhCfg(cfg);
+      return cfg.defaultBranch;
+    }
+  }catch(e){}
+  return 'main';
+}
+
+async function githubGetFileSha(cfg, repoPath, branch){
+  var base = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/';
+  var parts = String(repoPath || '').split('/').filter(Boolean);
+  var fileName = parts[parts.length - 1] || '';
+  var dirPath = parts.slice(0, -1).join('/');
+  var qs = '?ref=' + encodeURIComponent(branch) + '&_t=' + Date.now();
+
+  /* 1. List parent folder first: works even for files > 1MB (like .apk) and avoids stale file cache */
+  try{
+    var dirUrl = base + (dirPath ? encodeRepoPath(dirPath) : '') + qs;
+    var dirR = await fetch(dirUrl, {headers: ghGetHeaders(cfg.token), cache: 'no-store'});
+    if(dirR.ok){
+      var entries = await dirR.json();
+      if(Array.isArray(entries)){
+        var match = entries.find(function(it){ return it && it.name === fileName; });
+        if(match && match.sha) return match.sha;
+      }
     }
   }catch(e){}
 
-  var body = {message: commitMsg, content: base64Content, branch: cfg.defaultBranch || 'main'};
-  if(sha) body.sha = sha;
+  /* 2. Direct file metadata lookup fallback */
+  try{
+    var fileUrl = base + encodeRepoPath(repoPath) + qs;
+    var getR = await fetch(fileUrl, {headers: ghGetHeaders(cfg.token), cache: 'no-store'});
+    if(getR.ok){
+      var info = await getR.json();
+      if(info && info.sha) return info.sha;
+    }
+  }catch(e){}
 
-  var putR = await fetch(url, {
-    method: 'PUT',
-    headers: ghHeaders(cfg.token),
-    body: JSON.stringify(body)
-  });
-  if(!putR.ok){
+  return null;
+}
+
+async function githubPutFile(cfg, repoPath, base64Content, commitMsg){
+  var branch = await ensureRepoBranch(cfg);
+  var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + encodeRepoPath(repoPath);
+
+  var lastErrMsg = '';
+  for(var attempt = 0; attempt < 3; attempt++){
+    var sha = await githubGetFileSha(cfg, repoPath, branch);
+    var body = {message: commitMsg, content: base64Content, branch: branch};
+    if(sha) body.sha = sha;
+
+    var putR = await fetch(url, {
+      method: 'PUT',
+      headers: ghHeaders(cfg.token),
+      cache: 'no-store',
+      body: JSON.stringify(body)
+    });
+
+    if(putR.ok){
+      return await putR.json();
+    }
+
     var errData = {};
     try{ errData = await putR.json(); }catch(e){}
-    throw new Error('فشل رفع ' + repoPath + ': ' + (errData.message || putR.status));
+    lastErrMsg = errData.message || String(putR.status);
+
+    /* Retry automatically on 409 Conflict or 422 missing/stale sha */
+    if((putR.status === 409 || putR.status === 422) && attempt < 2){
+      await new Promise(function(res){ setTimeout(res, 700 * (attempt + 1)); });
+      continue;
+    }
+    break;
   }
-  return await putR.json();
+  throw new Error('فشل رفع ' + repoPath + ': ' + lastErrMsg);
 }
 
 /* Pure-JS ZIP Extractor (handles stored & deflate-raw entries with or without Data Descriptors) */
@@ -906,6 +1142,78 @@ function setProgress(pct, stepTxt, subTxt){
   if(subTxt !== undefined) $('build-sub-txt').textContent = subTxt;
 }
 
+async function publishDirectApkUrl(cfg, slug, appName, verName, verCode, fileName, fileBytes, fileB64){
+  var cleanName = (fileName || (slug + '.apk')).replace(/[^a-zA-Z0-9._-]/g, '-');
+  var isApk = /\.apk$/i.test(cleanName);
+  var branch = await ensureRepoBranch(cfg);
+
+  /* Method 1 (Fast & 100% CORS-safe in Chrome + Android WebView): Commit APK via api.github.com */
+  try{
+    if(fileBytes && fileBytes.length <= 24 * 1024 * 1024 && fileB64){
+      var repoApkPath = 'builds/' + slug + '/' + cleanName;
+      await githubPutFile(cfg, repoApkPath, fileB64, 'Publish ' + cleanName + ' v' + verName);
+      var rawUrl = 'https://github.com/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo)
+                 + '/raw/' + encodeURIComponent(branch) + '/' + encodeRepoPath(repoApkPath);
+      return {url: rawUrl, isDirectApk: isApk, source: 'repo'};
+    }
+  }catch(e){}
+
+  /* Method 2: GitHub Release Asset fallback */
+  var createdReleaseId = null;
+  var mime = isApk ? 'application/vnd.android.package-archive' : 'application/zip';
+  try{
+    var safeTagVer = String(verName || '1.0').replace(/[^a-zA-Z0-9._-]/g, '');
+    var tagName = 'apk-' + slug.slice(0, 24) + '-v' + safeTagVer + '-' + Date.now().toString().slice(-5);
+    var relUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/releases';
+    var relR = await fetch(relUrl, {
+      method: 'POST',
+      headers: ghHeaders(cfg.token),
+      body: JSON.stringify({
+        tag_name: tagName,
+        name: appName + ' v' + verName + ' (#' + verCode + ')',
+        body: 'Built with Mina APK Studio (' + slug + ')',
+        draft: false,
+        prerelease: false
+      })
+    });
+    if(relR.ok){
+      var relData = await relR.json();
+      createdReleaseId = relData.id;
+      var uploadBase = String(relData.upload_url || '').replace(/\{[^}]*\}/g, '');
+      if(uploadBase){
+        var upR = await fetch(uploadBase + '?name=' + encodeURIComponent(cleanName), {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + cfg.token,
+            'Accept': 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'Content-Type': mime
+          },
+          body: new Blob([fileBytes], {type: mime})
+        });
+        if(upR.ok){
+          var assetData = await upR.json();
+          if(assetData && assetData.browser_download_url){
+            return {url: assetData.browser_download_url, isDirectApk: isApk, source: 'release'};
+          }
+        }
+      }
+    }
+  }catch(e){}
+
+  if(createdReleaseId){
+    try{
+      await fetch('https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/releases/' + createdReleaseId, {
+        method: 'DELETE',
+        headers: ghGetHeaders(cfg.token)
+      });
+    }catch(e){}
+  }
+
+  /* Method 3: Fallback to GitHub Actions Run page */
+  return {url: LAST_BUILT_RUN_URL, isDirectApk: false, source: 'actions'};
+}
+
 async function startApkBuild(){
   var cfg = getGhCfg();
   if(!cfg.owner || !cfg.repo || !cfg.token){
@@ -938,8 +1246,14 @@ async function startApkBuild(){
   var btn = $('btn-start-build');
   btn.disabled = true;
   $('apk-ready-card').classList.remove('show');
+  setActionStatus('', '');
   LAST_BUILT_APK_B64 = '';
   LAST_BUILT_APK_BLOB = null;
+  LAST_BUILT_APK_DIRECT_URL = '';
+  LAST_BUILT_RUN_URL = '';
+  LAST_BUILT_IS_DIRECT_APK = false;
+  LAST_BUILT_APP_NAME = appName;
+  LAST_BUILT_VER_NAME = verName;
 
   var slug = appId.replace(/[^a-zA-Z0-9_.-]/g, '_');
   var targetHtmlPath = presetHtml || ('builds/' + slug + '/index.html');
@@ -993,7 +1307,8 @@ async function startApkBuild(){
       appId: appId, appName: appName, verName: verName, verCode: parseInt(verCode, 10),
       presetHtml: targetHtmlPath, themeColor: themeColor, orient: orient,
       fullscreen: $('f-fullscreen').checked, zoom: $('f-zoom').checked, wakelock: $('f-wakelock').checked,
-      iconDataUrl: PICKED_ICON_DATAURL
+      iconDataUrl: PICKED_ICON_DATAURL,
+      iconShape: PICKED_ICON_SHAPE
     };
     if(idx >= 0) apps[idx] = rec; else apps.unshift(rec);
     setSavedApps(apps);
@@ -1007,7 +1322,7 @@ async function startApkBuild(){
     while(Date.now() - startWait < 420000){
       await new Promise(function(res){ setTimeout(res, 5000); });
       var elapsedSec = Math.round((Date.now() - startWait) / 1000);
-      var rResp = await fetch(runsUrl + '&_t=' + Date.now(), {headers: ghHeaders(cfg.token)});
+      var rResp = await fetch(runsUrl + '&_t=' + Date.now(), {headers: ghGetHeaders(cfg.token), cache: 'no-store'});
       if(!rResp.ok) continue;
       var rData = await rResp.json();
       var runs = rData.workflow_runs || [];
@@ -1036,7 +1351,8 @@ async function startApkBuild(){
     /* 5. Fetch & Extract Ready APK Artifact */
     setProgress(96, 'جاري تحميل وفك ضغط ملف الـ APK الجاهز...', '');
     var artResp = await fetch('https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/actions/runs/' + targetRun.id + '/artifacts', {
-      headers: ghHeaders(cfg.token)
+      headers: ghGetHeaders(cfg.token),
+      cache: 'no-store'
     });
     var artData = await artResp.json();
     var arts = artData.artifacts || [];
@@ -1045,7 +1361,7 @@ async function startApkBuild(){
     var ksArt = arts.find(function(a){ return a.name === 'release-keystore-save-once'; });
     if(ksArt){
       try{
-        var ksZipR = await fetch(ksArt.archive_download_url, {headers: ghHeaders(cfg.token)});
+        var ksZipR = await fetch(ksArt.archive_download_url, {headers: ghGetHeaders(cfg.token), cache: 'no-store'});
         if(ksZipR.ok){
           var ksZipBuf = await ksZipR.arrayBuffer();
           var jksFile = await extractFileFromZipBuffer(ksZipBuf, '.jks');
@@ -1059,19 +1375,44 @@ async function startApkBuild(){
     var apkArt = arts.find(function(a){ return a.name.indexOf('APK-') === 0; });
     if(!apkArt) throw new Error('لم يتم العثور على ملف الـ APK في المخرجات.');
 
-    var zipR = await fetch(apkArt.archive_download_url, {headers: ghHeaders(cfg.token)});
+    var zipR = await fetch(apkArt.archive_download_url, {headers: ghGetHeaders(cfg.token), cache: 'no-store'});
     if(!zipR.ok) throw new Error('تعذر تحميل ملف الـ APK من GitHub.');
     var zipBuf = await zipR.arrayBuffer();
     var extracted = await extractFileFromZipBuffer(zipBuf, '.apk');
 
+    LAST_BUILT_RUN_URL = targetRun.html_url || ('https://github.com/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/actions/runs/' + targetRun.id);
+    var builtBytes = null;
     if(extracted){
       LAST_BUILT_APK_NAME = extracted.name;
-      LAST_BUILT_APK_BLOB = new Blob([extracted.bytes], {type: 'application/vnd.android.package-archive'});
-      LAST_BUILT_APK_B64 = arrayBufferToBase64(extracted.bytes.buffer);
+      builtBytes = extracted.bytes;
+      LAST_BUILT_APK_BLOB = new Blob([builtBytes], {type: 'application/vnd.android.package-archive'});
+      LAST_BUILT_APK_B64 = arrayBufferToBase64(builtBytes);
     } else {
       LAST_BUILT_APK_NAME = appName.replace(/[^a-zA-Z0-9_-]/g, '-') + '-v' + verName + '.zip';
-      LAST_BUILT_APK_BLOB = new Blob([zipBuf], {type: 'application/zip'});
-      LAST_BUILT_APK_B64 = arrayBufferToBase64(zipBuf);
+      builtBytes = new Uint8Array(zipBuf);
+      LAST_BUILT_APK_BLOB = new Blob([builtBytes], {type: 'application/zip'});
+      LAST_BUILT_APK_B64 = arrayBufferToBase64(builtBytes);
+    }
+
+    setProgress(98, 'جاري تجهيز رابط التنزيل والتثبيت المباشر...', 'لضمان عمل التحميل والمشاركة داخل تطبيق الأندرويد');
+    var pubInfo = await publishDirectApkUrl(cfg, slug, appName, verName, verCode, LAST_BUILT_APK_NAME, builtBytes, LAST_BUILT_APK_B64);
+    LAST_BUILT_APK_DIRECT_URL = pubInfo.url || LAST_BUILT_RUN_URL;
+    LAST_BUILT_IS_DIRECT_APK = !!pubInfo.isDirectApk;
+
+    var directA = $('apk-direct-link');
+    if(directA){
+      directA.href = LAST_BUILT_APK_DIRECT_URL;
+      if(isAndroidWebView()){
+        directA.removeAttribute('target');
+      } else {
+        directA.setAttribute('target', '_blank');
+      }
+      if(LAST_BUILT_IS_DIRECT_APK) directA.setAttribute('download', LAST_BUILT_APK_NAME);
+      else directA.removeAttribute('download');
+    }
+    var nativeBtn = $('btn-native-save');
+    if(nativeBtn){
+      nativeBtn.style.display = (window.MinaNative && typeof window.MinaNative.saveBase64File === 'function') ? 'flex' : 'none';
     }
 
     setProgress(100, '✓ اكتمل البناء بنجاح 100%!', '');
@@ -1087,34 +1428,140 @@ async function startApkBuild(){
 }
 
 function downloadBuiltApk(){
-  if(!LAST_BUILT_APK_BLOB) return;
-  var mime = LAST_BUILT_APK_NAME.endsWith('.apk') ? 'application/vnd.android.package-archive' : 'application/zip';
-  if(window.MinaNative && typeof window.MinaNative.saveBase64File === 'function'){
-    window.MinaNative.saveBase64File(LAST_BUILT_APK_B64, LAST_BUILT_APK_NAME, mime);
+  if(!LAST_BUILT_APK_BLOB && !LAST_BUILT_APK_DIRECT_URL){
+    setActionStatus('لا يوجد ملف APK جاهز للتحميل حالياً.', 'warn');
     return;
   }
-  var url = URL.createObjectURL(LAST_BUILT_APK_BLOB);
-  var a = document.createElement('a');
-  a.href = url; a.download = LAST_BUILT_APK_NAME;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 8000);
+
+  /* Inside Android APK WebView: blob: URLs are ignored by Android DownloadManager — use Direct HTTPS URL! */
+  if(isAndroidWebView()){
+    var targetUrl = LAST_BUILT_APK_DIRECT_URL || LAST_BUILT_RUN_URL;
+    if(targetUrl){
+      setActionStatus('⏳ جاري فتح رابط التنزيل المباشر للـ APK... بعد التحميل افتح الملف من الإشعارات للتثبيت.', 'ok');
+      openExternalUrl(targetUrl, LAST_BUILT_IS_DIRECT_APK ? LAST_BUILT_APK_NAME : '');
+      return;
+    }
+    tryNativeSaveApk();
+    return;
+  }
+
+  /* Inside regular browser (Chrome / Desktop): instant local Blob download */
+  try{
+    var url = URL.createObjectURL(LAST_BUILT_APK_BLOB);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = LAST_BUILT_APK_NAME;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+    setActionStatus('✓ بدأ تنزيل الملف (' + LAST_BUILT_APK_NAME + ') على جهازك.', 'ok');
+  }catch(e){
+    if(LAST_BUILT_APK_DIRECT_URL){
+      openExternalUrl(LAST_BUILT_APK_DIRECT_URL, LAST_BUILT_APK_NAME);
+      setActionStatus('✓ تم فتح رابط التنزيل المباشر في المتصفح.', 'ok');
+    } else {
+      setActionStatus('✗ تعذر بدء التنزيل: ' + (e.message || 'خطأ غير متوقع'), 'err');
+    }
+  }
 }
 
-function shareBuiltApk(){
-  if(!LAST_BUILT_APK_BLOB) return;
-  var mime = LAST_BUILT_APK_NAME.endsWith('.apk') ? 'application/vnd.android.package-archive' : 'application/zip';
-  if(window.MinaNative && typeof window.MinaNative.shareBase64File === 'function'){
-    window.MinaNative.shareBase64File(LAST_BUILT_APK_B64, LAST_BUILT_APK_NAME, mime);
+function onDirectLinkTap(ev){
+  var url = LAST_BUILT_APK_DIRECT_URL || LAST_BUILT_RUN_URL;
+  if(!url){
+    if(ev) ev.preventDefault();
+    setActionStatus('لا يوجد رابط تنزيل جاهز بعد.', 'warn');
     return;
   }
-  if(navigator.share && navigator.canShare){
-    var f = new File([LAST_BUILT_APK_BLOB], LAST_BUILT_APK_NAME, {type: mime});
-    if(navigator.canShare({files:[f]})){
-      navigator.share({title: LAST_BUILT_APK_NAME, files:[f]}).catch(function(){});
+  setActionStatus('✓ جاري فتح الرابط في المتصفح للتنزيل والتثبيت...', 'ok');
+}
+
+function tryNativeSaveApk(){
+  if(!LAST_BUILT_APK_B64){
+    setActionStatus('لا توجد بيانات ملف للحفظ.', 'warn');
+    return;
+  }
+  var mime = LAST_BUILT_APK_NAME.endsWith('.apk') ? 'application/vnd.android.package-archive' : 'application/zip';
+  if(window.MinaNative && typeof window.MinaNative.saveBase64File === 'function'){
+    try{
+      setActionStatus('⏳ جاري محاولة الحفظ الداخلي عبر النظام...', 'info');
+      window.MinaNative.saveBase64File(LAST_BUILT_APK_B64, LAST_BUILT_APK_NAME, mime);
+      setActionStatus('✓ تم إرسال الملف للحفظ الداخلي. لو لم يظهر في التنزيلات استخدم زر «تنزيل عبر المتصفح».', 'ok');
+      return;
+    }catch(err){
+      setActionStatus('⚠️ تعذر الحفظ الداخلي (' + (err.message || 'حجم الملف كبير') + ') — استخدم «تنزيل عبر المتصفح».', 'warn');
       return;
     }
   }
-  downloadBuiltApk();
+  setActionStatus('الحفظ الداخلي غير متاح هنا — استخدم زر «تنزيل الـ APK» أو «تنزيل عبر المتصفح».', 'warn');
+}
+
+async function copyBuiltApkLink(){
+  var url = LAST_BUILT_APK_DIRECT_URL || LAST_BUILT_RUN_URL;
+  if(!url){
+    setActionStatus('لا يوجد رابط جاهز للنسخ حالياً.', 'warn');
+    return;
+  }
+  var ok = await copyTextSafe(url);
+  if(ok){
+    setActionStatus('✓ تم نسخ رابط تحميل الـ APK! يمكنك لصقه في Chrome للتنزيل الفوري أو إرساله لأي شخص.', 'ok');
+  } else {
+    setActionStatus('انسخ الرابط يدوياً: ' + url, 'warn');
+  }
+}
+
+async function shareBuiltApk(){
+  if(!LAST_BUILT_APK_BLOB && !LAST_BUILT_APK_DIRECT_URL){
+    setActionStatus('لا يوجد ملف جاهز للمشاركة حالياً.', 'warn');
+    return;
+  }
+  var mime = LAST_BUILT_APK_NAME.endsWith('.apk') ? 'application/vnd.android.package-archive' : 'application/zip';
+  var shareUrl = LAST_BUILT_APK_DIRECT_URL || LAST_BUILT_RUN_URL;
+  var shareTitle = LAST_BUILT_APP_NAME || LAST_BUILT_APK_NAME;
+  var shareText = '📱 تحميل تطبيق ' + shareTitle + (LAST_BUILT_VER_NAME ? (' (v' + LAST_BUILT_VER_NAME + ')') : '') + '\n' + shareUrl;
+
+  /* 1. Try native Web Share API in standard browsers (Chrome) */
+  if(!isAndroidWebView() && navigator.share){
+    try{
+      if(LAST_BUILT_APK_BLOB && navigator.canShare){
+        var f = new File([LAST_BUILT_APK_BLOB], LAST_BUILT_APK_NAME, {type: mime});
+        if(navigator.canShare({files: [f]})){
+          await navigator.share({title: shareTitle, files: [f]});
+          setActionStatus('✓ تم فتح نافذة مشاركة الملف بنجاح.', 'ok');
+          return;
+        }
+      }
+      if(shareUrl){
+        await navigator.share({title: shareTitle, text: '📱 تحميل تطبيق ' + shareTitle, url: shareUrl});
+        setActionStatus('✓ تم فتح نافذة مشاركة الرابط بنجاح.', 'ok');
+        return;
+      }
+    }catch(err){
+      if(err && err.name === 'AbortError') return;
+    }
+  }
+
+  /* 2. Android WebView (or fallback): Copy direct link + open WhatsApp Share */
+  if(shareUrl){
+    await copyTextSafe(shareUrl);
+    var waUrl = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+    openExternalUrl(waUrl, '');
+    setActionStatus('✓ تم نسخ رابط التحميل وفتح المشاركة عبر واتساب!', 'ok');
+    return;
+  }
+
+  /* 3. Last resort: try MinaNative share bridge */
+  if(window.MinaNative && typeof window.MinaNative.shareBase64File === 'function'){
+    try{
+      window.MinaNative.shareBase64File(LAST_BUILT_APK_B64, LAST_BUILT_APK_NAME, mime);
+      setActionStatus('✓ تم إرسال الملف للمشاركة عبر النظام.', 'ok');
+      return;
+    }catch(err){
+      setActionStatus('⚠️ تعذرت المشاركة الداخلية: ' + (err.message || 'خطأ'), 'warn');
+      return;
+    }
+  }
+  setActionStatus('تعذرت المشاركة تلقائياً — اضغط «نسخ رابط الـ APK» لمشاركته يدوياً.', 'warn');
 }
 
 /* Boot Studio */
@@ -1131,6 +1578,7 @@ function shareBuiltApk(){
 
   $('prev-ico-sq').src = DEFAULT_ICON_SVG;
   $('prev-ico-rd').src = DEFAULT_ICON_SVG;
+  setIconShape('square', true);
   setBuildMode('new');
 })();
 </script>
