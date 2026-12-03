@@ -36,9 +36,9 @@ on:
         required: false
         default: 'unspecified'
       webview_flags:
-        description: 'WebView flags (fullscreen,zoom,wakelock)'
-        required: false
-        default: 'fullscreen=0,zoom=0,wakelock=0'
+        description: 'WebView flags (fullscreen,zoom,wakelock,mic,camera,storage,internet,autoplay,files,extlinks,smartback,vibrate,mixed)'
+        required: true
+        default: 'fullscreen=0,zoom=0,wakelock=0,pullrefresh=0,secure=0,mic=1,camera=1,geo=0,notif=0,storage=1,internet=1,autoplay=1,files=1,extlinks=1,smartback=1,vibrate=1,mixed=1'
 
 jobs:
   build:
@@ -89,306 +89,345 @@ jobs:
           ORIENTATION: ${{ inputs.orientation }}
           WEBVIEW_FLAGS: ${{ inputs.webview_flags }}
         run: |
-          python3 - << 'PYEOF'
-          import os, shutil, re
-          from xml.sax.saxutils import escape
-          from PIL import Image, ImageDraw
+          python3 -c "
+          import os, sys, json
+          from PIL import Image
 
-          app_name = os.environ["APP_NAME"].strip() or "Mina App"
-          app_id = os.environ["APP_ID"].strip() or "com.mina.myapp"
-          version_name = os.environ["VERSION_NAME"].strip() or "1.0"
-          version_code = int(os.environ["VERSION_CODE"].strip() or "1")
-          html_file = os.environ["HTML_FILE"].strip()
-          icon_file = os.environ["ICON_FILE"].strip()
-          theme_color = os.environ["THEME_COLOR"].strip() or "#081529"
-          orientation = os.environ["ORIENTATION"].strip() or "unspecified"
-          flags_raw = os.environ["WEBVIEW_FLAGS"].strip()
+          app_name = os.environ['APP_NAME']
+          app_id = os.environ['APP_ID']
+          ver_name = os.environ['VERSION_NAME']
+          ver_code = os.environ['VERSION_CODE']
+          html_src = os.environ['HTML_FILE']
+          icon_src = os.environ['ICON_FILE']
+          theme_color = os.environ['THEME_COLOR']
+          orientation = os.environ['ORIENTATION']
+          flags_str = os.environ['WEBVIEW_FLAGS']
 
           flags = {}
-          for part in flags_raw.split(","):
-              if "=" in part:
-                  k, v = part.split("=", 1)
-                  flags[k.strip()] = (v.strip() == "1")
+          for item in flags_str.split(','):
+              if '=' in item:
+                  k, v = item.split('=', 1)
+                  flags[k.strip()] = (v.strip() == '1')
 
-          fullscreen = flags.get("fullscreen", False)
-          zoom = flags.get("zoom", False)
-          wakelock = flags.get("wakelock", False)
+          os.makedirs('android_project/app/src/main/assets', exist_ok=True)
+          os.makedirs('android_project/app/src/main/res/values', exist_ok=True)
+          os.makedirs('android_project/app/src/main/res/drawable', exist_ok=True)
 
-          if not re.match(r"^#[0-9a-fA-F]{6}$", theme_color):
-              theme_color = "#081529"
+          if os.path.exists(html_src):
+              with open(html_src, 'rb') as f:
+                  html_data = f.read()
+              ext = os.path.splitext(html_src)[1].lower()
+              if ext == '.zip':
+                  import zipfile
+                  import io
+                  z = zipfile.ZipFile(io.BytesIO(html_data))
+                  z.extractall('android_project/app/src/main/assets')
+                  index_path = 'android_project/app/src/main/assets/index.html'
+                  if not os.path.exists(index_path):
+                      for root, dirs, files in os.walk('android_project/app/src/main/assets'):
+                          if 'index.html' in files:
+                              os.rename(os.path.join(root, 'index.html'), index_path)
+                              break
+              else:
+                  with open('android_project/app/src/main/assets/index.html', 'wb') as f:
+                      f.write(html_data)
 
-          base = "android_app"
-          pkg_path = os.path.join(base, "app", "src", "main", "java", *app_id.split("."))
-          res_dir = os.path.join(base, "app", "src", "main", "res")
-          assets_dir = os.path.join(base, "app", "src", "main", "assets")
+          icon_path = 'android_project/app/src/main/res/drawable/app_icon.png'
+          if os.path.exists(icon_src):
+              try:
+                  img = Image.open(icon_src).convert('RGBA')
+                  img_sq = img.resize((512, 512), Image.Resampling.LANCZOS)
+                  img_sq.save(icon_path, 'PNG')
+              except Exception as e:
+                  print('Error processing icon:', e)
+                  if os.path.exists(icon_src):
+                      import shutil
+                      shutil.copyfile(icon_src, icon_path)
+          if not os.path.exists(icon_path):
+              img_def = Image.new('RGBA', (512, 512), (8, 21, 41, 255))
+              img_def.save(icon_path, 'PNG')
 
-          os.makedirs(pkg_path, exist_ok=True)
-          os.makedirs(os.path.join(res_dir, "values"), exist_ok=True)
-          os.makedirs(assets_dir, exist_ok=True)
+          manifest_xml = '''<?xml version=\"1.0\" encoding=\"utf-8\"?>
+          <manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"
+              package=\"''' + app_id + '''\"
+              android:versionCode=\"''' + ver_code + '''\"
+              android:versionName=\"''' + ver_name + '''\">
 
-          if not os.path.exists(html_file):
-              raise FileNotFoundError("HTML file not found: " + html_file)
-          shutil.copyfile(html_file, os.path.join(assets_dir, "index.html"))
-
-          if icon_file and os.path.exists(icon_file):
-              src_img = Image.open(icon_file).convert("RGBA")
-          else:
-              src_img = Image.new("RGBA", (512, 512), theme_color)
-              draw = ImageDraw.Draw(src_img)
-              draw.ellipse((40, 40, 472, 472), outline="#d4af37", width=18)
-
-          densities = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-          for folder, size in densities.items():
-              out_dir = os.path.join(res_dir, folder)
-              os.makedirs(out_dir, exist_ok=True)
-              resized = src_img.resize((size, size), Image.Resampling.LANCZOS)
-              resized.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
-              mask = Image.new("L", (size, size), 0)
-              ImageDraw.Draw(mask).ellipse((0, 0, size, size), fill=255)
-              rounded = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-              rounded.paste(resized, (0, 0), mask)
-              rounded.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
-
-          with open(os.path.join(base, "settings.gradle"), "w", encoding="utf-8") as f:
-              f.write('rootProject.name = "MinaApp"\ninclude ":app"\n')
-
-          with open(os.path.join(base, "gradle.properties"), "w", encoding="utf-8") as f:
-              f.write("org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\n")
-
-          root_gradle = (
-              "buildscript {\n"
-              "    repositories { google(); mavenCentral() }\n"
-              "    dependencies { classpath 'com.android.tools.build:gradle:8.2.2' }\n"
-              "}\n"
-              "allprojects {\n"
-              "    repositories { google(); mavenCentral() }\n"
-              "}\n"
-          )
-          with open(os.path.join(base, "build.gradle"), "w", encoding="utf-8") as f:
-              f.write(root_gradle)
-
-          ks_abs = os.path.abspath("keystore/release.jks").replace("\\", "/")
-          app_gradle = f"""apply plugin: 'com.android.application'
-
-          android {{
-              namespace '{app_id}'
-              compileSdk 34
-
-              defaultConfig {{
-                  applicationId '{app_id}'
-                  minSdk 24
-                  targetSdk 34
-                  versionCode {version_code}
-                  versionName '{version_name}'
-              }}
-
-              signingConfigs {{
-                  release {{
-                      storeFile file('{ks_abs}')
-                      storePassword 'MinaStudio2026'
-                      keyAlias 'mina_release'
-                      keyPassword 'MinaStudio2026'
-                  }}
-              }}
-
-              buildTypes {{
-                  release {{
-                      signingConfig signingConfigs.release
-                      minifyEnabled false
-                  }}
-              }}
-
-              compileOptions {{
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }}
-          }}
-          """
-          with open(os.path.join(base, "app", "build.gradle"), "w", encoding="utf-8") as f:
-              f.write(app_gradle)
-
-          safe_xml_name = escape(app_name).replace("'", "\\'")
-          strings_xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <string name="app_name">{safe_xml_name}</string>
-          </resources>
-          """
-          with open(os.path.join(res_dir, "values", "strings.xml"), "w", encoding="utf-8") as f:
-              f.write(strings_xml)
-
-          fs_item = '<item name="android:windowFullscreen">true</item>' if fullscreen else ''
-          styles_xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
-                  <item name="android:statusBarColor">{theme_color}</item>
-                  <item name="android:navigationBarColor">{theme_color}</item>
-                  <item name="android:windowBackground">{theme_color}</item>
-                  {fs_item}
-              </style>
-          </resources>
-          """
-          with open(os.path.join(res_dir, "values", "styles.xml"), "w", encoding="utf-8") as f:
-              f.write(styles_xml)
-
-          manifest_xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name=\"android.permission.INTERNET\" />
+              <uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />
+              <uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />
+              <uses-permission android:name=\"android.permission.VIBRATE\" />
+              <uses-permission android:name=\"android.permission.WAKE_LOCK\" />
+              <uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" />
+              <uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />
+              <uses-permission android:name=\"android.permission.READ_MEDIA_IMAGES\" />
+              <uses-permission android:name=\"android.permission.READ_MEDIA_AUDIO\" />
+              <uses-permission android:name=\"android.permission.READ_MEDIA_VIDEO\" />
+              <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />
+              <uses-permission android:name=\"android.permission.CAMERA\" />
+              <uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />
+              <uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />
+              <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />
 
               <application
-                  android:allowBackup="true"
-                  android:icon="@mipmap/ic_launcher"
-                  android:roundIcon="@mipmap/ic_launcher_round"
-                  android:label="@string/app_name"
-                  android:theme="@style/AppTheme"
-                  android:usesCleartextTraffic="true"
-                  android:hardwareAccelerated="true">
-
+                  android:allowBackup=\"true\"
+                  android:icon=\"@drawable/app_icon\"
+                  android:roundIcon=\"@drawable/app_icon\"
+                  android:label=\"''' + app_name + '''\"
+                  android:theme=\"@style/AppTheme\"
+                  android:usesCleartextTraffic=\"true\">
                   <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:screenOrientation="{orientation}"
-                      android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
+                      android:name=\".MainActivity\"
+                      android:exported=\"true\"
+                      android:screenOrientation=\"''' + orientation + '''\"
+                      android:configChanges=\"orientation|screenSize|keyboardHidden\">
                       <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
+                          <action android:name=\"android.intent.action.MAIN\" />
+                          <category android:name=\"android.intent.category.LAUNCHER\" />
                       </intent-filter>
                   </activity>
               </application>
-          </manifest>
-          """
-          with open(os.path.join(base, "app", "src", "main", "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+          </manifest>'''
+          with open('android_project/app/src/main/AndroidManifest.xml', 'w', encoding='utf-8') as f:
               f.write(manifest_xml)
 
-          zoom_java = "true" if zoom else "false"
-          wake_java = "getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);" if wakelock else ""
-          fs_java = (
-              "getWindow().getDecorView().setSystemUiVisibility("
-              "View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);"
-              if fullscreen else ""
-          )
+          colors_xml = '''<?xml version=\"1.0\" encoding=\"utf-8\"?>
+          <resources>
+              <color name=\"colorPrimary\">''' + theme_color + '''</color>
+              <color name=\"colorPrimaryDark\">''' + theme_color + '''</color>
+              <color name=\"colorAccent\">''' + theme_color + '''</color>
+          </resources>'''
+          with open('android_project/app/src/main/res/values/colors.xml', 'w', encoding='utf-8') as f:
+              f.write(colors_xml)
 
-          java_code = f"""package {app_id};
+          styles_xml = '''<?xml version=\"1.0\" encoding=\"utf-8\"?>
+          <resources>
+              <style name=\"AppTheme\" parent=\"Theme.AppCompat.Light.NoActionBar\">
+                  <item name=\"colorPrimary\">@color/colorPrimary</item>
+                  <item name=\"colorPrimaryDark\">@color/colorPrimaryDark</item>
+                  <item name=\"colorAccent\">@color/colorAccent</item>
+                  <item name=\"android:windowBackground\">@color/colorPrimary</item>
+                  <item name=\"android:statusBarColor\">@color/colorPrimary</item>
+              </style>
+          </resources>'''
+          with open('android_project/app/src/main/res/values/styles.xml', 'w', encoding='utf-8') as f:
+              f.write(styles_xml)
 
+          java_flags_json = json.dumps(flags)
+          security_origin = 'https://appassets.androidplatform.net' if flags.get('secure', False) else 'file:///'
+
+          main_activity_java = '''package ''' + app_id + ''';
+
+          import android.Manifest;
+          import android.annotation.SuppressLint;
           import android.app.Activity;
+          import android.content.ActivityNotFoundException;
+          import android.content.Context;
           import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.content.res.Configuration;
+          import android.graphics.Bitmap;
+          import android.graphics.Color;
           import android.net.Uri;
+          import android.os.Build;
           import android.os.Bundle;
+          import android.os.Environment;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.os.PowerManager;
+          import android.provider.MediaStore;
+          import android.provider.Settings;
+          import android.speech.tts.TextToSpeech;
+          import android.text.TextUtils;
+          import android.util.Base64;
+          import android.util.Log;
+          import android.view.KeyEvent;
           import android.view.View;
+          import android.view.ViewGroup;
+          import android.view.WindowInsets;
+          import android.view.WindowInsetsController;
           import android.view.WindowManager;
+          import android.webkit.ConsoleMessage;
+          import android.webkit.CookieManager;
+          import android.webkit.DownloadListener;
+          import android.webkit.GeolocationPermissions;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.PermissionRequest;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.FrameLayout;
+          import android.widget.Toast;
 
-          public class MainActivity extends Activity {{
+          import androidx.annotation.NonNull;
+          import androidx.annotation.Nullable;
+          import androidx.appcompat.app.AlertDialog;
+          import androidx.appcompat.app.AppCompatActivity;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.IOException;
+          import java.io.OutputStream;
+          import java.util.ArrayList;
+          import java.util.HashMap;
+          import java.util.List;
+          import java.util.Locale;
+          import java.util.Map;
+
+          public class MainActivity extends AppCompatActivity {
               private WebView webView;
+              private PowerManager.WakeLock wakeLock;
               private ValueCallback<Uri[]> filePathCallback;
-              private static final int FILE_CHOOSER_REQUEST = 1001;
+              private Uri cameraPhotoPath;
+              private String targetPermissionOrigin;
+              private PermissionRequest pendingPermissionRequest;
+              private boolean doubleBackToExitPressedOnce = false;
+
+              private static final int FILECHOOSER_RESULTCODE = 1;
+              private static final int REQUEST_PERMISSIONS_CODE = 100;
+
+              private TextToSpeech ttsEngine;
+              private boolean ttsInitialized = false;
 
               @Override
-              protected void onCreate(Bundle savedInstanceState) {{
+              @SuppressLint({\"SetJavaScriptEnabled\", \"WebViewApiAvailability\"})
+              protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  {wake_java}
-                  {fs_java}
+                  applyConfiguration();
+
+                  FrameLayout rootLayout = new FrameLayout(this);
+                  rootLayout.setLayoutParams(new ViewGroup.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
                   webView = new WebView(this);
-                  setContentView(webView);
+                  webView.setLayoutParams(new ViewGroup.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-                  WebSettings s = webView.getSettings();
-                  s.setJavaScriptEnabled(true);
-                  s.setDomStorageEnabled(true);
-                  s.setDatabaseEnabled(true);
-                  s.setAllowFileAccess(true);
-                  s.setAllowContentAccess(true);
-                  s.setAllowFileAccessFromFileURLs(true);
-                  s.setAllowUniversalAccessFromFileURLs(true);
-                  s.setMediaPlaybackRequiresUserGesture(false);
-                  s.setSupportZoom({zoom_java});
-                  s.setBuiltInZoomControls({zoom_java});
-                  s.setDisplayZoomControls(false);
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setDatabaseEnabled(true);
+                  settings.setAppCacheEnabled(true);
+                  settings.setAppCachePath(getApplicationContext().getCacheDir().getAbsolutePath());
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
 
-                  webView.setWebViewClient(new WebViewClient());
-                  webView.setWebChromeClient(new WebChromeClient() {{
+                  boolean flagZoom = ''' + ('true' if flags.get('zoom', False) else 'false') + ''';
+                  settings.setSupportZoom(flagZoom);
+                  settings.setBuiltInZoomControls(flagZoom);
+                  settings.setDisplayZoomControls(false);
+
+                  boolean flagAutoplay = ''' + ('true' if flags.get('autoplay', True) else 'false') + ''';
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+                      settings.setMediaPlaybackRequiresUserGesture(!flagAutoplay);
+                  }
+
+                  boolean flagMixed = ''' + ('true' if flags.get('mixed', True) else 'false') + ''';
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                      settings.setMixedContentMode(flagMixed ? WebSettings.MIXED_CONTENT_ALWAYS_ALLOW : WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                  }
+
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                      WebView.setWebContentsDebuggingEnabled(true);
+                  }
+
+                  rootLayout.addView(webView);
+                  setContentView(rootLayout);
+
+                  setupWebClient();
+                  setupChromeClient();
+
+                  webView.addJavascriptInterface(new WebAppInterface(this), \"MinaNative\");
+
+                  initTTS();
+
+                  loadInitialUrl();
+              }
+
+              private void applyConfiguration() {
+                  String themeColorHex = \"''' + theme_color + '''\";
+                  try {
+                      int color = Color.parseColor(themeColorHex);
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                          Window window = getWindow();
+                          window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                          window.setStatusBarColor(color);
+                      }
+                  } catch (IllegalArgumentException e) {
+                      Log.e(\"MinaStudio\", \"Invalid theme color: \" + themeColorHex);
+                  }
+
+                  boolean flagFullscreen = ''' + ('true' if flags.get('fullscreen', False) else 'false') + ''';
+                  if (flagFullscreen) {
+                      getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                                             WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                          final WindowInsetsController controller = getWindow().getInsetsController();
+                          if (controller != null) {
+                              controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                              controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BAR_BY_SWICK);
+                          }
+                      }
+                  }
+
+                  boolean flagWakelock = ''' + ('true' if flags.get('wakelock', False) else 'false') + ''';
+                  if (flagWakelock) {
+                      PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+                      if (powerManager != null) {
+                          wakeLock = powerManager.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK | PowerManager.ON_AFTER_RELEASE, \"MinaStudio:WakeLock\");
+                          wakeLock.acquire();
+                      }
+                  }
+
+                  boolean flagSecure = ''' + ('true' if flags.get('secure', False) else 'false') + ''';
+                  if (flagSecure) {
+                      getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+                  }
+              }
+
+              private void initTTS() {
+                  ttsEngine = new TextToSpeech(this, status -> {
+                      if (status == TextToSpeech.SUCCESS) {
+                          int resultAR = ttsEngine.setLanguage(new Locale(\"ar\", \"EG\"));
+                          int resultEN = ttsEngine.setLanguage(Locale.US);
+                          ttsInitialized = true;
+                      }
+                  });
+              }
+
+              private void setupWebClient() {
+                  webView.setWebViewClient(new WebViewClient() {
                       @Override
-                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {{
-                          if (filePathCallback != null) {{
-                              filePathCallback.onReceiveValue(null);
-                          }}
-                          filePathCallback = callback;
-                          try {{
-                              startActivityForResult(params.createIntent(), FILE_CHOOSER_REQUEST);
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          Uri uri = request.getUrl();
+                          return handleUriOverride(view, uri);
+                      }
+
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                          return handleUriOverride(view, Uri.parse(url));
+                      }
+
+                      private boolean handleUriOverride(WebView view, Uri uri) {
+                          String scheme = uri.getScheme();
+                          if (scheme == null) return false;
+
+                          boolean flagExtLinks = ''' + ('true' if flags.get('extlinks', True) else 'false') + ''';
+                          if (!flagExtLinks) {
+                              view.loadUrl(uri.toString());
                               return true;
-                          }} catch (Exception e) {{
-                              filePathCallback = null;
-                              return false;
-                          }}
-                      }}
-                  }});
+                          }
 
-                  webView.loadUrl("file:///android_asset/index.html");
-              }}
-
-              @Override
-              protected void onActivityResult(int requestCode, int resultCode, Intent data) {{
-                  if (requestCode == FILE_CHOOSER_REQUEST) {{
-                      if (filePathCallback != null) {{
-                          Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
-                          filePathCallback.onReceiveValue(results);
-                          filePathCallback = null;
-                      }}
-                  }}
-                  super.onActivityResult(requestCode, resultCode, data);
-              }}
-
-              @Override
-              public void onBackPressed() {{
-                  if (webView != null && webView.canGoBack()) {{
-                      webView.goBack();
-                  }} else {{
-                      super.onBackPressed();
-                  }}
-              }}
-          }}
-          """
-          with open(os.path.join(pkg_path, "MainActivity.java"), "w", encoding="utf-8") as f:
-              f.write(java_code)
-          print("Android project generated successfully.")
-
-          PYEOF
-
-      - name: Build Signed Release APK
-        working-directory: android_app
-        run: gradle assembleRelease --no-daemon
-
-      - name: Rename Output APK
-        env:
-          APP_NAME: ${{ inputs.app_name }}
-          VERSION_NAME: ${{ inputs.version_name }}
-        run: |
-          SAFE_NAME=$(echo "$APP_NAME" | tr -cd '[:alnum:]_-' | sed 's/^$/MinaApp/')
-          mkdir -p out_apk
-          cp android_app/app/build/outputs/apk/release/app-release.apk "out_apk/${SAFE_NAME}-v${VERSION_NAME}.apk"
-          ls -lh out_apk/
-
-      - name: Upload Built APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: APK-${{ inputs.app_id }}-v${{ inputs.version_name }}
-          path: out_apk/*.apk
-          retention-days: 14
-
-      - name: Upload Permanent Keystore (First Run Only)
-        if: env.NEW_KEYSTORE == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-keystore-save-once
-          path: keystore/release.jks
-          retention-days: 1
+                          if (scheme.equals(\"http\") || scheme.equals(\"https\")) {
+                              String host = uri.getHost();
+                              if (host != null && host.equals(\"appassets.androidplatform.net\")) {
+                                  return false;
+                              }
+              
