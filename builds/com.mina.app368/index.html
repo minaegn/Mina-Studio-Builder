@@ -2242,6 +2242,118 @@
       .cheer-header-btn { padding: 4px 7px; font-size: 10.5px; }
       .settings-icon-btn .set-txt { display: none; }
     }
+
+    /* =========================================================================
+       12. v6 PER-PHRASE FAMILY VOICE RECORDING STUDIO
+       ========================================================================= */
+    .fam-filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 2px 1px 4px;
+      scrollbar-width: none;
+    }
+    .fam-filter-strip::-webkit-scrollbar { display: none; }
+
+    .fam-filter-btn {
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #334155;
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .fam-filter-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    .phrase-rec-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .phrase-rec-card.recorded {
+      border-color: #10b981;
+      border-right: 5px solid #10b981;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+    }
+    .phrase-rec-card.recording-now {
+      border-color: #e11d48;
+      background: #fff1f2;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+    }
+
+    .phrase-rec-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phrase-rec-text {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .phrase-rec-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .phrase-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .prec-btn {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      min-height: 31px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .prec-rec {
+      background: #e11d48;
+      color: #ffffff;
+    }
+    .prec-stop {
+      background: #059669;
+      color: #ffffff;
+      animation: popAnim 1s ease-in-out infinite;
+    }
+    .prec-play {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .prec-upload {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      cursor: pointer;
+    }
+    .prec-del {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #be123c;
+    }
   </style>
 </head>
 <body>
@@ -2769,9 +2881,12 @@
             </div>
 
             <div class="input-row">
-              <input id="apiKeyInput" type="password" dir="ltr" class="text-input" placeholder="AIzaSy..." autocomplete="off" />
+              <input id="apiKeyInput" type="password" dir="ltr" class="text-input" placeholder="AIzaSy... (مفتاح Google AI Studio)" autocomplete="off" />
               <button id="toggleKeyVisBtn" class="btn-toy" style="background:#ffffff;border:2px solid #cbd5e1;color:#334155;padding:8px 10px;font-size:14px;flex-shrink:0;" onclick="toggleApiKeyVisibility()" title="إظهار / إخفاء المفتاح">👁️</button>
               <button class="btn-toy sh-purple" style="background:#7c3aed;color:#ffffff;padding:8px 14px;font-size:12.5px;flex-shrink:0;" onclick="saveApiKey()">حفظ</button>
+            </div>
+            <div style="font-size:10.5px;font-weight:700;color:#6b21a8;line-height:1.4;">
+              💡 استخدم مفتاح <b>Google AI Studio</b> اللي بيبدأ بـ <code dir="ltr">AIzaSy...</code> (مفاتيح <code dir="ltr">AQ.</code> الخاصة بـ Vertex Cloud غالباً بترجع خطأ 429). الجمل اللي بتشتغل بالمفتاح بتتحفظ تلقائياً عشان ما تستهلكش الحصة تاني.
             </div>
 
             <div style="display:grid;grid-template-columns:1fr;gap:7px;">
@@ -2806,36 +2921,38 @@
           <div id="photosGrid" class="photos-grid"></div>
         </div>
 
-        <!-- SETTINGS TAB 3: FAMILY VOICE (MOM / SISTER / DAD) -->
+        <!-- SETTINGS TAB 3: PER-PHRASE FAMILY VOICE STUDIO (MOM / SISTER) -->
         <div id="spanel_family" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="card-box card-green">
+          <div class="card-box card-green" style="gap:8px;">
             <div class="card-title-row" style="color:#065f46;">
-              <span>👨‍👩‍👦 تسجيل تشجيع بصوت ماما أو أخته أو بابا</span>
+              <span>👨‍👩‍👦 تسجيل العبارات بصوت ماما أو أخته</span>
+              <span id="famRecordedStatsBadge" class="status-pill pill-green">0 / 48 مسجّل</span>
+            </div>
+
+            <div style="font-size:11px;font-weight:700;color:#047857;line-height:1.45;">
+              سجّلوا أي عبارة بضغطة على <b>«🔴 تسجيل»</b> جنبها (أو ارفعوا لها ملف صوت 📁). أي عبارة متسجّلة هي اللي هتشتغل بصوت العائلة، وأي عبارة مش متسجّلة هتشتغل تلقائياً بصوت البرنامج العادي.
             </div>
 
             <label class="toggle-row">
-              <span>⭐ شغّل صوت العائلة لما كيرو يجاوب صح</span>
+              <span>❤️ تفعيل تسجيلات العائلة في التطبيق</span>
               <input id="useFamilyToggle" type="checkbox" checked style="width:18px;height:18px;accent-color:#10b981;" onchange="toggleUseFamilyAudio(this.checked)" />
             </label>
 
-            <input id="familyRecLabel" type="text" maxlength="28" class="text-input" placeholder="اسم المقطع (مثلاً: برافو من ماما ❤️، شاطر من أختك 💖)" />
-
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button id="recToggleBtn" class="btn-toy sh-rose" style="flex:1;background:#e11d48;color:#ffffff;padding:11px;font-size:12.5px;" onclick="toggleFamilyRecording()">
-                <span>🔴</span>
-                <span id="recBtnText">ابدأ التسجيل بالميكروفون</span>
-              </button>
-              <span id="recTimerBadge" class="status-pill pill-rose hidden" style="font-size:13px;padding:8px 12px;">00:00</span>
+            <!-- Quick Add Custom Cheer Phrase -->
+            <div class="input-row">
+              <input id="newCustomPhraseInput" type="text" maxlength="80" class="text-input" style="padding:7px 10px;font-size:12px;" placeholder="➕ اكتب عبارة تشجيع جديدة خاصة بيكم (اختياري)..." />
+              <button class="btn-toy sh-green" style="background:#10b981;color:#fff;padding:7px 11px;font-size:11.5px;white-space:nowrap;" onclick="addCustomFamilyPhrase()">إضافة</button>
             </div>
-
-            <label class="btn-toy sh-sky" style="background:#0284c7;color:#ffffff;padding:10px;font-size:12px;cursor:pointer;">
-              <span>📁</span>
-              <span>أو ارفع ملف صوتي قصير من الجهاز</span>
-              <input id="familyAudioFileInput" type="file" accept="audio/*" class="hidden" onchange="handleFamilyAudioUpload(event)" />
-            </label>
           </div>
 
-          <div id="familyRecList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <!-- Hidden shared file input for per-phrase audio upload -->
+          <input id="phraseAudioUploadInput" type="file" accept="audio/*" class="hidden" onchange="handlePhraseAudioFileUpload(event)" />
+
+          <!-- Category Filter Pills -->
+          <div id="famFilterStrip" class="fam-filter-strip"></div>
+
+          <!-- Per-Phrase List -->
+          <div id="familyPhrasesList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
         <!-- SETTINGS TAB 4: EXPORT / IMPORT -->
@@ -2901,7 +3018,7 @@
               أو لصق كود النسخة الاحتياطية يدوياً ⬇️
             </button>
             <div id="pasteImportBox" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
-              <textarea id="pasteImportTextarea" rows="3" dir="ltr" class="text-input" placeholder='{"app":"kiro_hero_v4"...}'></textarea>
+              <textarea id="pasteImportTextarea" rows="3" dir="ltr" class="text-input" placeholder='{"app":"kiro_hero_v6"...}'></textarea>
               <button class="btn-toy sh-green" style="background:#0d9488;color:#ffffff;padding:9px;font-size:12px;" onclick="importBackupFromPaste()">
                 📥 استيراد من الكود المنسوخ
               </button>
@@ -3135,29 +3252,17 @@
       { l: 'Y', emoji: '💛', ex: 'Yellow' }, { l: 'Z', emoji: '🦓', ex: 'Zebra' }
     ];
 
-    // Egyptian Arabic phrases for UI buttons & Kiro's cheers (Single warm Miss voice)
+    // 48 Rich Egyptian Arabic Phrases (Cheer + Retry + UI Buttons) — Each recordable by Mom/Sister!
+    const PHRASE_GROUPS = [
+      { id: 'all',      label: '🌟 الكل' },
+      { id: 'cheer',    label: '⭐ التشجيع والفرح' },
+      { id: 'retry',    label: '💪 حاول تاني' },
+      { id: 'ui',       label: '📱 الأزرار والألعاب' },
+      { id: 'recorded', label: '🎙️ المسجّلة فقط' }
+    ];
+
     const ARABIC_PHRASES = {
-      WELCOME:       'يلا نبدأ يا كيرو! أهلاً بيك يا بطل!',
-      TAB_WORDS:     'يلا نتعلم الكلمات الإنجليزي يا كيرو!',
-      TAB_ABC:       'دي الحروف الإنجليزي يا كيرو! اضغط على أي حرف واسمعه!',
-      TAB_QUIZ:      'يلا نلعب ونكسب نجوم يا بطل!',
-      TAB_BOARD:     'يلا نرسم ونكتب على السبورة يا كيرو!',
-      GROUP_CHOSEN:  'ممتاز! جهّزنا الكلمات الجديدة، يلا نتعلم يا كيرو!',
-      WORD_ADDED:    'برافو! ضفنا الكلمة الجديدة بنجاح!',
-      QUIZ_START:    'يلا نبدأ يا كيرو! اسمع الكلمة واختار الصورة الصح!',
-      GAME_MISSING:  'اختار الحرف الناقص عشان نكمّل الكلمة يا كيرو!',
-      GAME_BUILD:    'يلا نكوّن الكلمة حرف حرف بالترتيب يا بطل!',
-      GAME_MATCH:    'يلا نوصّل كل كلمة بالصورة الصح بتاعتها يا شاطر!',
-      BOARD_CLEAR:   'مسحنا السبورة! يلا نرسم من الأول يا بطل!',
-      BOARD_DONE:    'تسلم إيدك يا كيرو يا بطل! خطك جميل أوي!',
-      TEST_EGYPT:    'أهلاً يا كيرو يا حبيبي! أنا الميس بتاعتك، والصوت المصري شغال ميه ميه!',
-
-      RETRY_1:       'حاول تاني يا بطل، إنت تقدر!',
-      RETRY_2:       'قربت أوي يا كيرو! جرّب تاني يا شاطر!',
-      RETRY_3:       'ولا يهمك يا حبيبي، فكّر شوية واختار تاني!',
-      RETRY_4:       'معلش يا كيرو، المرة الجاية هتجيبها صح!',
-      RETRY_5:       'اسمع الكلمة تاني واختار الصح يا بطل!',
-
+      // ⭐ CHEER PHRASES (24)
       CHEER_1:       'شاطر يا كيرو! برافو عليك يا بطل!',
       CHEER_2:       'برافو عليك يا بطل! كسبت نجمة كبيرة!',
       CHEER_3:       'الله ينوّر يا كيرو! إيه الحلاوة دي!',
@@ -3171,11 +3276,66 @@
       CHEER_11:      'تسلم إيدك يا كيرو يا عسل! عشرة على عشرة!',
       CHEER_12:      'برافو برافو برافو يا كيرو! إنت نجم النجوم!',
       CHEER_13:      'واو يا كيرو! مفيش أشطر منك خالص!',
-      CHEER_14:      'أحلى كيرو في مصر كلها! برافو يا حبيبي!'
+      CHEER_14:      'أحلى كيرو في مصر كلها! برافو يا حبيبي!',
+      CHEER_15:      'ممتاز يا كيرو! إنت بطل خارق النهارده!',
+      CHEER_16:      'فنان يا كيرو! جبتها صح من أول مرة!',
+      CHEER_17:      'عبقري يا كيرو! كل يوم بتبقى أشطر وأشطر!',
+      CHEER_18:      'نجمة جديدة لأشطر كيرو في العالم!',
+      CHEER_19:      'يسلملي عقلك الذكي يا كيرو يا حبيبي!',
+      CHEER_20:      'إنت قدها وقدود يا كيرو! استمر يا بطل!',
+      CHEER_21:      'الله عليك يا كيرو! فرحتني أوي النهارده!',
+      CHEER_22:      'ما شاء الله عليك يا كيرو! نجم لامع!',
+      CHEER_23:      'بوسة كبيرة لأشطر بطل في البيت كله!',
+      CHEER_24:      'كيرو البطل كسب نجمة دهب جديدة!',
+
+      // 💪 RETRY PHRASES (10)
+      RETRY_1:       'حاول تاني يا بطل، إنت تقدر!',
+      RETRY_2:       'قربت أوي يا كيرو! جرّب تاني يا شاطر!',
+      RETRY_3:       'ولا يهمك يا حبيبي، فكّر شوية واختار تاني!',
+      RETRY_4:       'معلش يا كيرو، المرة الجاية هتجيبها صح!',
+      RETRY_5:       'اسمع الكلمة تاني واختار الصح يا بطل!',
+      RETRY_6:       'ركّز شوية يا كيرو، إنت شاطر وهتعرفها!',
+      RETRY_7:       'قريبة أوي يا حبيبي! بص كويس وجرّب تاني!',
+      RETRY_8:       'عادي يا بطل، الغلط بيعلمنا، يلا نحاول تاني!',
+      RETRY_9:       'خد نفسك وفكّر بالراحة يا كيرو، إنت ذكي!',
+      RETRY_10:      'هانت يا كيرو! جرّب اختيار تاني وهتكسب!',
+
+      // 📱 UI, NAVIGATION & GAMES PHRASES (14)
+      WELCOME:       'يلا نبدأ يا كيرو! أهلاً بيك يا بطل!',
+      TAB_WORDS:     'يلا نتعلم الكلمات الإنجليزي يا كيرو!',
+      TAB_ABC:       'دي الحروف الإنجليزي يا كيرو! اضغط على أي حرف واسمعه!',
+      TAB_QUIZ:      'يلا نلعب ونكسب نجوم يا بطل!',
+      TAB_BOARD:     'يلا نرسم ونكتب على السبورة يا كيرو!',
+      GROUP_CHOSEN:  'ممتاز! جهّزنا الكلمات الجديدة، يلا نتعلم يا كيرو!',
+      WORD_ADDED:    'برافو! ضفنا الكلمة الجديدة بنجاح!',
+      QUIZ_START:    'يلا نبدأ يا كيرو! اسمع الكلمة واختار الصورة الصح!',
+      GAME_MISSING:  'اختار الحرف الناقص عشان نكمّل الكلمة يا كيرو!',
+      GAME_BUILD:    'يلا نكوّن الكلمة حرف حرف بالترتيب يا بطل!',
+      GAME_MATCH:    'يلا نوصّل كل كلمة بالصورة الصح بتاعتها يا شاطر!',
+      BOARD_CLEAR:   'مسحنا السبورة! يلا نرسم من الأول يا بطل!',
+      BOARD_DONE:    'تسلم إيدك يا كيرو يا بطل! خطك جميل أوي!',
+      TEST_EGYPT:    'أهلاً يا كيرو يا حبيبي! أنا الميس بتاعتك، والصوت المصري شغال ميه ميه!'
+    };
+
+    const PHRASE_UI_LABELS = {
+      WELCOME:      '👋 الترحيب',
+      TAB_WORDS:    '📖 زر الكلمات',
+      TAB_ABC:      '🔤 زر الحروف',
+      TAB_QUIZ:     '🎮 زر الألعاب',
+      TAB_BOARD:    '✏️ زر السبورة',
+      GROUP_CHOSEN: '📚 اختيار مجموعة',
+      WORD_ADDED:   '➕ إضافة كلمة',
+      QUIZ_START:   '🔊 لعبة اسمع واختار',
+      GAME_MISSING: '🧩 لعبة الحرف الناقص',
+      GAME_BUILD:   '🔤 لعبة كوّن الكلمة',
+      GAME_MATCH:   '🔗 لعبة وصّل بالصورة',
+      BOARD_CLEAR:  '🗑️ مسح السبورة',
+      BOARD_DONE:   '🌟 خلصت السبورة',
+      TEST_EGYPT:   '🔊 اختبار الميس'
     };
 
     const ARABIC_KEYS = Object.keys(ARABIC_PHRASES);
-    const CHEER_KEYS = ARABIC_KEYS.filter(k => k.startsWith('CHEER_'));
+    const BASE_CHEER_KEYS = ARABIC_KEYS.filter(k => k.startsWith('CHEER_'));
     const RETRY_KEYS = ARABIC_KEYS.filter(k => k.startsWith('RETRY_'));
 
     const TROPHY_SVG = `
@@ -3197,7 +3357,8 @@
       ACTIVE_SCOPE: 'kiro_v4_active_scope',
       CURRENT_SET_IDS: 'kiro_v4_current_set_ids',
       WORD_IDX: 'kiro_v4_word_idx',
-      CUSTOM_WORDS: 'kiro_v4_custom_words'
+      CUSTOM_WORDS: 'kiro_v4_custom_words',
+      CUSTOM_PHRASES: 'kiro_v6_custom_phrases'
     };
 
     /* =========================================================================
@@ -3240,14 +3401,21 @@
       webSpeechStatus: 'unknown', // 'unknown' | 'ok' | 'silent'
       lastAudioEngineUsed: '',
 
-      // Lightweight session-only RAM cache for online Egyptian Miss voice (NO offline batch cache)
+      // Silent auto-cache for Gemini Egyptian Miss (saves API quota across sessions!)
       sessionEgyptianBlobs: new Map(),
       sessionEgyptianBuffers: new Map(),
+      geminiCooldownUntil: 0,
 
-      // Persistent IndexedDB RAM mirrors (custom word assets, encouragement photos, family voices)
+      // Persistent IndexedDB RAM mirrors (custom word assets, photos, per-phrase family voices)
       ramEnglishAudio: new Map(),
       ramEnglishBuffers: new Map(),
       ramWordImages: new Map(),
+      ramPhraseVoices: new Map(),     // phraseId -> { phraseId, blob, mimeType, durationSec, updatedAt }
+      ramPhraseVoiceBuffers: new Map(),
+      customPhrases: [],              // [{ id, text, group: 'cheer' }]
+      famFilter: 'all',
+      recordingPhraseId: null,
+      pendingUploadPhraseId: null,
       photos: [],
       familyRecs: [],
 
@@ -3303,9 +3471,11 @@
        3. INDEXEDDB STORAGE (PHOTOS, FAMILY VOICES, CUSTOM WORD MEDIA)
        ========================================================================= */
     const DB_NAME = 'KiroHeroAudioDB';
-    const DB_VERSION = 2;
+    const DB_VERSION = 3;
+    const STORE_AUTO_EGY = 'audioCache';
     const STORE_PHOTOS = 'photos';
     const STORE_FAMILY = 'familyRecordings';
+    const STORE_PHRASE_VOICES = 'familyPhraseVoices';
     const STORE_EN_AUDIO = 'englishAudioCache';
     const STORE_WORD_IMGS = 'wordImages';
     let dbPromise = null;
@@ -3318,9 +3488,10 @@
           const req = indexedDB.open(DB_NAME, DB_VERSION);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
-            if (!db.objectStoreNames.contains('audioCache')) db.createObjectStore('audioCache');
+            if (!db.objectStoreNames.contains(STORE_AUTO_EGY)) db.createObjectStore(STORE_AUTO_EGY);
             if (!db.objectStoreNames.contains(STORE_PHOTOS)) db.createObjectStore(STORE_PHOTOS);
             if (!db.objectStoreNames.contains(STORE_FAMILY)) db.createObjectStore(STORE_FAMILY);
+            if (!db.objectStoreNames.contains(STORE_PHRASE_VOICES)) db.createObjectStore(STORE_PHRASE_VOICES);
             if (!db.objectStoreNames.contains(STORE_EN_AUDIO)) db.createObjectStore(STORE_EN_AUDIO);
             if (!db.objectStoreNames.contains(STORE_WORD_IMGS)) db.createObjectStore(STORE_WORD_IMGS);
           };
@@ -3416,6 +3587,21 @@
 
       const famEntries = await idbGetAllEntries(STORE_FAMILY);
       state.familyRecs = famEntries.map(([, v]) => v).filter(r => r && r.blob instanceof Blob).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      const pvEntries = await idbGetAllEntries(STORE_PHRASE_VOICES);
+      state.ramPhraseVoices.clear();
+      for (const [k, v] of pvEntries) {
+        if (v && v.blob instanceof Blob) state.ramPhraseVoices.set(String(k), v);
+      }
+
+      const egyEntries = await idbGetAllEntries(STORE_AUTO_EGY);
+      state.sessionEgyptianBlobs.clear();
+      for (const [k, v] of egyEntries) {
+        const b = v instanceof Blob ? v : (v && v.blob instanceof Blob ? v.blob : null);
+        if (b && String(k).startsWith('miss::')) {
+          state.sessionEgyptianBlobs.set(String(k).slice(6), b);
+        }
+      }
 
       renderWordsSection();
       updateTransferStatsUI();
@@ -4164,7 +4350,7 @@
               if (j && j.error && j.error.message) errDetail = j.error.message;
             } catch {}
             lastFail = { ok: false, blob: null, status: res.status, model: modelName, errorMsg: errDetail };
-            if (res.status === 404 || res.status === 503) continue;
+            if (res.status === 404 || res.status === 503 || res.status === 429) continue;
             return lastFail;
           }
 
@@ -4262,11 +4448,43 @@
       }
     }
 
+    function getAllPhrasesCatalog() {
+      const list = ARABIC_KEYS.map(id => ({
+        id,
+        text: ARABIC_PHRASES[id],
+        group: id.startsWith('CHEER_') ? 'cheer' : (id.startsWith('RETRY_') ? 'retry' : 'ui'),
+        tag: id.startsWith('CHEER_') ? '⭐ تشجيع' : (id.startsWith('RETRY_') ? '💪 محاولة تاني' : (PHRASE_UI_LABELS[id] || '📱 زر')),
+        custom: false
+      }));
+      state.customPhrases.forEach(cp => {
+        list.unshift({
+          id: cp.id,
+          text: cp.text,
+          group: 'cheer',
+          tag: '💖 عبارة خاصة',
+          custom: true
+        });
+      });
+      return list;
+    }
+
+    function getAllCheerIds() {
+      return [...state.customPhrases.map(c => c.id), ...BASE_CHEER_KEYS];
+    }
+
+    function getPhraseTextById(phraseIdOrText) {
+      if (Object.prototype.hasOwnProperty.call(ARABIC_PHRASES, phraseIdOrText)) {
+        return { phraseId: phraseIdOrText, phraseText: ARABIC_PHRASES[phraseIdOrText] };
+      }
+      const cp = state.customPhrases.find(c => c.id === phraseIdOrText);
+      if (cp) return { phraseId: cp.id, phraseText: cp.text };
+      const txt = String(phraseIdOrText || '').trim();
+      return { phraseId: 'TXT_' + txt.slice(0, 32), phraseText: txt };
+    }
+
     async function speakArabicAuto(phraseIdOrText, { seqIdOverride = null } = {}) {
       unlockAudioEverywhere();
-      const isDictKey = Object.prototype.hasOwnProperty.call(ARABIC_PHRASES, phraseIdOrText);
-      const phraseId = isDictKey ? phraseIdOrText : ('TXT_' + String(phraseIdOrText).slice(0, 32));
-      const phraseText = isDictKey ? ARABIC_PHRASES[phraseIdOrText] : String(phraseIdOrText || '').trim();
+      const { phraseId, phraseText } = getPhraseTextById(phraseIdOrText);
       if (!phraseText) return { source: 'none' };
 
       let mySeq;
@@ -4278,32 +4496,52 @@
         mySeq = state.playSeqId;
       }
 
-      // If Online AND Gemini API key is saved -> Use Egyptian Miss (Aoede)
-      if (isOnlineEgyptianReady()) {
-        const ramBlob = state.sessionEgyptianBlobs.get(phraseId);
-        if (ramBlob) {
-          setSpeakingIndicator(true, '👩‍🏫 الميس (مصري)', '👩‍🏫');
-          const ok = await playAudioBlob(ramBlob, phraseId, mySeq, state.sessionEgyptianBuffers);
+      // PRIORITY 1: If Mom/Sister recorded THIS specific phrase -> Play her voice immediately (100% offline!)
+      if (state.useFamilyAudio && state.ramPhraseVoices.has(phraseId)) {
+        const famRec = state.ramPhraseVoices.get(phraseId);
+        if (famRec && famRec.blob) {
+          setSpeakingIndicator(true, '❤️ بصوت العائلة', '❤️');
+          const ok = await playAudioBlob(famRec.blob, phraseId, mySeq, state.ramPhraseVoiceBuffers);
           if (mySeq === state.playSeqId) setSpeakingIndicator(false);
-          if (ok) { state.lastAudioEngineUsed = 'gemini_egyptian_ram'; return { source: 'egyptian_ram', status: 200 }; }
-        }
-
-        const ac = new AbortController();
-        state.activeAbort = ac;
-        const res = await fetchGeminiMissAudio(phraseText, { timeoutMs: 4200, externalSignal: ac.signal });
-        if (state.activeAbort === ac) state.activeAbort = null;
-        if (mySeq !== state.playSeqId) return { source: 'aborted' };
-
-        if (res.ok && res.blob) {
-          state.sessionEgyptianBlobs.set(phraseId, res.blob);
-          setSpeakingIndicator(true, '👩‍🏫 الميس (مصري)', '👩‍🏫');
-          const ok = await playAudioBlob(res.blob, phraseId, mySeq, state.sessionEgyptianBuffers);
-          if (mySeq === state.playSeqId) setSpeakingIndicator(false);
-          if (ok) { state.lastAudioEngineUsed = 'gemini_egyptian_live'; return { source: 'egyptian_live', status: 200 }; }
+          if (ok) { state.lastAudioEngineUsed = 'family_phrase_voice'; return { source: 'family_phrase', status: 200 }; }
         }
       }
 
-      // Offline OR no API key -> Device Default Arabic TTS (then Zero-Key Online Audio if WebView lacks speechSynthesis)
+      if (mySeq !== state.playSeqId) return { source: 'aborted' };
+
+      // PRIORITY 2: If Online AND Gemini API key is saved -> Use Egyptian Miss (with silent cache to protect quota!)
+      if (isOnlineEgyptianReady()) {
+        const cachedBlob = state.sessionEgyptianBlobs.get(phraseId);
+        if (cachedBlob) {
+          setSpeakingIndicator(true, '👩‍🏫 الميس (مصري)', '👩‍🏫');
+          const ok = await playAudioBlob(cachedBlob, phraseId, mySeq, state.sessionEgyptianBuffers);
+          if (mySeq === state.playSeqId) setSpeakingIndicator(false);
+          if (ok) { state.lastAudioEngineUsed = 'gemini_egyptian_cached'; return { source: 'egyptian_cached', status: 200 }; }
+        }
+
+        if (Date.now() >= state.geminiCooldownUntil) {
+          const ac = new AbortController();
+          state.activeAbort = ac;
+          const res = await fetchGeminiMissAudio(phraseText, { timeoutMs: 4200, externalSignal: ac.signal });
+          if (state.activeAbort === ac) state.activeAbort = null;
+          if (mySeq !== state.playSeqId) return { source: 'aborted' };
+
+          if (res.ok && res.blob) {
+            state.sessionEgyptianBlobs.set(phraseId, res.blob);
+            // Save silently to IndexedDB so this phrase never consumes API quota again
+            idbPut(STORE_AUTO_EGY, 'miss::' + phraseId, { blob: res.blob, phraseId, updatedAt: Date.now() });
+            setSpeakingIndicator(true, '👩‍🏫 الميس (مصري)', '👩‍🏫');
+            const ok = await playAudioBlob(res.blob, phraseId, mySeq, state.sessionEgyptianBuffers);
+            if (mySeq === state.playSeqId) setSpeakingIndicator(false);
+            if (ok) { state.lastAudioEngineUsed = 'gemini_egyptian_live'; return { source: 'egyptian_live', status: 200 }; }
+          } else if (res.status === 429) {
+            // Pause live Gemini attempts for 45s on 429 so taps stay instant
+            state.geminiCooldownUntil = Date.now() + 45000;
+          }
+        }
+      }
+
+      // PRIORITY 3: Offline OR no API key OR 429 -> Device Default Arabic TTS (or zero-key online audio if WebView lacks TTS)
       if (mySeq !== state.playSeqId) return { source: 'aborted' };
       await speakArabicDefaultOrFree(phraseText, mySeq);
       return { source: state.lastAudioEngineUsed || 'offline_default', status: 0 };
@@ -4321,12 +4559,17 @@
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     function formatKeyErrorAr(status, msg) {
-      const clean = String(msg || '').slice(0, 150);
+      const clean = String(msg || '').slice(0, 220);
+      const isAqKey = (state.apiKey || '').trim().startsWith('AQ.');
+      const aqNote = isAqKey
+        ? '\n🔑 ملاحظة مهمة: المفتاح اللي إنت حاطه يبدأ بـ AQ. (مفتاح Vertex AI / Cloud) وده غالباً ملوش حصة مجانية (limit: 0) لموديلات الصوت هنا. اعمل مفتاح مجاني من Google AI Studio (aistudio.google.com/apikey) بيبدأ بـ AIzaSy...'
+        : '';
+
       if (status === 400 || status === 401 || status === 403) {
-        return `❌ كود الخطأ (${status}): المفتاح مرفوض أو غير صالح! تأكد إنه مفتاح Gemini API صحيح من Google AI Studio.\nالتفاصيل: ${clean}\n🔊 تم تشغيل الصوت الافتراضي تلقائياً.`;
+        return `❌ كود الخطأ (${status}): المفتاح مرفوض أو غير صالح!${aqNote}\nالتفاصيل: ${clean}\n🔊 تم تشغيل الصوت الافتراضي تلقائياً.`;
       }
       if (status === 429) {
-        return `⏳ كود الخطأ (429): ضغط مؤقت أو انتهاء حصة الدقيقة المجانية. جرّب بعد شوية.\n🔊 تم تشغيل الصوت الافتراضي تلقائياً.`;
+        return `⏳ كود الخطأ (429): الحصة المجانية لموديل الصوت خلصت أو قيمتها صفر على المفتاح ده.${aqNote}\nالتفاصيل من جوجل: ${clean}\n🔊 تم تشغيل الصوت الافتراضي تلقائياً.`;
       }
       if (status === 408) {
         return `⏳ انتهت مهلة الاتصال — الإنترنت بطيء حالياً.\n🔊 تم تشغيل الصوت الافتراضي تلقائياً.`;
@@ -4361,8 +4604,10 @@
       if (mySeq !== state.playSeqId) return;
 
       if (res.ok && res.blob) {
+        state.geminiCooldownUntil = 0;
         state.sessionEgyptianBlobs.set('TEST_EGYPT', res.blob);
         state.sessionEgyptianBuffers.delete('TEST_EGYPT');
+        idbPut(STORE_AUTO_EGY, 'miss::TEST_EGYPT', { blob: res.blob, phraseId: 'TEST_EGYPT', updatedAt: Date.now() });
         setDiagBox('ok', `✅ ممتاز! المفتاح شغال وصوت الميس المصري رد في ${res.ms || 0} مللي ثانية (${res.model}) 🎉`);
         setSpeakingIndicator(true, '👩‍🏫 الميس (مصري)', '👩‍🏫');
         await playAudioBlob(res.blob, 'TEST_EGYPT', mySeq, state.sessionEgyptianBuffers);
@@ -5944,9 +6189,14 @@
       playSfx('win');
       spawnConfetti();
 
-      if (!state.cheerBag.length) state.cheerBag = shuffle(CHEER_KEYS);
-      const cheerKey = state.cheerBag.pop();
-      const cheerText = ARABIC_PHRASES[cheerKey];
+      const allCheers = getAllCheerIds();
+      if (!state.cheerBag.length) state.cheerBag = shuffle(allCheers);
+      let cheerKey = state.cheerBag.pop();
+      if (!allCheers.includes(cheerKey)) {
+        state.cheerBag = shuffle(allCheers);
+        cheerKey = state.cheerBag.pop();
+      }
+      const { phraseText: cheerText } = getPhraseTextById(cheerKey);
 
       const ring = document.getElementById('celebPhotoRing');
       const lbl = document.getElementById('celebPhotoLabel');
@@ -5965,21 +6215,11 @@
 
       state.celebCallback = onClose;
       clearTimeout(state.celebTimer);
-      state.celebTimer = setTimeout(closeCelebration, 5000);
+      state.celebTimer = setTimeout(closeCelebration, 5200);
 
-      stopAllPlayback();
-      const mySeq = state.playSeqId;
-      if (state.useFamilyAudio && state.familyRecs.length > 0) {
-        const rec = state.familyRecs[Math.floor(Math.random() * state.familyRecs.length)];
-        setSpeakingIndicator(true, `🎙️ ${rec.label || 'صوت العائلة'}`, '❤️');
-        const ok = await playAudioBlob(rec.blob, null, mySeq, null);
-        if (mySeq === state.playSeqId) setSpeakingIndicator(false);
-        if (ok) return;
-      }
-
-      if (mySeq === state.playSeqId) {
-        speakArabicAuto(cheerKey, { seqIdOverride: mySeq });
-      }
+      // speakArabicAuto automatically plays Mom/Sister's recording if THIS phrase is recorded,
+      // otherwise falls back seamlessly to the app's voice system (Online Miss / Offline Device)!
+      speakArabicAuto(cheerKey);
     }
 
     function closeCelebration() {
@@ -6250,6 +6490,12 @@
           persistCurrentSetIds();
         }
 
+        const cpRaw = localStorage.getItem(LS_KEYS.CUSTOM_PHRASES);
+        if (cpRaw) {
+          const parsedCp = JSON.parse(cpRaw);
+          if (Array.isArray(parsedCp)) state.customPhrases = parsedCp;
+        }
+
         const sc = localStorage.getItem(LS_KEYS.ACTIVE_SCOPE);
         if (sc === 'current_set' || sc === 'all') state.activeScope = sc;
 
@@ -6311,6 +6557,7 @@
       saveLS(LS_KEYS.API_KEY, trimmed);
       state.sessionEgyptianBlobs.clear();
       state.sessionEgyptianBuffers.clear();
+      state.geminiCooldownUntil = 0;
       updateApiKeyUI();
       if (trimmed) {
         if (!trimmed.startsWith('AIza')) {
@@ -6451,11 +6698,46 @@
       });
     }
 
-    /* --- Settings Tab 3: Family Voice (Mom / Sister / Dad) --- */
+    /* --- Settings Tab 3: Per-Phrase Family Voice Studio (Mom / Sister) --- */
+    function persistCustomPhrases() {
+      try { localStorage.setItem(LS_KEYS.CUSTOM_PHRASES, JSON.stringify(state.customPhrases)); } catch {}
+    }
+
     function toggleUseFamilyAudio(checked) {
       state.useFamilyAudio = !!checked;
       saveLS(LS_KEYS.USE_FAMILY, state.useFamilyAudio);
-      showToast(state.useFamilyAudio ? 'هيشغّل صوت العائلة عند الإجابة الصح ❤️' : 'هيشغّل صوت الميس عند الإجابة الصح 🔊');
+      showToast(state.useFamilyAudio ? '❤️ أي عبارة متسجّلة هتشتغل بصوت العائلة' : '🔊 تم إيقاف تسجيلات العائلة مؤقتاً');
+    }
+
+    function addCustomFamilyPhrase() {
+      const inp = document.getElementById('newCustomPhraseInput');
+      const txt = (inp?.value || '').trim();
+      if (!txt) {
+        showToast('اكتب عبارة التشجيع الأول ✏️');
+        if (inp) inp.focus();
+        return;
+      }
+      const newPhrase = { id: 'CP_' + Date.now(), text: txt, group: 'cheer' };
+      state.customPhrases.push(newPhrase);
+      state.cheerBag = [];
+      persistCustomPhrases();
+      inp.value = '';
+      state.famFilter = 'cheer';
+      renderFamilyRecsUI();
+      playSfx('pop');
+      showToast('تمت إضافة العبارة — اضغط «🔴 تسجيل» جنبها لتسجيلها بصوتكم! 🎙️');
+    }
+
+    async function deleteCustomFamilyPhrase(phraseId) {
+      await idbDelete(STORE_PHRASE_VOICES, phraseId);
+      state.ramPhraseVoices.delete(phraseId);
+      state.ramPhraseVoiceBuffers.delete(phraseId);
+      state.customPhrases = state.customPhrases.filter(c => c.id !== phraseId);
+      state.cheerBag = [];
+      persistCustomPhrases();
+      renderFamilyRecsUI();
+      updateTransferStatsUI();
+      showToast('تم حذف العبارة الخاصة 🗑️');
     }
 
     function pickRecorderMime() {
@@ -6466,21 +6748,35 @@
       return '';
     }
 
-    function updateRecTimerDisplay() {
-      const sec = Math.floor((Date.now() - state.recStartMs) / 1000);
-      document.getElementById('recTimerBadge').textContent =
-        `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    function setFamFilter(fId) {
+      playSfx('pop');
+      state.famFilter = fId;
+      renderFamilyRecsUI();
     }
 
-    async function toggleFamilyRecording() {
+    function updateActivePhraseRecTimer() {
+      if (!state.recordingPhraseId) return;
+      const sec = Math.floor((Date.now() - state.recStartMs) / 1000);
+      const lbl = document.getElementById(`precBtn_${state.recordingPhraseId}`);
+      if (lbl) {
+        lbl.innerHTML = `<span>⏹️</span><span>إيقاف (${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')})</span>`;
+      }
+    }
+
+    async function togglePhraseRecording(phraseId) {
+      // If already recording THIS phrase -> stop and save!
       if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        const wasSame = state.recordingPhraseId === phraseId;
         stopFamilyRecordingIfActive();
-        return;
+        if (wasSame) return;
+        await sleep(180);
       }
+
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-        showToast('التسجيل المباشر غير مدعوم هنا — استخدم زر "رفع ملف صوتي" تحت 🎙️');
+        showToast('التسجيل المباشر غير مدعوم هنا — اضغط أيقونة 📁 جنب العبارة لرفع ملف صوتي 🎙️');
         return;
       }
+
       try {
         stopAllPlayback();
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -6489,42 +6785,43 @@
         const mime = pickRecorderMime();
         const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
         state.mediaRecorder = rec;
+        state.recordingPhraseId = phraseId;
         state.recStartMs = Date.now();
 
         rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) state.recChunks.push(e.data); };
         rec.onstop = async () => {
           clearInterval(state.recInterval);
+          const targetId = state.recordingPhraseId;
+          state.recordingPhraseId = null;
           const durSec = Math.max(1, Math.round((Date.now() - state.recStartMs) / 1000));
           const finalMime = rec.mimeType || mime || 'audio/webm';
           const blob = new Blob(state.recChunks, { type: finalMime });
 
           if (state.recStream) { state.recStream.getTracks().forEach(t => t.stop()); state.recStream = null; }
-          document.getElementById('recBtnText').textContent = 'ابدأ التسجيل بالميكروفون';
-          document.getElementById('recToggleBtn').style.background = '#e11d48';
-          document.getElementById('recTimerBadge').classList.add('hidden');
 
-          if (blob.size > 100) {
-            const labelInp = document.getElementById('familyRecLabel');
-            const label = (labelInp.value || '').trim() || `تشجيع عائلي #${state.familyRecs.length + 1}`;
-            const item = { id: 'fam_' + Date.now(), label, blob, mimeType: finalMime, durationSec: durSec, createdAt: Date.now() };
-            await idbPut(STORE_FAMILY, item.id, item);
-            state.familyRecs.push(item);
-            labelInp.value = '';
-            renderFamilyRecsUI();
-            updateTransferStatsUI();
-            showToast('تم حفظ تسجيل العائلة أوفلاين ❤️');
+          if (targetId && blob.size > 100) {
+            const item = { phraseId: targetId, blob, mimeType: finalMime, durationSec: durSec, updatedAt: Date.now() };
+            await idbPut(STORE_PHRASE_VOICES, targetId, item);
+            state.ramPhraseVoices.set(targetId, item);
+            state.ramPhraseVoiceBuffers.delete(targetId);
+            playSfx('win');
+            showToast('تم حفظ التسجيل للعبارة بنجاح ❤️');
           }
+          renderFamilyRecsUI();
+          updateTransferStatsUI();
         };
 
         rec.start();
-        document.getElementById('recBtnText').textContent = '⏹️ إيقاف وحفظ التسجيل';
-        document.getElementById('recToggleBtn').style.background = '#059669';
-        document.getElementById('recTimerBadge').classList.remove('hidden');
-        updateRecTimerDisplay();
-        state.recInterval = setInterval(updateRecTimerDisplay, 500);
-        setTimeout(() => { if (state.mediaRecorder === rec && rec.state === 'recording') stopFamilyRecordingIfActive(); }, 12000);
+        renderFamilyRecsUI();
+        updateActivePhraseRecTimer();
+        state.recInterval = setInterval(updateActivePhraseRecTimer, 400);
+        setTimeout(() => {
+          if (state.mediaRecorder === rec && rec.state === 'recording') stopFamilyRecordingIfActive();
+        }, 12000);
       } catch {
-        showToast('اسمح بصلاحية الميكروفون أو ارفع ملف صوتي قصير من الجهاز 🎙️');
+        state.recordingPhraseId = null;
+        renderFamilyRecsUI();
+        showToast('اسمح بصلاحية الميكروفون أو اضغط 📁 جنب العبارة لرفع ملف صوتي 🎙️');
       }
     }
 
@@ -6536,63 +6833,121 @@
       state.mediaRecorder = null;
     }
 
-    async function handleFamilyAudioUpload(event) {
-      const f = event.target.files?.[0];
-      if (!f) return;
-      try {
-        const labelInp = document.getElementById('familyRecLabel');
-        const label = (labelInp.value || '').trim() || f.name.replace(/\.[^.]+$/, '').slice(0, 24) || 'صوت العائلة ❤️';
-        const item = { id: 'fam_' + Date.now(), label, blob: f, mimeType: f.type || 'audio/mpeg', durationSec: 0, createdAt: Date.now() };
-        await idbPut(STORE_FAMILY, item.id, item);
-        state.familyRecs.push(item);
-        labelInp.value = '';
-        renderFamilyRecsUI();
-        updateTransferStatsUI();
-        showToast('تم حفظ الملف الصوتي العائلي أوفلاين ❤️');
-      } catch {
-        showToast('تعذر حفظ الملف الصوتي');
-      } finally { event.target.value = ''; }
+    function triggerPhraseAudioUpload(phraseId) {
+      state.pendingUploadPhraseId = phraseId;
+      const inp = document.getElementById('phraseAudioUploadInput');
+      if (inp) { inp.value = ''; inp.click(); }
     }
 
-    async function previewFamilyRec(id) {
-      const item = state.familyRecs.find(r => r.id === id);
+    async function handlePhraseAudioFileUpload(event) {
+      const f = event.target.files?.[0];
+      const targetId = state.pendingUploadPhraseId;
+      state.pendingUploadPhraseId = null;
+      if (!f || !targetId) return;
+      try {
+        const item = { phraseId: targetId, blob: f, mimeType: f.type || 'audio/mpeg', durationSec: 0, updatedAt: Date.now() };
+        await idbPut(STORE_PHRASE_VOICES, targetId, item);
+        state.ramPhraseVoices.set(targetId, item);
+        state.ramPhraseVoiceBuffers.delete(targetId);
+        renderFamilyRecsUI();
+        updateTransferStatsUI();
+        playSfx('win');
+        showToast('تم حفظ الملف الصوتي للعبارة بنجاح ❤️');
+      } catch {
+        showToast('تعذر حفظ الملف الصوتي');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function previewPhraseRecording(phraseId) {
+      const item = state.ramPhraseVoices.get(phraseId);
       if (!item || !item.blob) return;
       stopAllPlayback();
       const mySeq = state.playSeqId;
-      setSpeakingIndicator(true, `🎙️ ${item.label}`, '❤️');
-      await playAudioBlob(item.blob, null, mySeq, null);
+      setSpeakingIndicator(true, '❤️ بصوت العائلة', '❤️');
+      await playAudioBlob(item.blob, phraseId, mySeq, state.ramPhraseVoiceBuffers);
       if (mySeq === state.playSeqId) setSpeakingIndicator(false);
     }
 
-    async function deleteFamilyRec(id) {
-      await idbDelete(STORE_FAMILY, id);
-      state.familyRecs = state.familyRecs.filter(r => r.id !== id);
+    async function deletePhraseRecording(phraseId) {
+      await idbDelete(STORE_PHRASE_VOICES, phraseId);
+      state.ramPhraseVoices.delete(phraseId);
+      state.ramPhraseVoiceBuffers.delete(phraseId);
       renderFamilyRecsUI();
       updateTransferStatsUI();
-      showToast('تم حذف المقطع الصوتي 🗑️');
+      showToast('تم مسح التسجيل (العبارة هترجع لصوت البرنامج العادي) 🗑️');
     }
 
     function renderFamilyRecsUI() {
-      const list = document.getElementById('familyRecList');
-      if (!state.familyRecs.length) {
-        list.innerHTML = '<div style="text-align:center;font-size:12px;font-weight:700;color:#64748b;padding:16px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;">لا توجد تسجيلات عائلية بعد — سجّل أو ارفع صوت تشجيع من ماما أو أخته 🎙️</div>';
+      const catalog = getAllPhrasesCatalog();
+      const totalCount = catalog.length;
+      const recordedCount = catalog.filter(p => state.ramPhraseVoices.has(p.id)).length;
+
+      const badge = document.getElementById('famRecordedStatsBadge');
+      if (badge) badge.textContent = `${recordedCount} / ${totalCount} مسجّل`;
+
+      // Render filter strip
+      const strip = document.getElementById('famFilterStrip');
+      if (strip) {
+        strip.innerHTML = '';
+        PHRASE_GROUPS.forEach(g => {
+          const b = document.createElement('button');
+          b.className = `fam-filter-btn ${state.famFilter === g.id ? 'active' : ''}`;
+          b.textContent = g.id === 'recorded' ? `${g.label} (${recordedCount})` : g.label;
+          b.onclick = () => setFamFilter(g.id);
+          strip.appendChild(b);
+        });
+      }
+
+      const listEl = document.getElementById('familyPhrasesList');
+      if (!listEl) return;
+
+      const filtered = catalog.filter(p => {
+        if (state.famFilter === 'all') return true;
+        if (state.famFilter === 'recorded') return state.ramPhraseVoices.has(p.id);
+        return p.group === state.famFilter;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div style="text-align:center;font-size:12px;font-weight:800;color:#64748b;padding:18px;background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;">مفيش عبارات مسجّلة لسه — اختار أي تصنيف واضغط <b>«🔴 تسجيل»</b> جنب أي عبارة 🎙️</div>';
         return;
       }
-      list.innerHTML = '';
-      state.familyRecs.forEach(r => {
-        const row = document.createElement('div');
-        row.className = 'rec-item';
-        row.innerHTML = `
-          <div style="min-width:0;">
-            <div style="font-size:12.5px;font-weight:900;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">❤️ ${escapeHtml(r.label)}</div>
-            <div style="font-size:10.5px;font-weight:700;color:#64748b;">${r.durationSec ? `المدة: ${r.durationSec} ث` : 'ملف صوتي مرفوع'}</div>
+
+      listEl.innerHTML = '';
+      filtered.forEach(p => {
+        const recItem = state.ramPhraseVoices.get(p.id);
+        const isRecNow = state.recordingPhraseId === p.id;
+        const card = document.createElement('div');
+        card.className = `phrase-rec-card ${isRecNow ? 'recording-now' : (recItem ? 'recorded' : '')}`;
+
+        const statusBadge = isRecNow
+          ? '<span class="status-pill pill-rose">جاري التسجيل...</span>'
+          : (recItem
+              ? `<span class="status-pill pill-green">❤️ مسجّل ${recItem.durationSec ? `(${recItem.durationSec}ث)` : '✓'}</span>`
+              : `<span class="status-pill pill-indigo">${escapeHtml(p.tag)}</span>`);
+
+        card.innerHTML = `
+          <div class="phrase-rec-top">
+            <div class="phrase-rec-text">${escapeHtml(p.text)}</div>
+            ${statusBadge}
           </div>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button class="btn-toy" style="background:#0ea5e9;color:#fff;padding:6px 10px;font-size:12px;" onclick="previewFamilyRec('${r.id}')">▶️</button>
-            <button class="btn-toy" style="background:#fff1f2;color:#be123c;padding:6px 10px;font-size:12px;" onclick="deleteFamilyRec('${r.id}')">🗑️</button>
+          <div class="phrase-rec-actions">
+            <div class="phrase-btn-group">
+              <button id="precBtn_${p.id}" class="btn-toy prec-btn ${isRecNow ? 'prec-stop' : 'prec-rec'}" onclick="togglePhraseRecording('${p.id}')">
+                <span>${isRecNow ? '⏹️' : '🔴'}</span>
+                <span>${isRecNow ? 'إيقاف وحفظ' : (recItem ? 'إعادة تسجيل' : 'تسجيل')}</span>
+              </button>
+              <button class="btn-toy prec-btn prec-upload" onclick="triggerPhraseAudioUpload('${p.id}')" title="رفع ملف صوتي للعبارة">
+                <span>📁</span>
+              </button>
+              ${recItem ? `<button class="btn-toy prec-btn prec-play" onclick="previewPhraseRecording('${p.id}')"><span>▶️</span><span>اسمع</span></button>` : ''}
+              ${recItem ? `<button class="btn-toy prec-btn prec-del" onclick="deletePhraseRecording('${p.id}')" title="حذف التسجيل">🗑️</button>` : ''}
+            </div>
+            ${p.custom ? `<button class="btn-toy prec-btn prec-del" onclick="deleteCustomFamilyPhrase('${p.id}')" title="حذف العبارة نفسها">حذف العبارة ✕</button>` : ''}
           </div>
         `;
-        list.appendChild(row);
+        listEl.appendChild(card);
       });
     }
 
@@ -6602,7 +6957,7 @@
       setTxt('tsCustom', state.customWords.length);
       setTxt('tsStars', state.stars);
       setTxt('tsPhotos', state.photos.length);
-      setTxt('tsFamily', state.familyRecs.length);
+      setTxt('tsFamily', state.ramPhraseVoices.size);
     }
 
     function setTransferStatus(type, msg) {
@@ -6634,10 +6989,18 @@
 
     async function buildFullBackupJson() {
       const includeKey = document.getElementById('exportIncludeKey')?.checked !== false;
-      const exportedFamily = [];
-      for (const r of state.familyRecs) {
+      const exportedPhraseVoices = {};
+      for (const [pId, item] of state.ramPhraseVoices.entries()) {
         try {
-          exportedFamily.push({ id: r.id, label: r.label, mimeType: r.mimeType, durationSec: r.durationSec, createdAt: r.createdAt, dataUrl: await blobToDataUrl(r.blob) });
+          if (item && item.blob) {
+            exportedPhraseVoices[pId] = {
+              phraseId: pId,
+              mimeType: item.mimeType || item.blob.type,
+              durationSec: item.durationSec || 0,
+              updatedAt: item.updatedAt || Date.now(),
+              dataUrl: await blobToDataUrl(item.blob)
+            };
+          }
         } catch {}
       }
 
@@ -6650,8 +7013,8 @@
       }
 
       return JSON.stringify({
-        app: 'kiro_hero_v4',
-        version: 4,
+        app: 'kiro_hero_v6',
+        version: 6,
         exportedAt: new Date().toISOString(),
         stars: state.stars,
         activeScope: state.activeScope,
@@ -6660,10 +7023,11 @@
         isUppercase: state.isUppercase,
         apiKey: includeKey ? state.apiKey : '',
         customWords: state.customWords,
+        customPhrases: state.customPhrases,
         wordImages: exportedWordImages,
         englishAudio: exportedEnAudio,
         photos: state.photos,
-        familyRecs: exportedFamily
+        familyPhraseVoices: exportedPhraseVoices
       });
     }
 
@@ -6682,7 +7046,7 @@
       try {
         const jsonStr = await buildFullBackupJson();
         downloadJsonBlob(jsonStr);
-        setTransferStatus('ok', `✅ تم تنزيل ملف kiro_hero_backup.json بنجاح! (${state.customWords.length} كلمة مضافة، ${state.photos.length} صورة، ${state.familyRecs.length} صوت عائلي)`);
+        setTransferStatus('ok', `✅ تم تنزيل ملف kiro_hero_backup.json بنجاح! (${state.customWords.length} كلمة مضافة، ${state.photos.length} صورة، ${state.ramPhraseVoices.size} صوت عائلي)`);
         showToast('تم تنزيل ملف النسخة الاحتياطية 📤');
       } catch {
         setTransferStatus('err', '❌ حصل خطأ أثناء التصدير.');
@@ -6794,15 +7158,21 @@
           }
         }
 
-        if (Array.isArray(data.familyRecs)) {
-          await idbClear(STORE_FAMILY);
-          state.familyRecs = [];
-          for (const r of data.familyRecs) {
+        if (Array.isArray(data.customPhrases)) {
+          state.customPhrases = data.customPhrases;
+          persistCustomPhrases();
+        }
+
+        if (data.familyPhraseVoices && typeof data.familyPhraseVoices === 'object') {
+          await idbClear(STORE_PHRASE_VOICES);
+          state.ramPhraseVoices.clear();
+          state.ramPhraseVoiceBuffers.clear();
+          for (const [pId, r] of Object.entries(data.familyPhraseVoices)) {
             const blob = dataUrlToBlob(r.dataUrl, r.mimeType || 'audio/webm');
             if (blob) {
-              const obj = { id: r.id || ('fam_' + Date.now() + Math.random()), label: r.label || 'صوت العائلة', blob, mimeType: r.mimeType || blob.type, durationSec: r.durationSec || 2, createdAt: r.createdAt || Date.now() };
-              await idbPut(STORE_FAMILY, obj.id, obj);
-              state.familyRecs.push(obj);
+              const item = { phraseId: pId, blob, mimeType: r.mimeType || blob.type, durationSec: r.durationSec || 0, updatedAt: r.updatedAt || Date.now() };
+              await idbPut(STORE_PHRASE_VOICES, pId, item);
+              state.ramPhraseVoices.set(pId, item);
             }
           }
         }
@@ -6819,7 +7189,7 @@
         document.getElementById('useFamilyToggle').checked = state.useFamilyAudio;
 
         playSfx('win');
-        setTransferStatus('ok', `✅ تم استيراد كل بيانات كيرو بنجاح! (${state.customWords.length} كلمة مضافة، ${state.photos.length} صورة، ${state.familyRecs.length} صوت عائلي) 🎉`);
+        setTransferStatus('ok', `✅ تم استيراد كل بيانات كيرو بنجاح! (${state.customWords.length} كلمة مضافة، ${state.photos.length} صورة، ${state.ramPhraseVoices.size} صوت عائلي) 🎉`);
         showToast('تم الاستيراد بنجاح! 🎉');
       } catch {
         setTransferStatus('err', '❌ حصل خطأ أثناء استيراد البيانات.');
