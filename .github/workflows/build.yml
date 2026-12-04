@@ -36,9 +36,9 @@ on:
         required: false
         default: 'unspecified'
       webview_flags:
-        description: 'WebView flags (fullscreen,zoom,wakelock,mic,camera,storage,internet,autoplay,files,extlinks,smartback,vibrate,mixed)'
-        required: true
-        default: 'fullscreen=0,zoom=0,wakelock=0,pullrefresh=0,secure=0,mic=1,camera=1,geo=0,notif=0,storage=1,internet=1,autoplay=1,files=1,extlinks=1,smartback=1,vibrate=1,mixed=1'
+        description: 'WebView flags'
+        required: false
+        default: 'fullscreen=0,zoom=0,wakelock=0,pullrefresh=0,secure=0,mic=0,camera=0,geo=0,notif=0,storage=1,internet=1,autoplay=1,files=1,extlinks=1,smartback=1,vibrate=1,mixed=1'
 
 jobs:
   build:
@@ -89,144 +89,224 @@ jobs:
           ORIENTATION: ${{ inputs.orientation }}
           WEBVIEW_FLAGS: ${{ inputs.webview_flags }}
         run: |
-          python3 -c "
-          import os, sys, json
-          from PIL import Image
+          python3 - << 'PYEOF'
+          import os, sys, shutil, zipfile, io, re
+          from xml.sax.saxutils import escape as xml_escape
+          from PIL import Image, ImageDraw
 
-          app_name = os.environ['APP_NAME']
-          app_id = os.environ['APP_ID']
-          ver_name = os.environ['VERSION_NAME']
-          ver_code = os.environ['VERSION_CODE']
-          html_src = os.environ['HTML_FILE']
-          icon_src = os.environ['ICON_FILE']
-          theme_color = os.environ['THEME_COLOR']
-          orientation = os.environ['ORIENTATION']
-          flags_str = os.environ['WEBVIEW_FLAGS']
+          app_name = (os.environ.get('APP_NAME') or 'Mina App').strip()
+          app_id = (os.environ.get('APP_ID') or 'com.mina.myapp').strip()
+          ver_name = (os.environ.get('VERSION_NAME') or '1.0').strip()
+          try:
+              ver_code = str(max(1, int(os.environ.get('VERSION_CODE') or '1')))
+          except ValueError:
+              ver_code = '1'
+          html_src = (os.environ.get('HTML_FILE') or 'index.html').strip()
+          icon_src = (os.environ.get('ICON_FILE') or 'icon.png').strip()
+          theme_color = (os.environ.get('THEME_COLOR') or '#081529').strip()
+          if not re.match(r'^#[0-9a-fA-F]{6}$', theme_color):
+              theme_color = '#081529'
+          orientation = (os.environ.get('ORIENTATION') or 'unspecified').strip()
+          if orientation not in ('unspecified', 'portrait', 'landscape'):
+              orientation = 'unspecified'
 
-          flags = {}
-          for item in flags_str.split(','):
+          flags = {
+              'fullscreen': False, 'zoom': False, 'wakelock': False,
+              'pullrefresh': False, 'secure': False, 'mic': False,
+              'camera': False, 'geo': False, 'notif': False,
+              'storage': True, 'internet': True, 'autoplay': True,
+              'files': True, 'extlinks': True, 'smartback': True,
+              'vibrate': True, 'mixed': True
+          }
+          for item in (os.environ.get('WEBVIEW_FLAGS') or '').split(','):
               if '=' in item:
                   k, v = item.split('=', 1)
                   flags[k.strip()] = (v.strip() == '1')
 
-          os.makedirs('android_project/app/src/main/assets', exist_ok=True)
-          os.makedirs('android_project/app/src/main/res/values', exist_ok=True)
-          os.makedirs('android_project/app/src/main/res/drawable', exist_ok=True)
+          def jbool(k):
+              return 'true' if flags.get(k, False) else 'false'
 
-          if os.path.exists(html_src):
-              with open(html_src, 'rb') as f:
-                  html_data = f.read()
-              ext = os.path.splitext(html_src)[1].lower()
-              if ext == '.zip':
-                  import zipfile
-                  import io
-                  z = zipfile.ZipFile(io.BytesIO(html_data))
-                  z.extractall('android_project/app/src/main/assets')
-                  index_path = 'android_project/app/src/main/assets/index.html'
-                  if not os.path.exists(index_path):
-                      for root, dirs, files in os.walk('android_project/app/src/main/assets'):
-                          if 'index.html' in files:
-                              os.rename(os.path.join(root, 'index.html'), index_path)
-                              break
-              else:
-                  with open('android_project/app/src/main/assets/index.html', 'wb') as f:
-                      f.write(html_data)
+          pkg_path = app_id.replace('.', '/')
+          base = 'android_project'
+          app_dir = os.path.join(base, 'app')
+          main_dir = os.path.join(app_dir, 'src', 'main')
+          java_dir = os.path.join(main_dir, 'java', pkg_path)
+          assets_dir = os.path.join(main_dir, 'assets')
+          values_dir = os.path.join(main_dir, 'res', 'values')
+          xml_dir = os.path.join(main_dir, 'res', 'xml')
 
-          icon_path = 'android_project/app/src/main/res/drawable/app_icon.png'
+          for d in (java_dir, assets_dir, values_dir, xml_dir):
+              os.makedirs(d, exist_ok=True)
+
+          # 1. Copy HTML / ZIP into assets/index.html
+          if not os.path.exists(html_src):
+              print(f'ERROR: HTML file not found: {html_src}', file=sys.stderr)
+              sys.exit(1)
+
+          with open(html_src, 'rb') as f:
+              html_data = f.read()
+
+          if html_src.lower().endswith('.zip'):
+              with zipfile.ZipFile(io.BytesIO(html_data)) as z:
+                  z.extractall(assets_dir)
+              idx = os.path.join(assets_dir, 'index.html')
+              if not os.path.exists(idx):
+                  for root, _, files in os.walk(assets_dir):
+                      if 'index.html' in files:
+                          shutil.copyfile(os.path.join(root, 'index.html'), idx)
+                          break
+          else:
+              with open(os.path.join(assets_dir, 'index.html'), 'wb') as f:
+                  f.write(html_data)
+
+          # 2. Generate launcher icons across mipmap densities
           if os.path.exists(icon_src):
               try:
-                  img = Image.open(icon_src).convert('RGBA')
-                  img_sq = img.resize((512, 512), Image.Resampling.LANCZOS)
-                  img_sq.save(icon_path, 'PNG')
-              except Exception as e:
-                  print('Error processing icon:', e)
-                  if os.path.exists(icon_src):
-                      import shutil
-                      shutil.copyfile(icon_src, icon_path)
-          if not os.path.exists(icon_path):
-              img_def = Image.new('RGBA', (512, 512), (8, 21, 41, 255))
-              img_def.save(icon_path, 'PNG')
+                  base_icon = Image.open(icon_src).convert('RGBA')
+              except Exception:
+                  base_icon = Image.new('RGBA', (512, 512), (8, 21, 41, 255))
+          else:
+              base_icon = Image.new('RGBA', (512, 512), (8, 21, 41, 255))
 
-          manifest_xml = '''<?xml version=\"1.0\" encoding=\"utf-8\"?>
-          <manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"
-              package=\"''' + app_id + '''\"
-              android:versionCode=\"''' + ver_code + '''\"
-              android:versionName=\"''' + ver_name + '''\">
+          side = min(base_icon.size)
+          left = (base_icon.width - side) // 2
+          top = (base_icon.height - side) // 2
+          base_icon = base_icon.crop((left, top, left + side, top + side))
 
-              <uses-permission android:name=\"android.permission.INTERNET\" />
-              <uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\" />
-              <uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />
-              <uses-permission android:name=\"android.permission.VIBRATE\" />
-              <uses-permission android:name=\"android.permission.WAKE_LOCK\" />
-              <uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" />
-              <uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />
-              <uses-permission android:name=\"android.permission.READ_MEDIA_IMAGES\" />
-              <uses-permission android:name=\"android.permission.READ_MEDIA_AUDIO\" />
-              <uses-permission android:name=\"android.permission.READ_MEDIA_VIDEO\" />
-              <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />
-              <uses-permission android:name=\"android.permission.CAMERA\" />
-              <uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />
-              <uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />
-              <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />
+          densities = [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]
+          for name, px in densities:
+              mdir = os.path.join(main_dir, 'res', f'mipmap-{name}')
+              os.makedirs(mdir, exist_ok=True)
+              sq = base_icon.resize((px, px), Image.Resampling.LANCZOS)
+              sq.save(os.path.join(mdir, 'ic_launcher.png'), 'PNG')
+
+              mask = Image.new('L', (px, px), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, px - 1, px - 1), fill=255)
+              rd = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+              rd.paste(sq, (0, 0), mask)
+              rd.save(os.path.join(mdir, 'ic_launcher_round.png'), 'PNG')
+
+          # 3. Copy permanent signing keystore into app folder
+          shutil.copyfile('keystore/release.jks', os.path.join(app_dir, 'release.jks'))
+
+          # 4. Build AndroidManifest.xml with selected permissions
+          perms = []
+          features = []
+          if flags['internet']:
+              perms.append('    <uses-permission android:name="android.permission.INTERNET" />')
+              perms.append('    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />')
+          if flags['mic']:
+              perms.append('    <uses-permission android:name="android.permission.RECORD_AUDIO" />')
+              perms.append('    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />')
+              features.append('    <uses-feature android:name="android.hardware.microphone" android:required="false" />')
+          elif flags['autoplay']:
+              perms.append('    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />')
+          if flags['camera']:
+              perms.append('    <uses-permission android:name="android.permission.CAMERA" />')
+              features.append('    <uses-feature android:name="android.hardware.camera" android:required="false" />')
+          if flags['geo']:
+              perms.append('    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />')
+              perms.append('    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />')
+          if flags['notif']:
+              perms.append('    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />')
+          if flags['storage']:
+              perms.append('    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />')
+              perms.append('    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />')
+              perms.append('    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />')
+              perms.append('    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />')
+              perms.append('    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />')
+          if flags['vibrate']:
+              perms.append('    <uses-permission android:name="android.permission.VIBRATE" />')
+          if flags['wakelock']:
+              perms.append('    <uses-permission android:name="android.permission.WAKE_LOCK" />')
+
+          manifest_xml = f'''<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+          {chr(10).join(perms)}
+          {chr(10).join(features)}
 
               <application
-                  android:allowBackup=\"true\"
-                  android:icon=\"@drawable/app_icon\"
-                  android:roundIcon=\"@drawable/app_icon\"
-                  android:label=\"''' + app_name + '''\"
-                  android:theme=\"@style/AppTheme\"
-                  android:usesCleartextTraffic=\"true\">
+                  android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:label="@string/app_name"
+                  android:theme="@style/AppTheme"
+                  android:usesCleartextTraffic="true">
+
                   <activity
-                      android:name=\".MainActivity\"
-                      android:exported=\"true\"
-                      android:screenOrientation=\"''' + orientation + '''\"
-                      android:configChanges=\"orientation|screenSize|keyboardHidden\">
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:screenOrientation="{orientation}"
+                      android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
                       <intent-filter>
-                          <action android:name=\"android.intent.action.MAIN\" />
-                          <category android:name=\"android.intent.category.LAUNCHER\" />
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
+
+                  <provider
+                      android:name="androidx.core.content.FileProvider"
+                      android:authorities="{app_id}.provider"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                      <meta-data
+                          android:name="android.support.FILE_PROVIDER_PATHS"
+                          android:resource="@xml/provider_paths" />
+                  </provider>
               </application>
-          </manifest>'''
-          with open('android_project/app/src/main/AndroidManifest.xml', 'w', encoding='utf-8') as f:
+          </manifest>
+          '''
+          with open(os.path.join(main_dir, 'AndroidManifest.xml'), 'w', encoding='utf-8') as f:
               f.write(manifest_xml)
 
-          colors_xml = '''<?xml version=\"1.0\" encoding=\"utf-8\"?>
-          <resources>
-              <color name=\"colorPrimary\">''' + theme_color + '''</color>
-              <color name=\"colorPrimaryDark\">''' + theme_color + '''</color>
-              <color name=\"colorAccent\">''' + theme_color + '''</color>
-          </resources>'''
-          with open('android_project/app/src/main/res/values/colors.xml', 'w', encoding='utf-8') as f:
-              f.write(colors_xml)
+          # 5. Resources (strings, colors, styles, provider_paths)
+          safe_app_name = xml_escape(app_name).replace("'", "\\'").replace('"', '\\"')
+          with open(os.path.join(values_dir, 'strings.xml'), 'w', encoding='utf-8') as f:
+              f.write(f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">{safe_app_name}</string>\n</resources>\n')
 
-          styles_xml = '''<?xml version=\"1.0\" encoding=\"utf-8\"?>
+          with open(os.path.join(values_dir, 'colors.xml'), 'w', encoding='utf-8') as f:
+              f.write(f'''<?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <style name=\"AppTheme\" parent=\"Theme.AppCompat.Light.NoActionBar\">
-                  <item name=\"colorPrimary\">@color/colorPrimary</item>
-                  <item name=\"colorPrimaryDark\">@color/colorPrimaryDark</item>
-                  <item name=\"colorAccent\">@color/colorAccent</item>
-                  <item name=\"android:windowBackground\">@color/colorPrimary</item>
-                  <item name=\"android:statusBarColor\">@color/colorPrimary</item>
+              <color name="colorPrimary">{theme_color}</color>
+              <color name="colorPrimaryDark">{theme_color}</color>
+              <color name="colorAccent">{theme_color}</color>
+          </resources>
+          ''')
+
+          with open(os.path.join(values_dir, 'styles.xml'), 'w', encoding='utf-8') as f:
+              f.write('''<?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+                  <item name="colorPrimary">@color/colorPrimary</item>
+                  <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+                  <item name="colorAccent">@color/colorAccent</item>
+                  <item name="android:windowBackground">@color/colorPrimary</item>
+                  <item name="android:statusBarColor">@color/colorPrimary</item>
               </style>
-          </resources>'''
-          with open('android_project/app/src/main/res/values/styles.xml', 'w', encoding='utf-8') as f:
-              f.write(styles_xml)
+          </resources>
+          ''')
 
-          java_flags_json = json.dumps(flags)
-          security_origin = 'https://appassets.androidplatform.net' if flags.get('secure', False) else 'file:///'
+          with open(os.path.join(xml_dir, 'provider_paths.xml'), 'w', encoding='utf-8') as f:
+              f.write('''<?xml version="1.0" encoding="utf-8"?>
+          <paths xmlns:android="http://schemas.android.com/apk/res/android">
+              <cache-path name="shared_cache" path="." />
+              <external-path name="external_files" path="." />
+              <external-files-path name="app_external_files" path="." />
+          </paths>
+          ''')
 
-          main_activity_java = '''package ''' + app_id + ''';
+          # 6. MainActivity.java
+          main_java = f'''package {app_id};
 
           import android.Manifest;
           import android.annotation.SuppressLint;
           import android.app.Activity;
           import android.content.ActivityNotFoundException;
+          import android.content.ClipData;
+          import android.content.ContentValues;
           import android.content.Context;
           import android.content.Intent;
           import android.content.pm.PackageManager;
-          import android.content.res.Configuration;
-          import android.graphics.Bitmap;
           import android.graphics.Color;
           import android.net.Uri;
           import android.os.Build;
@@ -234,28 +314,22 @@ jobs:
           import android.os.Environment;
           import android.os.Handler;
           import android.os.Looper;
-          import android.os.PowerManager;
           import android.provider.MediaStore;
-          import android.provider.Settings;
           import android.speech.tts.TextToSpeech;
-          import android.text.TextUtils;
           import android.util.Base64;
           import android.util.Log;
-          import android.view.KeyEvent;
-          import android.view.View;
           import android.view.ViewGroup;
+          import android.view.Window;
           import android.view.WindowInsets;
           import android.view.WindowInsetsController;
           import android.view.WindowManager;
           import android.webkit.ConsoleMessage;
           import android.webkit.CookieManager;
-          import android.webkit.DownloadListener;
           import android.webkit.GeolocationPermissions;
           import android.webkit.JavascriptInterface;
           import android.webkit.PermissionRequest;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
-          import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebResourceResponse;
           import android.webkit.WebSettings;
@@ -266,168 +340,565 @@ jobs:
 
           import androidx.annotation.NonNull;
           import androidx.annotation.Nullable;
-          import androidx.appcompat.app.AlertDialog;
           import androidx.appcompat.app.AppCompatActivity;
           import androidx.core.app.ActivityCompat;
           import androidx.core.content.ContextCompat;
+          import androidx.core.content.FileProvider;
+          import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+          import androidx.webkit.WebViewAssetLoader;
 
           import java.io.File;
           import java.io.FileOutputStream;
-          import java.io.IOException;
           import java.io.OutputStream;
           import java.util.ArrayList;
-          import java.util.HashMap;
           import java.util.List;
           import java.util.Locale;
-          import java.util.Map;
 
-          public class MainActivity extends AppCompatActivity {
+          public class MainActivity extends AppCompatActivity {{
+              private static final boolean FLAG_FULLSCREEN = {jbool('fullscreen')};
+              private static final boolean FLAG_ZOOM = {jbool('zoom')};
+              private static final boolean FLAG_WAKELOCK = {jbool('wakelock')};
+              private static final boolean FLAG_PULL_REFRESH = {jbool('pullrefresh')};
+              private static final boolean FLAG_SECURE = {jbool('secure')};
+              private static final boolean FLAG_MIC = {jbool('mic')};
+              private static final boolean FLAG_CAMERA = {jbool('camera')};
+              private static final boolean FLAG_GEO = {jbool('geo')};
+              private static final boolean FLAG_NOTIF = {jbool('notif')};
+              private static final boolean FLAG_AUTOPLAY = {jbool('autoplay')};
+              private static final boolean FLAG_FILES = {jbool('files')};
+              private static final boolean FLAG_EXT_LINKS = {jbool('extlinks')};
+              private static final boolean FLAG_SMART_BACK = {jbool('smartback')};
+              private static final boolean FLAG_MIXED = {jbool('mixed')};
+              private static final String THEME_COLOR = "{theme_color}";
+
+              private static final int FILECHOOSER_RESULTCODE = 1001;
+              private static final int REQUEST_WEB_PERMS_CODE = 1002;
+              private static final int REQUEST_GEO_PERMS_CODE = 1003;
+              private static final int REQUEST_NOTIF_PERMS_CODE = 1004;
+
               private WebView webView;
-              private PowerManager.WakeLock wakeLock;
+              private WebViewAssetLoader assetLoader;
               private ValueCallback<Uri[]> filePathCallback;
-              private Uri cameraPhotoPath;
-              private String targetPermissionOrigin;
               private PermissionRequest pendingPermissionRequest;
+              private String[] pendingWebResources;
+              private String pendingGeoOrigin;
+              private GeolocationPermissions.Callback pendingGeoCallback;
               private boolean doubleBackToExitPressedOnce = false;
-
-              private static final int FILECHOOSER_RESULTCODE = 1;
-              private static final int REQUEST_PERMISSIONS_CODE = 100;
-
               private TextToSpeech ttsEngine;
-              private boolean ttsInitialized = false;
+              private boolean ttsReady = false;
 
               @Override
-              @SuppressLint({\"SetJavaScriptEnabled\", \"WebViewApiAvailability\"})
-              protected void onCreate(Bundle savedInstanceState) {
+              @SuppressLint("SetJavaScriptEnabled")
+              protected void onCreate(Bundle savedInstanceState) {{
                   super.onCreate(savedInstanceState);
-                  applyConfiguration();
+                  applyWindowConfig();
 
-                  FrameLayout rootLayout = new FrameLayout(this);
-                  rootLayout.setLayoutParams(new ViewGroup.LayoutParams(
-                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                  assetLoader = new WebViewAssetLoader.Builder()
+                          .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                          .build();
 
                   webView = new WebView(this);
                   webView.setLayoutParams(new ViewGroup.LayoutParams(
                           ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-                  WebSettings settings = webView.getSettings();
-                  settings.setJavaScriptEnabled(true);
-                  settings.setDomStorageEnabled(true);
-                  settings.setDatabaseEnabled(true);
-                  settings.setAppCacheEnabled(true);
-                  settings.setAppCachePath(getApplicationContext().getCacheDir().getAbsolutePath());
-                  settings.setAllowFileAccess(true);
-                  settings.setAllowContentAccess(true);
+                  WebSettings s = webView.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setDatabaseEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(true);
+                  s.setSupportZoom(FLAG_ZOOM);
+                  s.setBuiltInZoomControls(FLAG_ZOOM);
+                  s.setDisplayZoomControls(false);
+                  s.setMediaPlaybackRequiresUserGesture(!FLAG_AUTOPLAY);
+                  s.setMixedContentMode(FLAG_MIXED
+                          ? WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                          : WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+                  CookieManager.getInstance().setAcceptCookie(true);
+                  CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
 
-                  boolean flagZoom = ''' + ('true' if flags.get('zoom', False) else 'false') + ''';
-                  settings.setSupportZoom(flagZoom);
-                  settings.setBuiltInZoomControls(flagZoom);
-                  settings.setDisplayZoomControls(false);
+                  if (FLAG_PULL_REFRESH) {{
+                      SwipeRefreshLayout swipe = new SwipeRefreshLayout(this);
+                      swipe.setLayoutParams(new ViewGroup.LayoutParams(
+                              ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                      swipe.addView(webView);
+                      swipe.setOnRefreshListener(() -> {{
+                          webView.reload();
+                          new Handler(Looper.getMainLooper()).postDelayed(() -> swipe.setRefreshing(false), 1200);
+                      }});
+                      setContentView(swipe);
+                  }} else {{
+                      FrameLayout root = new FrameLayout(this);
+                      root.setLayoutParams(new ViewGroup.LayoutParams(
+                              ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                      root.addView(webView);
+                      setContentView(root);
+                  }}
 
-                  boolean flagAutoplay = ''' + ('true' if flags.get('autoplay', True) else 'false') + ''';
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-                      settings.setMediaPlaybackRequiresUserGesture(!flagAutoplay);
-                  }
-
-                  boolean flagMixed = ''' + ('true' if flags.get('mixed', True) else 'false') + ''';
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                      settings.setMixedContentMode(flagMixed ? WebSettings.MIXED_CONTENT_ALWAYS_ALLOW : WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-                  }
-
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                      WebView.setWebContentsDebuggingEnabled(true);
-                  }
-
-                  rootLayout.addView(webView);
-                  setContentView(rootLayout);
-
-                  setupWebClient();
-                  setupChromeClient();
-
-                  webView.addJavascriptInterface(new WebAppInterface(this), \"MinaNative\");
-
+                  setupClients();
+                  webView.addJavascriptInterface(new MinaNativeBridge(this), "MinaNative");
+                  webView.addJavascriptInterface(new AndroidTTSBridge(), "AndroidTTS");
                   initTTS();
 
-                  loadInitialUrl();
-              }
+                  if (FLAG_NOTIF && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {{
+                      if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                              != PackageManager.PERMISSION_GRANTED) {{
+                          ActivityCompat.requestPermissions(this,
+                                  new String[]{{Manifest.permission.POST_NOTIFICATIONS}}, REQUEST_NOTIF_PERMS_CODE);
+                      }}
+                  }}
 
-              private void applyConfiguration() {
-                  String themeColorHex = \"''' + theme_color + '''\";
-                  try {
-                      int color = Color.parseColor(themeColorHex);
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                          Window window = getWindow();
-                          window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-                          window.setStatusBarColor(color);
-                      }
-                  } catch (IllegalArgumentException e) {
-                      Log.e(\"MinaStudio\", \"Invalid theme color: \" + themeColorHex);
-                  }
+                  webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+              }}
 
-                  boolean flagFullscreen = ''' + ('true' if flags.get('fullscreen', False) else 'false') + ''';
-                  if (flagFullscreen) {
-                      getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                                             WindowManager.LayoutParams.FLAG_FULLSCREEN);
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                          final WindowInsetsController controller = getWindow().getInsetsController();
-                          if (controller != null) {
-                              controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
-                              controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BAR_BY_SWICK);
-                          }
-                      }
-                  }
+              private void applyWindowConfig() {{
+                  try {{
+                      Window w = getWindow();
+                      w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                      w.setStatusBarColor(Color.parseColor(THEME_COLOR));
+                  }} catch (Exception ignored) {{}}
 
-                  boolean flagWakelock = ''' + ('true' if flags.get('wakelock', False) else 'false') + ''';
-                  if (flagWakelock) {
-                      PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
-                      if (powerManager != null) {
-                          wakeLock = powerManager.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK | PowerManager.ON_AFTER_RELEASE, \"MinaStudio:WakeLock\");
-                          wakeLock.acquire();
-                      }
-                  }
+                  if (FLAG_WAKELOCK) {{
+                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  }}
+                  if (FLAG_SECURE) {{
+                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                  }}
+                  if (FLAG_FULLSCREEN) {{
+                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {{
+                          WindowInsetsController ctrl = getWindow().getInsetsController();
+                          if (ctrl != null) {{
+                              ctrl.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                              ctrl.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                          }}
+                      }}
+                  }}
+              }}
 
-                  boolean flagSecure = ''' + ('true' if flags.get('secure', False) else 'false') + ''';
-                  if (flagSecure) {
-                      getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-                  }
-              }
+              private void initTTS() {{
+                  ttsEngine = new TextToSpeech(this, status -> {{
+                      if (status == TextToSpeech.SUCCESS) {{
+                          ttsReady = true;
+                          ttsEngine.setLanguage(Locale.US);
+                      }}
+                  }});
+              }}
 
-              private void initTTS() {
-                  ttsEngine = new TextToSpeech(this, status -> {
-                      if (status == TextToSpeech.SUCCESS) {
-                          int resultAR = ttsEngine.setLanguage(new Locale(\"ar\", \"EG\"));
-                          int resultEN = ttsEngine.setLanguage(Locale.US);
-                          ttsInitialized = true;
-                      }
-                  });
-              }
-
-              private void setupWebClient() {
-                  webView.setWebViewClient(new WebViewClient() {
+              private void setupClients() {{
+                  webView.setWebViewClient(new WebViewClient() {{
+                      @Nullable
                       @Override
-                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                      public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {{
+                          return assetLoader.shouldInterceptRequest(request.getUrl());
+                      }}
+
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {{
+                          if (!request.isForMainFrame()) return false;
                           Uri uri = request.getUrl();
-                          return handleUriOverride(view, uri);
-                      }
-
-                      @Override
-                      public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                          return handleUriOverride(view, Uri.parse(url));
-                      }
-
-                      private boolean handleUriOverride(WebView view, Uri uri) {
                           String scheme = uri.getScheme();
                           if (scheme == null) return false;
+                          String host = uri.getHost();
+                          if ("appassets.androidplatform.net".equals(host)) return false;
 
-                          boolean flagExtLinks = ''' + ('true' if flags.get('extlinks', True) else 'false') + ''';
-                          if (!flagExtLinks) {
-                              view.loadUrl(uri.toString());
+                          if (!FLAG_EXT_LINKS && ("http".equals(scheme) || "https".equals(scheme))) {{
+                              return false;
+                          }}
+                          try {{
+                              if ("intent".equals(scheme)) {{
+                                  Intent intent = Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME);
+                                  startActivity(intent);
+                                  return true;
+                              }}
+                              Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                              intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                              startActivity(intent);
                               return true;
-                          }
+                          }} catch (Exception e) {{
+                              return false;
+                          }}
+                      }}
+                  }});
 
-                          if (scheme.equals(\"http\") || scheme.equals(\"https\")) {
-                              String host = uri.getHost();
-                              if (host != null && host.equals(\"appassets.androidplatform.net\")) {
-                                  return false;
-                              }
-              
+                  webView.setWebChromeClient(new WebChromeClient() {{
+                      @Override
+                      public void onPermissionRequest(final PermissionRequest request) {{
+                          runOnUiThread(() -> {{
+                              List<String> needed = new ArrayList<>();
+                              List<String> grantable = new ArrayList<>();
+                              for (String res : request.getResources()) {{
+                                  if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res) && FLAG_MIC) {{
+                                      needed.add(Manifest.permission.RECORD_AUDIO);
+                                      grantable.add(res);
+                                  }} else if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res) && FLAG_CAMERA) {{
+                                      needed.add(Manifest.permission.CAMERA);
+                                      grantable.add(res);
+                                  }} else if (PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID.equals(res)) {{
+                                      grantable.add(res);
+                                  }}
+                              }}
+
+                              if (grantable.isEmpty()) {{
+                                  request.deny();
+                                  return;
+                              }}
+
+                              List<String> missing = new ArrayList<>();
+                              for (String p : needed) {{
+                                  if (ContextCompat.checkSelfPermission(MainActivity.this, p) != PackageManager.PERMISSION_GRANTED) {{
+                                      missing.add(p);
+                                  }}
+                              }}
+
+                              if (missing.isEmpty()) {{
+                                  request.grant(grantable.toArray(new String[0]));
+                              }} else {{
+                                  if (pendingPermissionRequest != null) {{
+                                      try {{ pendingPermissionRequest.deny(); }} catch (Exception ignored) {{}}
+                                  }}
+                                  pendingPermissionRequest = request;
+                                  pendingWebResources = grantable.toArray(new String[0]);
+                                  ActivityCompat.requestPermissions(MainActivity.this,
+                                          missing.toArray(new String[0]), REQUEST_WEB_PERMS_CODE);
+                              }}
+                          }});
+                      }}
+
+                      @Override
+                      public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {{
+                          if (!FLAG_GEO) {{
+                              callback.invoke(origin, false, false);
+                              return;
+                          }}
+                          if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_FINE_LOCATION)
+                                  == PackageManager.PERMISSION_GRANTED) {{
+                              callback.invoke(origin, true, false);
+                          }} else {{
+                              pendingGeoOrigin = origin;
+                              pendingGeoCallback = callback;
+                              ActivityCompat.requestPermissions(MainActivity.this,
+                                      new String[]{{Manifest.permission.ACCESS_FINE_LOCATION}}, REQUEST_GEO_PERMS_CODE);
+                          }}
+                      }}
+
+                      @Override
+                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {{
+                          if (!FLAG_FILES) return false;
+                          if (filePathCallback != null) {{
+                              filePathCallback.onReceiveValue(null);
+                          }}
+                          filePathCallback = callback;
+                          try {{
+                              Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                              intent.addCategory(Intent.CATEGORY_OPENABLE);
+                              intent.setType("*/*");
+                              String[] accept = params.getAcceptTypes();
+                              if (accept != null && accept.length > 0) {{
+                                  List<String> mimes = new ArrayList<>();
+                                  for (String t : accept) {{
+                                      if (t != null && t.trim().contains("/")) {{
+                                          mimes.add(t.trim());
+                                      }}
+                                  }}
+                                  if (mimes.size() == 1) {{
+                                      intent.setType(mimes.get(0));
+                                  }} else if (mimes.size() > 1) {{
+                                      intent.putExtra(Intent.EXTRA_MIME_TYPES, mimes.toArray(new String[0]));
+                                  }}
+                              }}
+                              if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) {{
+                                  intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                              }}
+                              startActivityForResult(Intent.createChooser(intent, "اختر ملف"), FILECHOOSER_RESULTCODE);
+                              return true;
+                          }} catch (ActivityNotFoundException e) {{
+                              filePathCallback = null;
+                              return false;
+                          }}
+                      }}
+
+                      @Override
+                      public boolean onConsoleMessage(ConsoleMessage cm) {{
+                          Log.d("MinaStudioJS", cm.message());
+                          return true;
+                      }}
+                  }});
+
+                  webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {{
+                      try {{
+                          startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                      }} catch (Exception e) {{
+                          Toast.makeText(MainActivity.this, "تعذر فتح رابط التنزيل", Toast.LENGTH_SHORT).show();
+                      }}
+                  }});
+              }}
+
+              public class AndroidTTSBridge {{
+                  @JavascriptInterface
+                  public void speak(String text, String lang) {{
+                      new Handler(Looper.getMainLooper()).post(() -> {{
+                          if (!ttsReady || text == null || text.trim().isEmpty()) return;
+                          Locale loc = (lang != null && lang.toLowerCase(Locale.ROOT).startsWith("ar"))
+                                  ? new Locale("ar", "EG") : Locale.US;
+                          ttsEngine.setLanguage(loc);
+                          ttsEngine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "MinaTTS");
+                      }});
+                  }}
+
+                  @JavascriptInterface
+                  public void stop() {{
+                      new Handler(Looper.getMainLooper()).post(() -> {{
+                          if (ttsEngine != null) ttsEngine.stop();
+                      }});
+                  }}
+              }}
+
+              public class MinaNativeBridge {{
+                  private final Context ctx;
+                  MinaNativeBridge(Context c) {{ this.ctx = c; }}
+
+                  @JavascriptInterface
+                  public void openUrl(String url) {{
+                      try {{
+                          Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                          i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          ctx.startActivity(i);
+                      }} catch (Exception ignored) {{}}
+                  }}
+
+                  @JavascriptInterface
+                  public void saveBase64File(String base64Data, String fileName, String mimeType) {{
+                      new Handler(Looper.getMainLooper()).post(() -> {{
+                          try {{
+                              byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                              String safeMime = (mimeType == null || mimeType.isEmpty()) ? "application/octet-stream" : mimeType;
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {{
+                                  ContentValues cv = new ContentValues();
+                                  cv.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
+                                  cv.put(MediaStore.Downloads.MIME_TYPE, safeMime);
+                                  cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                                  Uri uri = ctx.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                                  if (uri != null) {{
+                                      try (OutputStream os = ctx.getContentResolver().openOutputStream(uri)) {{
+                                          if (os != null) os.write(bytes);
+                                      }}
+                                  }}
+                              }} else {{
+                                  File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                                  if (!dir.exists()) dir.mkdirs();
+                                  try (FileOutputStream fos = new FileOutputStream(new File(dir, fileName))) {{
+                                      fos.write(bytes);
+                                  }}
+                              }}
+                              Toast.makeText(ctx, "تم حفظ الملف في التنزيلات: " + fileName, Toast.LENGTH_LONG).show();
+                          }} catch (Exception e) {{
+                              Toast.makeText(ctx, "تعذر الحفظ: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                          }}
+                      }});
+                  }}
+
+                  @JavascriptInterface
+                  public void shareBase64File(String base64Data, String fileName, String mimeType) {{
+                      new Handler(Looper.getMainLooper()).post(() -> {{
+                          try {{
+                              byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                              File dir = new File(ctx.getCacheDir(), "shared");
+                              if (!dir.exists()) dir.mkdirs();
+                              File out = new File(dir, fileName);
+                              try (FileOutputStream fos = new FileOutputStream(out)) {{
+                                  fos.write(bytes);
+                              }}
+                              Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".provider", out);
+                              Intent intent = new Intent(Intent.ACTION_SEND);
+                              intent.setType((mimeType == null || mimeType.isEmpty()) ? "*/*" : mimeType);
+                              intent.putExtra(Intent.EXTRA_STREAM, uri);
+                              intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                              ctx.startActivity(Intent.createChooser(intent, "مشاركة الملف"));
+                          }} catch (Exception e) {{
+                              Toast.makeText(ctx, "تعذرت المشاركة: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                          }}
+                      }});
+                  }}
+              }}
+
+              @Override
+              public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {{
+                  super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+                  if (requestCode == REQUEST_WEB_PERMS_CODE && pendingPermissionRequest != null) {{
+                      boolean ok = grantResults.length > 0;
+                      for (int r : grantResults) {{
+                          if (r != PackageManager.PERMISSION_GRANTED) {{ ok = false; break; }}
+                      }}
+                      if (ok && pendingWebResources != null) {{
+                          pendingPermissionRequest.grant(pendingWebResources);
+                      }} else {{
+                          pendingPermissionRequest.deny();
+                      }}
+                      pendingPermissionRequest = null;
+                      pendingWebResources = null;
+                  }} else if (requestCode == REQUEST_GEO_PERMS_CODE && pendingGeoCallback != null) {{
+                      boolean ok = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+                      pendingGeoCallback.invoke(pendingGeoOrigin, ok, false);
+                      pendingGeoCallback = null;
+                      pendingGeoOrigin = null;
+                  }}
+              }}
+
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {{
+                  if (requestCode == FILECHOOSER_RESULTCODE && filePathCallback != null) {{
+                      Uri[] results = null;
+                      if (resultCode == Activity.RESULT_OK && data != null) {{
+                          if (data.getClipData() != null) {{
+                              ClipData clip = data.getClipData();
+                              results = new Uri[clip.getItemCount()];
+                              for (int i = 0; i < clip.getItemCount(); i++) {{
+                                  results[i] = clip.getItemAt(i).getUri();
+                              }}
+                          }} else if (data.getData() != null) {{
+                              results = new Uri[]{{data.getData()}};
+                          }}
+                      }}
+                      filePathCallback.onReceiveValue(results);
+                      filePathCallback = null;
+                      return;
+                  }}
+                  super.onActivityResult(requestCode, resultCode, data);
+              }}
+
+              @Override
+              @SuppressWarnings("deprecation")
+              public void onBackPressed() {{
+                  if (FLAG_SMART_BACK && webView != null && webView.canGoBack()) {{
+                      webView.goBack();
+                      return;
+                  }}
+                  if (doubleBackToExitPressedOnce) {{
+                      super.onBackPressed();
+                      finishAffinity();
+                      return;
+                  }}
+                  doubleBackToExitPressedOnce = true;
+                  Toast.makeText(this, "اضغط مرة أخرى للخروج", Toast.LENGTH_SHORT).show();
+                  new Handler(Looper.getMainLooper()).postDelayed(() -> doubleBackToExitPressedOnce = false, 2000);
+              }}
+
+              @Override
+              protected void onDestroy() {{
+                  if (ttsEngine != null) {{
+                      ttsEngine.stop();
+                      ttsEngine.shutdown();
+                  }}
+                  super.onDestroy();
+              }}
+          }}
+          '''
+          with open(os.path.join(java_dir, 'MainActivity.java'), 'w', encoding='utf-8') as f:
+              f.write(main_java)
+
+          # 7. Gradle files
+          with open(os.path.join(base, 'gradle.properties'), 'w', encoding='utf-8') as f:
+              f.write('org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nandroid.enableJetifier=true\n')
+
+          with open(os.path.join(base, 'settings.gradle'), 'w', encoding='utf-8') as f:
+              f.write("include ':app'\n")
+
+          with open(os.path.join(base, 'build.gradle'), 'w', encoding='utf-8') as f:
+              f.write('''buildscript {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:8.2.2'
+              }
+          }
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          ''')
+
+          with open(os.path.join(app_dir, 'build.gradle'), 'w', encoding='utf-8') as f:
+              f.write(f'''apply plugin: 'com.android.application'
+
+          android {{
+              namespace "{app_id}"
+              compileSdk 34
+
+              defaultConfig {{
+                  applicationId "{app_id}"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode {ver_code}
+                  versionName "{ver_name}"
+              }}
+
+              signingConfigs {{
+                  release {{
+                      storeFile file('release.jks')
+                      storePassword 'MinaStudio2026'
+                      keyAlias 'mina_release'
+                      keyPassword 'MinaStudio2026'
+                  }}
+              }}
+
+              buildTypes {{
+                  release {{
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                      shrinkResources false
+                  }}
+              }}
+
+              compileOptions {{
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }}
+          }}
+
+          dependencies {{
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'androidx.webkit:webkit:1.11.0'
+              implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+          }}
+          ''')
+
+          print('Android project generated successfully.')
+          PYEOF
+
+      - name: Build Signed APK
+        run: |
+          cd android_project
+          gradle assembleRelease --no-daemon
+
+      - name: Prepare Output APK
+        run: |
+          SAFE_SLUG=$(echo "${{ inputs.app_id }}" | tr -cd 'A-Za-z0-9._-')
+          SAFE_VER=$(echo "${{ inputs.version_name }}" | tr -cd 'A-Za-z0-9._-')
+          mkdir -p out_apk
+          APK_SRC=$(find android_project/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          if [ -z "$APK_SRC" ]; then
+            echo "ERROR: APK not found"
+            exit 1
+          fi
+          cp "$APK_SRC" "out_apk/${SAFE_SLUG}-v${SAFE_VER}.apk"
+          echo "ARTIFACT_NAME=APK-${SAFE_SLUG}-v${SAFE_VER}" >> $GITHUB_ENV
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: out_apk/*.apk
+          retention-days: 1
+
+      - name: Save Release Keystore Permanently
+        if: env.NEW_KEYSTORE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-keystore-save-once
+          path: keystore/release.jks
+          retention-days: 1
