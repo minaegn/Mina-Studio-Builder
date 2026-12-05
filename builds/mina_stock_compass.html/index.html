@@ -168,9 +168,13 @@
                     <span id="header-privacy-icon">👁️</span>
                     <span class="hidden sm:inline" id="header-privacy-label">إخفاء الرصيد</span>
                 </button>
-                <button type="button" onclick="syncAllStocksLive()" title="تحديث أسعار السوق" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600/20 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-600/30 transition cursor-pointer">
+                <button type="button" onclick="syncAllStocksLive('portfolio')" title="تحديث أسعار المحفظة والمراقبة" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600/20 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-600/30 transition cursor-pointer">
                     <span>🔄</span>
-                    <span class="hidden sm:inline">تحديث الأسعار</span>
+                    <span class="hidden sm:inline">تحديث المحفظة</span>
+                </button>
+                <button type="button" onclick="syncAllStocksLive('market')" title="تحديث أسعار السوق المصري بالكامل" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/35 hover:bg-gold-500/30 transition cursor-pointer">
+                    <span>🌐</span>
+                    <span class="hidden sm:inline">تحديث السوق كله</span>
                 </button>
             </div>
         </div>
@@ -410,6 +414,9 @@
                 <div class="flex flex-wrap gap-2">
                     <button type="button" id="btn-scan-recs" onclick="runMarketScan()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-gold-500 via-amber-400 to-emerald-500 text-navy-950 font-black text-xs sm:text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
                         🚀 افحص السوق المصري بالكامل واحفظ توصيات اليوم
+                    </button>
+                    <button type="button" onclick="syncAllStocksLive('market')" class="px-4 py-3 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs sm:text-sm cursor-pointer">
+                        🌐 تحديث أسعار السوق كله
                     </button>
                     <button type="button" onclick="addOneMorePick()" class="px-4 py-3 rounded-xl subtle-box hover:border-gold-500 text-gold-400 font-extrabold text-xs sm:text-sm cursor-pointer">
                         ➕ زود سهم كمان
@@ -815,6 +822,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="speakArabic('أهلاً يا مينا، الصوت شغال تمام في بوصلة مينا للاستثمار')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box text-gold-400 cursor-pointer" title="اختبار الصوت">🔊 اختبار</button>
                     <button type="button" id="drawer-tts-toggle" onclick="toggleAutoSpeakQuick()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box text-emerald-400 cursor-pointer">🔊 صوت: مفعل</button>
                     <button type="button" onclick="closeVoiceDrawer()" class="w-8 h-8 rounded-xl subtle-box text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
                 </div>
@@ -887,7 +895,7 @@
             <form onsubmit="submitAddStock(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="add-target-list" value="portfolio">
                 <div>
-                    <label class="block text-slate-400 mb-1">اختر من دليل البورصة المصرية (95+ سهم):</label>
+                    <label class="block text-slate-400 mb-1">اختر من دليل البورصة المصرية الكامل (180+ سهم):</label>
                     <input id="dir-search" type="text" oninput="renderDirSelect()" placeholder="ابحث بالاسم أو الكود..." class="w-full rounded-xl subtle-box px-3 py-2 text-white mb-1.5">
                     <select id="dir-select" onchange="pickDirStock(this.value)" class="w-full rounded-xl subtle-box px-3 py-2 text-white font-bold"></select>
                 </div>
@@ -1109,8 +1117,106 @@
             { ticker: 'TAQA', name: 'طاقة عربية', price: 14.30, index: 'EGX70' },
             { ticker: 'UASG', name: 'العربية للشحن والتفريغ', price: 1.12, index: 'EGX100' },
             { ticker: 'UNIT', name: 'المتحدة للإسكان', price: 6.45, index: 'EGX70' },
+            { ticker: 'ZMID', name: 'زهراء المعادي للاستثمار', price: 6.75, index: 'EGX70' },
+            // --- قائمة شاملة لباقي أسهم البورصة المصرية (EGX30 / EGX70 / EGX100 / السوق الرئيسي) ---
+            { ticker: 'QNBA', name: 'بنك قطر الوطني الأهلي', price: 32.50, index: 'EGX30' },
+            { ticker: 'EXPA', name: 'البنك المصري لتنمية الصادرات', price: 21.80, index: 'EGX70' },
+            { ticker: 'SAIB', name: 'بنك الشركة المصرفية العربية (سايب)', price: 4.10, index: 'EGX100' },
+            { ticker: 'UBEE', name: 'المصرف المتحد', price: 14.20, index: 'EGX70' },
+            { ticker: 'EGSA', name: 'البنك المصري الخليجي (EGBank)', price: 0.34, index: 'EGX70' },
+            { ticker: 'ALUM', name: 'العربية للألومنيوم', price: 14.90, index: 'EGX70' },
+            { ticker: 'MILS', name: 'مطاحن شمال القاهرة', price: 38.50, index: 'EGX70' },
+            { ticker: 'CEFM', name: 'مطاحن وسط وغرب الدلتا', price: 245.00, index: 'EGX70' },
+            { ticker: 'AFMC', name: 'مطاحن ومخابز الإسكندرية', price: 24.00, index: 'EGX70' },
+            { ticker: 'EDFM', name: 'مطاحن شرق الدلتا', price: 210.00, index: 'EGX70' },
+            { ticker: 'UEFM', name: 'مطاحن مصر العليا', price: 230.00, index: 'EGX70' },
+            { ticker: 'WCDF', name: 'مطاحن وسط وغرب الدلتا', price: 240.00, index: 'EGX70' },
+            { ticker: 'SUGR', name: 'الدلتا للسكر', price: 58.00, index: 'EGX70' },
+            { ticker: 'SNFC', name: 'شارم دريمز / الوطنية للذرة', price: 18.00, index: 'EGX100' },
+            { ticker: 'ISMA', name: 'الإسماعيلية مصر للدواجن', price: 10.40, index: 'EGX70' },
+            { ticker: 'ZEOT', name: 'الزيوت المستخلصة ومنتجاتها', price: 2.35, index: 'EGX70' },
+            { ticker: 'AFDI', name: 'الأهلي للتنمية والاستثمار', price: 28.50, index: 'EGX70' },
+            { ticker: 'ANFI', name: 'الإسكندرية الوطنية للاستثمارات', price: 26.50, index: 'EGX70' },
+            { ticker: 'CNFN', name: 'كونتكت المالية القابضة', price: 4.85, index: 'EGX70' },
+            { ticker: 'CICH', name: 'سي آي كابيتال القابضة', price: 6.10, index: 'EGX70' },
+            { ticker: 'DEIN', name: 'الدلتا للتأمين', price: 45.00, index: 'EGX70' },
+            { ticker: 'MOIN', name: 'المهندس للتأمين', price: 27.00, index: 'EGX70' },
+            { ticker: 'ACTF', name: 'أكت فاينانشال للاستشارات', price: 3.40, index: 'EGX70' },
+            { ticker: 'EFIH', name: 'إي فاينانس للاستثمارات المالية', price: 21.50, index: 'EGX30' },
+            { ticker: 'GBCO', name: 'جي بي كوربوريشن (غبور)', price: 15.80, index: 'EGX30' },
+            { ticker: 'AUTO', name: 'جي بي أوتو', price: 15.80, index: 'EGX30' },
+            { ticker: 'MCRO', name: 'ماكرو جروب للمستحضرات الطبية', price: 2.15, index: 'EGX70' },
+            { ticker: 'PHAR', name: 'إيبيكو للأدوية', price: 44.50, index: 'EGX70' },
+            { ticker: 'MPCI', name: 'ممفيس للأدوية', price: 95.00, index: 'EGX70' },
+            { ticker: 'AXPH', name: 'الإسكندرية للأدوية', price: 215.00, index: 'EGX70' },
+            { ticker: 'ADCI', name: 'العربية للأدوية (أدكو)', price: 92.00, index: 'EGX70' },
+            { ticker: 'NIPH', name: 'النيل للأدوية', price: 72.00, index: 'EGX70' },
+            { ticker: 'CPCI', name: 'القاهرة للأدوية', price: 78.00, index: 'EGX70' },
+            { ticker: 'OCPH', name: 'أكتوبر فارما', price: 96.00, index: 'EGX100' },
+            { ticker: 'BIOC', name: 'جلاكسو سميثكلاين', price: 36.00, index: 'EGX70' },
+            { ticker: 'SPMD', name: 'سبيد ميديكال', price: 0.42, index: 'EGX70' },
+            { ticker: 'MEPA', name: 'ميديكال باكدجنج (العبوات الطبية)', price: 1.48, index: 'EGX70' },
+            { ticker: 'ICMI', name: 'الدولية للصناعات الطبية (إيكمي)', price: 2.10, index: 'EGX100' },
+            { ticker: 'SCTS', name: 'قناة السويس لتوطين التكنولوجيا', price: 82.00, index: 'EGX70' },
+            { ticker: 'TALM', name: 'تعليم لخدمات الإدارة', price: 8.90, index: 'EGX70' },
+            { ticker: 'CAED', name: 'القاهرة للخدمات التعليمية', price: 24.50, index: 'EGX100' },
+            { ticker: 'OCDI', name: 'سوديك (السادس من أكتوبر للتنمية)', price: 54.00, index: 'EGX70' },
+            { ticker: 'ORHD', name: 'أوراسكوم للتنمية مصر', price: 16.50, index: 'EGX30' },
+            { ticker: 'MAAL', name: 'مرسيليا المصرية الخليجية', price: 2.85, index: 'EGX70' },
+            { ticker: 'MENA', name: 'مينا للاستثمار السياحي والعقاري', price: 2.60, index: 'EGX70' },
+            { ticker: 'NHPS', name: 'الإسكان للنقابات المهنية', price: 48.00, index: 'EGX100' },
+            { ticker: 'NCCW', name: 'النصر للأعمال المدنية', price: 4.90, index: 'EGX70' },
+            { ticker: 'RACT', name: 'رمكو لإنشاء القرى السياحية', price: 3.15, index: 'EGX70' },
+            { ticker: 'ELNA', name: 'النصر لتصنيع الحاصلات الزراعية', price: 26.00, index: 'EGX100' },
+            { ticker: 'EDBM', name: 'المصرية لتطوير صناعة البناء (ليفت سلاب)', price: 0.48, index: 'EGX70' },
+            { ticker: 'ENGC', name: 'الصناعات الهندسية المعمارية (أيكون)', price: 24.50, index: 'EGX70' },
+            { ticker: 'GSSC', name: 'العامة للصوامع والتخزين', price: 155.00, index: 'EGX70' },
+            { ticker: 'ETRS', name: 'إيجيترانس (المصرية لخدمات النقل)', price: 4.65, index: 'EGX70' },
+            { ticker: 'MABI', name: 'ماكرو / مرسى علم للتنمية السياحية', price: 2.50, index: 'EGX100' },
+            { ticker: 'MMAT', name: 'مرسى علم للتنمية السياحية', price: 2.40, index: 'EGX100' },
+            { ticker: 'MHOT', name: 'مصر للفنادق', price: 24.80, index: 'EGX70' },
+            { ticker: 'PHTV', name: 'بيراميزا للفنادق والقرى السياحية', price: 118.00, index: 'EGX70' },
+            { ticker: 'TRTO', name: 'ترانس أوشنز تورز', price: 0.04, index: 'خارج المؤشرات' },
+            { ticker: 'ACGC', name: 'العربية لحليج الأقطان', price: 7.40, index: 'EGX70' },
+            { ticker: 'APSW', name: 'العربية وبولفارا للغزل والنسيج', price: 6.20, index: 'EGX70' },
+            { ticker: 'GTWL', name: 'جولدن تكس للأصواف', price: 26.50, index: 'EGX100' },
+            { ticker: 'CERA', name: 'ريماس (العربية للخزف)', price: 1.05, index: 'EGX70' },
+            { ticker: 'LCSW', name: 'ليسيكو مصر', price: 28.50, index: 'EGX70' },
+            { ticker: 'SCEM', name: 'أسمنت سيناء', price: 32.00, index: 'EGX70' },
+            { ticker: 'MBSC', name: 'مصر بني سويف للأسمنت', price: 68.00, index: 'EGX70' },
+            { ticker: 'KWIN', name: 'القاهرة الوطنية للاستثمار', price: 22.00, index: 'EGX100' },
+            { ticker: 'ELEC', name: 'الكابلات الكهربائية المصرية', price: 2.85, index: 'EGX70' },
+            { ticker: 'DCRC', name: 'دلتا للإنشاء والتعمير', price: 54.00, index: 'EGX100' },
+            { ticker: 'BONY', name: 'بنيان للتنمية والتجارة', price: 4.50, index: 'EGX70' },
+            { ticker: 'RUBX', name: 'روبكس العالمية لتصنيع البلاستيك', price: 7.80, index: 'EGX70' },
+            { ticker: 'UNIP', name: 'يونيفرسال لصناعة مواد التعبئة', price: 0.72, index: 'EGX70' },
+            { ticker: 'EPPK', name: 'الأهرام للطباعة والتغليف', price: 11.20, index: 'EGX100' },
+            { ticker: 'RAKT', name: 'العامة لصناعة الورق (راكتا)', price: 19.50, index: 'EGX70' },
+            { ticker: 'SMPP', name: 'الورق للشرق الأوسط (سيمو)', price: 8.50, index: 'خارج المؤشرات' },
+            { ticker: 'MOIL', name: 'ماريديف للخدمات الملاحية', price: 0.24, index: 'EGX70' },
+            { ticker: 'ABRD', name: 'أبوقير / العربية للأساسات (فيبرو)', price: 32.00, index: 'خارج المؤشرات' },
+            { ticker: 'GOCO', name: 'جولدن كوست السخنة', price: 1.15, index: 'EGX70' },
+            { ticker: 'ICID', name: 'الإسماعيلية الجديدة للتطوير', price: 22.50, index: 'EGX70' },
+            { ticker: 'IDRE', name: 'الإسماعيلية للتطوير العقاري', price: 21.00, index: 'EGX70' },
+            { ticker: 'AREH', name: 'المصرية للمنتجعات / العقارية للبنوك', price: 12.50, index: 'EGX100' },
+            { ticker: 'KRDI', name: 'الخليجية الكندية للاستثمار العقاري', price: 2.30, index: 'EGX70' },
+            { ticker: 'TANM', name: 'تنمية للاستثمار العقاري', price: 3.10, index: 'EGX70' },
+            { ticker: 'GDWA', name: 'جدوى للتنمية الصناعية', price: 5.40, index: 'EGX70' },
+            { ticker: 'ASPI', name: 'أسباير كابيتال القابضة', price: 0.34, index: 'EGX70' },
+            { ticker: 'GRCA', name: 'جراند إنفستمنت القابضة', price: 11.50, index: 'EGX100' },
+            { ticker: 'PRMH', name: 'برايم القابضة للاستثمارات', price: 0.85, index: 'EGX70' },
+            { ticker: 'NDRL', name: 'الوطنية للطباعة / الوطنية للحفر', price: 4.20, index: 'خارج المؤشرات' },
+            { ticker: 'MFSC', name: 'مصر للأسواق الحرة', price: 29.00, index: 'EGX70' },
+            { ticker: 'EGBE', name: 'البنك المصري الخليجي', price: 0.34, index: 'EGX70' },
+            { ticker: 'ATLC', name: 'التوفيق للتأجير التمويلي (AT Lease)', price: 4.15, index: 'EGX70' },
+            { ticker: 'SUEZ', name: 'السويس للأسمنت', price: 18.00, index: 'خارج المؤشرات' },
+            { ticker: 'MISR', name: 'مصر لإنتاج الأسمدة', price: 45.20, index: 'EGX30' },
+            { ticker: 'COPR', name: 'كوبر للاستثمار التجاري والتطوير', price: 0.58, index: 'EGX70' },
             { ticker: 'ZMID', name: 'زهراء المعادي للاستثمار', price: 6.75, index: 'EGX70' }
+
         ];
+        // إزالة أي تكرار في رموز الأسهم تلقائياً
+        (function dedupeDir() { const m = new Map(); EGX_DIRECTORY.forEach(s => { if (!m.has(s.ticker)) m.set(s.ticker, s); }); EGX_DIRECTORY.length = 0; m.forEach(v => EGX_DIRECTORY.push(v)); })();
 
         const TERM_GLOSSARY = {
             psar: { title: 'نقاط البارابوليك سار (Parabolic SAR)', body: 'نقاط تظهر تحت الشموع (خضراء = اتجاه صاعد) أو فوق الشموع (حمراء = تحذير هبوط وتغيير اتجاه).' },
@@ -1161,7 +1267,8 @@
             SETTINGS: 'msc_v5_settings',
             ARCHIVE: 'msc_v5_audit_archive',
             LEARNED: 'msc_v5_learned_rules',
-            PRIVACY: 'msc_v5_privacy'
+            PRIVACY: 'msc_v5_privacy',
+            MARKET_CACHE: 'msc_v5_market_cache'
         };
 
         let state = {
@@ -1248,6 +1355,32 @@
                     'تجنب الدخول في اختراقات السيولة المنفردة دون تأكيد الإغلاق فوق المقاومة.'
                 ];
             } catch { state.learnedRules = []; }
+
+            // استعادة آخر أسعار السوق المحدثة (للمحفظة والسوق بالكامل)
+            try {
+                const mc = JSON.parse(localStorage.getItem(KEYS.MARKET_CACHE) || '{}');
+                state.lastMarketSync = mc.lastSync || '';
+                if (mc.prices) {
+                    EGX_DIRECTORY.forEach(d => {
+                        if (mc.prices[d.ticker]) {
+                            d.price = mc.prices[d.ticker].price;
+                            d.change = mc.prices[d.ticker].change || 0;
+                        }
+                    });
+                    state.portfolio.forEach(p => {
+                        if (mc.prices[p.ticker]) {
+                            p.price = mc.prices[p.ticker].price;
+                            p.change = mc.prices[p.ticker].change || 0;
+                        }
+                    });
+                    state.watchlist.forEach(w => {
+                        if (mc.prices[w.ticker]) {
+                            w.price = mc.prices[w.ticker].price;
+                            w.change = mc.prices[w.ticker].change || 0;
+                        }
+                    });
+                }
+            } catch {}
         }
 
         function saveAllData() {
@@ -1684,7 +1817,7 @@
         }
 
         function stopCompassAudio() {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            stopSpeaking();
             clearTimeout(compassState.timerId);
         }
 
@@ -1719,24 +1852,17 @@
             }
             compassState.rafId = requestAnimationFrame(frame);
 
-            // Voice narration or mute timer
+            // Voice narration (Dual-Engine TTS) or mute timer
             if (compassState.playing) {
-                if (!compassState.muted && 'speechSynthesis' in window) {
-                    const u = new SpeechSynthesisUtterance(script);
-                    u.lang = 'ar-EG';
-                    u.rate = compassState.speed;
-                    const voices = window.speechSynthesis.getVoices();
-                    const ar = voices.find(v => v.lang.toLowerCase().includes('ar-eg')) || voices.find(v => v.lang.toLowerCase().startsWith('ar'));
-                    if (ar) u.voice = ar;
-                    u.onend = () => {
+                if (!compassState.muted) {
+                    speakArabic(script, () => {
                         if (compassState.playing && compassState.scene < 4) {
                             compassState.timerId = setTimeout(() => startCompassScene(compassState.scene + 1), 650);
                         } else if (compassState.scene === 4) {
                             compassState.playing = false;
                             document.getElementById('cb-play-btn').textContent = '▶️ تشغيل';
                         }
-                    };
-                    window.speechSynthesis.speak(u);
+                    }, compassState.speed);
                 } else {
                     compassState.timerId = setTimeout(() => {
                         if (compassState.playing && compassState.scene < 4) startCompassScene(compassState.scene + 1);
@@ -2593,16 +2719,121 @@
             if (recognition) { try { recognition.stop(); } catch {} recognition = null; }
             document.getElementById('voice-live-banner').classList.add('hidden');
         }
-        function speakArabic(text) {
-            if (!('speechSynthesis' in window)) return;
-            stopSpeaking();
-            const clean = text.replace(/[#*_`]/g, ' ').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
-            if (!clean) return;
-            const u = new SpeechSynthesisUtterance(clean); u.lang = 'ar-EG'; u.rate = state.settings.speechRate || 1.0;
-            u.onstart = () => setRobotState('speaking'); u.onend = () => setRobotState('idle');
-            window.speechSynthesis.speak(u);
+        let ttsAudioPlayer = null;
+        let ttsStopRequested = false;
+        let cachedVoices = [];
+        if ('speechSynthesis' in window) {
+            const loadV = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
+            loadV();
+            window.speechSynthesis.onvoiceschanged = loadV;
         }
-        function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setRobotState('idle'); }
+
+        function splitArabicChunks(text, maxLen = 155) {
+            const sentences = text.split(/(?<=[.!؟،\n])\s+/);
+            const chunks = [];
+            let cur = '';
+            for (const s of sentences) {
+                if ((cur + ' ' + s).trim().length <= maxLen) {
+                    cur = (cur + ' ' + s).trim();
+                } else {
+                    if (cur) chunks.push(cur);
+                    if (s.length <= maxLen) cur = s.trim();
+                    else {
+                        const words = s.split(/\s+/);
+                        cur = '';
+                        for (const w of words) {
+                            if ((cur + ' ' + w).trim().length <= maxLen) cur = (cur + ' ' + w).trim();
+                            else { if (cur) chunks.push(cur); cur = w; }
+                        }
+                    }
+                }
+            }
+            if (cur) chunks.push(cur);
+            return chunks.filter(Boolean);
+        }
+
+        function playAudioFallbackChunks(chunks, rate, onAllDone) {
+            let idx = 0;
+            function next() {
+                if (ttsStopRequested || idx >= chunks.length) {
+                    setRobotState('idle');
+                    if (!ttsStopRequested && onAllDone) onAllDone();
+                    return;
+                }
+                const q = encodeURIComponent(chunks[idx++]);
+                const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${q}`;
+                ttsAudioPlayer = new Audio(url);
+                ttsAudioPlayer.playbackRate = rate || 1.0;
+                ttsAudioPlayer.onplay = () => setRobotState('speaking');
+                ttsAudioPlayer.onended = () => next();
+                ttsAudioPlayer.onerror = () => next();
+                ttsAudioPlayer.play().catch(() => next());
+            }
+            next();
+        }
+
+        function speakArabic(text, onAllDone = null, customRate = null) {
+            stopSpeaking();
+            ttsStopRequested = false;
+            const clean = (text || '')
+                .replace(/[#*_`]/g, ' ')
+                .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!clean) { if (onAllDone) onAllDone(); return; }
+
+            const rate = customRate || state.settings.speechRate || 1.0;
+            const chunks = splitArabicChunks(clean, 155);
+
+            // المحرك الأول: Web Speech API مع فحص تلقائي لو الأندرويد WebView صامت
+            if ('speechSynthesis' in window) {
+                const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+                const arVoice = voices.find(v => /ar[-_]eg/i.test(v.lang)) || voices.find(v => /^ar/i.test(v.lang));
+                if (arVoice) {
+                    let started = false;
+                    let idx = 0;
+                    const watchdog = setTimeout(() => {
+                        if (!started && !ttsStopRequested) {
+                            try { window.speechSynthesis.cancel(); } catch {}
+                            playAudioFallbackChunks(chunks, rate, onAllDone);
+                        }
+                    }, 900);
+
+                    function speakNext() {
+                        if (ttsStopRequested || idx >= chunks.length) {
+                            clearTimeout(watchdog);
+                            setRobotState('idle');
+                            if (!ttsStopRequested && onAllDone) onAllDone();
+                            return;
+                        }
+                        const u = new SpeechSynthesisUtterance(chunks[idx++]);
+                        u.lang = arVoice.lang || 'ar-EG';
+                        u.voice = arVoice;
+                        u.rate = rate;
+                        u.onstart = () => { started = true; clearTimeout(watchdog); setRobotState('speaking'); };
+                        u.onend = () => speakNext();
+                        u.onerror = () => {
+                            clearTimeout(watchdog);
+                            if (!started && !ttsStopRequested) playAudioFallbackChunks(chunks.slice(idx - 1), rate, onAllDone);
+                            else speakNext();
+                        };
+                        window.speechSynthesis.speak(u);
+                    }
+                    speakNext();
+                    return;
+                }
+            }
+
+            // المحرك الثاني (البديل المضمون على أندرويد APK وجميع المتصفحات): Audio TTS
+            playAudioFallbackChunks(chunks, rate, onAllDone);
+        }
+
+        function stopSpeaking() {
+            ttsStopRequested = true;
+            if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
+            if (ttsAudioPlayer) { try { ttsAudioPlayer.pause(); ttsAudioPlayer.src = ''; } catch {} ttsAudioPlayer = null; }
+            setRobotState('idle');
+        }
 
         function renderChatMessages() {
             const box = document.getElementById('chat-messages-box');
@@ -2624,27 +2855,51 @@
         function submitChatForm(e) { e.preventDefault(); const i = document.getElementById('chat-input'); if (i.value.trim()) { const t = i.value.trim(); i.value = ''; sendChatPrompt(t); } }
 
         async function sendChatPrompt(text) {
-            state.chatHistory.push({ role: 'user', text }); renderChatMessages();
+            state.chatHistory.push({ role: 'user', text });
+            const loadingIdx = state.chatHistory.push({ role: 'model', text: '⏳ جاري التحليل ومراجعة بياناتك...' }) - 1;
+            renderChatMessages();
+
             let reply = '';
-            if ((state.settings.geminiKey || '').trim()) {
+            let apiErr = '';
+            const hasKey = !!(state.settings.geminiKey || '').trim();
+
+            if (hasKey) {
                 try {
-                    const port = state.portfolio.map(s => `${s.ticker}(${s.price})`).join(', ');
-                    const res = await callGeminiAPI([{ role: 'user', parts: [{ text }] }], `أنت المستشار الاستثماري الصوتي لمينا في البورصة المصرية. محفظته: ${port}. ابحث في مباشر عند الحاجة ورد باختصار باللهجة المصرية.`, true);
-                    reply = res.text;
-                } catch {}
+                    const port = state.portfolio.map(s => `${s.ticker}(${s.name}: سعر ${s.price}, كمية ${s.qty}, متوسط ${s.avgCost})`).join(' | ');
+                    const top3 = computeQuantPicks(3).map(t => `${t.ticker} (${t.name} - تقييم ${t.score})`).join('، ');
+                    const recentTurns = state.chatHistory
+                        .slice(0, loadingIdx)
+                        .slice(-6)
+                        .map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
+
+                    const sysPrompt = `أنت المستشار الاستثماري الصوتي الشخصي لمينا في البورصة المصرية (Mina Stock Compass).
+- أجب مباشرة على سؤال مينا باللهجة المصرية الواضحة والمختصرة (3 إلى 6 أسطر).
+- محفظة مينا الحالية: ${port}.
+- أقوى 3 أسهم فنياً في السوق حالياً: ${top3}.
+- لو سأل عن سهم محدد، اديله رأي فني واضح (اتجاه، دعم، مقاومة، ونصيحة عملية).`;
+
+                    const res = await callGeminiAPI(recentTurns, sysPrompt, true);
+                    reply = (res && res.text) ? res.text.trim() : '';
+                } catch (e) {
+                    apiErr = (e && e.message) ? e.message : 'تعذر الاتصال بـ Gemini';
+                }
             }
+
             if (!reply) {
                 const matched = EGX_DIRECTORY.find(s => text.toUpperCase().includes(s.ticker) || text.includes(s.name));
+                const errNote = apiErr ? `\n- ⚠️ *(ملاحظة: تعذر الاتصال بـ Gemini API: ${apiErr.slice(0, 90)})*` : (!hasKey ? '\n- 💡 *(أضف مفتاح Gemini في الإعدادات لإجابات ذكاء اصطناعي أوسع)*' : '');
                 if (matched) {
                     const a = analyzeStock(matched.ticker);
-                    reply = `### تحليل ${matched.name} (${matched.ticker})\n- السعر الحالي: **${fmtPrice(a.last.close)} ج.م** | بار سيجنال: **${a.bullCount}/12**\n- النموذج: **${a.pattern.name}** | الدعم: **${fmtPrice(a.support)}** | المقاومة: **${fmtPrice(a.resistance)}** | وقف ATR: **${fmtPrice(a.atrSL)} ج.م**.\n- يمكنك فتح **البوصلة التحليلية** لرؤية الشرح المتحرك بالكامل!`;
+                    reply = `### تحليل ${matched.name} (${matched.ticker})\n- السعر الحالي: **${fmtPrice(a.last.close)} ج.م** | بار سيجنال: **${a.bullCount}/12**\n- النموذج: **${a.pattern.name}** | الدعم: **${fmtPrice(a.support)}** | المقاومة: **${fmtPrice(a.resistance)}** | وقف ATR: **${fmtPrice(a.atrSL)} ج.م**.\n- الهدف الأول: **${fmtPrice(a.target1)}** | الهدف الثاني: **${fmtPrice(a.target2)}**.${errNote}`;
                 } else {
                     const cum = computeCumulativeAudit();
                     const top = computeQuantPicks(3);
-                    reply = `### ملخص سريع يا مينا\n- محفظتك فيها **${state.portfolio.length} سهم**، ودقة سجل توصياتنا حتى الآن **${cum.winRate}%**.\n- أقوى 3 أسهم فنياً اليوم: **${top[0].name}**، و**${top[1].name}**، و**${top[2].name}**.`;
+                    reply = `### ملخص سريع يا مينا\n- محفظتك فيها **${state.portfolio.length} سهم**، ودقة سجل توصياتنا حتى الآن **${cum.winRate}%**.\n- أقوى 3 أسهم فنياً اليوم: **${top[0].name} (${top[0].ticker})**، و**${top[1].name} (${top[1].ticker})**، و**${top[2].name} (${top[2].ticker})**.${errNote}`;
                 }
             }
-            state.chatHistory.push({ role: 'model', text: reply }); renderChatMessages();
+
+            state.chatHistory[loadingIdx] = { role: 'model', text: reply };
+            renderChatMessages();
             if (state.settings.autoSpeak) speakArabic(reply);
         }
 
@@ -2947,29 +3202,97 @@
         function toggleScriptCode() { document.getElementById('script-code-box').classList.toggle('hidden'); }
         function copyScriptCode() { const ta = document.getElementById('script-code-textarea'); ta.select(); document.execCommand('copy'); showToast('✅ تم نسخ كود السكريبت', 'success'); }
 
-        async function syncAllStocksLive() {
+        let isSyncingNow = false;
+        async function syncAllStocksLive(mode = 'portfolio') {
+            if (isSyncingNow) { showToast('⏳ جاري التحديث بالفعل، انتظر لحظات...', 'info'); return; }
             const url = (state.settings.proxyUrl || '').trim();
-            if (!url) { navigateTo('settings'); document.getElementById('script-code-box').classList.remove('hidden'); showToast('أضف رابط Google Apps Script في الإعدادات لتفعيل التحديث الأوتوماتيكي', 'warning'); return; }
-            const wrap = document.getElementById('sync-progress-wrap'), bar = document.getElementById('sync-progress-bar'), pct = document.getElementById('sync-progress-pct');
-            wrap.classList.remove('hidden');
-            const sep = url.includes('?') ? '&' : '?';
-            let ok = 0;
-            for (let i = 0; i < state.portfolio.length; i++) {
-                const s = state.portfolio[i], p = Math.round(((i + 1) / state.portfolio.length) * 100);
-                bar.style.width = `${p}%`; pct.textContent = `${p}%`;
-                try {
-                    const r = await fetch(`${url}${sep}symbol=${s.ticker}.CA`);
-                    const d = await r.json();
-                    if (d.candles && d.candles.length >= 20) {
-                        const last = d.candles[d.candles.length - 1], prev = d.candles[d.candles.length - 2] || last;
-                        s.price = last.close; s.change = Number((((last.close - prev.close) / prev.close) * 100).toFixed(2));
-                        state.ohlcv[s.ticker] = d.candles; ok++;
-                    }
-                } catch {}
+            if (!url) {
+                navigateTo('settings');
+                document.getElementById('script-code-box').classList.remove('hidden');
+                showToast('أضف رابط Google Apps Script في الإعدادات لتفعيل التحديث الأوتوماتيكي', 'warning');
+                return;
             }
-            setTimeout(() => wrap.classList.add('hidden'), 1000);
-            if (ok > 0) { saveAllData(); renderHomeView(); renderPortfolioView(); showToast(`✅ تم تحديث ${ok} سهم بنجاح`, 'success'); }
-            else showToast('تعذر سحب البيانات — تأكد من الرابط', 'error');
+
+            isSyncingNow = true;
+            const wrap = document.getElementById('sync-progress-wrap');
+            const bar = document.getElementById('sync-progress-bar');
+            const pct = document.getElementById('sync-progress-pct');
+            const txt = document.getElementById('sync-progress-text');
+            wrap.classList.remove('hidden');
+
+            const sep = url.includes('?') ? '&' : '?';
+            let targets = [];
+            if (mode === 'market') {
+                const set = new Set([
+                    ...state.portfolio.map(s => s.ticker),
+                    ...state.watchlist.map(s => s.ticker),
+                    ...EGX_DIRECTORY.map(s => s.ticker)
+                ]);
+                targets = Array.from(set);
+                txt.textContent = `🌐 جاري تحديث السوق المصري بالكامل (${targets.length} سهم)...`;
+            } else {
+                const set = new Set([
+                    ...state.portfolio.map(s => s.ticker),
+                    ...state.watchlist.map(s => s.ticker)
+                ]);
+                targets = Array.from(set);
+                txt.textContent = `🔄 جاري تحديث المحفظة والمراقبة (${targets.length} سهم)...`;
+            }
+
+            let ok = 0, done = 0;
+            const marketCache = JSON.parse(localStorage.getItem(KEYS.MARKET_CACHE) || '{"prices":{}}');
+            if (!marketCache.prices) marketCache.prices = {};
+
+            const BATCH_SIZE = 5;
+            for (let i = 0; i < targets.length; i += BATCH_SIZE) {
+                const batch = targets.slice(i, i + BATCH_SIZE);
+                await Promise.all(batch.map(async (tk) => {
+                    try {
+                        const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(tk)}.CA`, {}, 12000);
+                        const d = await r.json();
+                        if (d.candles && d.candles.length >= 10) {
+                            const last = d.candles[d.candles.length - 1];
+                            const prev = d.candles[d.candles.length - 2] || last;
+                            const chg = prev.close ? Number((((last.close - prev.close) / prev.close) * 100).toFixed(2)) : 0;
+
+                            // تحديث في المحفظة والمراقبة ودليل السوق والشموع التاريخية
+                            const pItem = state.portfolio.find(x => x.ticker === tk);
+                            if (pItem) { pItem.price = last.close; pItem.change = chg; }
+                            const wItem = state.watchlist.find(x => x.ticker === tk);
+                            if (wItem) { wItem.price = last.close; wItem.change = chg; }
+                            const dItem = EGX_DIRECTORY.find(x => x.ticker === tk);
+                            if (dItem) { dItem.price = last.close; dItem.change = chg; }
+
+                            state.ohlcv[tk] = d.candles;
+                            marketCache.prices[tk] = { price: last.close, change: chg, date: last.time };
+                            ok++;
+                        }
+                    } catch {}
+                    done++;
+                    const p = Math.round((done / targets.length) * 100);
+                    bar.style.width = `${p}%`;
+                    pct.textContent = `${p}% (${done}/${targets.length})`;
+                }));
+            }
+
+            isSyncingNow = false;
+            setTimeout(() => wrap.classList.add('hidden'), 1200);
+
+            if (ok > 0) {
+                marketCache.lastSync = new Date().toLocaleString('ar-EG');
+                state.lastMarketSync = marketCache.lastSync;
+                localStorage.setItem(KEYS.MARKET_CACHE, JSON.stringify(marketCache));
+                saveAllData();
+                state.todayPicks = computeQuantPicks(state.recsCount);
+                renderHomeView();
+                if (state.currentView === 'portfolio') renderPortfolioView();
+                if (state.currentView === 'recs') renderTodayRecs();
+                if (state.currentView === 'audit') renderAuditView();
+                if (state.currentView === 'watchlist') renderWatchlistView();
+                showToast(`✅ تم تحديث ${ok} سهم من ${mode === 'market' ? 'السوق المصري بالكامل' : 'محفظتك والمراقبة'} بنجاح!`, 'success');
+            } else {
+                showToast('تعذر سحب البيانات — تأكد من رابط السكريبت والإنترنت', 'error');
+            }
         }
 
         function exportBackupJSON() {
