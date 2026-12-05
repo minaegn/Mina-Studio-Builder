@@ -756,9 +756,25 @@
 
             <!-- Scrollable Body: Canvas + Subtitles + Detailed Decision & Multi-Timeframe Analysis -->
             <div class="flex-1 overflow-y-auto bg-[#070b14]">
-                <!-- High-DPI Canvas Area -->
+                <!-- Verified History Status Bar & Timeframe Controls -->
+                <div class="px-3 sm:px-4 py-2 bg-navy-900/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div id="cb-history-badge" class="font-extrabold text-slate-300 flex items-center gap-1.5">--</div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="setCompassRange('all')" data-crange="all" class="cb-range-btn px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-black cursor-pointer">6 شهور (الكل)</button>
+                        <button type="button" onclick="setCompassRange('3m')" data-crange="3m" class="cb-range-btn px-2.5 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">3 شهور</button>
+                        <button type="button" onclick="setCompassRange('1m')" data-crange="1m" class="cb-range-btn px-2.5 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">شهر</button>
+                        <button type="button" id="cb-fetch-hist-btn" onclick="fetchSingleStockHistory(compassState.ticker, true)" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500/45 text-emerald-300 font-extrabold cursor-pointer">🔄 سحب تاريخ السهم</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Candle Inspector Bar (Touch/Hover any candle across 6 months) -->
+                <div id="cb-candle-inspector" class="px-3 sm:px-4 py-1.5 bg-navy-950 border-b border-white/5 text-[10px] sm:text-[11px] font-bold text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                    <span>👆 المس أو مرر إصبعك على أي شمعة في الرسم البياني لعرض تاريخها وأسعارها التفصيلية</span>
+                </div>
+
+                <!-- High-DPI Detailed Canvas Area -->
                 <div class="relative bg-[#070b14] flex items-center justify-center overflow-hidden">
-                    <canvas id="compass-canvas" class="w-full h-[230px] sm:h-[300px] block"></canvas>
+                    <canvas id="compass-canvas" class="w-full h-[270px] sm:h-[340px] block touch-none cursor-crosshair"></canvas>
                 </div>
 
                 <!-- Live Arabic Subtitles Bar -->
@@ -1309,7 +1325,7 @@
   var ticker = (e && e.parameter && e.parameter.symbol) ? e.parameter.symbol : 'COMI.CA';
   var out = { symbol: ticker, candles: [], fundamentals: null, error: null };
   try {
-    var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?range=6mo&interval=1d';
+    var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?range=1y&interval=1d';
     var resp = UrlFetchApp.fetch(yUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
     var json = JSON.parse(resp.getContentText());
     var chart = json.chart && json.chart.result && json.chart.result[0];
@@ -1354,7 +1370,8 @@
             LEARNED: 'msc_v5_learned_rules',
             PRIVACY: 'msc_v5_privacy',
             MARKET_CACHE: 'msc_v5_market_cache',
-            INTEL_CACHE: 'msc_v5_intel_360'
+            INTEL_CACHE: 'msc_v5_intel_360',
+            OHLCV_CACHE: 'msc_v5_real_ohlcv_6m'
         };
 
         let state = {
@@ -1372,7 +1389,9 @@
             learnedRules: [],
             chatHistory: [],
             intelCache: {},
-            fundamentals: {}
+            fundamentals: {},
+            realHistoryMeta: {},
+            recsStrictRealOnly: true
         };
 
         function seedHistoricalArchive() {
@@ -1473,6 +1492,54 @@
             try {
                 state.intelCache = JSON.parse(localStorage.getItem(KEYS.INTEL_CACHE) || '{}');
             } catch { state.intelCache = {}; }
+            // استعادة الشموع التاريخية الحقيقية (6 شهور / سنة) المحفوظة بشكل دائم
+            try {
+                const rawOhlcv = JSON.parse(localStorage.getItem(KEYS.OHLCV_CACHE) || '{}');
+                state.realHistoryMeta = {};
+                Object.entries(rawOhlcv).forEach(([tk, entry]) => {
+                    if (entry && Array.isArray(entry.rows) && entry.rows.length >= 20) {
+                        state.ohlcv[tk] = entry.rows.map(r => ({
+                            time: r[0], open: r[1], high: r[2], low: r[3], close: r[4], volume: r[5] || 0
+                        }));
+                        state.realHistoryMeta[tk] = {
+                            count: entry.rows.length,
+                            from: entry.from || entry.rows[0][0],
+                            to: entry.to || entry.rows[entry.rows.length - 1][0],
+                            syncedAt: entry.syncedAt || ''
+                        };
+                    }
+                });
+            } catch { state.realHistoryMeta = {}; }
+        }
+
+        function saveRealOhlcvCache() {
+            const pack = {};
+            const tickers = Object.keys(state.realHistoryMeta || {});
+            tickers.forEach(tk => {
+                const arr = state.ohlcv[tk];
+                if (Array.isArray(arr) && arr.length >= 20) {
+                    const m = state.realHistoryMeta[tk];
+                    pack[tk] = {
+                        from: m.from || arr[0].time,
+                        to: m.to || arr[arr.length - 1].time,
+                        syncedAt: m.syncedAt || '',
+                        rows: arr.map(c => [c.time, c.open, c.high, c.low, c.close, c.volume || 0])
+                    };
+                }
+            });
+            try {
+                localStorage.setItem(KEYS.OHLCV_CACHE, JSON.stringify(pack));
+            } catch {
+                // لو الذاكرة امتلأت، احتفظ بأسهم المحفظة والمراقبة وأقوى 40 سهم
+                const keep = new Set([
+                    ...state.portfolio.map(s => s.ticker),
+                    ...state.watchlist.map(s => s.ticker),
+                    ...Object.keys(pack).slice(0, 40)
+                ]);
+                const trimmed = {};
+                keep.forEach(tk => { if (pack[tk]) trimmed[tk] = pack[tk]; });
+                try { localStorage.setItem(KEYS.OHLCV_CACHE, JSON.stringify(trimmed)); } catch {}
+            }
         }
 
         function saveAllData() {
@@ -1550,7 +1617,19 @@
             return { ticker, name: ticker, price: 10, change: 0, index: 'EGX70', qty: 0, avgCost: 0 };
         }
 
+        function hasRealHistory(ticker) {
+            return !!(state.realHistoryMeta && state.realHistoryMeta[ticker] && state.ohlcv[ticker] && state.ohlcv[ticker].length >= 20);
+        }
+
+        function getRealHistoryCount() {
+            return EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker)).length;
+        }
+
         function ensureSeries(ticker, price, change = 0) {
+            // 1. الأولوية القصوى: الشموع التاريخية الحقيقية المسحوبة من السوق (6 شهور / سنة)
+            if (hasRealHistory(ticker)) {
+                return state.ohlcv[ticker];
+            }
             if (state.ohlcv[ticker] && state.ohlcv[ticker].length >= 60) {
                 const last = state.ohlcv[ticker][state.ohlcv[ticker].length - 1];
                 last.close = price;
@@ -1558,7 +1637,8 @@
                 last.low = Math.min(last.low, price);
                 return state.ohlcv[ticker];
             }
-            const days = 90;
+            // 2. بديل مؤقت فقط للعرض قبل أول تحديث من السوق (يُعلّم بوضوح أنه غير محدث / تقديري)
+            const days = 125;
             let seed = 0;
             for (let i = 0; i < ticker.length; i++) seed += ticker.charCodeAt(i) * (i + 13);
             const prev = price / (1 + (change / 100));
@@ -2002,7 +2082,10 @@
             const n = candles.length;
             const closes = candles.map(c => c.close);
             const last = candles[n - 1];
-            const ema20Arr = calcEMA(closes, 20), ema50Arr = calcEMA(closes, 50), ema200Arr = calcEMA(closes, 80);
+            const isRealHistory = hasRealHistory(ticker);
+            const hMeta = isRealHistory ? state.realHistoryMeta[ticker] : null;
+            const longEmaPeriod = n >= 200 ? 200 : (n >= 100 ? 100 : Math.max(50, n - 5));
+            const ema20Arr = calcEMA(closes, 20), ema50Arr = calcEMA(closes, 50), ema200Arr = calcEMA(closes, longEmaPeriod);
             const ema20 = ema20Arr[n - 1] || last.close, ema50 = ema50Arr[n - 1] || last.close, ema200 = ema200Arr[n - 1] || last.close;
             const rsiSeries = calcRSISeries(closes, 14), rsi = rsiSeries[n - 1];
             const macd = calcMACD(closes), atr = calcATR(candles, 14);
@@ -2076,7 +2159,11 @@
                 longV: makeV(signals.slice(8, 12)),
                 rr: ((target2 - last.close) / Math.max(0.01, last.close - atrSL)).toFixed(1),
                 bollinger, ichimoku, adxObj, smartMoney, minervini, rsRating, pivots,
-                techScore, flowScore, composite360, intel, fundObj
+                techScore, flowScore, composite360, intel, fundObj,
+                isRealHistory, longEmaPeriod,
+                historyCount: n,
+                historyFrom: hMeta ? hMeta.from : (candles[0]?.time || ''),
+                historyTo: hMeta ? hMeta.to : (last?.time || '')
             };
         }
 
@@ -2099,7 +2186,11 @@
             progress: 0,
             rafId: null,
             timerId: null,
-            scripts: []
+            scripts: [],
+            chartRange: 'all',
+            hoverIdx: -1,
+            lastVisibleCandles: [],
+            chartLayout: null
         };
 
         function getDetailedDecision(a) {
@@ -2146,7 +2237,7 @@
 
             const shortDesc = `السعر ${c >= a.ema20 ? 'فوق' : 'تحت'} EMA20 (${fmtPrice(a.ema20)})، البارابوليك سار ${a.lastPsar.isBull ? 'صاعد' : 'هابط'}، RSI=${a.rsi.toFixed(0)}، ${a.bollinger.isSqueeze ? '🔥 بولينجر Squeeze (انفجار قريب)!' : 'تذبذب طبيعي.'}`;
             const medDesc = `إيشيموكو: ${a.ichimoku.status}، ADX: ${a.adxObj.label}، والماكد ${a.macd.macd >= a.macd.signal ? 'تقاطع إيجابي' : 'سلبي'}.`;
-            const longDesc = `نموذج مينيرفيني: ${a.minervini.stage} (${a.minervini.passed}/5)، السعر ${c >= a.ema200 ? 'فوق' : 'تحت'} EMA200 (${fmtPrice(a.ema200)})، والنموذج: ${a.pattern.name}.`;
+            const longDesc = `نموذج مينيرفيني: ${a.minervini.stage} (${a.minervini.passed}/5)، السعر ${c >= a.ema200 ? 'فوق' : 'تحت'} EMA${a.longEmaPeriod} (${fmtPrice(a.ema200)})، والنموذج: ${a.pattern.name}.`;
 
             return { action, actionPlain, tone, reason, portAdvice, shortDesc, medDesc, longDesc };
         }
@@ -2251,6 +2342,137 @@
             ];
         }
 
+        function updateCompassHistoryBadge(a) {
+            const badge = document.getElementById('cb-history-badge');
+            if (!badge || !a) return;
+            if (a.isRealHistory) {
+                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ سجل حقيقي (${a.historyCount} جلسة): ${a.historyFrom} ← ${a.historyTo}</span>`;
+            } else {
+                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">⚠️ بيانات تقديرية (غير محدثة) — اضغط "سحب تاريخ السهم" لجلب 6 شهور حقيقية</span>`;
+            }
+        }
+
+        function setCompassRange(rangeKey) {
+            compassState.chartRange = rangeKey;
+            compassState.hoverIdx = -1;
+            document.querySelectorAll('.cb-range-btn').forEach(b => {
+                const act = b.dataset.crange === rangeKey;
+                b.className = act
+                    ? 'cb-range-btn px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-black cursor-pointer'
+                    : 'cb-range-btn px-2.5 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer';
+            });
+            if (compassState.analysis) {
+                drawCompassCanvas(compassState.analysis, compassState.scene, 1, performance.now());
+            }
+        }
+
+        async function fetchSingleStockHistory(ticker, manualClick = false) {
+            const url = (state.settings.proxyUrl || '').trim();
+            if (!url) {
+                if (manualClick) showToast('أضف رابط Google Apps Script في الإعدادات أولاً لسحب الـ 6 شهور الحقيقية', 'warning');
+                return false;
+            }
+            const btn = document.getElementById('cb-fetch-hist-btn');
+            const badge = document.getElementById('cb-history-badge');
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري السحب...'; }
+            if (badge && !hasRealHistory(ticker)) {
+                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 border border-gold-500/40">⏳ جاري سحب السجل التاريخي الحقيقي (6 شهور+) لسهم ${ticker}...</span>`;
+            }
+            try {
+                const sep = url.includes('?') ? '&' : '?';
+                const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(ticker)}.CA`, {}, 14000);
+                const d = await r.json();
+                if (d.candles && d.candles.length >= 20) {
+                    const last = d.candles[d.candles.length - 1];
+                    const prev = d.candles[d.candles.length - 2] || last;
+                    const chg = prev.close ? Number((((last.close - prev.close) / prev.close) * 100).toFixed(2)) : 0;
+
+                    const pItem = state.portfolio.find(x => x.ticker === ticker);
+                    if (pItem) { pItem.price = last.close; pItem.change = chg; }
+                    const wItem = state.watchlist.find(x => x.ticker === ticker);
+                    if (wItem) { wItem.price = last.close; wItem.change = chg; }
+                    const dItem = EGX_DIRECTORY.find(x => x.ticker === ticker);
+                    if (dItem) { dItem.price = last.close; dItem.change = chg; }
+
+                    state.ohlcv[ticker] = d.candles;
+                    state.realHistoryMeta[ticker] = {
+                        count: d.candles.length,
+                        from: d.candles[0].time,
+                        to: last.time,
+                        syncedAt: new Date().toLocaleString('ar-EG')
+                    };
+                    if (d.fundamentals) state.fundamentals[ticker] = d.fundamentals;
+
+                    const mc = JSON.parse(localStorage.getItem(KEYS.MARKET_CACHE) || '{"prices":{}}');
+                    if (!mc.prices) mc.prices = {};
+                    mc.prices[ticker] = { price: last.close, change: chg, date: last.time };
+                    localStorage.setItem(KEYS.MARKET_CACHE, JSON.stringify(mc));
+                    saveRealOhlcvCache();
+                    saveAllData();
+
+                    if (compassState.ticker === ticker) {
+                        compassState.analysis = analyzeStock(ticker);
+                        compassState.scripts = buildCompassScripts(compassState.analysis);
+                        document.getElementById('cb-stock-subtitle').textContent = `${compassState.analysis.stock.name} (${ticker}) • ${fmtPrice(compassState.analysis.last.close)} ج.م`;
+                        updateCompassHistoryBadge(compassState.analysis);
+                        renderCompassDetailPanel(compassState.analysis);
+                        drawCompassCanvas(compassState.analysis, compassState.scene, 1, performance.now());
+                        document.getElementById('cb-subtitle-text').textContent = compassState.scripts[compassState.scene] || '';
+                    }
+                    renderHomeView();
+                    if (state.currentView === 'portfolio') renderPortfolioView();
+                    if (state.currentView === 'recs') renderTodayRecs();
+                    if (manualClick) showToast(`✅ تم سحب ${d.candles.length} جلسة حقيقية لسهم ${ticker} (${d.candles[0].time} ← ${last.time})`, 'success');
+                    return true;
+                } else {
+                    if (manualClick) showToast(`⚠️ تعذر جلب سجل تاريخي كافٍ لرمز ${ticker}.CA من Yahoo`, 'warning');
+                }
+            } catch {
+                if (manualClick) showToast('⚠️ تعذر الاتصال بالسكريبت — تأكد من الإنترنت', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '🔄 سحب تاريخ السهم'; }
+                if (compassState.ticker === ticker && compassState.analysis) updateCompassHistoryBadge(compassState.analysis);
+            }
+            return false;
+        }
+
+        function bindCompassCanvasInteraction() {
+            const canvas = document.getElementById('compass-canvas');
+            if (!canvas || canvas.dataset.bound === '1') return;
+            canvas.dataset.bound = '1';
+            const handlePoint = (clientX) => {
+                const layout = compassState.chartLayout;
+                const vis = compassState.lastVisibleCandles;
+                if (!layout || !vis || !vis.length) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const ratio = Math.max(0, Math.min(1, (x - layout.padL) / Math.max(1, layout.chartW)));
+                const idx = Math.round(ratio * (vis.length - 1));
+                compassState.hoverIdx = idx;
+                const c = vis[idx];
+                const insp = document.getElementById('cb-candle-inspector');
+                if (c && insp) {
+                    const isUp = c.close >= c.open;
+                    insp.innerHTML = `
+                        <span class="text-gold-400">📅 ${c.time}</span>
+                        <span>فتح: <strong class="text-white">${fmtPrice(c.open)}</strong></span>
+                        <span>أعلى: <strong class="text-emerald-400">${fmtPrice(c.high)}</strong></span>
+                        <span>أقل: <strong class="text-rose-400">${fmtPrice(c.low)}</strong></span>
+                        <span>إغلاق: <strong class="${isUp ? 'text-emerald-400' : 'text-rose-400'}">${fmtPrice(c.close)}</strong></span>
+                        <span>حجم: <strong class="text-cyan-300">${Number(c.volume || 0).toLocaleString('en-US')}</strong></span>
+                    `;
+                }
+                if (compassState.analysis) drawCompassCanvas(compassState.analysis, compassState.scene, 1, performance.now());
+            };
+            canvas.addEventListener('mousemove', (e) => handlePoint(e.clientX));
+            canvas.addEventListener('touchstart', (e) => { if (e.touches[0]) handlePoint(e.touches[0].clientX); }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => { if (e.touches[0]) handlePoint(e.touches[0].clientX); }, { passive: true });
+            canvas.addEventListener('mouseleave', () => {
+                compassState.hoverIdx = -1;
+                if (compassState.analysis) drawCompassCanvas(compassState.analysis, compassState.scene, 1, performance.now());
+            });
+        }
+
         function openCompassBoard(ticker) {
             compassState.ticker = ticker;
             compassState.analysis = analyzeStock(ticker);
@@ -2258,25 +2480,45 @@
             compassState.scene = 0;
             compassState.playing = true;
             compassState.progress = 0;
+            compassState.hoverIdx = -1;
 
-            // Populate switcher
             const sel = document.getElementById('cb-stock-switcher');
             sel.innerHTML = '';
             const allTickers = Array.from(new Set([...state.portfolio.map(x => x.ticker), ...EGX_DIRECTORY.map(x => x.ticker)]));
             allTickers.forEach(tk => {
                 const m = getStockMeta(tk);
                 const o = document.createElement('option');
-                o.value = tk; o.textContent = `${tk} - ${m.name}`;
+                o.value = tk; o.textContent = `${hasRealHistory(tk) ? '✅ ' : ''}${tk} - ${m.name}`;
                 if (tk === ticker) o.selected = true;
                 sel.appendChild(o);
             });
 
             document.getElementById('cb-stock-subtitle').textContent = `${compassState.analysis.stock.name} (${ticker}) • ${fmtPrice(compassState.analysis.last.close)} ج.م`;
+            updateCompassHistoryBadge(compassState.analysis);
             renderCompassDetailPanel(compassState.analysis);
             const modal = document.getElementById('compass-board-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
+            bindCompassCanvasInteraction();
+
+            const lastC = compassState.analysis.last;
+            const insp = document.getElementById('cb-candle-inspector');
+            if (insp && lastC) {
+                insp.innerHTML = `
+                    <span class="text-gold-400">📅 آخر جلسة: ${lastC.time}</span>
+                    <span>فتح: <strong class="text-white">${fmtPrice(lastC.open)}</strong></span>
+                    <span>أعلى: <strong class="text-emerald-400">${fmtPrice(lastC.high)}</strong></span>
+                    <span>أقل: <strong class="text-rose-400">${fmtPrice(lastC.low)}</strong></span>
+                    <span>إغلاق: <strong class="text-emerald-300">${fmtPrice(lastC.close)}</strong></span>
+                    <span class="text-slate-400">(المس أي شمعة لتفاصيلها)</span>
+                `;
+            }
 
             startCompassScene(0);
+
+            // لو السجل التاريخي الحقيقي (6 شهور) للسهم مش مسحوب لسه والسكريبت مربوط، اسحبه فوراً تلقائياً!
+            if (!hasRealHistory(ticker) && (state.settings.proxyUrl || '').trim()) {
+                fetchSingleStockHistory(ticker, false);
+            }
         }
 
         function switchCompassStock(tk) {
@@ -2468,54 +2710,108 @@
             ctx.fillStyle = '#070b14';
             ctx.fillRect(0, 0, W, H);
 
-            // Grid
-            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-            ctx.lineWidth = 1;
-            for (let i = 1; i < 5; i++) {
-                const y = (H / 5) * i;
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-            }
+            // Slice candles according to selected range (DEFAULT = ALL 6 MONTHS / 1 YEAR!)
+            const totalN = a.candles.length;
+            let countToShow = totalN;
+            if (compassState.chartRange === '3m') countToShow = Math.min(totalN, 65);
+            else if (compassState.chartRange === '1m') countToShow = Math.min(totalN, 24);
+            const candles = a.candles.slice(-countToShow);
+            const offset = totalN - candles.length;
+            compassState.lastVisibleCandles = candles;
 
-            const candles = a.candles.slice(-60);
-            const offset = a.candles.length - candles.length;
-            const padL = 16, padR = scene === 4 ? 115 : 58, padT = 26, padB = scene === 3 ? H * 0.34 : 26;
+            const padL = 14, padR = scene === 4 ? 112 : 56, padT = 34, padB = scene === 3 ? Math.max(96, H * 0.35) : 34;
             const chartW = W - padL - padR;
             const chartH = H - padT - padB;
+            compassState.chartLayout = { padL, padR, padT, padB, chartW, chartH };
 
-            let minP = Math.min(...candles.map(c => c.low), a.atrSL);
-            let maxP = Math.max(...candles.map(c => c.high), scene === 4 ? a.target2 : 0);
+            // Horizontal Price Grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padT + (chartH * (i / 4));
+                ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+            }
+
+            let minP = Math.min(...candles.map(c => c.low), scene === 4 ? a.atrSL : Infinity);
+            let maxP = Math.max(...candles.map(c => c.high), scene === 4 ? a.target2 : -Infinity);
             const span = Math.max(0.01, maxP - minP);
             minP -= span * 0.08; maxP += span * 0.08;
 
-            const xOf = (i) => padL + (i / (candles.length - 1)) * chartW;
+            const xOf = (i) => padL + (candles.length > 1 ? (i / (candles.length - 1)) * chartW : chartW / 2);
             const yOf = (p) => padT + ((maxP - p) / (maxP - minP)) * chartH;
 
             // Price Axis Labels (Right)
-            ctx.fillStyle = '#64748b';
+            ctx.fillStyle = '#94a3b8';
             ctx.font = 'bold 10px Cairo';
             ctx.textAlign = 'left';
             for (let i = 0; i <= 4; i++) {
                 const pv = minP + ((maxP - minP) * (i / 4));
-                ctx.fillText(fmtPrice(pv), W - padR + 6, yOf(pv) + 3);
+                ctx.fillText(fmtPrice(pv), W - padR + 5, yOf(pv) + 3);
             }
 
-            // Draw Candlesticks (animated in Scene 0, full in Scenes 1-4)
+            // Real Date Axis Labels (Bottom - Proof of 6 Months History!)
+            const tickCount = Math.min(6, Math.max(2, Math.floor(chartW / 95)));
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 10px Cairo';
+            ctx.textAlign = 'center';
+            for (let t = 0; t < tickCount; t++) {
+                const idx = Math.round((t / (tickCount - 1)) * (candles.length - 1));
+                const x = xOf(idx);
+                ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+                ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + chartH); ctx.stroke();
+                const dateLbl = (candles[idx]?.time || '').slice(2); // YY-MM-DD
+                ctx.fillText(dateLbl, Math.max(padL + 26, Math.min(W - padR - 26, x)), H - 7);
+            }
+
+            // Subtle Background Volume Histogram in Scenes 0, 1, 2, 4
             const visibleCount = scene === 0 ? Math.max(2, Math.floor(candles.length * prog)) : candles.length;
-            const barW = Math.max(2.5, (chartW / candles.length) * 0.62);
+            const barW = Math.max(1.8, Math.min(9, (chartW / Math.max(1, candles.length)) * 0.65));
+            if (scene !== 3) {
+                const maxVol = Math.max(...candles.map(c => c.volume || 0), 1);
+                const volHMax = chartH * 0.16;
+                for (let i = 0; i < visibleCount; i++) {
+                    const c = candles[i];
+                    const vh = ((c.volume || 0) / maxVol) * volHMax;
+                    ctx.fillStyle = c.close >= c.open ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    ctx.fillRect(xOf(i) - barW / 2, padT + chartH - vh, barW, vh);
+                }
+            }
+
+            // Bollinger Band Shaded Envelope in Scene 0
+            if (scene === 0 && a.bollinger && a.bollinger.upper) {
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+                ctx.beginPath();
+                let started = false;
+                for (let i = 0; i < visibleCount; i++) {
+                    const u = a.bollinger.upper[offset + i];
+                    if (u != null) {
+                        if (!started) { ctx.moveTo(xOf(i), yOf(u)); started = true; }
+                        else ctx.lineTo(xOf(i), yOf(u));
+                    }
+                }
+                for (let i = visibleCount - 1; i >= 0; i--) {
+                    const l = a.bollinger.lower[offset + i];
+                    if (l != null) ctx.lineTo(xOf(i), yOf(l));
+                }
+                ctx.closePath();
+                if (started) ctx.fill();
+            }
+
+            // Draw Candlesticks
             for (let i = 0; i < visibleCount; i++) {
                 const c = candles[i];
                 const x = xOf(i), isUp = c.close >= c.open;
                 ctx.strokeStyle = isUp ? '#10b981' : '#ef4444';
                 ctx.fillStyle = isUp ? '#10b981' : '#ef4444';
-                ctx.lineWidth = 1.2;
+                ctx.lineWidth = candles.length > 90 ? 1 : 1.3;
                 ctx.beginPath(); ctx.moveTo(x, yOf(c.high)); ctx.lineTo(x, yOf(c.low)); ctx.stroke();
                 const yO = yOf(c.open), yC = yOf(c.close);
                 ctx.fillRect(x - barW / 2, Math.min(yO, yC), barW, Math.max(1.5, Math.abs(yC - yO)));
             }
 
             // Helper: Draw Moving Average
-            const drawMA = (arr, color, limit) => {
-                ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+            const drawMA = (arr, color, limit, lw = 1.8) => {
+                ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.beginPath();
                 let started = false;
                 for (let i = 0; i < limit; i++) {
                     const val = arr[offset + i];
@@ -2527,29 +2823,29 @@
                 ctx.stroke();
             };
 
-            // SCENE 0: EMA 50 & EMA 200
+            // SCENE 0: EMA 20, EMA 50, Long EMA (100/200) + Bollinger Envelope
             if (scene === 0) {
-                const maProg = Math.max(0, (prog - 0.35) / 0.65);
+                const maProg = Math.max(0, (prog - 0.2) / 0.8);
                 if (maProg > 0) {
                     const lim = Math.floor(candles.length * maProg);
-                    drawMA(a.ema50Arr, '#f59e0b', lim);
-                    drawMA(a.ema200Arr, '#a855f7', lim);
+                    drawMA(a.ema20Arr, '#22d3ee', lim, 1.4);
+                    drawMA(a.ema50Arr, '#f59e0b', lim, 2.0);
+                    drawMA(a.ema200Arr, '#a855f7', lim, 2.0);
                 }
-                drawHudPill(ctx, 14, 10, `EMA 50: ${fmtPrice(a.ema50)}`, '#f59e0b');
-                drawHudPill(ctx, 130, 10, `EMA 200: ${fmtPrice(a.ema200)}`, '#a855f7');
+                drawHudPill(ctx, 10, 6, `EMA20: ${fmtPrice(a.ema20)}`, '#22d3ee');
+                drawHudPill(ctx, 118, 6, `EMA50: ${fmtPrice(a.ema50)}`, '#f59e0b');
+                drawHudPill(ctx, 226, 6, `EMA${a.longEmaPeriod}: ${fmtPrice(a.ema200)}`, '#a855f7');
             }
 
             // SCENE 1: Classical Patterns + Support/Resistance + Pulsing Beacon
             if (scene === 1) {
-                // Support & Resistance dashed lines
                 ctx.setLineDash([6, 4]);
-                ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.5;
+                ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.6;
                 ctx.beginPath(); ctx.moveTo(padL, yOf(a.support)); ctx.lineTo(padL + chartW * prog, yOf(a.support)); ctx.stroke();
                 ctx.strokeStyle = '#ef4444';
                 ctx.beginPath(); ctx.moveTo(padL, yOf(a.resistance)); ctx.lineTo(padL + chartW * prog, yOf(a.resistance)); ctx.stroke();
                 ctx.setLineDash([]);
 
-                // Pattern Lines & Callouts
                 const pat = a.pattern;
                 if (pat && pat.points.length) {
                     ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
@@ -2570,70 +2866,72 @@
                         ctx.fillText(pt.label, px, py - 10);
                     });
 
-                    // Pulsing Beacon
                     const bi = Math.max(0, Math.min(candles.length - 1, pat.beacon.idx - offset));
                     const bx = xOf(bi), by = yOf(pat.beacon.price);
                     const pulse = 6 + Math.sin(now / 180) * 5;
                     ctx.strokeStyle = 'rgba(34, 211, 238, 0.85)'; ctx.lineWidth = 2;
                     ctx.beginPath(); ctx.arc(bx, by, pulse, 0, Math.PI * 2); ctx.stroke();
                 }
-                drawHudPill(ctx, 14, 10, `${a.pattern.name}`, '#38bdf8');
+                drawHudPill(ctx, 10, 6, `${a.pattern.name} | دعم ${fmtPrice(a.support)} | مقاومة ${fmtPrice(a.resistance)}`, '#38bdf8');
             }
 
             // SCENE 2: Parabolic SAR + Bar Signals HUD
             if (scene === 2) {
-                const sarSlice = a.psarArr.slice(-60);
+                const sarSlice = a.psarArr.slice(-countToShow);
                 const sarVis = Math.floor(sarSlice.length * prog);
                 for (let i = 0; i < sarVis; i++) {
                     const ps = sarSlice[i];
                     ctx.fillStyle = ps.isBull ? '#10b981' : '#ef4444';
-                    ctx.beginPath(); ctx.arc(xOf(i), yOf(ps.value), 2.8, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(xOf(i), yOf(ps.value), candles.length > 90 ? 2.1 : 2.8, 0, Math.PI * 2); ctx.fill();
                 }
-                drawHudPill(ctx, 14, 10, `Bar Signals: ${a.bullCount}/12`, a.bullCount >= 7 ? '#10b981' : '#f59e0b');
-                drawHudPill(ctx, 140, 10, `قصير: ${a.shortV.label} | متوسط: ${a.medV.label} | طويل: ${a.longV.label}`, '#fbbf24');
+                drawHudPill(ctx, 10, 6, `Bar Signals: ${a.bullCount}/12`, a.bullCount >= 7 ? '#10b981' : '#f59e0b');
+                drawHudPill(ctx, 134, 6, `360°: ${a.composite360}/100 | RS: ${a.rsRating.rating}/99`, '#fbbf24');
             }
 
             // SCENE 3: Volume Bars + RSI 14 Lower Pane
             if (scene === 3) {
-                const paneTop = H - padB + 10;
-                const paneH = padB - 18;
-                ctx.fillStyle = 'rgba(17, 24, 39, 0.85)';
+                const paneTop = H - padB + 8;
+                const paneH = padB - 28;
+                ctx.fillStyle = 'rgba(17, 24, 39, 0.9)';
                 ctx.fillRect(padL, paneTop, chartW, paneH);
 
-                // Volume Bars
-                const maxV = Math.max(...candles.map(c => c.volume), 1);
+                // RSI 70 / 30 guide lines
+                ctx.setLineDash([3, 3]);
+                ctx.strokeStyle = 'rgba(244,63,94,0.35)';
+                ctx.beginPath(); ctx.moveTo(padL, paneTop + paneH * 0.3); ctx.lineTo(padL + chartW, paneTop + paneH * 0.3); ctx.stroke();
+                ctx.strokeStyle = 'rgba(16,185,129,0.35)';
+                ctx.beginPath(); ctx.moveTo(padL, paneTop + paneH * 0.7); ctx.lineTo(padL + chartW, paneTop + paneH * 0.7); ctx.stroke();
+                ctx.setLineDash([]);
+
+                const maxV = Math.max(...candles.map(c => c.volume || 0), 1);
                 const lim = Math.floor(candles.length * prog);
                 for (let i = 0; i < lim; i++) {
                     const c = candles[i];
-                    const vh = (c.volume / maxV) * (paneH * 0.75);
+                    const vh = ((c.volume || 0) / maxV) * (paneH * 0.75);
                     ctx.fillStyle = c.close >= c.open ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)';
                     ctx.fillRect(xOf(i) - barW / 2, paneTop + paneH - vh, barW, vh);
                 }
 
-                // RSI Wave
-                const rsiSlice = a.rsiSeries.slice(-60);
+                const rsiSlice = a.rsiSeries.slice(-countToShow);
                 ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
                 for (let i = 0; i < lim; i++) {
                     const ry = paneTop + paneH - (rsiSlice[i] / 100) * paneH;
                     if (i === 0) ctx.moveTo(xOf(i), ry); else ctx.lineTo(xOf(i), ry);
                 }
                 ctx.stroke();
-                drawHudPill(ctx, 14, 10, `RSI(14): ${a.rsi.toFixed(1)} | سيولة نسبية: ${a.relVol.toFixed(2)}x`, '#38bdf8');
+                drawHudPill(ctx, 10, 6, `RSI(14): ${a.rsi.toFixed(1)} | MFI: ${a.smartMoney.mfi.toFixed(0)} | سيولة: ${a.relVol.toFixed(2)}x`, '#38bdf8');
             }
 
             // SCENE 4: Recommendation Zones (Buy, Targets, ATR SL, Mina's Avg Cost)
             if (scene === 4) {
-                const zoneX = padL + chartW * 0.65;
+                const zoneX = padL + chartW * 0.68;
                 const zoneW = (W - padR) - zoneX;
                 const alpha = 0.22 * prog;
 
-                // Target Zone (Gold)
                 ctx.fillStyle = `rgba(245, 158, 11, ${alpha})`;
                 ctx.fillRect(zoneX, yOf(a.target2), zoneW, Math.max(8, yOf(a.target1) - yOf(a.target2)));
-                // Buy Zone (Emerald)
                 ctx.fillStyle = `rgba(16, 185, 129, ${alpha})`;
                 ctx.fillRect(zoneX, yOf(a.last.close * 1.015), zoneW, Math.max(8, yOf(a.last.close * 0.985) - yOf(a.last.close * 1.015)));
-                // Stop Loss Zone (Rose)
                 ctx.fillStyle = `rgba(239, 68, 68, ${alpha})`;
                 ctx.fillRect(zoneX, yOf(a.atrSL), zoneW, 10);
 
@@ -2652,7 +2950,23 @@
                 if (a.stock.qty > 0 && a.stock.avgCost > 0) {
                     drawTag(a.stock.avgCost, `متوسطك: ${fmtPrice(a.stock.avgCost)}`, '#38bdf8');
                 }
-                drawHudPill(ctx, 14, 10, `العائد للمخاطرة R/R = 1 : ${a.rr}`, '#10b981');
+                drawHudPill(ctx, 10, 6, `تقييم 360°: ${a.composite360}/100 | R/R = 1 : ${a.rr}`, '#10b981');
+            }
+
+            // Interactive Crosshair Highlight on Touch/Hover
+            if (compassState.hoverIdx >= 0 && compassState.hoverIdx < candles.length) {
+                const hc = candles[compassState.hoverIdx];
+                const hx = xOf(compassState.hoverIdx);
+                const hy = yOf(hc.close);
+                ctx.save();
+                ctx.setLineDash([4, 3]);
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + chartH); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(W - padR, hy); ctx.stroke();
+                ctx.restore();
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fill();
             }
         }
 
@@ -2948,6 +3262,7 @@
                                 <span class="px-1.5 py-0.5 rounded bg-white/5 text-slate-400 text-[10px]">${s.index || 'EGX70'}</span>
                                 <span class="px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px] font-black">360°: ${a.composite360}/100</span>
                                 <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">RS ${a.rsRating.rating}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${a.isRealHistory ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${a.isRealHistory ? `✅ ${a.historyCount} يوم` : '⚠️ غير محدث'}</span>
                             </div>
                         </div>
                         <div class="text-left shrink-0">
@@ -3018,7 +3333,10 @@
             showToast(`➕ تم توسيع القائمة إلى ${state.recsCount} سهم`, 'info');
         }
         function computeQuantPicks(count) {
-            return EGX_DIRECTORY.map(item => {
+            const realItems = EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker));
+            // لو فيه أسهم بسجل تاريخي حقيقي (6 شهور+)، الترشيحات تعتمد عليها فقط ولا تخلطها أبداً بأسهم غير محدثة!
+            const pool = (state.recsStrictRealOnly && realItems.length > 0) ? realItems : EGX_DIRECTORY;
+            return pool.map(item => {
                 const a = analyzeStock(item.ticker);
                 const dec = getDetailedDecision(a);
                 const score = a.composite360;
@@ -3031,12 +3349,20 @@
                     minerviniStage: a.minervini.stage, ichimokuStatus: a.ichimoku.status,
                     smartMoneyLabel: a.smartMoney.label, rsRating: a.rsRating.rating,
                     actionLabel: dec.action,
+                    isRealHistory: a.isRealHistory,
+                    historyCount: a.historyCount,
+                    historyFrom: a.historyFrom,
+                    historyTo: a.historyTo,
                     driver: a.minervini.passed >= 4 ? 'Minervini Stage 2' : (a.ichimoku.score >= 76 ? 'Ichimoku Cloud' : 'Smart Money & Bar Signals'),
                     shortV: a.shortV, medV: a.medV, longV: a.longV
                 };
             }).sort((x, y) => y.score - x.score).slice(0, count).map((x, i) => ({ ...x, rank: i + 1 }));
         }
-        function runMarketScan() {
+        async function runMarketScan() {
+            if (getRealHistoryCount() === 0 && (state.settings.proxyUrl || '').trim()) {
+                showToast('🌐 جاري سحب السجل التاريخي الحقيقي (6 شهور) للسوق أولاً قبل استخراج التوصيات...', 'info');
+                await syncAllStocksLive('market');
+            }
             const todayStr = new Date().toISOString().slice(0, 10);
             state.todayPicks = computeQuantPicks(state.recsCount);
             state.archive[todayStr] = { picks: state.todayPicks };
@@ -3047,7 +3373,16 @@
             showToast(`🏆 تم حفظ ترشيحات اليوم (${todayStr}) في سجل التقييم`, 'success');
         }
         function renderTodayRecs() {
-            if (!state.todayPicks.length) state.todayPicks = computeQuantPicks(state.recsCount);
+            state.todayPicks = computeQuantPicks(state.recsCount);
+            const realCnt = getRealHistoryCount();
+            const statusBar = document.getElementById('recs-status-bar');
+            if (statusBar) {
+                if (realCnt > 0) {
+                    statusBar.innerHTML = `<span class="text-emerald-400">✅ الترشيحات مبنية حصرياً على سجل تاريخي حقيقي (6 شهور+) لعدد <strong>${realCnt}</strong> سهم محدث من إجمالي ${EGX_DIRECTORY.length} سهم</span>${realCnt < 40 ? '<span class="text-gold-300">💡 اضغط "🌐 تحديث السوق كله" لضم باقي أسهم البورصة</span>' : ''}`;
+                } else {
+                    statusBar.innerHTML = `<span class="text-rose-400">⚠️ تنبيه هام: لم يتم سحب شموع الـ 6 شهور الحقيقية بعد! اضغط "🌐 تحديث السوق كله" لجلب 6 شهور بيانات حقيقية قبل الاعتماد على أي توصية.</span>`;
+                }
+            }
             const list = document.getElementById('recs-cards-list');
             list.innerHTML = '';
             state.todayPicks.forEach(p => {
@@ -3061,6 +3396,7 @@
                                 <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${isFirst ? 'bg-gold-500 text-navy-950' : 'subtle-box text-gold-400'}">${isFirst ? '👑 #1 الأفضل اليوم' : `المركز #${p.rank}`}</span>
                                 <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 text-[10px] font-bold">${p.index}</span>
                                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">R/R 1:${p.rr}</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${p.isRealHistory ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-rose-500/20 text-rose-300 border border-rose-500/35'}">${p.isRealHistory ? `✅ تاريخ حقيقي (${p.historyCount} جلسة)` : '⚠️ غير محدث (تقديري)'}</span>
                             </div>
                             <h3 class="text-base font-black text-white mt-1.5">${p.name} <span class="font-mono text-xs text-gold-400">${p.ticker}</span></h3>
                         </div>
@@ -3916,6 +4252,12 @@
                             if (dItem) { dItem.price = last.close; dItem.change = chg; }
 
                             state.ohlcv[tk] = d.candles;
+                            state.realHistoryMeta[tk] = {
+                                count: d.candles.length,
+                                from: d.candles[0].time,
+                                to: last.time,
+                                syncedAt: new Date().toLocaleString('ar-EG')
+                            };
                             marketCache.prices[tk] = { price: last.close, change: chg, date: last.time };
                             if (d.fundamentals) {
                                 state.fundamentals[tk] = d.fundamentals;
@@ -3939,6 +4281,7 @@
                 marketCache.lastSync = new Date().toLocaleString('ar-EG');
                 state.lastMarketSync = marketCache.lastSync;
                 localStorage.setItem(KEYS.MARKET_CACHE, JSON.stringify(marketCache));
+                saveRealOhlcvCache();
                 saveAllData();
                 state.todayPicks = computeQuantPicks(state.recsCount);
                 renderHomeView();
