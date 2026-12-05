@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mina Stock Compass | بوصلة مينا للاستثمار</title>
+    <title>Mina Stock Compass Pro 360° | بوصلة مينا المؤسسية للبورصة المصرية</title>
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +113,8 @@
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-gold-500/30">
+    <!-- Persistent Audio Element for Android APK / WebView TTS -->
+    <audio id="msc-tts-player" referrerpolicy="no-referrer" playsinline preload="auto" class="hidden"></audio>
 
     <!-- Toast Notifications -->
     <div id="toast-container" class="fixed top-16 left-4 z-[80] flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none"></div>
@@ -154,7 +156,7 @@
                 </svg>
                 <div>
                     <div class="text-sm sm:text-base font-black text-white leading-tight">Mina Stock Compass</div>
-                    <div class="text-[11px] font-semibold text-gold-400">بوصلة مينا للاستثمار</div>
+                    <div class="text-[11px] font-semibold text-gold-400">بوصلة مينا 360° • أنظمة وول ستريت للبورصة المصرية</div>
                 </div>
             </button>
 
@@ -423,6 +425,7 @@
                     </button>
                 </div>
                 <div id="recs-status-bar" class="text-[11px] font-bold text-gold-400 flex flex-wrap justify-between gap-2"></div>
+                <div class="text-[10px] text-slate-400 border-t border-white/10 pt-2">⚖️ تنويه: الترشيحات مرتبة وفق التقييم المؤسسي الشامل 360° (مينيرفيني + إيشيموكو + سيولة صناع السوق + ADX + القوة النسبية + التحليل المالي والخبري)، وهي توصية تحليلية استرشادية وليست دعوة مباشرة للبيع أو الشراء.</div>
             </div>
 
             <div id="recs-cards-list" class="space-y-4"></div>
@@ -735,8 +738,8 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <select id="cb-stock-switcher" onchange="switchCompassStock(this.value)" class="rounded-xl card-box px-2.5 py-1.5 text-xs font-bold text-gold-400 max-w-[160px]"></select>
-                    <button type="button" id="cb-gemini-btn" onclick="enhanceCompassWithGemini()" class="px-2.5 py-1.5 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-500/40 text-[11px] font-extrabold cursor-pointer">
-                        ✨ تعزيز بأخبار مباشر
+                    <button type="button" id="cb-gemini-btn" onclick="enhanceCompassWithGemini()" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-gold-500 text-white shadow hover:brightness-110 text-[11px] font-black cursor-pointer">
+                        🧠 تحليل 360° (مالي + إفصاحات + أرباح)
                     </button>
                     <button type="button" onclick="closeCompassBoard()" class="w-8 h-8 rounded-xl card-box text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
                 </div>
@@ -751,14 +754,92 @@
                 <button type="button" onclick="goCompassScene(4)" data-cscene="4" class="cb-scene-tab py-1.5 px-1 rounded-lg subtle-box text-center truncate cursor-pointer">5. التوصية</button>
             </div>
 
-            <!-- High-DPI Canvas Area -->
-            <div class="relative flex-1 bg-[#070b14] min-h-[250px] sm:min-h-[340px] flex items-center justify-center overflow-hidden">
-                <canvas id="compass-canvas" class="w-full h-[270px] sm:h-[360px] block"></canvas>
-            </div>
+            <!-- Scrollable Body: Canvas + Subtitles + Detailed Decision & Multi-Timeframe Analysis -->
+            <div class="flex-1 overflow-y-auto bg-[#070b14]">
+                <!-- High-DPI Canvas Area -->
+                <div class="relative bg-[#070b14] flex items-center justify-center overflow-hidden">
+                    <canvas id="compass-canvas" class="w-full h-[230px] sm:h-[300px] block"></canvas>
+                </div>
 
-            <!-- Live Arabic Subtitles Bar -->
-            <div class="px-4 py-3 bg-navy-900 border-t border-white/10 min-h-[68px] flex items-center justify-center text-center">
-                <p id="cb-subtitle-text" class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">--</p>
+                <!-- Live Arabic Subtitles Bar -->
+                <div class="px-4 py-2.5 bg-navy-900 border-y border-white/10 min-h-[56px] flex items-center justify-center text-center">
+                    <p id="cb-subtitle-text" class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">--</p>
+                </div>
+
+                <!-- Detailed 360° Wall Street Institutional Verdict & Multi-Timeframe Analysis Panel -->
+                <div id="cb-detailed-panel" class="p-3 sm:p-4 space-y-3 bg-navy-950/90">
+                    <!-- Clear Unified 360° Recommendation Banner (Buy / Hold / Sell) -->
+                    <div id="cb-verdict-banner" class="rounded-2xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[11px] font-bold text-slate-400">القرار التجميعي 360°:</span>
+                                <span id="cb-verdict-badge" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black">--</span>
+                                <span id="cb-score-pill" class="px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-gold-500/20 text-gold-300 border border-gold-500/40">--</span>
+                            </div>
+                            <p id="cb-verdict-reason" class="text-xs text-slate-200 leading-relaxed">--</p>
+                            <p id="cb-portfolio-advice" class="text-[11px] font-bold text-gold-300 leading-relaxed"></p>
+                            <p class="text-[10px] text-slate-400 pt-1">⚖️ تنويه: توصية تحليلية استرشادية مبنية على تجميع أنظمة التحليل الفني والمالي والخبري، وليست دعوة مباشرة للبيع أو الشراء.</p>
+                        </div>
+                        <div class="flex sm:flex-col gap-1.5 shrink-0">
+                            <button type="button" onclick="enhanceCompassWithGemini()" class="px-3 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/50 text-purple-200 text-[11px] font-black cursor-pointer">
+                                🧠 تحليل مالي وإفصاحات 360°
+                            </button>
+                            <a id="cb-mubasher-link" href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl subtle-box hover:border-sky-400 text-sky-400 text-[11px] font-extrabold text-center">
+                                📰 صفحة مباشر ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 360° Fundamental, Dividends & Mubasher Disclosures Box -->
+                    <div id="cb-news-box" class="hidden rounded-2xl p-3.5 bg-purple-950/35 border border-purple-500/45 text-xs text-purple-100 leading-relaxed space-y-2"></div>
+
+                    <!-- 7 Wall Street & Global Institutional Systems Matrix -->
+                    <div class="rounded-2xl card-box p-3 space-y-2.5 border border-cyan-500/25">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-cyan-300">🌐 مصفوفة أنظمة وول ستريت والتحليل المؤسسي العالمي (7 أنظمة):</span>
+                            <span id="cb-pillars-summary" class="text-[10px] font-bold text-slate-400">--</span>
+                        </div>
+                        <div id="cb-wallstreet-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-[11px]"></div>
+                    </div>
+
+                    <!-- 3 Timeframes: Short / Medium / Long Term -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="rounded-xl card-box p-3 space-y-1.5">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs font-extrabold text-white">⚡ قصير الأجل</span>
+                                <span id="cb-tf-short-badge" class="px-2 py-0.5 rounded-lg text-[10px] font-black border">--</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400">أيام إلى أسبوعين (مضاربة / زخم)</div>
+                            <p id="cb-tf-short-desc" class="text-[11px] text-slate-200 leading-relaxed">--</p>
+                        </div>
+                        <div class="rounded-xl card-box p-3 space-y-1.5">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs font-extrabold text-white">📊 متوسط الأجل</span>
+                                <span id="cb-tf-med-badge" class="px-2 py-0.5 rounded-lg text-[10px] font-black border">--</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400">شهر إلى 3 شهور (اتجاه رئيسي)</div>
+                            <p id="cb-tf-med-desc" class="text-[11px] text-slate-200 leading-relaxed">--</p>
+                        </div>
+                        <div class="rounded-xl card-box p-3 space-y-1.5">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs font-extrabold text-white">🏛️ طويل الأجل</span>
+                                <span id="cb-tf-long-badge" class="px-2 py-0.5 rounded-lg text-[10px] font-black border">--</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400">3 شهور إلى سنة (استثماري)</div>
+                            <p id="cb-tf-long-desc" class="text-[11px] text-slate-200 leading-relaxed">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Key Technical Levels Strip -->
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-[11px]">
+                        <div class="rounded-xl subtle-box p-2"><div class="text-[10px] text-slate-400">الدعم (S1)</div><div id="cb-lvl-sup" class="font-black text-emerald-400 mt-0.5">--</div></div>
+                        <div class="rounded-xl subtle-box p-2"><div class="text-[10px] text-slate-400">المقاومة (R1)</div><div id="cb-lvl-res" class="font-black text-amber-400 mt-0.5">--</div></div>
+                        <div class="rounded-xl subtle-box p-2"><div class="text-[10px] text-slate-400">الهدف 1</div><div id="cb-lvl-t1" class="font-black text-emerald-300 mt-0.5">--</div></div>
+                        <div class="rounded-xl subtle-box p-2"><div class="text-[10px] text-slate-400">الهدف 2</div><div id="cb-lvl-t2" class="font-black text-gold-400 mt-0.5">--</div></div>
+                        <div class="rounded-xl subtle-box p-2"><div class="text-[10px] text-slate-400">وقف ATR</div><div id="cb-lvl-sl" class="font-black text-rose-400 mt-0.5">--</div></div>
+                        <div class="rounded-xl subtle-box p-2"><div class="text-[10px] text-slate-400">العائد/مخاطرة</div><div id="cb-lvl-rr" class="font-black text-cyan-300 mt-0.5">--</div></div>
+                    </div>
+                </div>
             </div>
 
             <!-- Video Player Controls -->
@@ -822,7 +903,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="speakArabic('أهلاً يا مينا، الصوت شغال تمام في بوصلة مينا للاستثمار')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box text-gold-400 cursor-pointer" title="اختبار الصوت">🔊 اختبار</button>
+                    <button type="button" onclick="testVoiceEngineNow()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box text-gold-400 cursor-pointer" title="اختبار الصوت">🔊 اختبار</button>
                     <button type="button" id="drawer-tts-toggle" onclick="toggleAutoSpeakQuick()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box text-emerald-400 cursor-pointer">🔊 صوت: مفعل</button>
                     <button type="button" onclick="closeVoiceDrawer()" class="w-8 h-8 rounded-xl subtle-box text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
                 </div>
@@ -1037,183 +1118,172 @@
 
         const EGX_DIRECTORY = [
             ...DEFAULT_19_STOCKS.map(s => ({ ticker: s.ticker, name: s.name, price: s.price, index: s.index })),
-            { ticker: 'COMI', name: 'البنك التجاري الدولي', price: 84.50, index: 'EGX30' },
+            // --- أسهم EGX30 القيادية (محدثة 2026) ---
+            { ticker: 'COMI', name: 'البنك التجاري الدولي - مصر', price: 84.50, index: 'EGX30' },
             { ticker: 'TMGH', name: 'مجموعة طلعت مصطفى القابضة', price: 62.40, index: 'EGX30' },
-            { ticker: 'EFID', name: 'إيديتا للصناعات الغذائية', price: 30.80, index: 'EGX30' },
-            { ticker: 'HRHO', name: 'إي إف جي القابضة (هيرميس)', price: 25.10, index: 'EGX30' },
             { ticker: 'SWDY', name: 'السويدي إليكتريك', price: 86.00, index: 'EGX30' },
-            { ticker: 'FWRY', name: 'فوري لتكنولوجيا البنوك', price: 9.10, index: 'EGX30' },
-            { ticker: 'ABUK', name: 'أبو قير للأسمدة', price: 61.80, index: 'EGX30' },
+            { ticker: 'HRHO', name: 'إي إف جي القابضة (هيرميس)', price: 25.10, index: 'EGX30' },
+            { ticker: 'ETEL', name: 'المصرية للاتصالات', price: 38.20, index: 'EGX30' },
+            { ticker: 'FWRY', name: 'فوري لتكنولوجيا البنوك والمدفوعات', price: 9.10, index: 'EGX30' },
+            { ticker: 'EFIH', name: 'إي فاينانس للاستثمارات المالية', price: 21.50, index: 'EGX30' },
+            { ticker: 'ABUK', name: 'أبو قير للأسمدة والصناعات الكيماوية', price: 61.80, index: 'EGX30' },
             { ticker: 'MFPC', name: 'مصر لإنتاج الأسمدة (موبكو)', price: 45.20, index: 'EGX30' },
-            { ticker: 'ORWE', name: 'النساجون الشرقيون', price: 24.70, index: 'EGX30' },
             { ticker: 'EAST', name: 'الشرقية - إيسترن كومباني', price: 29.50, index: 'EGX30' },
-            { ticker: 'AMER', name: 'عامر جروب القابضة', price: 1.28, index: 'EGX70' },
-            { ticker: 'DSCW', name: 'دايس للملابس الجاهزة', price: 2.25, index: 'EGX70' },
-            { ticker: 'CCAP', name: 'القلعة للاستثمارات المالية', price: 2.78, index: 'EGX70' },
-            { ticker: 'ATQA', name: 'عتاقة للصلب', price: 6.10, index: 'EGX70' },
-            { ticker: 'RAYA', name: 'راية القابضة', price: 3.24, index: 'EGX70' },
+            { ticker: 'ORWE', name: 'النساجون الشرقيون للسجاد', price: 24.70, index: 'EGX30' },
+            { ticker: 'EFID', name: 'إيديتا للصناعات الغذائية', price: 30.80, index: 'EGX30' },
             { ticker: 'JUFO', name: 'جهينة للصناعات الغذائية', price: 31.20, index: 'EGX30' },
             { ticker: 'SKPC', name: 'سيدي كرير للبتروكيماويات', price: 23.80, index: 'EGX30' },
-            { ticker: 'ETEL', name: 'المصرية للاتصالات', price: 38.20, index: 'EGX30' },
+            { ticker: 'AMOC', name: 'الإسكندرية للزيوت المعدنية (أموك)', price: 9.25, index: 'EGX30' },
+            { ticker: 'ALCN', name: 'الإسكندرية لتداول الحاويات', price: 24.80, index: 'EGX30' },
+            { ticker: 'EGAL', name: 'مصر للألومنيوم', price: 132.00, index: 'EGX30' },
             { ticker: 'EMFD', name: 'إعمار مصر للتنمية', price: 8.10, index: 'EGX30' },
             { ticker: 'PHDC', name: 'بالم هيلز للتعمير', price: 6.95, index: 'EGX30' },
-            { ticker: 'HELI', name: 'مصر الجديدة للإسكان', price: 10.60, index: 'EGX30' },
-            { ticker: 'MNHD', name: 'مدينة مصر للإسكان', price: 4.55, index: 'EGX30' },
-            { ticker: 'ESRS', name: 'حديد عز', price: 118.00, index: 'EGX30' },
-            { ticker: 'EKHO', name: 'القابضة المصرية الكويتية', price: 35.40, index: 'EGX30' },
+            { ticker: 'MASR', name: 'مدينة مصر للإسكان والتعمير', price: 4.55, index: 'EGX30' },
+            { ticker: 'HELI', name: 'مصر الجديدة للإسكان والتعمير', price: 10.60, index: 'EGX30' },
             { ticker: 'ORAS', name: 'أوراسكوم كونستراكشون', price: 285.00, index: 'EGX30' },
-            { ticker: 'CLHO', name: 'مستشفى كليوباترا', price: 8.15, index: 'EGX30' },
-            { ticker: 'ISPH', name: 'ابن سينا فارما', price: 5.80, index: 'EGX70' },
-            { ticker: 'RMDA', name: 'راميدا للأدوية', price: 3.58, index: 'EGX30' },
-            { ticker: 'ADIB', name: 'مصرف أبو ظبي الإسلامي', price: 43.50, index: 'EGX30' },
+            { ticker: 'ORHD', name: 'أوراسكوم للتنمية مصر', price: 16.50, index: 'EGX30' },
+            { ticker: 'EKHO', name: 'القابضة المصرية الكويتية', price: 35.40, index: 'EGX30' },
+            { ticker: 'ADIB', name: 'مصرف أبو ظبي الإسلامي - مصر', price: 43.50, index: 'EGX30' },
             { ticker: 'CIEB', name: 'بنك كريدي أجريكول مصر', price: 22.90, index: 'EGX30' },
-            { ticker: 'FAIT', name: 'بنك فيصل الإسلامي', price: 35.60, index: 'EGX30' },
-            { ticker: 'CANA', name: 'بنك قناة السويس', price: 19.40, index: 'EGX70' },
+            { ticker: 'FAIT', name: 'بنك فيصل الإسلامي المصري', price: 35.60, index: 'EGX30' },
             { ticker: 'HDBK', name: 'بنك التعمير والإسكان', price: 54.00, index: 'EGX30' },
+            { ticker: 'QNBA', name: 'بنك قطر الوطني (QNB مصر)', price: 32.50, index: 'EGX30' },
             { ticker: 'BTFH', name: 'بلتون القابضة', price: 3.32, index: 'EGX30' },
-            { ticker: 'VALU', name: 'فاليو للتمويل الاستهلاكي', price: 12.40, index: 'EGX70' },
+            { ticker: 'GBCO', name: 'جي بي كورب (غبور)', price: 15.80, index: 'EGX30' },
+            { ticker: 'CLHO', name: 'مستشفى كليوباترا', price: 8.15, index: 'EGX30' },
+            { ticker: 'RMDA', name: 'العاشر من رمضان للأدوية (راميدا)', price: 3.58, index: 'EGX30' },
+            // --- أسهم جديدة ومحدثة الأسماء والرموز (2025 - 2026) ---
+            { ticker: 'CRST', name: 'كريستمارك للمقاولات والتطوير العقاري (ليفت سلاب سابقاً)', price: 1.05, index: 'EGX70' },
+            { ticker: 'OPFH', name: 'أو بي المالية القابضة (أوراسكوم المالية سابقاً)', price: 0.74, index: 'EGX70' },
+            { ticker: 'AMII', name: 'العربية للمحابس (الرمز المحدث AMII)', price: 3.20, index: 'EGX70' },
+            { ticker: 'GBIM', name: 'جي بي آي للاستثمارات (المصريين للاستثمار سابقاً)', price: 1.85, index: 'EGX70' },
+            { ticker: 'PHGC', name: 'بريميم هيلثكير جروب (سيتي لاب سابقاً)', price: 0.45, index: 'EGX70' },
+            { ticker: 'UBEE', name: 'المصرف المتحد', price: 14.20, index: 'EGX70' },
+            { ticker: 'ACTF', name: 'أكت فاينانشال للاستشارات', price: 3.40, index: 'EGX70' },
+            { ticker: 'BONY', name: 'بنيان للتنمية والتجارة', price: 4.50, index: 'EGX70' },
+            { ticker: 'VALU', name: 'فاليو للتمويل الاستهلاكي (U)', price: 12.40, index: 'EGX70' },
+            { ticker: 'HALN', name: 'إم إن تي تيك القابضة (حالا)', price: 18.50, index: 'EGX70' },
+            { ticker: 'CCID', name: 'تنمية الصناعات الكيماوية (سيد)', price: 10.00, index: 'EGX70' },
+            // --- باقي أسهم EGX70 و EGX100 والسوق الرئيسي ---
+            { ticker: 'AMER', name: 'مجموعة عامر القابضة (عامر جروب)', price: 1.28, index: 'EGX70' },
+            { ticker: 'DSCW', name: 'دايس للملابس الجاهزة', price: 2.25, index: 'EGX70' },
+            { ticker: 'CCAP', name: 'القلعة للاستثمارات المالية', price: 2.78, index: 'EGX70' },
+            { ticker: 'ATQA', name: 'مصر الوطنية للصلب (عتاقة)', price: 6.10, index: 'EGX70' },
+            { ticker: 'RAYA', name: 'راية القابضة للاستثمارات المالية', price: 3.24, index: 'EGX70' },
+            { ticker: 'ISPH', name: 'ابن سينا فارما', price: 5.80, index: 'EGX70' },
+            { ticker: 'CANA', name: 'بنك قناة السويس', price: 19.40, index: 'EGX70' },
+            { ticker: 'EXPA', name: 'البنك المصري لتنمية الصادرات', price: 21.80, index: 'EGX70' },
+            { ticker: 'EGBE', name: 'البنك المصري الخليجي (EGBank)', price: 0.34, index: 'EGX70' },
+            { ticker: 'SAIB', name: 'بنك الشركة المصرفية العربية (سايب)', price: 4.10, index: 'EGX100' },
             { ticker: 'EFIC', name: 'المالية والصناعية المصرية', price: 94.00, index: 'EGX70' },
-            { ticker: 'EGAL', name: 'مصر للألومنيوم', price: 132.00, index: 'EGX30' },
-            { ticker: 'KZPC', name: 'كفر الزيات للمبيدات', price: 11.20, index: 'EGX70' },
+            { ticker: 'KZPC', name: 'كفر الزيات للمبيدات والكيماويات', price: 11.20, index: 'EGX70' },
             { ticker: 'MCQE', name: 'مصر للأسمنت - قنا', price: 26.80, index: 'EGX70' },
             { ticker: 'ARCC', name: 'العربية للأسمنت', price: 13.90, index: 'EGX70' },
+            { ticker: 'MBSC', name: 'مصر بني سويف للأسمنت', price: 68.00, index: 'EGX70' },
+            { ticker: 'SCEM', name: 'أسمنت سيناء', price: 32.00, index: 'EGX70' },
             { ticker: 'SVCE', name: 'جنوب الوادي للأسمنت', price: 3.80, index: 'EGX100' },
-            { ticker: 'ACAMD', name: 'العربية لإدارة الأصول', price: 1.18, index: 'EGX70' },
+            { ticker: 'ACAMD', name: 'العربية لإدارة وتطوير الأصول', price: 1.18, index: 'EGX70' },
             { ticker: 'AIH',  name: 'أرابيا إنفستمنتس القابضة', price: 0.64, index: 'EGX70' },
-            { ticker: 'AIFI', name: 'أطلس للاستثمار', price: 0.95, index: 'EGX100' },
+            { ticker: 'AIFI', name: 'أطلس للاستثمار والصناعات الغذائية', price: 0.95, index: 'EGX100' },
             { ticker: 'AJWA', name: 'أجواء للصناعات الغذائية', price: 38.00, index: 'EGX70' },
-            { ticker: 'ALCN', name: 'الإسكندرية لتداول الحاويات', price: 24.80, index: 'EGX30' },
-            { ticker: 'AMOC', name: 'الإسكندرية للزيوت المعدنية', price: 9.25, index: 'EGX30' },
             { ticker: 'ARAB', name: 'المطورون العرب القابضة', price: 0.46, index: 'EGX70' },
             { ticker: 'BINV', name: 'بي إنفستمنتس القابضة', price: 25.40, index: 'EGX70' },
-            { ticker: 'CIRA', name: 'سيرا للتعليم', price: 15.10, index: 'EGX70' },
+            { ticker: 'CIRA', name: 'القاهرة للاستثمار والتنمية (سيرا للتعليم)', price: 15.10, index: 'EGX70' },
             { ticker: 'CSAG', name: 'القناة للتوكيلات الملاحية', price: 23.40, index: 'EGX70' },
             { ticker: 'DAPH', name: 'التعمير والاستشارات الهندسية', price: 62.00, index: 'EGX70' },
-            { ticker: 'DOMT', name: 'دومتي للصناعات الغذائية', price: 23.40, index: 'EGX70' },
-            { ticker: 'EALR', name: 'العربية لاستصلاح الأراضي', price: 34.00, index: 'خارج المؤشرات' },
-            { ticker: 'ECAP', name: 'العز للسيراميك (الجوهرة)', price: 21.50, index: 'EGX70' },
-            { ticker: 'EGCH', name: 'كيما للكيماويات', price: 9.70, index: 'EGX70' },
+            { ticker: 'DOMT', name: 'الصناعات الغذائية العربية (دومتي)', price: 23.40, index: 'EGX70' },
+            { ticker: 'EALR', name: 'العربية لاستصلاح الأراضي', price: 34.00, index: 'EGX100' },
+            { ticker: 'ECAP', name: 'العز للسيراميك والبورسلين (الجوهرة)', price: 21.50, index: 'EGX70' },
+            { ticker: 'EGCH', name: 'الصناعات الكيماوية المصرية (كيما)', price: 9.70, index: 'EGX70' },
             { ticker: 'EGTS', name: 'المصرية للمنتجعات السياحية', price: 7.20, index: 'EGX70' },
-            { ticker: 'ELWA', name: 'الوادي العالمية للاستثمار', price: 1.05, index: 'EGX100' },
-            { ticker: 'GTHE', name: 'جلوبال تليكوم', price: 5.10, index: 'خارج المؤشرات' },
-            { ticker: 'ICFC', name: 'الدولية للأسمدة', price: 14.30, index: 'EGX70' },
+            { ticker: 'ELWA', name: 'الوادي العالمية للاستثمار والتنمية', price: 1.05, index: 'EGX100' },
+            { ticker: 'ICFC', name: 'الدولية للأسمدة والكيماويات', price: 14.30, index: 'EGX70' },
             { ticker: 'IFAP', name: 'الدولية للمحاصيل الزراعية', price: 12.90, index: 'EGX70' },
-            { ticker: 'IRON', name: 'الحديد والصلب المصرية', price: 4.10, index: 'خارج المؤشرات' },
-            { ticker: 'KABO', name: 'النصر للملابس (كابو)', price: 3.12, index: 'EGX70' },
-            { ticker: 'MPRC', name: 'مدينة الإنتاج الإعلامي', price: 21.30, index: 'EGX70' },
-            { ticker: 'MTIE', name: 'إم إم جروب', price: 7.85, index: 'EGX70' },
-            { ticker: 'NEDA', name: 'شمال الصعيد للتنمية (نيوداب)', price: 2.35, index: 'EGX100' },
+            { ticker: 'KABO', name: 'النصر للملابس والمنسوجات (كابو)', price: 3.12, index: 'EGX70' },
+            { ticker: 'MPRC', name: 'الشركة المصرية لمدينة الإنتاج الإعلامي', price: 21.30, index: 'EGX70' },
+            { ticker: 'MTIE', name: 'إم إم جروب للصناعة والتجارة', price: 7.85, index: 'EGX70' },
+            { ticker: 'NEDA', name: 'شمال الصعيد للتنمية والإنتاج الزراعي (نيوداب)', price: 2.35, index: 'EGX100' },
             { ticker: 'NINH', name: 'مستشفى النزهة الدولي', price: 8.60, index: 'EGX70' },
             { ticker: 'OIH',  name: 'أوراسكوم للاستثمار القابضة', price: 0.52, index: 'EGX70' },
             { ticker: 'OLFI', name: 'عبور لاند للصناعات الغذائية', price: 16.80, index: 'EGX70' },
-            { ticker: 'PACH', name: 'باكين للبويات', price: 39.00, index: 'خارج المؤشرات' },
             { ticker: 'POUL', name: 'القاهرة للدواجن', price: 15.10, index: 'EGX70' },
-            { ticker: 'PRCL', name: 'العامة للخزف والصيني (شيني)', price: 11.40, index: 'خارج المؤشرات' },
-            { ticker: 'PRDC', name: 'بايونيرز بروبرتيز', price: 3.45, index: 'EGX70' },
-            { ticker: 'RREI', name: 'العربية للاستثمارات العقارية', price: 1.65, index: 'EGX100' },
-            { ticker: 'SCFM', name: 'جنوب القاهرة للمطاحن', price: 41.00, index: 'خارج المؤشرات' },
-            { ticker: 'SDTI', name: 'شارم دريمز للاستثمار', price: 18.20, index: 'EGX70' },
-            { ticker: 'SPIN', name: 'الإسكندرية للغزل (سبينالكس)', price: 5.90, index: 'EGX70' },
+            { ticker: 'PRCL', name: 'العامة لمنتجات الخزف والصيني (شيني)', price: 11.40, index: 'EGX100' },
+            { ticker: 'PRDC', name: 'بايونيرز بروبرتيز للتنمية العمرانية', price: 3.45, index: 'EGX70' },
+            { ticker: 'RREI', name: 'العربية للاستثمارات والتنمية العقارية', price: 1.65, index: 'EGX100' },
+            { ticker: 'SCFM', name: 'مطاحن ومخابز جنوب القاهرة والجيزة', price: 41.00, index: 'EGX100' },
+            { ticker: 'SDTI', name: 'شارم دريمز للاستثمار السياحي', price: 18.20, index: 'EGX70' },
+            { ticker: 'SPIN', name: 'الإسكندرية للغزل والنسيج (سبينالكس)', price: 5.90, index: 'EGX70' },
             { ticker: 'TAQA', name: 'طاقة عربية', price: 14.30, index: 'EGX70' },
-            { ticker: 'UASG', name: 'العربية للشحن والتفريغ', price: 1.12, index: 'EGX100' },
-            { ticker: 'UNIT', name: 'المتحدة للإسكان', price: 6.45, index: 'EGX70' },
-            { ticker: 'ZMID', name: 'زهراء المعادي للاستثمار', price: 6.75, index: 'EGX70' },
-            // --- قائمة شاملة لباقي أسهم البورصة المصرية (EGX30 / EGX70 / EGX100 / السوق الرئيسي) ---
-            { ticker: 'QNBA', name: 'بنك قطر الوطني الأهلي', price: 32.50, index: 'EGX30' },
-            { ticker: 'EXPA', name: 'البنك المصري لتنمية الصادرات', price: 21.80, index: 'EGX70' },
-            { ticker: 'SAIB', name: 'بنك الشركة المصرفية العربية (سايب)', price: 4.10, index: 'EGX100' },
-            { ticker: 'UBEE', name: 'المصرف المتحد', price: 14.20, index: 'EGX70' },
-            { ticker: 'EGSA', name: 'البنك المصري الخليجي (EGBank)', price: 0.34, index: 'EGX70' },
+            { ticker: 'UASG', name: 'العربية المتحدة للشحن والتفريغ', price: 1.12, index: 'EGX100' },
+            { ticker: 'UNIT', name: 'المتحدة للإسكان والتعمير', price: 6.45, index: 'EGX70' },
+            { ticker: 'ZMID', name: 'زهراء المعادي للاستثمار والتعمير', price: 6.75, index: 'EGX70' },
             { ticker: 'ALUM', name: 'العربية للألومنيوم', price: 14.90, index: 'EGX70' },
-            { ticker: 'MILS', name: 'مطاحن شمال القاهرة', price: 38.50, index: 'EGX70' },
-            { ticker: 'CEFM', name: 'مطاحن وسط وغرب الدلتا', price: 245.00, index: 'EGX70' },
+            { ticker: 'MILS', name: 'مطاحن ومخابز شمال القاهرة', price: 38.50, index: 'EGX70' },
+            { ticker: 'WCDF', name: 'مطاحن وسط وغرب الدلتا', price: 240.00, index: 'EGX70' },
             { ticker: 'AFMC', name: 'مطاحن ومخابز الإسكندرية', price: 24.00, index: 'EGX70' },
             { ticker: 'EDFM', name: 'مطاحن شرق الدلتا', price: 210.00, index: 'EGX70' },
             { ticker: 'UEFM', name: 'مطاحن مصر العليا', price: 230.00, index: 'EGX70' },
-            { ticker: 'WCDF', name: 'مطاحن وسط وغرب الدلتا', price: 240.00, index: 'EGX70' },
             { ticker: 'SUGR', name: 'الدلتا للسكر', price: 58.00, index: 'EGX70' },
-            { ticker: 'SNFC', name: 'شارم دريمز / الوطنية للذرة', price: 18.00, index: 'EGX100' },
             { ticker: 'ISMA', name: 'الإسماعيلية مصر للدواجن', price: 10.40, index: 'EGX70' },
             { ticker: 'ZEOT', name: 'الزيوت المستخلصة ومنتجاتها', price: 2.35, index: 'EGX70' },
             { ticker: 'AFDI', name: 'الأهلي للتنمية والاستثمار', price: 28.50, index: 'EGX70' },
-            { ticker: 'ANFI', name: 'الإسكندرية الوطنية للاستثمارات', price: 26.50, index: 'EGX70' },
+            { ticker: 'ANFI', name: 'الإسكندرية الوطنية للاستثمارات المالية', price: 26.50, index: 'EGX70' },
             { ticker: 'CNFN', name: 'كونتكت المالية القابضة', price: 4.85, index: 'EGX70' },
             { ticker: 'CICH', name: 'سي آي كابيتال القابضة', price: 6.10, index: 'EGX70' },
             { ticker: 'DEIN', name: 'الدلتا للتأمين', price: 45.00, index: 'EGX70' },
             { ticker: 'MOIN', name: 'المهندس للتأمين', price: 27.00, index: 'EGX70' },
-            { ticker: 'ACTF', name: 'أكت فاينانشال للاستشارات', price: 3.40, index: 'EGX70' },
-            { ticker: 'EFIH', name: 'إي فاينانس للاستثمارات المالية', price: 21.50, index: 'EGX30' },
-            { ticker: 'GBCO', name: 'جي بي كوربوريشن (غبور)', price: 15.80, index: 'EGX30' },
-            { ticker: 'AUTO', name: 'جي بي أوتو', price: 15.80, index: 'EGX30' },
             { ticker: 'MCRO', name: 'ماكرو جروب للمستحضرات الطبية', price: 2.15, index: 'EGX70' },
-            { ticker: 'PHAR', name: 'إيبيكو للأدوية', price: 44.50, index: 'EGX70' },
-            { ticker: 'MPCI', name: 'ممفيس للأدوية', price: 95.00, index: 'EGX70' },
-            { ticker: 'AXPH', name: 'الإسكندرية للأدوية', price: 215.00, index: 'EGX70' },
-            { ticker: 'ADCI', name: 'العربية للأدوية (أدكو)', price: 92.00, index: 'EGX70' },
-            { ticker: 'NIPH', name: 'النيل للأدوية', price: 72.00, index: 'EGX70' },
-            { ticker: 'CPCI', name: 'القاهرة للأدوية', price: 78.00, index: 'EGX70' },
+            { ticker: 'PHAR', name: 'المصرية الدولية للصناعات الدوائية (إيبيكو)', price: 44.50, index: 'EGX70' },
+            { ticker: 'MPCI', name: 'ممفيس للأدوية والصناعات الكيماوية', price: 95.00, index: 'EGX70' },
+            { ticker: 'AXPH', name: 'الإسكندرية للأدوية والصناعات الكيماوية', price: 215.00, index: 'EGX70' },
+            { ticker: 'ADCI', name: 'العربية للأدوية والصناعات الكيماوية (أدكو)', price: 92.00, index: 'EGX70' },
+            { ticker: 'NIPH', name: 'النيل للأدوية والصناعات الكيماوية', price: 72.00, index: 'EGX70' },
+            { ticker: 'CPCI', name: 'القاهرة للأدوية والصناعات الكيماوية', price: 78.00, index: 'EGX70' },
             { ticker: 'OCPH', name: 'أكتوبر فارما', price: 96.00, index: 'EGX100' },
             { ticker: 'BIOC', name: 'جلاكسو سميثكلاين', price: 36.00, index: 'EGX70' },
             { ticker: 'SPMD', name: 'سبيد ميديكال', price: 0.42, index: 'EGX70' },
-            { ticker: 'MEPA', name: 'ميديكال باكدجنج (العبوات الطبية)', price: 1.48, index: 'EGX70' },
+            { ticker: 'MEPA', name: 'العبوات الطبية (ميديكال باكدجنج)', price: 1.48, index: 'EGX70' },
             { ticker: 'ICMI', name: 'الدولية للصناعات الطبية (إيكمي)', price: 2.10, index: 'EGX100' },
             { ticker: 'SCTS', name: 'قناة السويس لتوطين التكنولوجيا', price: 82.00, index: 'EGX70' },
             { ticker: 'TALM', name: 'تعليم لخدمات الإدارة', price: 8.90, index: 'EGX70' },
             { ticker: 'CAED', name: 'القاهرة للخدمات التعليمية', price: 24.50, index: 'EGX100' },
-            { ticker: 'OCDI', name: 'سوديك (السادس من أكتوبر للتنمية)', price: 54.00, index: 'EGX70' },
-            { ticker: 'ORHD', name: 'أوراسكوم للتنمية مصر', price: 16.50, index: 'EGX30' },
-            { ticker: 'MAAL', name: 'مرسيليا المصرية الخليجية', price: 2.85, index: 'EGX70' },
+            { ticker: 'OCDI', name: 'السادس من أكتوبر للتنمية والاستثمار (سوديك)', price: 54.00, index: 'EGX70' },
+            { ticker: 'MAAL', name: 'مرسيليا المصرية الخليجية للاستثمار العقاري', price: 2.85, index: 'EGX70' },
             { ticker: 'MENA', name: 'مينا للاستثمار السياحي والعقاري', price: 2.60, index: 'EGX70' },
             { ticker: 'NHPS', name: 'الإسكان للنقابات المهنية', price: 48.00, index: 'EGX100' },
             { ticker: 'NCCW', name: 'النصر للأعمال المدنية', price: 4.90, index: 'EGX70' },
             { ticker: 'RACT', name: 'رمكو لإنشاء القرى السياحية', price: 3.15, index: 'EGX70' },
-            { ticker: 'ELNA', name: 'النصر لتصنيع الحاصلات الزراعية', price: 26.00, index: 'EGX100' },
-            { ticker: 'EDBM', name: 'المصرية لتطوير صناعة البناء (ليفت سلاب)', price: 0.48, index: 'EGX70' },
             { ticker: 'ENGC', name: 'الصناعات الهندسية المعمارية (أيكون)', price: 24.50, index: 'EGX70' },
             { ticker: 'GSSC', name: 'العامة للصوامع والتخزين', price: 155.00, index: 'EGX70' },
-            { ticker: 'ETRS', name: 'إيجيترانس (المصرية لخدمات النقل)', price: 4.65, index: 'EGX70' },
-            { ticker: 'MABI', name: 'ماكرو / مرسى علم للتنمية السياحية', price: 2.50, index: 'EGX100' },
+            { ticker: 'ETRS', name: 'المصرية لخدمات النقل (إيجيترانس)', price: 4.65, index: 'EGX70' },
             { ticker: 'MMAT', name: 'مرسى علم للتنمية السياحية', price: 2.40, index: 'EGX100' },
             { ticker: 'MHOT', name: 'مصر للفنادق', price: 24.80, index: 'EGX70' },
             { ticker: 'PHTV', name: 'بيراميزا للفنادق والقرى السياحية', price: 118.00, index: 'EGX70' },
-            { ticker: 'TRTO', name: 'ترانس أوشنز تورز', price: 0.04, index: 'خارج المؤشرات' },
             { ticker: 'ACGC', name: 'العربية لحليج الأقطان', price: 7.40, index: 'EGX70' },
             { ticker: 'APSW', name: 'العربية وبولفارا للغزل والنسيج', price: 6.20, index: 'EGX70' },
             { ticker: 'GTWL', name: 'جولدن تكس للأصواف', price: 26.50, index: 'EGX100' },
-            { ticker: 'CERA', name: 'ريماس (العربية للخزف)', price: 1.05, index: 'EGX70' },
+            { ticker: 'CERA', name: 'العربية للخزف (سيراميكا ريماس)', price: 1.05, index: 'EGX70' },
             { ticker: 'LCSW', name: 'ليسيكو مصر', price: 28.50, index: 'EGX70' },
-            { ticker: 'SCEM', name: 'أسمنت سيناء', price: 32.00, index: 'EGX70' },
-            { ticker: 'MBSC', name: 'مصر بني سويف للأسمنت', price: 68.00, index: 'EGX70' },
-            { ticker: 'KWIN', name: 'القاهرة الوطنية للاستثمار', price: 22.00, index: 'EGX100' },
+            { ticker: 'KWIN', name: 'القاهرة الوطنية للاستثمار والأوراق المالية', price: 22.00, index: 'EGX100' },
             { ticker: 'ELEC', name: 'الكابلات الكهربائية المصرية', price: 2.85, index: 'EGX70' },
             { ticker: 'DCRC', name: 'دلتا للإنشاء والتعمير', price: 54.00, index: 'EGX100' },
-            { ticker: 'BONY', name: 'بنيان للتنمية والتجارة', price: 4.50, index: 'EGX70' },
-            { ticker: 'RUBX', name: 'روبكس العالمية لتصنيع البلاستيك', price: 7.80, index: 'EGX70' },
-            { ticker: 'UNIP', name: 'يونيفرسال لصناعة مواد التعبئة', price: 0.72, index: 'EGX70' },
+            { ticker: 'RUBX', name: 'روبكس العالمية لتصنيع البلاستيك والأكريلك', price: 7.80, index: 'EGX70' },
+            { ticker: 'UNIP', name: 'يونيفرسال لصناعة مواد التعبئة والتغليف', price: 0.72, index: 'EGX70' },
             { ticker: 'EPPK', name: 'الأهرام للطباعة والتغليف', price: 11.20, index: 'EGX100' },
             { ticker: 'RAKT', name: 'العامة لصناعة الورق (راكتا)', price: 19.50, index: 'EGX70' },
-            { ticker: 'SMPP', name: 'الورق للشرق الأوسط (سيمو)', price: 8.50, index: 'خارج المؤشرات' },
-            { ticker: 'MOIL', name: 'ماريديف للخدمات الملاحية', price: 0.24, index: 'EGX70' },
-            { ticker: 'ABRD', name: 'أبوقير / العربية للأساسات (فيبرو)', price: 32.00, index: 'خارج المؤشرات' },
-            { ticker: 'GOCO', name: 'جولدن كوست السخنة', price: 1.15, index: 'EGX70' },
-            { ticker: 'ICID', name: 'الإسماعيلية الجديدة للتطوير', price: 22.50, index: 'EGX70' },
+            { ticker: 'MOIL', name: 'الخدمات الملاحية والبترولية (ماريديف)', price: 0.24, index: 'EGX70' },
+            { ticker: 'GOCO', name: 'جولدن كوست السخنة للاستثمار السياحي', price: 1.15, index: 'EGX70' },
+            { ticker: 'ICID', name: 'الإسماعيلية الجديدة للتطوير والتنمية العمرانية', price: 22.50, index: 'EGX70' },
             { ticker: 'IDRE', name: 'الإسماعيلية للتطوير العقاري', price: 21.00, index: 'EGX70' },
-            { ticker: 'AREH', name: 'المصرية للمنتجعات / العقارية للبنوك', price: 12.50, index: 'EGX100' },
             { ticker: 'KRDI', name: 'الخليجية الكندية للاستثمار العقاري', price: 2.30, index: 'EGX70' },
             { ticker: 'TANM', name: 'تنمية للاستثمار العقاري', price: 3.10, index: 'EGX70' },
             { ticker: 'GDWA', name: 'جدوى للتنمية الصناعية', price: 5.40, index: 'EGX70' },
-            { ticker: 'ASPI', name: 'أسباير كابيتال القابضة', price: 0.34, index: 'EGX70' },
+            { ticker: 'ASPI', name: 'أسباير كابيتال القابضة للاستثمارات المالية', price: 0.34, index: 'EGX70' },
             { ticker: 'GRCA', name: 'جراند إنفستمنت القابضة', price: 11.50, index: 'EGX100' },
-            { ticker: 'PRMH', name: 'برايم القابضة للاستثمارات', price: 0.85, index: 'EGX70' },
-            { ticker: 'NDRL', name: 'الوطنية للطباعة / الوطنية للحفر', price: 4.20, index: 'خارج المؤشرات' },
+            { ticker: 'PRMH', name: 'برايم القابضة للاستثمارات المالية', price: 0.85, index: 'EGX70' },
             { ticker: 'MFSC', name: 'مصر للأسواق الحرة', price: 29.00, index: 'EGX70' },
-            { ticker: 'EGBE', name: 'البنك المصري الخليجي', price: 0.34, index: 'EGX70' },
             { ticker: 'ATLC', name: 'التوفيق للتأجير التمويلي (AT Lease)', price: 4.15, index: 'EGX70' },
-            { ticker: 'SUEZ', name: 'السويس للأسمنت', price: 18.00, index: 'خارج المؤشرات' },
-            { ticker: 'MISR', name: 'مصر لإنتاج الأسمدة', price: 45.20, index: 'EGX30' },
-            { ticker: 'COPR', name: 'كوبر للاستثمار التجاري والتطوير', price: 0.58, index: 'EGX70' },
-            { ticker: 'ZMID', name: 'زهراء المعادي للاستثمار', price: 6.75, index: 'EGX70' }
-
+            { ticker: 'COPR', name: 'كوبر للاستثمار التجاري والتطوير العقاري', price: 0.58, index: 'EGX70' }
         ];
         // إزالة أي تكرار في رموز الأسهم تلقائياً
         (function dedupeDir() { const m = new Map(); EGX_DIRECTORY.forEach(s => { if (!m.has(s.ticker)) m.set(s.ticker, s); }); EGX_DIRECTORY.length = 0; m.forEach(v => EGX_DIRECTORY.push(v)); })();
@@ -1226,17 +1296,32 @@
             rsi: { title: 'مؤشر القوة النسبية RSI 14', body: 'يقيس الزخم من 0 لـ 100؛ فوق 70 تشبع شرائي وتحت 30 تشبع بيعي.' },
             macd: { title: 'مؤشر الماكد MACD', body: 'يقيس قوة العزم؛ تقاطعه لأعلى إشارة بداية موجة صعود.' },
             vol: { title: 'السيولة النسبية (20 يوم)', body: 'يقارن حجم تداول اليوم بمتوسط آخر 20 يوم للتأكد أن الصعود مدعوم بسيولة حقيقية.' },
-            atr: { title: 'وقف الخسارة العلمي ATR', body: 'حماية محسوبة رياضياً (السعر - 2 × ATR) تناسب تذبذب السهم بدلاً من التخمين.' }
+            atr: { title: 'وقف الخسارة العلمي ATR', body: 'حماية محسوبة رياضياً (السعر - 2 × ATR) تناسب تذبذب السهم بدلاً من التخمين.' },
+            minervini: { title: 'نموذج مارك مينيرفيني الأمريكي (Stage 2 + VCP)', body: 'أشهر نظام مؤسسي في وول ستريت لاختيار الأسهم القيادية الصاعدة التي تتداول فوق متوسطاتها مع انضغاط سعري قبل الانطلاق.' },
+            ichimoku: { title: 'سحابة إيشيموكو اليابانية (Ichimoku Cloud)', body: 'نظام شامل يحدد الاتجاه والدعم والمقاومة بنظرة واحدة: فوق السحابة = صاعد قوي، داخلها = حيرة، تحتها = هابط.' },
+            smc: { title: 'سيولة صناع السوق (Smart Money / MFI / OBV)', body: 'يقيس تدفق الأموال الحقيقي (هل المؤسسات بتجمع السهم بصمت أم بتصرف؟) باستخدام مؤشرات OBV وMFI وحجم التداول.' },
+            adx: { title: 'مؤشر قوة الاتجاه ADX 14', body: 'لا يقيس الاتجاه فقط بل قوته: فوق 25 يعني اتجاه قوي ومؤكد، وتحت 20 يعني حركة عرضية ضعيفة.' },
+            squeeze: { title: 'انفجار التذبذب (Bollinger Squeeze)', body: 'عندما تضيق قناة بولينجر بشدة، فهذا يعني أن السهم يجمع طاقة لانفجار سعري قوي قريباً.' },
+            rs: { title: 'القوة النسبية مقابل السوق (IBD RS Rating)', body: 'تقييم من 1 إلى 99 يقارن أداء السهم بباقي أسهم البورصة المصرية؛ فوق 80 يعني سهم قيادي يتفوق على السوق.' }
         };
 
         const APPS_SCRIPT_CODE = `function doGet(e) {
   var ticker = (e && e.parameter && e.parameter.symbol) ? e.parameter.symbol : 'COMI.CA';
-  var out = { symbol: ticker, candles: [], error: null };
+  var out = { symbol: ticker, candles: [], fundamentals: null, error: null };
   try {
     var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?range=6mo&interval=1d';
     var resp = UrlFetchApp.fetch(yUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
     var json = JSON.parse(resp.getContentText());
     var chart = json.chart && json.chart.result && json.chart.result[0];
+    if (chart && chart.meta) {
+      out.fundamentals = {
+        currency: chart.meta.currency || 'EGP',
+        high52: chart.meta.fiftyTwoWeekHigh || null,
+        low52: chart.meta.fiftyTwoWeekLow || null,
+        prevClose: chart.meta.chartPreviousClose || null,
+        regularVolume: chart.meta.regularMarketVolume || null
+      };
+    }
     if (chart && chart.timestamp && chart.indicators && chart.indicators.quote && chart.indicators.quote[0]) {
       var ts = chart.timestamp, q = chart.indicators.quote[0];
       for (var i = 0; i < ts.length; i++) {
@@ -1268,7 +1353,8 @@
             ARCHIVE: 'msc_v5_audit_archive',
             LEARNED: 'msc_v5_learned_rules',
             PRIVACY: 'msc_v5_privacy',
-            MARKET_CACHE: 'msc_v5_market_cache'
+            MARKET_CACHE: 'msc_v5_market_cache',
+            INTEL_CACHE: 'msc_v5_intel_360'
         };
 
         let state = {
@@ -1284,7 +1370,9 @@
             archive: {},
             selectedAuditDate: '2026-12-02',
             learnedRules: [],
-            chatHistory: []
+            chatHistory: [],
+            intelCache: {},
+            fundamentals: {}
         };
 
         function seedHistoricalArchive() {
@@ -1360,6 +1448,7 @@
             try {
                 const mc = JSON.parse(localStorage.getItem(KEYS.MARKET_CACHE) || '{}');
                 state.lastMarketSync = mc.lastSync || '';
+                if (mc.fundamentals) state.fundamentals = mc.fundamentals;
                 if (mc.prices) {
                     EGX_DIRECTORY.forEach(d => {
                         if (mc.prices[d.ticker]) {
@@ -1381,6 +1470,9 @@
                     });
                 }
             } catch {}
+            try {
+                state.intelCache = JSON.parse(localStorage.getItem(KEYS.INTEL_CACHE) || '{}');
+            } catch { state.intelCache = {}; }
         }
 
         function saveAllData() {
@@ -1391,6 +1483,7 @@
             localStorage.setItem(KEYS.ARCHIVE, JSON.stringify(state.archive));
             localStorage.setItem(KEYS.LEARNED, JSON.stringify(state.learnedRules));
             localStorage.setItem(KEYS.PRIVACY, String(state.privacyMode));
+            try { localStorage.setItem(KEYS.INTEL_CACHE, JSON.stringify(state.intelCache || {})); } catch {}
         }
 
         /* =========================================================================
@@ -1684,6 +1777,225 @@
             };
         }
 
+                // =====================================================================
+        // WALL STREET & GLOBAL INSTITUTIONAL QUANT ENGINES (7 SYSTEMS)
+        // =====================================================================
+        function calcBollinger(closes, period = 20, mult = 2) {
+            const n = closes.length;
+            const upper = new Array(n).fill(null);
+            const mid = new Array(n).fill(null);
+            const lower = new Array(n).fill(null);
+            const bw = [];
+            for (let i = period - 1; i < n; i++) {
+                let sum = 0;
+                for (let j = i - period + 1; j <= i; j++) sum += closes[j];
+                const mean = sum / period;
+                let sq = 0;
+                for (let j = i - period + 1; j <= i; j++) sq += (closes[j] - mean) ** 2;
+                const sd = Math.sqrt(sq / period);
+                mid[i] = mean;
+                upper[i] = mean + mult * sd;
+                lower[i] = mean - mult * sd;
+                bw.push(mean > 0 ? ((upper[i] - lower[i]) / mean) * 100 : 0);
+            }
+            const lastBw = bw[bw.length - 1] || 0;
+            const recentBw = bw.slice(-45);
+            const sorted = [...recentBw].sort((a, b) => a - b);
+            const pctRank = sorted.length ? (sorted.findIndex(v => v >= lastBw) / sorted.length) * 100 : 50;
+            return {
+                upper, mid, lower,
+                lastUpper: upper[n - 1] || closes[n - 1],
+                lastMid: mid[n - 1] || closes[n - 1],
+                lastLower: lower[n - 1] || closes[n - 1],
+                bandwidth: lastBw,
+                isSqueeze: pctRank <= 28
+            };
+        }
+
+        function calcIchimoku(candles) {
+            const n = candles.length;
+            const hlAvg = (endIdx, len) => {
+                const start = Math.max(0, endIdx - len + 1);
+                let hi = -Infinity, lo = Infinity;
+                for (let i = start; i <= endIdx; i++) {
+                    if (candles[i].high > hi) hi = candles[i].high;
+                    if (candles[i].low < lo) lo = candles[i].low;
+                }
+                return (hi + lo) / 2;
+            };
+            const tenkan = hlAvg(n - 1, 9);
+            const kijun = hlAvg(n - 1, 26);
+            const spanA = (tenkan + kijun) / 2;
+            const spanB = hlAvg(n - 1, 52);
+            const cloudTop = Math.max(spanA, spanB);
+            const cloudBot = Math.min(spanA, spanB);
+            const close = candles[n - 1].close;
+            let status = 'داخل السحابة (تذبذب)', color = 'amber', score = 50;
+            if (close > cloudTop) {
+                status = tenkan >= kijun ? 'فوق السحابة (صاعد قوي)' : 'فوق السحابة (إيجابي)';
+                color = 'emerald';
+                score = tenkan >= kijun ? 92 : 76;
+            } else if (close < cloudBot) {
+                status = tenkan <= kijun ? 'تحت السحابة (هابط قوي)' : 'تحت السحابة (سلبي)';
+                color = 'rose';
+                score = tenkan <= kijun ? 15 : 30;
+            }
+            return { tenkan, kijun, spanA, spanB, cloudTop, cloudBot, status, color, score };
+        }
+
+        function calcADX(candles, period = 14) {
+            const n = candles.length;
+            if (n < period + 2) return { adx: 20, plusDI: 20, minusDI: 20, label: 'محايد', color: 'amber', score: 50 };
+            let smTR = 0, smPlus = 0, smMinus = 0;
+            const dxs = [];
+            let pDI = 20, mDI = 20;
+            for (let i = 1; i < n; i++) {
+                const tr = Math.max(
+                    candles[i].high - candles[i].low,
+                    Math.abs(candles[i].high - candles[i - 1].close),
+                    Math.abs(candles[i].low - candles[i - 1].close)
+                );
+                const upMove = candles[i].high - candles[i - 1].high;
+                const downMove = candles[i - 1].low - candles[i].low;
+                const plusDM = (upMove > downMove && upMove > 0) ? upMove : 0;
+                const minusDM = (downMove > upMove && downMove > 0) ? downMove : 0;
+                if (i <= period) {
+                    smTR += tr; smPlus += plusDM; smMinus += minusDM;
+                } else {
+                    smTR = smTR - (smTR / period) + tr;
+                    smPlus = smPlus - (smPlus / period) + plusDM;
+                    smMinus = smMinus - (smMinus / period) + minusDM;
+                }
+                if (i >= period && smTR > 0) {
+                    pDI = (smPlus / smTR) * 100;
+                    mDI = (smMinus / smTR) * 100;
+                    const denom = pDI + mDI;
+                    dxs.push(denom > 0 ? (Math.abs(pDI - mDI) / denom) * 100 : 0);
+                }
+            }
+            const recentDx = dxs.slice(-period);
+            const adx = recentDx.length ? recentDx.reduce((a, b) => a + b, 0) / recentDx.length : 20;
+            let label = 'اتجاه ضعيف / عرضي', color = 'amber', score = 50;
+            if (adx >= 25 && pDI > mDI) { label = `صاعد قوي (ADX ${adx.toFixed(0)})`; color = 'emerald'; score = 88; }
+            else if (adx >= 20 && pDI > mDI) { label = `صاعد معتدل (${adx.toFixed(0)})`; color = 'emerald'; score = 70; }
+            else if (adx >= 25 && mDI > pDI) { label = `هابط قوي (ADX ${adx.toFixed(0)})`; color = 'rose'; score = 18; }
+            else if (adx >= 20 && mDI > pDI) { label = `ضغط بيعي (${adx.toFixed(0)})`; color = 'rose'; score = 34; }
+            return { adx, plusDI: pDI, minusDI: mDI, label, color, score };
+        }
+
+        function calcSmartMoney(candles, relVol) {
+            const n = candles.length;
+            let posFlow = 0, negFlow = 0;
+            const period = Math.min(14, n - 1);
+            for (let i = n - period; i < n; i++) {
+                const tpCurr = (candles[i].high + candles[i].low + candles[i].close) / 3;
+                const tpPrev = (candles[i - 1].high + candles[i - 1].low + candles[i - 1].close) / 3;
+                const mf = tpCurr * (candles[i].volume || 1);
+                if (tpCurr >= tpPrev) posFlow += mf; else negFlow += mf;
+            }
+            const mfi = negFlow === 0 ? 100 : 100 - (100 / (1 + (posFlow / negFlow)));
+
+            let obv = 0;
+            const obvSeries = [0];
+            for (let i = 1; i < n; i++) {
+                if (candles[i].close > candles[i - 1].close) obv += (candles[i].volume || 0);
+                else if (candles[i].close < candles[i - 1].close) obv -= (candles[i].volume || 0);
+                obvSeries.push(obv);
+            }
+            const obvSlopeUp = obvSeries[n - 1] > obvSeries[Math.max(0, n - 15)];
+
+            let cmfNum = 0, cmfDen = 0;
+            for (let i = Math.max(0, n - 20); i < n; i++) {
+                const c = candles[i];
+                const rng = c.high - c.low;
+                const mfm = rng > 0 ? ((c.close - c.low) - (c.high - c.close)) / rng : 0;
+                cmfNum += mfm * (c.volume || 0);
+                cmfDen += (c.volume || 0);
+            }
+            const cmf = cmfDen > 0 ? cmfNum / cmfDen : 0;
+
+            let label = 'سيولة متوازنة', color = 'amber', score = 52;
+            if (cmf > 0.08 && obvSlopeUp && mfi >= 50) {
+                label = relVol > 1.25 ? 'تجميع مؤسسي قوي 🔥' : 'تجميع ذكي 🟢';
+                color = 'emerald';
+                score = relVol > 1.25 ? 92 : 80;
+            } else if (obvSlopeUp && mfi >= 45) {
+                label = 'تدفق سيولة إيجابي';
+                color = 'emerald';
+                score = 68;
+            } else if (cmf < -0.08 && !obvSlopeUp) {
+                label = 'تصريف مؤسسي 🔴';
+                color = 'rose';
+                score = 20;
+            } else if (!obvSlopeUp && mfi < 45) {
+                label = 'خروج سيولة تدريجي';
+                color = 'rose';
+                score = 35;
+            }
+            return { mfi, cmf, obvSlopeUp, label, color, score };
+        }
+
+        function calcMinerviniTemplate(candles, ema50, ema200) {
+            const n = candles.length;
+            const last = candles[n - 1].close;
+            const hi6m = Math.max(...candles.map(c => c.high));
+            const lo6m = Math.min(...candles.map(c => c.low));
+            let passed = 0;
+            if (last > ema50) passed++;
+            if (last > ema200) passed++;
+            if (ema50 > ema200) passed++;
+            if (last >= lo6m * 1.18) passed++;
+            if (last >= hi6m * 0.78) passed++;
+
+            const avgRng = (slice) => slice.reduce((a, c) => a + ((c.high - c.low) / Math.max(0.01, c.close)), 0) / Math.max(1, slice.length);
+            const r10 = avgRng(candles.slice(-10));
+            const rPrev20 = avgRng(candles.slice(-30, -10));
+            const isVCP = passed >= 3 && rPrev20 > 0 && (r10 / rPrev20) < 0.82;
+
+            let stage = 'مرحلة 1 (تجميع عرضي)', color = 'amber', score = 50;
+            if (passed >= 4) {
+                stage = isVCP ? 'Stage 2 قيادي + VCP 🔥' : 'Stage 2 صاعد قيادي 🟢';
+                color = 'emerald';
+                score = isVCP ? 95 : 85;
+            } else if (passed === 3) {
+                stage = 'بداية صعود (Stage 2 مبكر)';
+                color = 'emerald';
+                score = 68;
+            } else if (passed <= 1) {
+                stage = 'Stage 4 هابط (تجنب)';
+                color = 'rose';
+                score = 18;
+            } else {
+                stage = 'تذبذب / توزيع (Stage 3)';
+                color = 'amber';
+                score = 42;
+            }
+            return { passed, total: 5, isVCP, hi6m, lo6m, stage, color, score };
+        }
+
+        function calcRelativeStrengthRating(ticker, candles) {
+            const n = candles.length;
+            const ret = (days) => {
+                const prev = candles[Math.max(0, n - 1 - days)].close;
+                return prev > 0 ? ((candles[n - 1].close - prev) / prev) * 100 : 0;
+            };
+            const r20 = ret(20), r60 = ret(60);
+            const rawMom = r20 * 0.6 + r60 * 0.4;
+            const rating = Math.max(5, Math.min(99, Math.round(52 + rawMom * 1.9)));
+            const color = rating >= 75 ? 'emerald' : (rating >= 48 ? 'amber' : 'rose');
+            const label = rating >= 80 ? `قيادي (${rating}/99) 🏆` : (rating >= 55 ? `جيد (${rating}/99)` : `ضعيف (${rating}/99)`);
+            return { rating, r20, r60, color, label };
+        }
+
+        function calcPivotPoints(candles) {
+            const rec = candles.slice(-5);
+            const H = Math.max(...rec.map(c => c.high));
+            const L = Math.min(...rec.map(c => c.low));
+            const C = rec[rec.length - 1].close;
+            const P = (H + L + C) / 3;
+            return { P, R1: 2 * P - L, S1: 2 * P - H, R2: P + (H - L), S2: P - (H - L) };
+        }
+
         function analyzeStock(ticker) {
             const s = getStockMeta(ticker);
             const candles = ensureSeries(ticker, s.price, s.change || 0);
@@ -1706,7 +2018,6 @@
             const target2 = last.close + risk * 3.0;
             const pattern = detectClassicalPattern(candles);
 
-            // 12 Bar Signals
             const signals = [
                 lastPsar.isBull ? 1 : -1,
                 last.close > ema20 ? 1 : -1,
@@ -1729,6 +2040,33 @@
                 return { label: 'محايد', color: 'amber', sc };
             };
 
+            const bollinger = calcBollinger(closes, 20, 2);
+            const ichimoku = calcIchimoku(candles);
+            const adxObj = calcADX(candles, 14);
+            const smartMoney = calcSmartMoney(candles, relVol);
+            const minervini = calcMinerviniTemplate(candles, ema50, ema200);
+            const rsRating = calcRelativeStrengthRating(ticker, candles);
+            const pivots = calcPivotPoints(candles);
+
+            const barScore = (bullCount / 12) * 100;
+            const techScore = Math.round(
+                barScore * 0.28 +
+                minervini.score * 0.22 +
+                ichimoku.score * 0.20 +
+                adxObj.score * 0.15 +
+                rsRating.rating * 0.15
+            );
+            const flowScore = Math.round(smartMoney.score * 0.85 + (bollinger.isSqueeze && bullCount >= 7 ? 15 : 8));
+            const intel = (state.intelCache && state.intelCache[ticker]) ? state.intelCache[ticker] : null;
+            const fundObj = (state.fundamentals && state.fundamentals[ticker]) ? state.fundamentals[ticker] : null;
+
+            let composite360 = Math.round(techScore * 0.72 + flowScore * 0.28);
+            if (intel && typeof intel.fundScore === 'number' && typeof intel.newsScore === 'number') {
+                const intelAvg = (intel.fundScore + intel.newsScore) / 2;
+                composite360 = Math.round(techScore * 0.50 + flowScore * 0.22 + intelAvg * 0.28);
+            }
+            composite360 = Math.max(5, Math.min(99, composite360));
+
             return {
                 stock: s, candles, last, ema20, ema50, ema200, ema20Arr, ema50Arr, ema200Arr,
                 rsiSeries, rsi, macd, atr, atrSL, target1, target2, psarArr, lastPsar,
@@ -1736,7 +2074,9 @@
                 shortV: makeV(signals.slice(0, 4)),
                 medV: makeV(signals.slice(4, 8)),
                 longV: makeV(signals.slice(8, 12)),
-                rr: ((target2 - last.close) / Math.max(0.01, last.close - atrSL)).toFixed(1)
+                rr: ((target2 - last.close) / Math.max(0.01, last.close - atrSL)).toFixed(1),
+                bollinger, ichimoku, adxObj, smartMoney, minervini, rsRating, pivots,
+                techScore, flowScore, composite360, intel, fundObj
             };
         }
 
@@ -1762,16 +2102,152 @@
             scripts: []
         };
 
+        function getDetailedDecision(a) {
+            const s = a.stock;
+            const c = a.last.close;
+            const sc = a.composite360;
+            let action = 'احتفاظ ومراقبة 🟡';
+            let actionPlain = 'احتفاظ ومراقبة';
+            let tone = 'amber';
+            let reason = '';
+
+            if (sc >= 80 && a.rsi < 78) {
+                action = 'شراء قوي مؤسسي 🟢🔥'; actionPlain = 'شراء قوي بتوافق الأنظمة العالمية'; tone = 'emerald';
+                reason = `توافق مؤسسي مرتفع (${sc}/100): ${a.minervini.stage} + إيشيموكو (${a.ichimoku.status}) + ${a.smartMoney.label}.`;
+            } else if (sc >= 66 && a.rsi < 79) {
+                action = 'شراء وتجميع 🟢'; actionPlain = 'شراء وتجميع تدريجي'; tone = 'emerald';
+                reason = `الزخم والسيولة في صالح السهم (${sc}/100) مع قوة نسبية ${a.rsRating.rating}/99 وهدف أول ${fmtPrice(a.target1)} ج.م.`;
+            } else if (sc >= 66 && a.rsi >= 79) {
+                action = 'احتفاظ (تشبع شرائي) 🟡'; actionPlain = 'احتفاظ مع جني أرباح جزئي'; tone = 'amber';
+                reason = `السهم قوي (${sc}/100) لكنه وصل لتشبع شرائي (RSI ${a.rsi.toFixed(0)})؛ الأفضل انتظار تهدئة قبل الشراء الجديد.`;
+            } else if (sc >= 50) {
+                action = 'احتفاظ ومراقبة 🟡'; actionPlain = 'احتفاظ ومراقبة'; tone = 'amber';
+                reason = `توازن بين القوى الشرائية والبيعية (${sc}/100)؛ راقب اختراق المقاومة ${fmtPrice(a.resistance)} أو ثبات الدعم ${fmtPrice(a.support)}.`;
+            } else if (sc >= 38) {
+                action = 'تخفيف وحذر 🟠'; actionPlain = 'تخفيف وحذر'; tone = 'rose';
+                reason = `ضعف في الزخم والسيولة (${sc}/100) مع إشارة ${a.smartMoney.label}؛ الالتزام الصارم بوقف ${fmtPrice(a.atrSL)} ج.م ضروري.`;
+            } else {
+                action = 'تجنب / بيع فني 🔴'; actionPlain = 'تجنب أو بيع لحماية السيولة'; tone = 'rose';
+                reason = `إجماع سلبي للأنظمة العالمية (${sc}/100): ${a.minervini.stage}، تحت سحابة إيشيموكو، وضعف السيولة المؤسسية.`;
+            }
+
+            let portAdvice = '';
+            if (s.qty > 0 && s.avgCost > 0) {
+                const pnlPct = ((c - s.avgCost) / s.avgCost) * 100;
+                if (pnlPct >= 8) portAdvice = `💼 في محفظتك: أنت رابح +${pnlPct.toFixed(1)}% (متوسطك ${fmtPrice(s.avgCost)}). يمكنك رفع وقف حماية الأرباح قرب ${fmtPrice(Math.max(s.avgCost, a.atrSL))} ج.م.`;
+                else if (pnlPct >= 0) portAdvice = `💼 في محفظتك: أنت فوق متوسطك (+${pnlPct.toFixed(1)}% عند ${fmtPrice(s.avgCost)}). حافظ على وقف الحماية ${fmtPrice(a.atrSL)} واستهدف ${fmtPrice(a.target1)}.`;
+                else if (sc < 45) portAdvice = `💼 في محفظتك: السهم تحت متوسطك (${pnlPct.toFixed(1)}% - متوسطك ${fmtPrice(s.avgCost)}). لا ننصح بالتبريد الآن قبل انعكاس السيولة واستقرار السهم فوق ${fmtPrice(a.support)}.`;
+                else portAdvice = `💼 في محفظتك: السهم قريب من متوسطك (${pnlPct.toFixed(1)}% - متوسطك ${fmtPrice(s.avgCost)}). راقب اختراق ${fmtPrice(a.resistance)} للانطلاق.`;
+            } else {
+                portAdvice = sc >= 66
+                    ? `📌 خارج محفظتك: نقطة الدخول المفضلة قرب ${fmtPrice(c)} ج.م (أو الدعم ${fmtPrice(a.pivots.S1)}) بوقف علمي ${fmtPrice(a.atrSL)} ج.م.`
+                    : `📌 خارج محفظتك: الأفضل وضعه في المراقبة لحين تحسن القوة النسبية واختراق المقاومة ${fmtPrice(a.resistance)}.`;
+            }
+
+            const shortDesc = `السعر ${c >= a.ema20 ? 'فوق' : 'تحت'} EMA20 (${fmtPrice(a.ema20)})، البارابوليك سار ${a.lastPsar.isBull ? 'صاعد' : 'هابط'}، RSI=${a.rsi.toFixed(0)}، ${a.bollinger.isSqueeze ? '🔥 بولينجر Squeeze (انفجار قريب)!' : 'تذبذب طبيعي.'}`;
+            const medDesc = `إيشيموكو: ${a.ichimoku.status}، ADX: ${a.adxObj.label}، والماكد ${a.macd.macd >= a.macd.signal ? 'تقاطع إيجابي' : 'سلبي'}.`;
+            const longDesc = `نموذج مينيرفيني: ${a.minervini.stage} (${a.minervini.passed}/5)، السعر ${c >= a.ema200 ? 'فوق' : 'تحت'} EMA200 (${fmtPrice(a.ema200)})، والنموذج: ${a.pattern.name}.`;
+
+            return { action, actionPlain, tone, reason, portAdvice, shortDesc, medDesc, longDesc };
+        }
+
+        function renderIntel360Box(ticker, intel) {
+            const box = document.getElementById('cb-news-box');
+            if (!box) return;
+            if (!intel) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            box.classList.remove('hidden');
+            const fCls = intel.fundScore >= 65 ? 'text-emerald-400' : (intel.fundScore >= 45 ? 'text-gold-400' : 'text-rose-400');
+            const nCls = intel.newsScore >= 65 ? 'text-emerald-400' : (intel.newsScore >= 45 ? 'text-gold-400' : 'text-rose-400');
+            box.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-purple-500/30">
+                    <strong class="text-purple-200">🧠 تقرير الذكاء الشامل 360° (مالي + إفصاحات + أرباح وتوزيعات) — ${ticker}</strong>
+                    <div class="flex items-center gap-2 text-[11px] font-black">
+                        <span class="px-2 py-0.5 rounded-lg bg-navy-900 ${fCls}">مالي: ${intel.fundScore}/100</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-navy-900 ${nCls}">خبري/إفصاحات: ${intel.newsScore}/100</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+                    <div class="rounded-xl bg-navy-900/70 p-2.5"><div class="font-extrabold text-gold-400 mb-1">💰 التحليل المالي والتقييم</div><div class="text-slate-200">${intel.fundamentalText || '--'}</div></div>
+                    <div class="rounded-xl bg-navy-900/70 p-2.5"><div class="font-extrabold text-emerald-400 mb-1">🎁 الأرباح والتوزيعات (الكوبونات)</div><div class="text-slate-200">${intel.dividendsText || '--'}</div></div>
+                    <div class="rounded-xl bg-navy-900/70 p-2.5"><div class="font-extrabold text-cyan-300 mb-1">📰 الإفصاحات وأخبار مباشر</div><div class="text-slate-200">${intel.newsText || '--'}</div></div>
+                </div>
+                <div class="text-[10px] text-purple-300/80 pt-1">تم دمج التقييم المالي والخبري تلقائياً داخل التقييم الشامل 360° • آخر فحص: ${intel.updatedAt || 'الآن'}</div>
+            `;
+        }
+
+        function renderCompassDetailPanel(a) {
+            const dec = getDetailedDecision(a);
+            const banner = document.getElementById('cb-verdict-banner');
+            const badge = document.getElementById('cb-verdict-badge');
+            const toneStyles = {
+                emerald: { box: 'bg-emerald-950/45 border-emerald-500/45', pill: 'bg-emerald-500 text-navy-950' },
+                amber:   { box: 'bg-amber-950/35 border-amber-500/45', pill: 'bg-gold-500 text-navy-950' },
+                rose:    { box: 'bg-rose-950/40 border-rose-500/45', pill: 'bg-rose-500 text-white' }
+            }[dec.tone];
+
+            banner.className = `rounded-2xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${toneStyles.box}`;
+            badge.className = `px-3 py-1 rounded-xl text-xs sm:text-sm font-black ${toneStyles.pill}`;
+            badge.textContent = dec.action;
+            document.getElementById('cb-score-pill').textContent = `التقييم الشامل: ${a.composite360}/100`;
+            document.getElementById('cb-verdict-reason').textContent = dec.reason;
+            document.getElementById('cb-portfolio-advice').textContent = dec.portAdvice;
+            document.getElementById('cb-mubasher-link').href = `https://www.mubasher.info/markets/EGX/stocks/${a.stock.ticker}`;
+
+            renderIntel360Box(a.stock.ticker, a.intel);
+
+            const wsGrid = document.getElementById('cb-wallstreet-grid');
+            const pillarTxt = a.intel
+                ? `فني ${a.techScore} | سيولة ${a.flowScore} | مالي ${a.intel.fundScore} | خبري ${a.intel.newsScore}`
+                : `فني مؤسسي: ${a.techScore}/100 • سيولة ذكية: ${a.flowScore}/100 (اضغط 360° لإضافة المالي والخبري)`;
+            document.getElementById('cb-pillars-summary').textContent = pillarTxt;
+
+            const wsItems = [
+                { name: 'نموذج مينيرفيني', key: 'minervini', val: a.minervini.stage, color: a.minervini.color },
+                { name: 'سحابة إيشيموكو', key: 'ichimoku', val: a.ichimoku.status, color: a.ichimoku.color },
+                { name: 'سيولة صناع السوق', key: 'smc', val: `${a.smartMoney.label} (MFI ${a.smartMoney.mfi.toFixed(0)})`, color: a.smartMoney.color },
+                { name: 'قوة الاتجاه ADX', key: 'adx', val: a.adxObj.label, color: a.adxObj.color },
+                { name: 'انفجار بولينجر', key: 'squeeze', val: a.bollinger.isSqueeze ? '🔥 Squeeze (انفجار قريب)' : `عرض طبيعي (${a.bollinger.bandwidth.toFixed(1)}%)`, color: a.bollinger.isSqueeze ? 'emerald' : 'amber' },
+                { name: 'القوة النسبية RS', key: 'rs', val: a.rsRating.label, color: a.rsRating.color },
+                { name: 'بار سيجنال الأمريكي', key: 'psar', val: `${a.bullCount}/12 إشارة إيجابية`, color: a.bullCount >= 7 ? 'emerald' : (a.bullCount <= 4 ? 'rose' : 'amber') },
+                { name: 'نقاط الارتكاز Pivot', key: 'ema50', val: `P: ${fmtPrice(a.pivots.P)} | R1: ${fmtPrice(a.pivots.R1)}`, color: a.last.close >= a.pivots.P ? 'emerald' : 'rose' }
+            ];
+            wsGrid.innerHTML = wsItems.map(it => `
+                <div class="rounded-xl subtle-box p-2.5 flex flex-col justify-between gap-1">
+                    <div class="flex items-center justify-between gap-1 text-[10px] text-slate-400">
+                        <span>${it.name}</span>
+                        <button type="button" onclick="showTerm('${it.key}')" class="text-gold-400 font-black cursor-pointer">؟</button>
+                    </div>
+                    <div class="font-extrabold text-[11px] leading-snug ${it.color === 'emerald' ? 'text-emerald-400' : (it.color === 'rose' ? 'text-rose-400' : 'text-gold-300')}">${it.val}</div>
+                </div>
+            `).join('');
+
+            const setTF = (id, verdict, desc) => {
+                const b = document.getElementById(`cb-tf-${id}-badge`);
+                b.className = `px-2 py-0.5 rounded-lg text-[10px] font-black border ${badgeCls(verdict.color)}`;
+                b.textContent = verdict.label === 'إيجابي' ? 'صاعد ↗' : (verdict.label === 'سلبي' ? 'هابط ↘' : 'عرضي ↔');
+                document.getElementById(`cb-tf-${id}-desc`).textContent = desc;
+            };
+            setTF('short', a.shortV, dec.shortDesc);
+            setTF('med', a.medV, dec.medDesc);
+            setTF('long', a.longV, dec.longDesc);
+
+            document.getElementById('cb-lvl-sup').textContent = fmtPrice(a.support);
+            document.getElementById('cb-lvl-res').textContent = fmtPrice(a.resistance);
+            document.getElementById('cb-lvl-t1').textContent = fmtPrice(a.target1);
+            document.getElementById('cb-lvl-t2').textContent = fmtPrice(a.target2);
+            document.getElementById('cb-lvl-sl').textContent = fmtPrice(a.atrSL);
+            document.getElementById('cb-lvl-rr').textContent = `1 : ${a.rr}`;
+        }
+
         function buildCompassScripts(a) {
             const s = a.stock;
-            const trendTxt = a.last.close > a.ema50 ? 'صاعد ومستقر فوق متوسط 50 يوم' : 'تحت ضغط بيعي أسفل متوسط 50 يوم';
-            const ownedTxt = s.qty > 0 ? `ومتوسط شرائك الحالي في محفظتك هو ${fmtPrice(s.avgCost)} جنيه.` : 'والسهم حالياً خارج محفظتك.';
+            const dec = getDetailedDecision(a);
             return [
-                `أهلاً يا مينا في البوصلة التحليلية لسهم ${s.name}. السعر الحالي ${fmtPrice(a.last.close)} جنيه، والاتجاه العام للسهم ${trendTxt}.`,
-                `على الشارت، بنلاحظ ${a.pattern.name} بحالة ${a.pattern.bias}. أقرب دعم قوي عند ${fmtPrice(a.support)} جنيه، والمقاومة الرئيسية عند ${fmtPrice(a.resistance)} جنيه.`,
-                `نقاط البارابوليك سار حالياً ${a.lastPsar.isBull ? 'إيجابية تحت الشموع' : 'سلبية فوق الشموع'}، وتقييم البار سيجنال الأمريكي مسجل ${a.bullCount} من 12 إشارة إيجابية.`,
-                `بالنسبة للسيولة والزخم، حجم التداول النسبي ${a.relVol.toFixed(2)} ضعف متوسط عشرين يوم، ومؤشر القوة النسبية RSI عند ${a.rsi.toFixed(0)}.`,
-                `الخلاصة وخطة الأرقام: منطقة الشراء حول ${fmtPrice(a.last.close)}، الهدف الأول ${fmtPrice(a.target1)}، الهدف الثاني ${fmtPrice(a.target2)}، ووقف الخسارة العلمي ATR عند ${fmtPrice(a.atrSL)} جنيه بنسبة عائد للمخاطرة واحد إلى ${a.rr}. ${ownedTxt}`
+                `أهلاً يا مينا في البوصلة التحليلية لسهم ${s.name}. السعر الحالي ${fmtPrice(a.last.close)} جنيه. الاتجاه قصير الأجل ${a.shortV.label}، المتوسط ${a.medV.label}، والطويل ${a.longV.label}.`,
+                `على الشارت، بيظهر ${a.pattern.name} بحالة ${a.pattern.bias}. أقرب دعم قوي عند ${fmtPrice(a.support)} جنيه، والمقاومة الرئيسية عند ${fmtPrice(a.resistance)} جنيه.`,
+                `نقاط البارابوليك سار حالياً ${a.lastPsar.isBull ? 'إيجابية تحت الشموع' : 'سلبية فوق الشموع'}، ومؤشر البار سيجنال مسجل ${a.bullCount} من 12 إشارة إيجابية.`,
+                `حجم التداول النسبي ${a.relVol.toFixed(2)} ضعف متوسط عشرين يوم، ومؤشر القوة النسبية RSI عند ${a.rsi.toFixed(0)}، والماكد ${a.macd.macd >= a.macd.signal ? 'إيجابي' : 'سلبي'}.`,
+                `التوصية النهائية للسهم هي: ${dec.actionPlain}. الهدف الأول ${fmtPrice(a.target1)}، الهدف الثاني ${fmtPrice(a.target2)}، ووقف الخسارة العلمي عند ${fmtPrice(a.atrSL)} جنيه.`
             ];
         }
 
@@ -1796,6 +2272,7 @@
             });
 
             document.getElementById('cb-stock-subtitle').textContent = `${compassState.analysis.stock.name} (${ticker}) • ${fmtPrice(compassState.analysis.last.close)} ج.م`;
+            renderCompassDetailPanel(compassState.analysis);
             const modal = document.getElementById('compass-board-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
 
@@ -1893,25 +2370,86 @@
         }
 
         async function enhanceCompassWithGemini() {
+            const a = compassState.analysis;
+            if (!a) return;
+            const newsBox = document.getElementById('cb-news-box');
             if (!(state.settings.geminiKey || '').trim()) {
-                showToast('أضف مفتاح Gemini API في الإعدادات لتعزيز الشرح بأخبار مباشر اللحظية', 'warning');
+                showToast('أضف مفتاح Gemini API في الإعدادات لتشغيل التحليل المالي والخبري 360°', 'warning');
                 return;
             }
             const btn = document.getElementById('cb-gemini-btn');
-            btn.disabled = true; btn.textContent = '⏳ جاري جلب أخبار مباشر...';
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الفحص المالي والخبري 360°...'; }
+            newsBox.classList.remove('hidden');
+            newsBox.innerHTML = '⏳ جاري تجميع التحليل المالي + الأرباح والتوزيعات + آخر إفصاحات وأخبار مباشر للسهم...';
+
+            const tk = a.stock.ticker;
+            const promptText = `قم بعمل فحص 360 درجة شامل لسهم ${a.stock.name} (${tk}) في البورصة المصرية (سعره الحالي ${fmtPrice(a.last.close)} ج.م).
+أرجع الرد بصيغة JSON صالحة فقط بدون أي نص خارج الـ JSON وبالمفاتيح التالية:
+{
+  "fundScore": رقم من 0 إلى 100 لقوة المركز المالي والتقييم,
+  "newsScore": رقم من 0 إلى 100 لإيجابية الأخبار والإفصاحات,
+  "fundamentalText": "جملتين باللهجة المصرية عن التحليل المالي (الربحية، مضاعف الربحية P/E أو القيمة العادلة ونشاط الشركة)",
+  "dividendsText": "جملة أو جملتين عن آخر نتائج الأعمال والأرباح والتوزيعات النقدية/الأسهم المجانية إن وجدت",
+  "newsText": "جملة أو جملتين عن آخر الإفصاحات والأخبار على مباشر مصر وتأثيرها على السهم",
+  "voiceSummary": "جملة قصيرة واحدة باللهجة المصرية تلخص الوضع المالي والخبري للسهم"
+}`;
+            const sysText = 'أنت كبير محللين ماليين في البورصة المصرية ووول ستريت. أرجع JSON صالح فقط بالمفاتيح المطلوبة بدقة وموضوعية.';
+
             try {
-                const a = compassState.analysis;
-                const { text } = await callGeminiAPI(
-                    [{ role: 'user', parts: [{ text: `ابحث في موقع مباشر مصر عن آخر خبر لسهم ${a.stock.name} (${a.stock.ticker}) واكتب جملة واحدة باللهجة المصرية لدمجها في التوصية الختامية.` }] }],
-                    'اكتب جملة واحدة قصيرة ومباشرة باللهجة المصرية بدون رموز.', true
-                );
-                if (text) {
-                    compassState.scripts[4] = `${compassState.scripts[4]} وبخصوص أخبار مباشر: ${text.trim()}`;
-                    showToast('✨ تم دمج أخبار مباشر في المشهد الخامس!', 'success');
-                    if (compassState.scene === 4) startCompassScene(4);
+                let rawText = '';
+                try {
+                    const res = await callGeminiAPI([{ role: 'user', parts: [{ text: promptText }] }], sysText, true);
+                    rawText = (res && res.text) ? res.text.trim() : '';
+                } catch {
+                    const res2 = await callGeminiAPI([{ role: 'user', parts: [{ text: promptText }] }], sysText, false);
+                    rawText = (res2 && res2.text) ? res2.text.trim() : '';
                 }
-            } catch (err) { showToast(`تعذر الاتصال بـ Gemini: ${(err && err.message) ? err.message.slice(0, 70) : 'حاول مرة أخرى'}`, 'error'); }
-            finally { btn.disabled = false; btn.textContent = '✨ تعزيز بأخبار مباشر'; }
+
+                if (!rawText) throw new Error('لم يرجع نص من الخادم');
+
+                let parsed = null;
+                try {
+                    const m = rawText.match(/\{[\s\S]*\}/);
+                    parsed = JSON.parse(m ? m[0] : rawText);
+                } catch {
+                    parsed = {
+                        fundScore: 60,
+                        newsScore: 60,
+                        fundamentalText: rawText.slice(0, 220),
+                        dividendsText: 'راجع صفحة مباشر للتفاصيل الكاملة للكوبونات والأرباح.',
+                        newsText: 'تم جلب النظرة العامة للسهم.',
+                        voiceSummary: rawText.slice(0, 140)
+                    };
+                }
+
+                const intelObj = {
+                    fundScore: Math.max(10, Math.min(99, Number(parsed.fundScore) || 60)),
+                    newsScore: Math.max(10, Math.min(99, Number(parsed.newsScore) || 60)),
+                    fundamentalText: parsed.fundamentalText || '--',
+                    dividendsText: parsed.dividendsText || '--',
+                    newsText: parsed.newsText || '--',
+                    voiceSummary: parsed.voiceSummary || '',
+                    updatedAt: new Date().toLocaleDateString('ar-EG')
+                };
+
+                state.intelCache[tk] = intelObj;
+                saveAllData();
+
+                compassState.analysis = analyzeStock(tk);
+                compassState.scripts = buildCompassScripts(compassState.analysis);
+                if (intelObj.voiceSummary) {
+                    compassState.scripts[4] = `${compassState.scripts[4]} وبالنسبة للوضع المالي والأخبار: ${intelObj.voiceSummary}`;
+                }
+                renderCompassDetailPanel(compassState.analysis);
+                showToast(`🧠 تم دمج التحليل المالي والخبري! التقييم الشامل: ${compassState.analysis.composite360}/100`, 'success');
+                if (compassState.scene === 4) startCompassScene(4);
+            } catch (err) {
+                const msg = (err && err.message) ? err.message : 'تأكد من المفتاح والإنترنت';
+                newsBox.innerHTML = `⚠️ تعذر تشغيل التحليل المالي والخبري عبر Gemini (${msg.slice(0, 95)}). يمكنك الضغط على <strong>📰 صفحة مباشر ↗</strong> لمتابعة الإفصاحات والأرباح مباشرة.`;
+                showToast('⚠️ تعذر جلب التقرير المالي — راجع مفتاح Gemini في الإعدادات', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '🧠 تحليل 360° (مالي + إفصاحات + أرباح)'; }
+            }
         }
 
         function drawCompassCanvas(a, scene, prog, now) {
@@ -2408,7 +2946,8 @@
                             <div class="flex items-center gap-1.5 mt-0.5 text-[11px]">
                                 <span class="font-mono font-bold text-gold-400">${s.ticker}</span>
                                 <span class="px-1.5 py-0.5 rounded bg-white/5 text-slate-400 text-[10px]">${s.index || 'EGX70'}</span>
-                                <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">Bar ${a.bullCount}/12</span>
+                                <span class="px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px] font-black">360°: ${a.composite360}/100</span>
+                                <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">RS ${a.rsRating.rating}</span>
                             </div>
                         </div>
                         <div class="text-left shrink-0">
@@ -2445,6 +2984,9 @@
                             <div class="flex justify-between"><span>النموذج:</span><strong class="text-cyan-300">${a.pattern.name}</strong></div>
                             <div class="flex justify-between"><span>Parabolic SAR <button type="button" onclick="showTerm('psar')" class="text-gold-400">؟</button>:</span><strong>${fmtPrice(a.lastPsar.value)} (${a.lastPsar.isBull ? 'صاعد' : 'هابط'})</strong></div>
                             <div class="flex justify-between"><span>RSI 14 <button type="button" onclick="showTerm('rsi')" class="text-gold-400">؟</button>:</span><strong>${a.rsi.toFixed(1)}</strong></div>
+                            <div class="flex justify-between"><span>مينيرفيني <button type="button" onclick="showTerm('minervini')" class="text-gold-400">؟</button>:</span><strong class="text-emerald-300">${a.minervini.stage}</strong></div>
+                            <div class="flex justify-between"><span>سحابة إيشيموكو <button type="button" onclick="showTerm('ichimoku')" class="text-gold-400">؟</button>:</span><strong class="text-cyan-300">${a.ichimoku.status}</strong></div>
+                            <div class="flex justify-between"><span>سيولة صناع السوق <button type="button" onclick="showTerm('smc')" class="text-gold-400">؟</button>:</span><strong class="text-gold-300">${a.smartMoney.label}</strong></div>
                             <div class="flex justify-between"><span>وقف ATR <button type="button" onclick="showTerm('atr')" class="text-gold-400">؟</button>:</span><strong class="text-rose-400">${fmtPrice(a.atrSL)} ج.م</strong></div>
                         </div>
                     </details>
@@ -2478,14 +3020,18 @@
         function computeQuantPicks(count) {
             return EGX_DIRECTORY.map(item => {
                 const a = analyzeStock(item.ticker);
-                const score = Math.min(98, Math.round((a.bullCount / 12) * 70 + (a.lastPsar.isBull ? 18 : 4) + (item.index === 'EGX30' ? 8 : 5)));
+                const dec = getDetailedDecision(a);
+                const score = a.composite360;
                 return {
                     ticker: item.ticker, name: item.name, index: item.index, price: a.last.close, entryPrice: a.last.close,
                     target1: Number(a.target1.toFixed(a.last.close < 5 ? 3 : 2)),
                     target2: Number(a.target2.toFixed(a.last.close < 5 ? 3 : 2)),
                     stopLoss: Number(a.atrSL.toFixed(a.last.close < 5 ? 3 : 2)),
                     score, rr: a.rr, bullCount: a.bullCount, pattern: a.pattern.name,
-                    driver: a.lastPsar.isBull ? 'Parabolic SAR' : 'Bar Signals',
+                    minerviniStage: a.minervini.stage, ichimokuStatus: a.ichimoku.status,
+                    smartMoneyLabel: a.smartMoney.label, rsRating: a.rsRating.rating,
+                    actionLabel: dec.action,
+                    driver: a.minervini.passed >= 4 ? 'Minervini Stage 2' : (a.ichimoku.score >= 76 ? 'Ichimoku Cloud' : 'Smart Money & Bar Signals'),
                     shortV: a.shortV, medV: a.medV, longV: a.longV
                 };
             }).sort((x, y) => y.score - x.score).slice(0, count).map((x, i) => ({ ...x, rank: i + 1 }));
@@ -2522,6 +3068,12 @@
                             <div class="text-[10px] text-slate-400">التقييم</div>
                             <div class="text-2xl font-black ${isFirst ? 'text-gold-400' : 'text-emerald-400'}">${p.score}<span class="text-xs opacity-70">/100</span></div>
                         </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                        <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${p.actionLabel || 'شراء'}</span>
+                        <span class="px-2 py-0.5 rounded-lg subtle-box text-cyan-300">🌐 ${p.minerviniStage || 'Stage 2'}</span>
+                        <span class="px-2 py-0.5 rounded-lg subtle-box text-gold-300">☁️ ${p.ichimokuStatus || 'إيشيموكو'}</span>
+                        <span class="px-2 py-0.5 rounded-lg subtle-box text-purple-300">🐋 ${p.smartMoneyLabel || 'سيولة'} • RS ${p.rsRating || 80}/99</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                         <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">السعر</div><div class="font-black text-white">${fmtPrice(p.price)}</div></div>
@@ -2719,8 +3271,9 @@
             if (recognition) { try { recognition.stop(); } catch {} recognition = null; }
             document.getElementById('voice-live-banner').classList.add('hidden');
         }
-        let ttsAudioPlayer = null;
         let ttsStopRequested = false;
+        let ttsUnlocked = false;
+        let ttsWatchdogTimer = null;
         let cachedVoices = [];
         if ('speechSynthesis' in window) {
             const loadV = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
@@ -2728,7 +3281,25 @@
             window.speechSynthesis.onvoiceschanged = loadV;
         }
 
-        function splitArabicChunks(text, maxLen = 155) {
+        // فك قفل الصوت في متصفح الأندرويد WebView مع أول لمسة في التطبيق
+        function unlockAudioEngineOnce() {
+            if (ttsUnlocked) return;
+            ttsUnlocked = true;
+            const player = document.getElementById('msc-tts-player');
+            if (player) {
+                try {
+                    player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+                    player.play().then(() => { player.pause(); player.currentTime = 0; }).catch(() => {});
+                } catch {}
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.getVoices(); } catch {}
+            }
+        }
+        document.addEventListener('touchstart', unlockAudioEngineOnce, { once: true, passive: true });
+        document.addEventListener('click', unlockAudioEngineOnce, { once: true, passive: true });
+
+        function splitArabicChunks(text, maxLen = 140) {
             const sentences = text.split(/(?<=[.!؟،\n])\s+/);
             const chunks = [];
             let cur = '';
@@ -2752,22 +3323,113 @@
             return chunks.filter(Boolean);
         }
 
-        function playAudioFallbackChunks(chunks, rate, onAllDone) {
+        function speakViaBrowserSynth(chunks, rate, onAllDone, onFailed) {
+            if (!('speechSynthesis' in window)) { if (onFailed) onFailed(); return; }
+            const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+            const arVoice = voices.find(v => /ar[-_]eg/i.test(v.lang)) || voices.find(v => /^ar/i.test(v.lang));
+            let started = false;
             let idx = 0;
+            clearTimeout(ttsWatchdogTimer);
+            ttsWatchdogTimer = setTimeout(() => {
+                if (!started && !ttsStopRequested) {
+                    try { window.speechSynthesis.cancel(); } catch {}
+                    if (onFailed) onFailed();
+                }
+            }, 1200);
+
             function next() {
+                if (ttsStopRequested || idx >= chunks.length) {
+                    clearTimeout(ttsWatchdogTimer);
+                    setRobotState('idle');
+                    if (!ttsStopRequested && onAllDone) onAllDone();
+                    return;
+                }
+                const u = new SpeechSynthesisUtterance(chunks[idx++]);
+                u.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-EG';
+                if (arVoice) u.voice = arVoice;
+                u.rate = rate || 1.0;
+                u.onstart = () => { started = true; clearTimeout(ttsWatchdogTimer); setRobotState('speaking'); };
+                u.onend = () => next();
+                u.onerror = () => {
+                    clearTimeout(ttsWatchdogTimer);
+                    if (!started && !ttsStopRequested && onFailed) onFailed();
+                    else next();
+                };
+                window.speechSynthesis.speak(u);
+            }
+            next();
+        }
+
+        function playAudioChunksWithProviders(chunks, rate, onAllDone, providerIdx = 0) {
+            const player = document.getElementById('msc-tts-player');
+            const providers = [
+                // 1) صوت Zeina العربي الطبيعي (Amazon Polly عبر StreamElements — شغال ممتاز في الأندرويد APK)
+                (q) => `https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=${encodeURIComponent(q)}`,
+                // 2) صوت جوجل العربي المباشر (gtx بدون Referer)
+                (q) => `https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q=${encodeURIComponent(q)}`
+            ];
+
+            if (!player || providerIdx >= providers.length) {
+                // آخر بديل: محرك النظام الداخلي
+                speakViaBrowserSynth(chunks, rate, onAllDone, () => {
+                    setRobotState('idle');
+                    if (onAllDone) onAllDone();
+                });
+                return;
+            }
+
+            let idx = 0;
+            let anyPlayed = false;
+
+            function next() {
+                clearTimeout(ttsWatchdogTimer);
                 if (ttsStopRequested || idx >= chunks.length) {
                     setRobotState('idle');
                     if (!ttsStopRequested && onAllDone) onAllDone();
                     return;
                 }
-                const q = encodeURIComponent(chunks[idx++]);
-                const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${q}`;
-                ttsAudioPlayer = new Audio(url);
-                ttsAudioPlayer.playbackRate = rate || 1.0;
-                ttsAudioPlayer.onplay = () => setRobotState('speaking');
-                ttsAudioPlayer.onended = () => next();
-                ttsAudioPlayer.onerror = () => next();
-                ttsAudioPlayer.play().catch(() => next());
+                const chunkText = chunks[idx];
+                const url = providers[providerIdx](chunkText);
+
+                let handled = false;
+                const failOver = () => {
+                    if (handled || ttsStopRequested) return;
+                    handled = true;
+                    clearTimeout(ttsWatchdogTimer);
+                    if (!anyPlayed) {
+                        playAudioChunksWithProviders(chunks.slice(idx), rate, onAllDone, providerIdx + 1);
+                    } else {
+                        idx++;
+                        next();
+                    }
+                };
+
+                player.onplaying = () => {
+                    anyPlayed = true;
+                    clearTimeout(ttsWatchdogTimer);
+                    setRobotState('speaking');
+                };
+                player.onended = () => {
+                    if (handled || ttsStopRequested) return;
+                    handled = true;
+                    clearTimeout(ttsWatchdogTimer);
+                    idx++;
+                    next();
+                };
+                player.onerror = failOver;
+
+                ttsWatchdogTimer = setTimeout(() => {
+                    if (!anyPlayed && !handled && !ttsStopRequested) failOver();
+                }, 4000);
+
+                try {
+                    player.src = url;
+                    player.playbackRate = rate || 1.0;
+                    const p = player.play();
+                    if (p && typeof p.catch === 'function') p.catch(failOver);
+                } catch {
+                    failOver();
+                }
             }
             next();
         }
@@ -2782,56 +3444,39 @@
                 .trim();
             if (!clean) { if (onAllDone) onAllDone(); return; }
 
-            const rate = customRate || state.settings.speechRate || 1.0;
-            const chunks = splitArabicChunks(clean, 155);
-
-            // المحرك الأول: Web Speech API مع فحص تلقائي لو الأندرويد WebView صامت
-            if ('speechSynthesis' in window) {
-                const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
-                const arVoice = voices.find(v => /ar[-_]eg/i.test(v.lang)) || voices.find(v => /^ar/i.test(v.lang));
-                if (arVoice) {
-                    let started = false;
-                    let idx = 0;
-                    const watchdog = setTimeout(() => {
-                        if (!started && !ttsStopRequested) {
-                            try { window.speechSynthesis.cancel(); } catch {}
-                            playAudioFallbackChunks(chunks, rate, onAllDone);
-                        }
-                    }, 900);
-
-                    function speakNext() {
-                        if (ttsStopRequested || idx >= chunks.length) {
-                            clearTimeout(watchdog);
-                            setRobotState('idle');
-                            if (!ttsStopRequested && onAllDone) onAllDone();
-                            return;
-                        }
-                        const u = new SpeechSynthesisUtterance(chunks[idx++]);
-                        u.lang = arVoice.lang || 'ar-EG';
-                        u.voice = arVoice;
-                        u.rate = rate;
-                        u.onstart = () => { started = true; clearTimeout(watchdog); setRobotState('speaking'); };
-                        u.onend = () => speakNext();
-                        u.onerror = () => {
-                            clearTimeout(watchdog);
-                            if (!started && !ttsStopRequested) playAudioFallbackChunks(chunks.slice(idx - 1), rate, onAllDone);
-                            else speakNext();
-                        };
-                        window.speechSynthesis.speak(u);
-                    }
-                    speakNext();
+            // لو التطبيق مدمج معه جسر صوت أندرويد أصلي
+            if (window.Android && typeof window.Android.speak === 'function') {
+                try {
+                    window.Android.speak(clean);
+                    if (onAllDone) setTimeout(onAllDone, Math.min(12000, Math.max(3000, clean.length * 65)));
                     return;
-                }
+                } catch {}
             }
 
-            // المحرك الثاني (البديل المضمون على أندرويد APK وجميع المتصفحات): Audio TTS
-            playAudioFallbackChunks(chunks, rate, onAllDone);
+            const rate = customRate || state.settings.speechRate || 1.0;
+            const chunks = splitArabicChunks(clean, 140);
+
+            // نبدأ بمحرك الصوت الأونلاين المضمون على أندرويد APK (Zeina -> Google GTX -> صوت النظام)
+            playAudioChunksWithProviders(chunks, rate, onAllDone, 0);
+        }
+
+        function testVoiceEngineNow() {
+            unlockAudioEngineOnce();
+            showToast('🔊 جاري اختبار محرك الصوت (Zeina / Google / النظام)... تأكد أن صوت الموبايل عالي', 'info');
+            speakArabic('أهلاً يا مينا، الصوت شغال تمام في بوصلة مينا المؤسسية للبورصة المصرية');
         }
 
         function stopSpeaking() {
             ttsStopRequested = true;
+            clearTimeout(ttsWatchdogTimer);
             if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
-            if (ttsAudioPlayer) { try { ttsAudioPlayer.pause(); ttsAudioPlayer.src = ''; } catch {} ttsAudioPlayer = null; }
+            const player = document.getElementById('msc-tts-player');
+            if (player) {
+                try {
+                    player.onplaying = null; player.onended = null; player.onerror = null;
+                    player.pause(); player.removeAttribute('src'); player.load();
+                } catch {}
+            }
             setRobotState('idle');
         }
 
@@ -2872,11 +3517,18 @@
                         .slice(-6)
                         .map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
 
-                    const sysPrompt = `أنت المستشار الاستثماري الصوتي الشخصي لمينا في البورصة المصرية (Mina Stock Compass).
-- أجب مباشرة على سؤال مينا باللهجة المصرية الواضحة والمختصرة (3 إلى 6 أسطر).
-- محفظة مينا الحالية: ${port}.
-- أقوى 3 أسهم فنياً في السوق حالياً: ${top3}.
-- لو سأل عن سهم محدد، اديله رأي فني واضح (اتجاه، دعم، مقاومة، ونصيحة عملية).`;
+                    const matchedInChat = EGX_DIRECTORY.find(s => text.toUpperCase().includes(s.ticker) || text.includes(s.name));
+                    let focusDetail = '';
+                    if (matchedInChat) {
+                        const fa = analyzeStock(matchedInChat.ticker);
+                        const fdec = getDetailedDecision(fa);
+                        focusDetail = `\n- بيانات السهم المطلوب (${matchedInChat.name} - ${matchedInChat.ticker}): السعر ${fmtPrice(fa.last.close)}، التقييم الشامل 360°=${fa.composite360}/100، القرار=${fdec.actionPlain}، مينيرفيني=${fa.minervini.stage}، إيشيموكو=${fa.ichimoku.status}، سيولة صناع السوق=${fa.smartMoney.label}، ADX=${fa.adxObj.label}، RS=${fa.rsRating.rating}/99، دعم=${fmtPrice(fa.support)}، مقاومة=${fmtPrice(fa.resistance)}، وقف=${fmtPrice(fa.atrSL)}.`;
+                    }
+                    const sysPrompt = `أنت المستشار المؤسسي الصوتي لمينا في البورصة المصرية (Mina Stock Compass Pro 360°).
+- اجمع في إجابتك بين التحليل الفني العالمي (مينيرفيني، إيشيموكو، سيولة صناع السوق، ADX) والتحليل المالي والأخبار/الإفصاحات.
+- رد باللهجة المصرية الواضحة والمختصرة (4 إلى 6 أسطر) واذكر بوضوح القرار الاسترشادي (شراء / احتفاظ / تخفيف) مع التنويه أنه رأي تحليلي وليس دعوة مباشرة.
+- محفظة مينا: ${port}.
+- أقوى 3 أسهم بالتقييم الشامل اليوم: ${top3}.${focusDetail}`;
 
                     const res = await callGeminiAPI(recentTurns, sysPrompt, true);
                     reply = (res && res.text) ? res.text.trim() : '';
@@ -3028,7 +3680,7 @@
             if (!res.ok) {
                 const errMsg = await extractApiError(res);
                 // If Google Search tool caused a 400/404/403 on this model/tier, retry once without tools
-                if (useSearch && (res.status === 400 || res.status === 404 || res.status === 403)) {
+                if (useSearch && (res.status === 400 || res.status === 404 || res.status === 403 || res.status === 500 || res.status === 503)) {
                     const retryReq = buildGeminiRequest(route, key, contents, systemText, false);
                     const retryRes = await fetchWithTimeout(retryReq.url, {
                         method: 'POST',
@@ -3037,7 +3689,7 @@
                     }, 15000);
                     if (retryRes.ok) {
                         const retryData = await retryRes.json();
-                        return { ok: true, text: retryData?.candidates?.[0]?.content?.parts?.[0]?.text || '' };
+                        return { ok: true, text: (retryData?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim() };
                     }
                 }
                 return { ok: false, status: res.status, error: errMsg };
@@ -3265,6 +3917,11 @@
 
                             state.ohlcv[tk] = d.candles;
                             marketCache.prices[tk] = { price: last.close, change: chg, date: last.time };
+                            if (d.fundamentals) {
+                                state.fundamentals[tk] = d.fundamentals;
+                                if (!marketCache.fundamentals) marketCache.fundamentals = {};
+                                marketCache.fundamentals[tk] = d.fundamentals;
+                            }
                             ok++;
                         }
                     } catch {}
