@@ -637,15 +637,16 @@
                 <!-- Gemini API Key -->
                 <div class="rounded-2xl card-box p-4 sm:p-5 space-y-3">
                     <h3 class="text-sm sm:text-base font-extrabold text-gold-400">1. مفتاح الذكاء الاصطناعي (Gemini API Key)</h3>
-                    <p class="text-xs text-slate-400">مفتاح واحد فقط لتشغيل المستشار الصوتي، البحث اللحظي في مباشر، وتعزيز البوصلة التحليلية.</p>
+                    <p class="text-xs text-slate-400">يدعم مفاتيح <span class="font-mono text-gold-300">AQ.</span> الجديدة ومفاتيح <span class="font-mono text-gold-300">AIzaSy</span> مع اكتشاف تلقائي لأحدث موديل شغال على حسابك.</p>
                     <div class="flex gap-2">
-                        <input id="set-gemini-key" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 rounded-xl subtle-box px-3 py-2.5 text-xs font-mono text-white">
+                        <input id="set-gemini-key" type="password" dir="ltr" placeholder="AQ.... أو AIzaSy..." class="flex-1 rounded-xl subtle-box px-3 py-2.5 text-xs font-mono text-white">
                         <button type="button" onclick="toggleKeyMask()" class="px-3 py-2 rounded-xl subtle-box text-xs font-bold text-slate-300 cursor-pointer">إظهار</button>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="saveAndTestGemini()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black cursor-pointer">حفظ واختبار المفتاح</button>
+                        <button type="button" id="btn-test-gemini" onclick="saveAndTestGemini()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black cursor-pointer">حفظ واختبار المفتاح</button>
                         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl subtle-box text-xs font-bold text-sky-400">مفتاح مجاني ↗</a>
                     </div>
+                    <div id="gemini-test-status" class="hidden rounded-xl subtle-box px-3 py-2 text-[11px] font-bold leading-relaxed break-words"></div>
                 </div>
 
                 <!-- Google Apps Script Auto-Sync -->
@@ -1168,7 +1169,7 @@
             portfolio: [],
             watchlist: [],
             journal: [],
-            settings: { geminiKey: '', proxyUrl: '', autoSpeak: true, speechRate: 1.0 },
+            settings: { geminiKey: '', geminiRoute: null, proxyUrl: '', autoSpeak: true, speechRate: 1.0 },
             privacyMode: false,
             ohlcv: {},
             recsCount: 7,
@@ -1783,7 +1784,7 @@
                     showToast('✨ تم دمج أخبار مباشر في المشهد الخامس!', 'success');
                     if (compassState.scene === 4) startCompassScene(4);
                 }
-            } catch { showToast('تعذر الاتصال بـ Gemini حالياً', 'error'); }
+            } catch (err) { showToast(`تعذر الاتصال بـ Gemini: ${(err && err.message) ? err.message.slice(0, 70) : 'حاول مرة أخرى'}`, 'error'); }
             finally { btn.disabled = false; btn.textContent = '✨ تعزيز بأخبار مباشر'; }
         }
 
@@ -2647,15 +2648,236 @@
             if (state.settings.autoSpeak) speakArabic(reply);
         }
 
-        async function callGeminiAPI(contents, systemText, useSearch = true) {
-            const key = (state.settings.geminiKey || '').trim();
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
-            const payload = { contents, systemInstruction: { parts: [{ text: systemText }] } };
-            if (useSearch) payload.tools = [{ google_search: {} }];
-            const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const GEMINI_FALLBACK_MODELS = [
+            'gemini-2.5-flash',
+            'gemini-2.5-flash-lite',
+            'gemini-2.0-flash',
+            'gemini-3-flash-preview',
+            'gemini-flash-latest',
+            'gemini-2.5-pro'
+        ];
+
+        function cleanApiKey(raw) {
+            return (raw || '').replace(/\s+/g, '').trim();
+        }
+
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: ctrl.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function extractApiError(res) {
+            let detail = '';
+            try {
+                const body = await res.json();
+                detail = body?.error?.message || body?.message || '';
+            } catch {
+                try { detail = (await res.text()).slice(0, 140); } catch {}
+            }
+            return detail ? `HTTP ${res.status}: ${detail}` : `HTTP ${res.status}`;
+        }
+
+        function rankGeminiModels(modelNames) {
+            const unique = Array.from(new Set(modelNames.map(m => m.replace(/^models\//, ''))));
+            const priority = (m) => {
+                const l = m.toLowerCase();
+                if (l === 'gemini-2.5-flash') return 1;
+                if (l === 'gemini-3-flash-preview' || l === 'gemini-3-flash') return 2;
+                if (l === 'gemini-2.5-flash-lite') return 3;
+                if (l === 'gemini-2.0-flash') return 4;
+                if (l === 'gemini-flash-latest') return 5;
+                if (l.includes('flash') && !l.includes('image') && !l.includes('audio') && !l.includes('tts') && !l.includes('exp')) return 6;
+                if (l.includes('flash')) return 7;
+                if (l.includes('pro') && !l.includes('vision')) return 8;
+                return 9;
+            };
+            return unique
+                .filter(m => {
+                    const l = m.toLowerCase();
+                    return l.includes('gemini') && !l.includes('embedding') && !l.includes('aqa') && !l.includes('imagen') && !l.includes('veo') && !l.includes('tts');
+                })
+                .sort((a, b) => priority(a) - priority(b));
+        }
+
+        async function discoverGeminiStudioModels(key) {
+            const tries = [
+                { authMode: 'header', url: 'https://generativelanguage.googleapis.com/v1beta/models', headers: { 'x-goog-api-key': key } },
+                { authMode: 'query',  url: `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, headers: {} }
+            ];
+            for (const t of tries) {
+                try {
+                    const res = await fetchWithTimeout(t.url, { method: 'GET', headers: t.headers }, 9000);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const raw = (data.models || [])
+                        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                        .map(m => m.name);
+                    const ranked = rankGeminiModels(raw);
+                    if (ranked.length) return { authMode: t.authMode, models: ranked.slice(0, 5) };
+                } catch {}
+            }
+            return null;
+        }
+
+        function buildGeminiRequest(route, key, contents, systemText, useSearch) {
+            const { endpointType, model, authMode } = route;
+            let baseUrl = '';
+            if (endpointType === 'vertex_express') {
+                baseUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`;
+            } else if (endpointType === 'studio_v1') {
+                baseUrl = `https://generativelanguage.googleapis.com/v1/models/${encodeURIComponent(model)}:generateContent`;
+            } else {
+                baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+            }
+
+            const headers = { 'Content-Type': 'application/json' };
+            let url = baseUrl;
+            if (authMode === 'header') {
+                headers['x-goog-api-key'] = key;
+            } else {
+                url = `${baseUrl}?key=${encodeURIComponent(key)}`;
+            }
+
+            const payload = { contents };
+            if (systemText) {
+                if (endpointType === 'studio_v1') {
+                    // v1 endpoint may reject systemInstruction on some models; prepend safely
+                    const firstText = contents?.[0]?.parts?.[0]?.text || '';
+                    payload.contents = [
+                        { role: 'user', parts: [{ text: `${systemText}\n\n${firstText}` }] },
+                        ...contents.slice(1)
+                    ];
+                } else {
+                    payload.systemInstruction = { parts: [{ text: systemText }] };
+                }
+            }
+            if (useSearch) {
+                payload.tools = [endpointType === 'vertex_express' ? { googleSearch: {} } : { google_search: {} }];
+            }
+            return { url, headers, payload };
+        }
+
+        async function executeGeminiRoute(route, key, contents, systemText, useSearch) {
+            const req = buildGeminiRequest(route, key, contents, systemText, useSearch);
+            const res = await fetchWithTimeout(req.url, {
+                method: 'POST',
+                headers: req.headers,
+                body: JSON.stringify(req.payload)
+            }, 15000);
+
+            if (!res.ok) {
+                const errMsg = await extractApiError(res);
+                // If Google Search tool caused a 400/404/403 on this model/tier, retry once without tools
+                if (useSearch && (res.status === 400 || res.status === 404 || res.status === 403)) {
+                    const retryReq = buildGeminiRequest(route, key, contents, systemText, false);
+                    const retryRes = await fetchWithTimeout(retryReq.url, {
+                        method: 'POST',
+                        headers: retryReq.headers,
+                        body: JSON.stringify(retryReq.payload)
+                    }, 15000);
+                    if (retryRes.ok) {
+                        const retryData = await retryRes.json();
+                        return { ok: true, text: retryData?.candidates?.[0]?.content?.parts?.[0]?.text || '' };
+                    }
+                }
+                return { ok: false, status: res.status, error: errMsg };
+            }
+
             const data = await res.json();
-            return { text: data?.candidates?.[0]?.content?.parts?.[0]?.text || '' };
+            const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+            return { ok: true, text };
+        }
+
+        function formatEndpointLabel(endpointType) {
+            if (endpointType === 'vertex_express') return 'Vertex AI / AQ Key';
+            if (endpointType === 'studio_v1') return 'AI Studio v1';
+            return 'AI Studio v1beta';
+        }
+
+        async function callGeminiAPI(contents, systemText, useSearch = true, forceRediscover = false) {
+            const key = cleanApiKey(state.settings.geminiKey);
+            if (!key) throw new Error('يرجى إدخال مفتاح Gemini API أولاً');
+
+            // 1. Try cached working route first for instant speed
+            if (!forceRediscover && state.settings.geminiRoute && state.settings.geminiRoute.model) {
+                try {
+                    const cached = await executeGeminiRoute(state.settings.geminiRoute, key, contents, systemText, useSearch);
+                    if (cached.ok) return { text: cached.text, route: state.settings.geminiRoute };
+                    // If key invalid (401) or quota (429), no need to loop all models
+                    if (cached.status === 429) throw new Error(cached.error);
+                } catch (e) {
+                    if (String(e.message || '').includes('HTTP 429')) throw e;
+                }
+            }
+
+            // 2. Build smart candidate routes (supports AQ. and AIzaSy keys + auto-discovery)
+            const candidates = [];
+            const isAQKey = /^AQ\./i.test(key);
+
+            // Step A: Discover exact available models directly from user's account
+            const discovered = await discoverGeminiStudioModels(key);
+            if (discovered && discovered.models.length) {
+                discovered.models.forEach(model => {
+                    candidates.push({ endpointType: 'studio_v1beta', model, authMode: discovered.authMode });
+                });
+            }
+
+            // Step B: If AQ. key, prioritize Vertex AI Express endpoint (used by AQ. auth keys)
+            if (isAQKey) {
+                GEMINI_FALLBACK_MODELS.forEach(model => {
+                    candidates.push({ endpointType: 'vertex_express', model, authMode: 'query' });
+                    candidates.push({ endpointType: 'vertex_express', model, authMode: 'header' });
+                });
+            }
+
+            // Step C: Standard AI Studio v1beta & v1 fallbacks (header + query)
+            GEMINI_FALLBACK_MODELS.forEach(model => {
+                candidates.push({ endpointType: 'studio_v1beta', model, authMode: 'header' });
+                candidates.push({ endpointType: 'studio_v1beta', model, authMode: 'query' });
+                candidates.push({ endpointType: 'studio_v1', model, authMode: 'query' });
+            });
+
+            // Step D: Vertex fallback for non-AQ keys just in case
+            if (!isAQKey) {
+                GEMINI_FALLBACK_MODELS.slice(0, 3).forEach(model => {
+                    candidates.push({ endpointType: 'vertex_express', model, authMode: 'query' });
+                });
+            }
+
+            // Deduplicate routes
+            const seen = new Set();
+            const uniqueRoutes = candidates.filter(r => {
+                const sig = `${r.endpointType}|${r.model}|${r.authMode}`;
+                if (seen.has(sig)) return false;
+                seen.add(sig);
+                return true;
+            });
+
+            let lastError = 'تعذر الاتصال بخوادم جوجل';
+            for (const route of uniqueRoutes) {
+                try {
+                    const attempt = await executeGeminiRoute(route, key, contents, systemText, useSearch);
+                    if (attempt.ok) {
+                        state.settings.geminiRoute = route;
+                        saveAllData();
+                        return { text: attempt.text, route };
+                    }
+                    lastError = attempt.error || lastError;
+                    if (attempt.status === 429) throw new Error(lastError);
+                } catch (err) {
+                    if (String(err.message || '').includes('HTTP 429')) throw err;
+                    lastError = err.name === 'AbortError' ? 'انتهت مهلة الاتصال بالإنترنت (Timeout)' : (err.message || lastError);
+                }
+            }
+
+            state.settings.geminiRoute = null;
+            saveAllData();
+            throw new Error(lastError);
         }
         function mdToHtml(md) {
             return md.replace(/^### (.*$)/gim, '<h3>$1</h3>').replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>').replace(/^- (.*$)/gim, '<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)/gim, '<ul>$1</ul>').replace(/\n/g, '<br>');
@@ -2664,16 +2886,59 @@
         /* =========================================================================
            10. SETTINGS, LIVE SYNC & MODALS
            ========================================================================= */
+        function setGeminiStatusUI(msg, tone = 'info') {
+            const box = document.getElementById('gemini-test-status');
+            if (!box) return;
+            if (!msg) { box.classList.add('hidden'); return; }
+            const toneMap = {
+                success: 'rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed break-words bg-emerald-500/15 border border-emerald-500/40 text-emerald-300',
+                error:   'rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed break-words bg-rose-500/15 border border-rose-500/40 text-rose-300',
+                info:    'rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed break-words subtle-box text-gold-300'
+            };
+            box.className = toneMap[tone] || toneMap.info;
+            box.textContent = msg;
+        }
+
         function renderSettingsView() {
             document.getElementById('set-gemini-key').value = state.settings.geminiKey || '';
             document.getElementById('set-proxy-url').value = state.settings.proxyUrl || '';
             document.getElementById('script-code-textarea').value = APPS_SCRIPT_CODE;
+            if (state.settings.geminiKey && state.settings.geminiRoute && state.settings.geminiRoute.model) {
+                const r = state.settings.geminiRoute;
+                setGeminiStatusUI(`✅ متصل تلقائياً بالموديل: ${r.model} (${formatEndpointLabel(r.endpointType)})`, 'success');
+            } else {
+                setGeminiStatusUI('', 'info');
+            }
         }
         function toggleKeyMask() { const i = document.getElementById('set-gemini-key'); i.type = i.type === 'password' ? 'text' : 'password'; }
         async function saveAndTestGemini() {
-            state.settings.geminiKey = document.getElementById('set-gemini-key').value.trim(); saveAllData();
-            try { await callGeminiAPI([{ role: 'user', parts: [{ text: 'تم' }] }], 'رد بكلمة', false); showToast('✅ المفتاح يعمل بنجاح!', 'success'); }
-            catch (err) { showToast(`⚠️ ${err.message}`, 'error'); }
+            const btn = document.getElementById('btn-test-gemini');
+            const key = cleanApiKey(document.getElementById('set-gemini-key').value);
+            document.getElementById('set-gemini-key').value = key;
+            state.settings.geminiKey = key;
+            state.settings.geminiRoute = null;
+            saveAllData();
+
+            if (!key) {
+                setGeminiStatusUI('⚠️ الخانة فاضية — الصق مفتاح Gemini API واضغط اختبار.', 'error');
+                showToast('⚠️ أدخل المفتاح أولاً', 'warning');
+                return;
+            }
+
+            if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الفحص...'; }
+            setGeminiStatusUI('⏳ جاري فحص المفتاح واكتشاف أحدث موديل ومسار شغال على حسابك...', 'info');
+            try {
+                const res = await callGeminiAPI([{ role: 'user', parts: [{ text: 'قل تم' }] }], 'رد بكلمة واحدة فقط.', false, true);
+                const r = res.route || state.settings.geminiRoute;
+                const info = r ? `${r.model} (${formatEndpointLabel(r.endpointType)})` : 'Gemini';
+                setGeminiStatusUI(`✅ المفتاح شغال بنجاح! الموديل النشط: ${info}`, 'success');
+                showToast(`✅ المفتاح شغال! (${r ? r.model : 'Gemini'})`, 'success');
+            } catch (err) {
+                setGeminiStatusUI(`❌ فشل الاتصال — التفاصيل: ${err.message}`, 'error');
+                showToast(`⚠️ ${err.message.slice(0, 80)}`, 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'حفظ واختبار المفتاح'; }
+            }
         }
         async function saveAndTestProxy() {
             state.settings.proxyUrl = document.getElementById('set-proxy-url').value.trim(); saveAllData();
