@@ -110,6 +110,92 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.3); border-radius: 9999px; }
+
+        /* ========================================================= */
+        /* ONE-PAGE A4 PRINT / PDF REPORT STYLES (UP TO 20+ STOCKS)  */
+        /* ========================================================= */
+        .report-paper {
+            background: #ffffff;
+            color: #0f172a;
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+        .report-paper table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .report-paper th, .report-paper td {
+            border: 1px solid #cbd5e1;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .report-paper th {
+            background: #0f172a;
+            color: #fbbf24;
+            font-weight: 800;
+        }
+        .report-paper tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .rp-dense-sm th, .rp-dense-sm td { padding: 5px 5px; font-size: 11px; line-height: 1.3; }
+        .rp-dense-md th, .rp-dense-md td { padding: 3.5px 4px; font-size: 10px; line-height: 1.22; }
+        .rp-dense-lg th, .rp-dense-lg td { padding: 2.5px 3px; font-size: 9px; line-height: 1.15; }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 6mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body > *:not(#modal-report-sheet) {
+                display: none !important;
+            }
+            #modal-report-sheet {
+                position: static !important;
+                display: block !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                inset: auto !important;
+                overflow: visible !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            #modal-report-sheet .no-print {
+                display: none !important;
+            }
+            #report-sheet-shell {
+                max-width: 100% !important;
+                max-height: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            #report-sheet-scroll {
+                padding: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            #report-print-area {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 2mm 2mm !important;
+                width: 100% !important;
+                page-break-inside: avoid !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-gold-500/30">
@@ -163,23 +249,18 @@
                 </div>
             </button>
 
-            <!-- Header Actions -->
+            <!-- Header Actions: Daily Sync All + Settings Gear -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <button type="button" id="header-home-btn" onclick="navigateTo('home')" class="hidden items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold bg-gold-500 text-navy-950 hover:bg-gold-400 shadow-md transition cursor-pointer">
+                <button type="button" id="header-home-btn" onclick="navigateTo('home')" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-gold-500 text-navy-950 hover:bg-gold-400 shadow-md transition cursor-pointer">
                     <span>🏠</span>
-                    <span>الرئيسية</span>
+                    <span class="hidden sm:inline">الرئيسية</span>
                 </button>
-                <button type="button" id="header-privacy-btn" onclick="togglePrivacyMode()" title="إخفاء أو إظهار الرصيد" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold card-box hover:border-gold-500/60 text-slate-200 transition cursor-pointer">
-                    <span id="header-privacy-icon">👁️</span>
-                    <span class="hidden sm:inline" id="header-privacy-label">إخفاء الرصيد</span>
-                </button>
-                <button type="button" onclick="syncAllStocksLive('portfolio')" title="تحديث أسعار المحفظة والمراقبة" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600/20 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-600/30 transition cursor-pointer">
-                    <span>🔄</span>
-                    <span class="hidden sm:inline">تحديث المحفظة</span>
-                </button>
-                <button type="button" onclick="syncAllStocksLive('market')" title="تحديث أسعار السوق المصري بالكامل" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/35 hover:bg-gold-500/30 transition cursor-pointer">
+                <button type="button" onclick="syncAllStocksLive('market')" title="تحديث يومي شامل للسوق المصري بالكامل والمحفظة" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600/25 text-emerald-300 border border-emerald-500/45 hover:bg-emerald-600/35 shadow transition cursor-pointer">
                     <span>🌐</span>
-                    <span class="hidden sm:inline">تحديث السوق كله</span>
+                    <span>تحديث السوق بالكامل</span>
+                </button>
+                <button type="button" id="header-settings-btn" onclick="navigateTo('settings')" title="الإعدادات والربط والصوت والنسخ الاحتياطي" class="w-9 h-9 rounded-xl card-box hover:border-gold-500 text-gold-400 flex items-center justify-center text-base shadow transition cursor-pointer">
+                    ⚙️
                 </button>
             </div>
         </div>
@@ -204,140 +285,167 @@
         <!-- ======================================================= -->
         <!-- VIEW 1: HOME SCREEN (#view-home)                        -->
         <!-- ======================================================= -->
-        <section id="view-home" class="app-view active space-y-5">
-            <!-- Market Regime Bar -->
-            <div class="rounded-2xl card-box p-3.5 sm:p-4 shadow-lg flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div class="grid grid-cols-2 gap-2.5 flex-1">
+        <section id="view-home" class="app-view active space-y-4">
+            <!-- Top Market Regime + Daily Update Status Bar -->
+            <div class="rounded-2xl card-box p-3 sm:p-4 shadow-lg space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="font-extrabold text-white">آخر تحديث للسوق:</span>
+                        <span id="home-last-sync-label" class="font-bold text-gold-400">لم يتم التحديث اليوم بعد</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="syncAllStocksLive('market')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer flex items-center gap-1">
+                            <span>🌐</span><span>تحديث السوق بالكامل</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('settings')" title="الإعدادات والربط" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold subtle-box hover:border-gold-500 text-gold-400 cursor-pointer">
+                            ⚙️ الربط
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
                     <div class="rounded-xl subtle-box px-3 py-2 flex items-center justify-between gap-2">
                         <div>
-                            <div class="text-[10px] font-bold text-slate-400">EGX30 (EMA50 > 200)</div>
+                            <div class="text-[10px] font-bold text-slate-400">EGX30 القيادي</div>
                             <div id="home-egx30-val" class="text-sm sm:text-base font-black text-white">50,909.88</div>
                         </div>
                         <span id="home-egx30-chg" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30">-0.39%</span>
                     </div>
                     <div class="rounded-xl subtle-box px-3 py-2 flex items-center justify-between gap-2 border-r-2 border-r-gold-500">
                         <div>
-                            <div class="text-[10px] font-bold text-slate-400">EGX70 (سوقك الأساسي)</div>
+                            <div class="text-[10px] font-bold text-slate-400">EGX70 متساوي الأوزان</div>
                             <div id="home-egx70-val" class="text-sm sm:text-base font-black text-white">17,492.18</div>
                         </div>
                         <span id="home-egx70-chg" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30">-0.54%</span>
                     </div>
                 </div>
-                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-center">
-                    📈 اتجاه عام صاعد انتقائي
-                </span>
             </div>
 
-            <!-- Portfolio Summary Card -->
-            <div class="rounded-2xl card-box p-4 sm:p-5 shadow-xl border border-gold-500/25 bg-gradient-to-l from-navy-800 via-navy-800 to-emerald-950/30 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold text-slate-400">إجمالي قيمة محفظتك (البورصة المصرية)</span>
-                            <button type="button" onclick="togglePrivacyMode()" class="px-2 py-0.5 rounded-lg subtle-box hover:border-gold-500 text-xs font-bold text-gold-400 cursor-pointer" title="إخفاء/إظهار الرصيد">
-                                <span id="card-privacy-icon">👁️</span>
-                            </button>
-                        </div>
-                        <div class="flex items-baseline gap-2.5 mt-1">
-                            <span id="home-total-val" class="text-2xl sm:text-3xl font-black text-white">0 ج.م</span>
-                            <span id="home-stock-count" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gold-500/15 text-gold-400 border border-gold-500/30">19 سهم</span>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="openCompassBoard(state.portfolio[0]?.ticker || 'ASCM')" class="px-3.5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 to-emerald-500 text-navy-950 shadow-lg hover:brightness-110 flex items-center gap-1.5 transition cursor-pointer">
-                            <span>🎬</span>
-                            <span>البوصلة التحليلية</span>
-                        </button>
-                        <button type="button" onclick="openVoiceDrawer()" class="px-3.5 py-2.5 rounded-xl text-xs font-black bg-gold-500 text-navy-950 shadow-lg hover:bg-gold-400 flex items-center gap-1.5 transition cursor-pointer">
-                            <span>🎙️</span>
-                            <span>المستشار الصوتي</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-white/10 text-xs">
-                    <div class="rounded-xl subtle-box p-3">
-                        <div class="text-slate-400 text-[11px]">إجمالي التكلفة</div>
-                        <div id="home-total-cost" class="text-sm sm:text-base font-black text-white mt-0.5">0 ج.م</div>
-                    </div>
-                    <div class="rounded-xl subtle-box p-3">
-                        <div class="text-slate-400 text-[11px]">صافي الربح / الخسارة</div>
-                        <div id="home-total-pnl" class="text-sm sm:text-base font-black text-emerald-400 mt-0.5">0 ج.م</div>
-                        <div id="home-total-pnl-pct" class="text-[11px] font-bold text-emerald-400">0.00%</div>
-                    </div>
-                    <div class="rounded-xl subtle-box p-3">
-                        <div class="text-slate-400 text-[11px]">الأداء مقابل السوق</div>
-                        <div id="home-alpha-text" class="text-xs sm:text-sm font-extrabold text-gold-400 mt-1">--</div>
-                    </div>
-                    <div class="rounded-xl subtle-box p-3">
-                        <div class="text-slate-400 text-[11px]">توازن المخاطر</div>
-                        <div id="home-risk-badge" class="text-xs sm:text-sm font-extrabold text-emerald-400 mt-1">--</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6 Big Clear Navigation Cards -->
+            <!-- 4 MAIN ORGANIZED SQUARE TILES -->
             <div class="space-y-2.5">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-300 px-1">الأقسام الرئيسية:</h2>
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-                    <button type="button" onclick="navigateTo('portfolio')" class="rounded-2xl card-box hover:border-emerald-500/60 p-4 sm:p-5 text-right shadow-lg transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">💼</div>
-                        <div>
-                            <div class="text-sm sm:text-base font-black text-white">محفظتي (<span id="menu-port-count">19</span> سهم)</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">أسهمك، الكميات، والبوصلة التحليلية</div>
-                        </div>
-                    </button>
-
-                    <button type="button" onclick="navigateTo('recs')" class="rounded-2xl card-box border-gold-500/60 bg-gradient-to-br from-navy-800 to-gold-500/10 hover:border-gold-400 p-4 sm:p-5 text-right shadow-lg transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-sm sm:text-base font-black text-white">الأقسام الأساسية:</h2>
+                    <span class="text-[11px] font-bold text-slate-400">اختر القسم المطلوب</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <!-- 1. Portfolio -->
+                    <button type="button" onclick="navigateTo('portfolio')" class="aspect-[1.15/1] sm:aspect-[1.45/1] rounded-2xl card-box border-emerald-500/45 bg-gradient-to-br from-navy-800 to-emerald-950/35 hover:border-emerald-400 p-4 sm:p-5 text-right shadow-xl transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between">
                         <div class="flex items-center justify-between w-full">
-                            <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-2xl">🏆</div>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-gold-500 text-navy-950">Top 7+</span>
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-2xl sm:text-3xl">💼</div>
+                            <span id="home-stock-count" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">0 سهم</span>
                         </div>
                         <div>
-                            <div class="text-sm sm:text-base font-black text-gold-400">ترشيحات السوق اليوم</div>
-                            <div class="text-[11px] text-slate-300 mt-0.5">أفضل 7 إلى 15 سهم في البورصة المصرية</div>
+                            <div class="text-base sm:text-lg font-black text-white">محفظتي</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">أسهمك، التغير اليومي، وتقرير نهاية اليوم</div>
                         </div>
                     </button>
 
-                    <button type="button" onclick="navigateTo('audit')" class="rounded-2xl card-box border-cyan-500/45 bg-gradient-to-br from-navy-800 to-cyan-500/10 hover:border-cyan-400 p-4 sm:p-5 text-right shadow-lg transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3">
+                    <!-- 2. Market Recommendations -->
+                    <button type="button" onclick="navigateTo('recs')" class="aspect-[1.15/1] sm:aspect-[1.45/1] rounded-2xl card-box border-gold-500/55 bg-gradient-to-br from-navy-800 to-gold-500/15 hover:border-gold-400 p-4 sm:p-5 text-right shadow-xl transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between">
                         <div class="flex items-center justify-between w-full">
-                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-2xl">📅</div>
-                            <span id="menu-accuracy-pill" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">--%</span>
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold-500/20 border border-gold-500/45 flex items-center justify-center text-2xl sm:text-3xl">🏆</div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-gold-500 text-navy-950">Top 7-20</span>
                         </div>
                         <div>
-                            <div class="text-sm sm:text-base font-black text-cyan-300">تقييم التوصيات بالتاريخ</div>
-                            <div class="text-[11px] text-slate-300 mt-0.5">نتائج كل يوم + التعلم الذاتي (نتعلم سوا)</div>
+                            <div class="text-base sm:text-lg font-black text-gold-400">ترشيحات السوق</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">أفضل 7 لـ 20 سهم على تحليل سنتين</div>
                         </div>
                     </button>
 
-                    <button type="button" onclick="navigateTo('watchlist')" class="rounded-2xl card-box hover:border-sky-500/60 p-4 sm:p-5 text-right shadow-lg transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">👀</div>
+                    <!-- 3. Watchlist -->
+                    <button type="button" onclick="navigateTo('watchlist')" class="aspect-[1.15/1] sm:aspect-[1.45/1] rounded-2xl card-box border-sky-500/45 bg-gradient-to-br from-navy-800 to-sky-950/35 hover:border-sky-400 p-4 sm:p-5 text-right shadow-xl transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-2xl sm:text-3xl">👀</div>
+                            <span id="menu-watch-count" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-sky-500/20 text-sky-300 border border-sky-500/35">0 سهم</span>
+                        </div>
                         <div>
-                            <div class="text-sm sm:text-base font-black text-white">أسهم للمراقبة</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">راقب الفرص وسعر الدخول المستهدف</div>
+                            <div class="text-base sm:text-lg font-black text-white">أسهم للمراقبة</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">تابع الفرص وسعر الدخول المستهدف</div>
                         </div>
                     </button>
 
-                    <button type="button" onclick="navigateTo('tools')" class="rounded-2xl card-box hover:border-purple-500/60 p-4 sm:p-5 text-right shadow-lg transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-2xl">🧮</div>
+                    <!-- 4. Analyze Specific Stock -->
+                    <button type="button" onclick="navigateTo('study')" class="aspect-[1.15/1] sm:aspect-[1.45/1] rounded-2xl card-box border-cyan-500/50 bg-gradient-to-br from-navy-800 to-cyan-950/40 hover:border-cyan-400 p-4 sm:p-5 text-right shadow-xl transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-500/20 border border-cyan-500/45 flex items-center justify-center text-2xl sm:text-3xl">🔍</div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">دراسة 360°</span>
+                        </div>
                         <div>
-                            <div class="text-sm sm:text-base font-black text-white">حاسبة التبريد والأدوات</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">تعديل المتوسط • حجم الصفقة • الدفتر</div>
+                            <div class="text-base sm:text-lg font-black text-cyan-300">تحليل سهم بعينه</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">اختار أي سهم واعمل له دراسة وتقرير مفصل</div>
                         </div>
                     </button>
+                </div>
+            </div>
 
-                    <button type="button" onclick="navigateTo('settings')" class="rounded-2xl card-box hover:border-slate-400/60 p-4 sm:p-5 text-right shadow-lg transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-500/15 border border-slate-500/30 flex items-center justify-center text-2xl">⚙️</div>
+            <!-- Secondary Quick Tools Strip -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="navigateTo('audit')" class="rounded-2xl card-box hover:border-cyan-500/60 p-3 text-center transition cursor-pointer flex flex-col items-center gap-1.5">
+                    <span class="text-xl">📅</span>
+                    <div class="text-xs font-extrabold text-white">هيستوري الترشيحات</div>
+                    <span id="menu-accuracy-pill" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-300">--%</span>
+                </button>
+                <button type="button" onclick="navigateTo('tools')" class="rounded-2xl card-box hover:border-purple-500/60 p-3 text-center transition cursor-pointer flex flex-col items-center gap-1.5">
+                    <span class="text-xl">🧮</span>
+                    <div class="text-xs font-extrabold text-white">حاسبة التبريد</div>
+                    <span class="text-[10px] text-slate-400">متوسط ودفتر</span>
+                </button>
+                <button type="button" onclick="openVoiceDrawer()" class="rounded-2xl card-box hover:border-gold-500/60 p-3 text-center transition cursor-pointer flex flex-col items-center gap-1.5">
+                    <span class="text-xl">🎙️</span>
+                    <div class="text-xs font-extrabold text-gold-400">المستشار الصوتي</div>
+                    <span class="text-[10px] text-slate-400">اسأل بالصوت</span>
+                </button>
+            </div>
+
+            <!-- Locked-by-Default Portfolio Financial Details Card (مقفولة على طول للخصوصية) -->
+            <div class="rounded-2xl card-box p-3.5 sm:p-4 border border-white/10 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="togglePrivacyMode()" class="flex items-center gap-2 text-right cursor-pointer">
+                        <span id="card-privacy-icon" class="w-9 h-9 rounded-xl subtle-box border border-gold-500/35 flex items-center justify-center text-base">🔒</span>
                         <div>
-                            <div class="text-sm sm:text-base font-black text-white">الإعدادات والربط</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">مفتاح Gemini • السحب التلقائي • النسخ</div>
+                            <div class="text-xs sm:text-sm font-black text-white">تفاصيل وإجمالي رصيد المحفظة</div>
+                            <div id="home-privacy-sub" class="text-[11px] font-bold text-slate-400">مقفولة للخصوصية — اضغط لفتحها مؤقتاً</div>
                         </div>
                     </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="togglePrivacyMode()" id="home-privacy-toggle-btn" class="px-3 py-1.5 rounded-xl subtle-box hover:border-gold-500 text-xs font-extrabold text-gold-400 cursor-pointer">🔓 إظهار</button>
+                        <button type="button" onclick="openReportModal('portfolio')" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold cursor-pointer">📄 تقرير يومي</button>
+                    </div>
+                </div>
+
+                <!-- Hidden by default until explicitly unlocked -->
+                <div id="home-balance-panel" class="hidden pt-3 border-t border-white/10 space-y-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] text-slate-400">إجمالي القيمة السوقية</div>
+                            <div id="home-total-val" class="text-2xl font-black text-white">0 ج.م</div>
+                        </div>
+                        <span id="menu-port-count" class="hidden">0</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div class="rounded-xl subtle-box p-3">
+                            <div class="text-slate-400 text-[11px]">إجمالي التكلفة</div>
+                            <div id="home-total-cost" class="text-sm sm:text-base font-black text-white mt-0.5">0 ج.م</div>
+                        </div>
+                        <div class="rounded-xl subtle-box p-3">
+                            <div class="text-slate-400 text-[11px]">صافي الربح / الخسارة</div>
+                            <div id="home-total-pnl" class="text-sm sm:text-base font-black text-emerald-400 mt-0.5">0 ج.م</div>
+                            <div id="home-total-pnl-pct" class="text-[11px] font-bold text-emerald-400">0.00%</div>
+                        </div>
+                        <div class="rounded-xl subtle-box p-3">
+                            <div class="text-slate-400 text-[11px]">الأداء مقابل السوق</div>
+                            <div id="home-alpha-text" class="text-xs sm:text-sm font-extrabold text-gold-400 mt-1">--</div>
+                        </div>
+                        <div class="rounded-xl subtle-box p-3">
+                            <div class="text-slate-400 text-[11px]">توازن المخاطر</div>
+                            <div id="home-risk-badge" class="text-xs sm:text-sm font-extrabold text-emerald-400 mt-1">--</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Intellectual Property Footer -->
-            <footer class="rounded-2xl card-box p-4 sm:p-5 mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <footer class="rounded-2xl card-box p-4 sm:p-5 mt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
                 <div>
                     <div class="text-xs sm:text-sm font-extrabold text-white">جميع الحقوق محفوظة © 2026 — مينا عيد جرجس نخله</div>
                     <div class="text-[11px] font-bold text-gold-400 mt-0.5">Developed by Mina Eid Nakhla</div>
@@ -359,23 +467,54 @@
                     <button type="button" onclick="navigateTo('home')" class="px-3 py-2 rounded-xl card-box hover:border-gold-500 text-xs font-bold text-gold-400 cursor-pointer">← الرئيسية</button>
                     <h2 class="text-lg sm:text-xl font-black text-white">💼 محفظتي الشخصية</h2>
                 </div>
-                <button type="button" onclick="openAddStockModal('portfolio')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs sm:text-sm font-black shadow-md transition cursor-pointer">
-                    + إضافة سهم من السوق المصري
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="syncAllStocksLive('portfolio')" title="تحديث احتياطي سريع لأسهم محفظتك والمراقبة فقط" class="px-3.5 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/45 hover:bg-emerald-600/35 text-emerald-300 text-xs font-black shadow cursor-pointer flex items-center gap-1.5">
+                        <span>🔄</span><span>تحديث المحفظة</span>
+                    </button>
+                    <button type="button" onclick="openAddStockModal('portfolio')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs sm:text-sm font-black shadow-md transition cursor-pointer">
+                        + إضافة سهم
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="rounded-2xl card-box p-3.5">
-                    <div class="text-[11px] text-slate-400">القيمة السوقية</div>
-                    <div id="port-kpi-val" class="text-xl font-black text-white mt-0.5">0 ج.م</div>
+            <!-- Locked-by-default Portfolio Financial Totals -->
+            <div class="rounded-2xl card-box p-3 border border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="togglePrivacyMode()" class="flex items-center gap-2 text-xs font-black text-white cursor-pointer">
+                        <span id="port-privacy-icon">🔒</span>
+                        <span id="port-privacy-title">إجمالي وتفاصيل رصيد المحفظة (مقفولة للخصوصية)</span>
+                    </button>
+                    <button type="button" onclick="togglePrivacyMode()" id="port-privacy-btn" class="px-3 py-1 rounded-xl subtle-box text-[11px] font-extrabold text-gold-400 cursor-pointer">🔓 إظهار</button>
                 </div>
-                <div class="rounded-2xl card-box p-3.5">
-                    <div class="text-[11px] text-slate-400">صافي الربح / الخسارة</div>
-                    <div id="port-kpi-pnl" class="text-xl font-black text-emerald-400 mt-0.5">0 ج.م</div>
+                <div id="port-kpis-panel" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
+                    <div class="rounded-xl subtle-box p-3">
+                        <div class="text-[11px] text-slate-400">القيمة السوقية</div>
+                        <div id="port-kpi-val" class="text-lg font-black text-white mt-0.5">0 ج.م</div>
+                    </div>
+                    <div class="rounded-xl subtle-box p-3">
+                        <div class="text-[11px] text-slate-400">صافي الربح / الخسارة</div>
+                        <div id="port-kpi-pnl" class="text-lg font-black text-emerald-400 mt-0.5">0 ج.م</div>
+                    </div>
+                    <div class="rounded-xl subtle-box p-3">
+                        <div class="text-[11px] text-slate-400">توزيع المخاطر</div>
+                        <div id="port-kpi-risk" class="text-sm font-extrabold text-emerald-400 mt-1">--</div>
+                    </div>
                 </div>
-                <div class="rounded-2xl card-box p-3.5">
-                    <div class="text-[11px] text-slate-400">توزيع المخاطر</div>
-                    <div id="port-kpi-risk" class="text-sm font-extrabold text-emerald-400 mt-1">--</div>
+            </div>
+
+            <!-- Daily End-of-Day Portfolio Report & WhatsApp Share Bar -->
+            <div class="rounded-2xl card-box p-3 sm:p-3.5 border border-emerald-500/30 bg-gradient-to-l from-emerald-950/35 via-navy-800 to-navy-800 flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                    <div class="text-xs sm:text-sm font-black text-white">📊 تقرير الأداء اليومي الشامل للمحفظة (نهاية اليوم)</div>
+                    <div class="text-[11px] text-slate-400">ملخص سريع لكل أسهم محفظتك، الاتجاهات، الأهداف، ووقف الخسارة في صفحة واحدة</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="sharePortfolioWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow cursor-pointer flex items-center gap-1.5">
+                        <span>💬</span><span>ملخص واتساب</span>
+                    </button>
+                    <button type="button" onclick="openReportModal('portfolio')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow cursor-pointer flex items-center gap-1.5">
+                        <span>🖨️</span><span>طباعة / PDF (صفحة واحدة)</span>
+                    </button>
                 </div>
             </div>
 
@@ -400,9 +539,14 @@
                     <button type="button" onclick="navigateTo('home')" class="px-3 py-2 rounded-xl card-box hover:border-gold-500 text-xs font-bold text-gold-400 cursor-pointer">← الرئيسية</button>
                     <h2 class="text-lg sm:text-xl font-black text-white">🏆 ترشيحات السوق اليوم</h2>
                 </div>
-                <button type="button" onclick="navigateTo('audit')" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 text-xs font-extrabold cursor-pointer">
-                    📅 افتح سجل التقييم بالتاريخ ←
-                </button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="saveTodayRecommendationsSnapshot(false)" class="px-3 py-1.5 rounded-xl bg-emerald-600/25 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold cursor-pointer">
+                        💾 حفظ ترشيحات اليوم بالهيستوري
+                    </button>
+                    <button type="button" onclick="navigateTo('audit')" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 text-xs font-extrabold cursor-pointer">
+                        📅 سجل الهيستوري والمقارنة ←
+                    </button>
+                </div>
             </div>
 
             <div class="rounded-2xl card-box p-4 sm:p-5 border border-gold-500/35 bg-gradient-to-l from-gold-500/10 via-navy-800 to-navy-800 space-y-3.5">
@@ -413,6 +557,7 @@
                         <button type="button" onclick="setRecsCount(10)" data-rcount="10" class="rcount-btn px-3 py-1.5 rounded-xl text-xs font-extrabold subtle-box text-slate-200 cursor-pointer">10 أسهم</button>
                         <button type="button" onclick="setRecsCount(12)" data-rcount="12" class="rcount-btn px-3 py-1.5 rounded-xl text-xs font-extrabold subtle-box text-slate-200 cursor-pointer">12 سهم</button>
                         <button type="button" onclick="setRecsCount(15)" data-rcount="15" class="rcount-btn px-3 py-1.5 rounded-xl text-xs font-extrabold subtle-box text-slate-200 cursor-pointer">15 سهم</button>
+                        <button type="button" onclick="setRecsCount(20)" data-rcount="20" class="rcount-btn px-3 py-1.5 rounded-xl text-xs font-extrabold subtle-box text-slate-200 cursor-pointer">20 سهم</button>
                     </div>
                 </div>
 
@@ -421,10 +566,20 @@
                         🚀 افحص السوق المصري بالكامل واحفظ توصيات اليوم
                     </button>
                     <button type="button" onclick="syncAllStocksLive('market')" class="px-4 py-3 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs sm:text-sm cursor-pointer">
-                        🌐 تحديث أسعار السوق كله
+                        🌐 تحديث السوق كله
                     </button>
                     <button type="button" onclick="addOneMorePick()" class="px-4 py-3 rounded-xl subtle-box hover:border-gold-500 text-gold-400 font-extrabold text-xs sm:text-sm cursor-pointer">
                         ➕ زود سهم كمان
+                    </button>
+                </div>
+
+                <!-- Share to WhatsApp & One-Page PDF/Print Bar for Top Picks -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="shareRecsWhatsApp()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>💬</span><span>مشاركة تقرير الترشيحات على واتساب (نص منسق)</span>
+                    </button>
+                    <button type="button" onclick="openReportModal('recs')" class="py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-300 font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>🖨️</span><span>طباعة / حفظ PDF (كل الأسهم في صفحة واحدة)</span>
                     </button>
                 </div>
                 <div id="recs-status-bar" class="text-[11px] font-bold text-gold-400 flex flex-wrap justify-between gap-2"></div>
@@ -458,15 +613,68 @@
                 </button>
             </div>
 
-            <!-- PAGE 1: INSPECT SPECIFIC DATE -->
+            <!-- PAGE 1: RECOMMENDATIONS HISTORY & ANY-DATE COMPARISON -->
             <div id="audit-page-day" class="space-y-4">
-                <!-- Date Selector -->
-                <div class="rounded-2xl card-box p-4 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="text-xs font-extrabold text-white">اختر تاريخ التوصيات للاستعلام عن نتائجه حتى الآن:</label>
-                        <input id="audit-date-picker" type="date" onchange="selectAuditDate(this.value)" class="rounded-xl subtle-box px-3 py-1.5 text-xs font-bold text-white">
+                <!-- Linked Info Banner + Save Snapshot Now -->
+                <div class="rounded-2xl card-box p-3.5 border border-cyan-500/35 bg-gradient-to-l from-cyan-950/35 via-navy-800 to-navy-800 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="text-xs space-y-0.5">
+                        <div class="font-black text-cyan-300">🔗 مربوط مباشرة بقسم ترشيحات السوق (7 / 10 / 12 / 15 / 20 سهم)</div>
+                        <div class="text-[11px] text-slate-300">كل يوم تحفظه هنا بيسجل أسعار الترشيحات ونسبة تغيرها يومها عشان تقارنها بعد أسبوع أو باليوم الحالي.</div>
                     </div>
-                    <div id="audit-date-pills" class="flex flex-wrap gap-2"></div>
+                    <button type="button" onclick="saveTodayRecommendationsSnapshot(false)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow cursor-pointer">
+                        💾 احفظ ترشيحات اليوم في الهيستوري
+                    </button>
+                </div>
+
+                <!-- Dual Date Comparison Controls (History Rec Day vs. Today or Any Target Date) -->
+                <div class="rounded-2xl card-box p-4 space-y-3.5 border border-gold-500/30">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Step 1: Pick Recommendation Day from History -->
+                        <div class="rounded-xl subtle-box p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-xs font-black text-gold-400">1️⃣ اختر يوم التوصية من الهيستوري:</label>
+                                <button type="button" onclick="deleteSelectedAuditDate()" title="حذف هذا التاريخ من السجل" class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-bold cursor-pointer">🗑️ حذف اليوم</button>
+                            </div>
+                            <div class="flex gap-2">
+                                <select id="audit-history-select" onchange="selectAuditDate(this.value)" class="flex-1 rounded-xl card-box px-3 py-2 text-xs font-bold text-white"></select>
+                                <input id="audit-date-picker" type="date" onchange="selectAuditDate(this.value)" class="rounded-xl card-box px-2.5 py-2 text-xs font-bold text-slate-200 w-32">
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Pick Comparison Day (Today Live OR Any Target Date) -->
+                        <div class="rounded-xl subtle-box p-3 space-y-2">
+                            <label class="block text-xs font-black text-emerald-400">2️⃣ قارن النتائج مع (يوم المقارنة):</label>
+                            <div class="flex gap-2">
+                                <select id="audit-compare-mode" onchange="onAuditCompareModeChange(this.value)" class="flex-1 rounded-xl card-box px-3 py-2 text-xs font-bold text-emerald-300">
+                                    <option value="current">📍 اليوم الحالي (آخر سعر متحدث الآن)</option>
+                                    <option value="custom">📅 تاريخ محدد (مثلاً بعد أسبوع / شهر)</option>
+                                </select>
+                                <input id="audit-compare-date" type="date" onchange="onAuditCompareDateChange(this.value)" class="hidden rounded-xl card-box px-2.5 py-2 text-xs font-bold text-gold-300 w-36">
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <button type="button" onclick="setQuickCompareOffset(0)" class="px-2.5 py-1 rounded-lg card-box hover:border-emerald-500 text-emerald-300 cursor-pointer">اليوم الحالي</button>
+                                <button type="button" onclick="setQuickCompareOffset(7)" class="px-2.5 py-1 rounded-lg card-box hover:border-gold-500 text-gold-300 cursor-pointer">بعد أسبوع (+7ي)</button>
+                                <button type="button" onclick="setQuickCompareOffset(14)" class="px-2.5 py-1 rounded-lg card-box hover:border-gold-500 text-gold-300 cursor-pointer">بعد أسبوعين (+14ي)</button>
+                                <button type="button" onclick="setQuickCompareOffset(30)" class="px-2.5 py-1 rounded-lg card-box hover:border-gold-500 text-gold-300 cursor-pointer">بعد شهر (+30ي)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved History Pills -->
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-bold text-slate-400">قائمة التواريخ المحفوظة في الهيستوري:</div>
+                        <div id="audit-date-pills" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <!-- Share / Print Comparison Report Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10">
+                        <button type="button" onclick="shareAuditComparisonWhatsApp()" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>💬</span><span>مشاركة تقرير المقارنة على واتساب</span>
+                        </button>
+                        <button type="button" onclick="openReportModal('audit')" class="py-2 px-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/45 text-gold-300 text-xs font-black shadow cursor-pointer flex items-center justify-center gap-1.5">
+                            <span>🖨️</span><span>طباعة / PDF المقارنة (صفحة واحدة)</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Daily KPIs -->
@@ -480,7 +688,7 @@
                         <div id="day-kpi-winrate" class="text-lg font-black text-emerald-400 mt-0.5">0%</div>
                     </div>
                     <div class="rounded-2xl card-box p-3">
-                        <div class="text-[10px] text-slate-400">متوسط العائد</div>
+                        <div class="text-[10px] text-slate-400">متوسط التغير بين اليومين</div>
                         <div id="day-kpi-avgret" class="text-lg font-black text-gold-400 mt-0.5">0%</div>
                     </div>
                     <div class="rounded-2xl card-box p-3">
@@ -488,7 +696,7 @@
                         <div id="day-kpi-targets" class="text-lg font-black text-cyan-400 mt-0.5">0</div>
                     </div>
                     <div class="col-span-2 sm:col-span-1 rounded-2xl card-box p-3">
-                        <div class="text-[10px] text-slate-400">أفضل سهم باليوم</div>
+                        <div class="text-[10px] text-slate-400">أفضل سهم بالمقارنة</div>
                         <div id="day-kpi-best" class="text-xs font-black text-emerald-300 mt-1">--</div>
                     </div>
                 </div>
@@ -565,6 +773,33 @@
                 </button>
             </div>
             <div id="watchlist-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 5B: STUDY SPECIFIC STOCK (#view-study)             -->
+        <!-- ======================================================= -->
+        <section id="view-study" class="app-view space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="navigateTo('home')" class="px-3 py-2 rounded-xl card-box hover:border-gold-500 text-xs font-bold text-gold-400 cursor-pointer">← الرئيسية</button>
+                    <h2 class="text-lg sm:text-xl font-black text-white">🔍 دراسة وتحليل سهم بعينه</h2>
+                </div>
+                <button type="button" onclick="fetchSingleStockHistory(state.studyTicker, true, '2y').then(() => renderStudyView())" class="px-3 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold cursor-pointer">
+                    🔄 تحديث بيانات هذا السهم (سنتين)
+                </button>
+            </div>
+
+            <!-- Search & Stock Picker Card -->
+            <div class="rounded-2xl card-box p-4 border border-cyan-500/40 space-y-3">
+                <div class="text-xs font-extrabold text-cyan-300">ابحث بالاسم العربي أو الكود واختر السهم لعمل دراسة شاملة وتقرير مفصل:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input id="study-search-input" type="text" oninput="populateStudySelect()" placeholder="اكتب اسم السهم أو الكود (مثلاً COMI أو طلعت مصطفى أو اسيك)..." class="rounded-xl subtle-box px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                    <select id="study-stock-select" onchange="selectStudyStock(this.value)" class="rounded-xl subtle-box px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gold-400 focus:outline-none focus:border-cyan-400"></select>
+                </div>
+            </div>
+
+            <!-- Detailed Live Study Output Card -->
+            <div id="study-result-box" class="space-y-4"></div>
         </section>
 
         <!-- ======================================================= -->
@@ -688,6 +923,39 @@
                     <textarea id="script-code-textarea" readonly dir="ltr" rows="8" class="w-full rounded-xl subtle-box p-3 text-[11px] font-mono text-emerald-300"></textarea>
                 </div>
 
+                <!-- 3. Egyptian Colloquial Voice Settings -->
+                <div class="lg:col-span-2 rounded-2xl card-box p-4 sm:p-5 border border-gold-500/35 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-gold-400">3. محرك الصوت واللهجة المصرية العامية 🎙️</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">صوت Google Translate في السكريبت بينطق فصحى حتى لو الكلام مصري؛ عشان كده أضفنا صوت <strong>Gemini AI المصري الطبيعي</strong> وصوت <strong>الموبايل المصري (ar-EG)</strong>.</p>
+                        </div>
+                        <button type="button" onclick="testVoiceEngineNow()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black cursor-pointer">🔊 اختبار الصوت المصري الآن</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="block text-slate-300 font-bold mb-1">اختر مصدر الصوت المفضل:</label>
+                            <select id="set-voice-engine" onchange="saveVoiceSettings()" class="w-full rounded-xl subtle-box px-3 py-2.5 text-white font-bold">
+                                <option value="auto">🤖 تلقائي ذكي (Gemini مصري طبيعي ← موبايل ar-EG ← السيرفر)</option>
+                                <option value="gemini">✨ صوت الذكاء الاصطناعي المصري الطبيعي (Gemini AI TTS)</option>
+                                <option value="device">📱 صوت الموبايل المصري (Android / Google ar-EG)</option>
+                                <option value="proxy">🌐 صوت السيرفر الاحتياطي السريع (فصحى/مضمون)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-bold mb-1">نبرة مذيع Gemini المصري:</label>
+                            <select id="set-gemini-voice" onchange="saveVoiceSettings()" class="w-full rounded-xl subtle-box px-3 py-2.5 text-white font-bold">
+                                <option value="Charon">👨‍💼 صوت رجالي هادي ورزين (Charon)</option>
+                                <option value="Puck">🎙️ صوت رجالي حيوي وسلس (Puck)</option>
+                                <option value="Fenrir">🧔 صوت رجالي عميق (Fenrir)</option>
+                                <option value="Kore">👩‍💼 صوت نسائي واضح (Kore)</option>
+                                <option value="Aoede">✨ صوت نسائي دافئ (Aoede)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="voice-engine-status" class="rounded-xl subtle-box px-3 py-2 text-[11px] font-bold text-slate-300"></div>
+                </div>
+
                 <!-- Backup & Restore -->
                 <div class="rounded-2xl card-box p-4 sm:p-5 space-y-3">
                     <h3 class="text-sm sm:text-base font-extrabold text-white">💾 النسخ الاحتياطي والاستعادة (JSON)</h3>
@@ -698,7 +966,7 @@
                             ⬆️ استيراد ملف
                             <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)">
                         </label>
-                        <button type="button" onclick="confirmReset19()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">استعادة الـ 19 سهم</button>
+                        <button type="button" onclick="confirmClearPortfolio()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">🗑️ تفريغ المحفظة (بدء من الصفر)</button>
                     </div>
                 </div>
 
@@ -806,6 +1074,10 @@
                             <button type="button" onclick="enhanceCompassWithGemini()" class="px-3 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/50 text-purple-200 text-[11px] font-black cursor-pointer">
                                 🧠 تحليل مالي وإفصاحات 360°
                             </button>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="shareSingleStockWhatsApp(compassState.ticker)" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black cursor-pointer">💬 واتساب</button>
+                                <button type="button" onclick="openReportModal('stock', compassState.ticker)" class="px-2.5 py-2 rounded-xl bg-gold-500/20 border border-gold-500/45 text-gold-300 text-[11px] font-black cursor-pointer">🖨️ PDF</button>
+                            </div>
                             <a id="cb-mubasher-link" href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl subtle-box hover:border-sky-400 text-sky-400 text-[11px] font-extrabold text-center">
                                 📰 صفحة مباشر ↗
                             </a>
@@ -921,7 +1193,7 @@
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-gold-500 to-emerald-500 flex items-center justify-center text-navy-950 font-black text-lg">🤖</div>
                     <div>
                         <div class="text-sm font-black text-white">المستشار الذكي الصوتي</div>
-                        <div id="drawer-context-label" class="text-[11px] text-gold-400">متصل بمحفظتك الـ 19 سهم + سجل التقييم</div>
+                        <div id="drawer-context-label" class="text-[11px] text-gold-400">متصل بمحفظتك الشخصية + تحليل السوق بالكامل</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -974,9 +1246,9 @@
                 <span class="bnav-pill px-3 py-0.5 rounded-full text-lg leading-none">🏆</span>
                 <span class="text-[10px] font-extrabold mt-0.5">الترشيحات</span>
             </button>
-            <button type="button" onclick="navigateTo('audit')" data-bnav="audit" class="bnav-btn flex flex-col items-center justify-center py-1 cursor-pointer">
-                <span class="bnav-pill px-3 py-0.5 rounded-full text-lg leading-none">📅</span>
-                <span class="text-[10px] font-extrabold mt-0.5">التقييم بالتاريخ</span>
+            <button type="button" onclick="navigateTo('study')" data-bnav="study" class="bnav-btn flex flex-col items-center justify-center py-1 cursor-pointer">
+                <span class="bnav-pill px-3 py-0.5 rounded-full text-lg leading-none">🔍</span>
+                <span class="text-[10px] font-extrabold mt-0.5">تحليل سهم</span>
             </button>
             <button type="button" onclick="navigateTo('watchlist')" data-bnav="watchlist" class="bnav-btn flex flex-col items-center justify-center py-1 cursor-pointer">
                 <span class="bnav-pill px-3 py-0.5 rounded-full text-lg leading-none">👀</span>
@@ -1108,6 +1380,39 @@
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded-xl subtle-box text-xs font-bold text-slate-300 cursor-pointer">إلغاء</button>
                 <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- One-Page Printable / PDF & WhatsApp Report Modal -->
+    <div id="modal-report-sheet" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-4">
+        <div id="report-sheet-shell" class="card-box w-full max-w-5xl max-h-[95vh] rounded-3xl flex flex-col overflow-hidden shadow-2xl border border-gold-500/45">
+            <!-- Modal Action Header (Hidden in Print/PDF) -->
+            <div class="no-print p-3 sm:p-4 border-b border-white/10 subtle-box flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 id="report-modal-title" class="text-sm sm:text-base font-black text-white">📄 معاينة التقرير (صفحة واحدة A4)</h3>
+                    <p id="report-modal-sub" class="text-[11px] text-gold-400">مجهز للطباعة أو الحفظ PDF في صفحة واحدة أو الإرسال المباشر على واتساب</p>
+                </div>
+                <button type="button" onclick="closeReportModal()" class="w-8 h-8 rounded-xl card-box text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
+            </div>
+
+            <!-- Controls Bar (Hidden in Print/PDF) -->
+            <div class="no-print px-3 sm:px-4 py-2.5 bg-navy-950/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <label id="report-privacy-wrap" class="inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer select-none">
+                    <input id="report-hide-money" type="checkbox" onchange="refreshActiveReportModal()" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                    <span>🙈 إخفاء المبالغ بالجنيه (عرض الأسعار والنسب والاتجاهات فقط)</span>
+                </label>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button type="button" onclick="printCurrentReport()" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow cursor-pointer">🖨️ طباعة / حفظ PDF</button>
+                    <button type="button" onclick="sendCurrentReportWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow cursor-pointer">💬 إرسال واتساب</button>
+                    <button type="button" onclick="copyCurrentReportText()" class="px-3 py-2 rounded-xl subtle-box hover:border-gold-500 text-gold-300 text-xs font-extrabold cursor-pointer">📋 نسخ النص</button>
+                    <button type="button" onclick="downloadCurrentReportHTML()" class="px-3 py-2 rounded-xl bg-sky-600/25 border border-sky-400/45 text-sky-300 text-xs font-extrabold cursor-pointer" title="احفظه وافتحه من Chrome للطباعة PDF لو الموبايل مقفول فيه الطباعة">📥 حفظ ملف للطباعة</button>
+                </div>
+            </div>
+
+            <!-- Scrollable One-Page A4 Paper Preview -->
+            <div id="report-sheet-scroll" class="flex-1 overflow-y-auto p-3 sm:p-5 bg-slate-900/95">
+                <div id="report-print-area" class="report-paper max-w-[210mm] mx-auto"></div>
             </div>
         </div>
     </div>
@@ -1449,13 +1754,16 @@
             portfolio: [],
             watchlist: [],
             journal: [],
-            settings: { geminiKey: '', geminiRoute: null, proxyUrl: '', autoSpeak: true, speechRate: 1.0 },
-            privacyMode: false,
+            settings: { geminiKey: '', geminiRoute: null, proxyUrl: '', autoSpeak: true, speechRate: 1.0, voiceEngine: 'auto', geminiVoiceName: 'Charon' },
+            privacyMode: true,
+            studyTicker: 'COMI',
             ohlcv: {},
             recsCount: 7,
             todayPicks: [],
             archive: {},
-            selectedAuditDate: '2026-12-02',
+            selectedAuditDate: null,
+            auditCompareMode: 'current',
+            auditCompareDate: '',
             learnedRules: [],
             chatHistory: [],
             intelCache: {},
@@ -1502,28 +1810,45 @@
             };
         }
 
+        function isUntouchedLegacy19(arr) {
+            if (!Array.isArray(arr) || arr.length !== DEFAULT_19_STOCKS.length) return false;
+            return arr[0]?.ticker === 'ASCM' && arr[0]?.qty === 500 && arr[0]?.avgCost === 52
+                && arr[1]?.ticker === 'MPCO' && arr[1]?.qty === 5000 && arr[18]?.ticker === 'ISMQ';
+        }
+
         function loadAllData() {
             try {
-                const p = localStorage.getItem(KEYS.PORTFOLIO);
-                state.portfolio = (p && JSON.parse(p).length) ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_19_STOCKS));
-            } catch { state.portfolio = JSON.parse(JSON.stringify(DEFAULT_19_STOCKS)); }
+                const rawP = localStorage.getItem(KEYS.PORTFOLIO);
+                const parsedP = rawP ? JSON.parse(rawP) : [];
+                // المحفظة تبدأ فاضية تماماً لبنائها بنفسك على أي موبايل (وإزالة الـ 19 سهم الافتراضيين القدام تلقائياً لو لم تُعدّل)
+                if (!Array.isArray(parsedP) || isUntouchedLegacy19(parsedP)) {
+                    state.portfolio = [];
+                    localStorage.setItem(KEYS.PORTFOLIO, '[]');
+                } else {
+                    state.portfolio = parsedP;
+                }
+            } catch { state.portfolio = []; }
 
             try {
-                const w = localStorage.getItem(KEYS.WATCHLIST);
-                state.watchlist = w ? JSON.parse(w) : [
-                    { ticker: 'COMI', name: 'البنك التجاري الدولي', price: 84.50, change: 0.85, index: 'EGX30', targetPrice: 82.00 },
-                    { ticker: 'TMGH', name: 'مجموعة طلعت مصطفى القابضة', price: 62.40, change: 1.12, index: 'EGX30', targetPrice: 63.00 }
-                ];
+                const rawW = localStorage.getItem(KEYS.WATCHLIST);
+                const parsedW = rawW ? JSON.parse(rawW) : [];
+                state.watchlist = Array.isArray(parsedW) ? parsedW : [];
             } catch { state.watchlist = []; }
 
             try { state.journal = JSON.parse(localStorage.getItem(KEYS.JOURNAL) || '[]'); } catch { state.journal = []; }
             try { state.settings = { ...state.settings, ...JSON.parse(localStorage.getItem(KEYS.SETTINGS) || '{}') }; } catch {}
-            state.privacyMode = localStorage.getItem(KEYS.PRIVACY) === 'true';
+            // خانات تفاصيل وإجمالي المحفظة مقفولة على طول افتراضياً مع كل فتح للتطبيق للخصوصية التامة
+            state.privacyMode = true;
 
             try {
                 const ar = localStorage.getItem(KEYS.ARCHIVE);
-                state.archive = ar ? JSON.parse(ar) : seedHistoricalArchive();
-            } catch { state.archive = seedHistoricalArchive(); }
+                const parsedAr = ar ? JSON.parse(ar) : {};
+                // لو الأرشيف فيه الـ 3 تواريخ التجريبية القديمة فقط، نبدأ بسجل حقيقي فاضي عشان كل يوم يتحفظ يكون من ترشيحاتك الفعلية
+                const keys = Object.keys(parsedAr || {});
+                const isOnlyLegacyDemo = keys.length === 3 && parsedAr['2026-11-22'] && parsedAr['2026-11-28'] && parsedAr['2026-12-02'] && !parsedAr['2026-12-02'].isRealSnapshot;
+                state.archive = isOnlyLegacyDemo ? {} : (parsedAr || {});
+                if (isOnlyLegacyDemo) localStorage.setItem(KEYS.ARCHIVE, '{}');
+            } catch { state.archive = {}; }
 
             try {
                 const lr = localStorage.getItem(KEYS.LEARNED);
@@ -1695,17 +2020,30 @@
            ========================================================================= */
         function togglePrivacyMode() {
             state.privacyMode = !state.privacyMode;
-            saveAllData();
             updatePrivacyUI();
             if (state.currentView === 'home') renderHomeView();
             if (state.currentView === 'portfolio') renderPortfolioView();
-            showToast(state.privacyMode ? '🙈 تم إخفاء أرصدة المحفظة' : '👁️ تم إظهار أرصدة المحفظة', 'info');
+            showToast(state.privacyMode ? '🔒 تم قفل وإخفاء تفاصيل رصيد المحفظة' : '🔓 تم فتح تفاصيل رصيد المحفظة مؤقتاً', 'info');
         }
         function updatePrivacyUI() {
-            const icon = state.privacyMode ? '🙈' : '👁️';
-            document.getElementById('header-privacy-icon').textContent = icon;
-            document.getElementById('header-privacy-label').textContent = state.privacyMode ? 'إظهار الرصيد' : 'إخفاء الرصيد';
-            document.getElementById('card-privacy-icon').textContent = icon;
+            const locked = !!state.privacyMode;
+            const cIcon = document.getElementById('card-privacy-icon');
+            const hSub = document.getElementById('home-privacy-sub');
+            const hBtn = document.getElementById('home-privacy-toggle-btn');
+            const hPanel = document.getElementById('home-balance-panel');
+            if (cIcon) cIcon.textContent = locked ? '🔒' : '🔓';
+            if (hSub) hSub.textContent = locked ? 'مقفولة للخصوصية — اضغط لفتحها مؤقتاً' : 'مفتوحة الآن — اضغط لقفلها وإخفاء الأرصدة';
+            if (hBtn) hBtn.textContent = locked ? '🔓 إظهار' : '🔒 قفل';
+            if (hPanel) hPanel.classList.toggle('hidden', locked);
+
+            const pIcon = document.getElementById('port-privacy-icon');
+            const pTitle = document.getElementById('port-privacy-title');
+            const pBtn = document.getElementById('port-privacy-btn');
+            const pPanel = document.getElementById('port-kpis-panel');
+            if (pIcon) pIcon.textContent = locked ? '🔒' : '🔓';
+            if (pTitle) pTitle.textContent = locked ? 'إجمالي وتفاصيل رصيد المحفظة (مقفولة للخصوصية)' : 'إجمالي وتفاصيل رصيد المحفظة (مفتوحة)';
+            if (pBtn) pBtn.textContent = locked ? '🔓 إظهار' : '🔒 قفل';
+            if (pPanel) pPanel.classList.toggle('hidden', locked);
         }
         function maskEGP(txt) { return state.privacyMode ? '•••••• ج.م' : txt; }
         function maskQty(q) { return state.privacyMode ? '••••' : Number(q).toLocaleString('en-US'); }
@@ -1729,6 +2067,7 @@
             if (viewId === 'home') renderHomeView();
             if (viewId === 'portfolio') renderPortfolioView();
             if (viewId === 'recs') renderTodayRecs();
+            if (viewId === 'study') { populateStudySelect(); renderStudyView(); }
             if (viewId === 'audit') renderAuditView();
             if (viewId === 'watchlist') renderWatchlistView();
             if (viewId === 'tools') { populateAvgSelect(); calcAveraging(); calcPositionSizing(); renderJournal(); }
@@ -1748,10 +2087,16 @@
             const p = state.portfolio.find(s => s.ticker === ticker);
             if (p) return p;
             const w = state.watchlist.find(s => s.ticker === ticker);
-            if (w) return { ...w, qty: 0, avgCost: 0 };
+            if (w) return { ...w, change: w.change || 0, qty: 0, avgCost: 0 };
             const d = EGX_DIRECTORY.find(s => s.ticker === ticker);
-            if (d) return { ...d, change: 0, qty: 0, avgCost: 0 };
+            if (d) return { ...d, change: d.change || 0, qty: 0, avgCost: 0 };
             return { ticker, name: ticker, price: 10, change: 0, index: 'EGX70', qty: 0, avgCost: 0 };
+        }
+
+        function fmtPctBadge(chg) {
+            const v = Number(chg || 0);
+            const cls = v > 0 ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35' : (v < 0 ? 'bg-rose-500/15 text-rose-400 border-rose-500/35' : 'bg-slate-500/15 text-slate-300 border-slate-500/30');
+            return `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-black border ${cls}" dir="ltr">${v >= 0 ? '+' : ''}${v.toFixed(2)}%</span>`;
         }
 
         function hasRealHistory(ticker) {
@@ -2234,6 +2579,11 @@
             const closes = candles.map(c => c.close);
             const last = candles[n - 1];
             const isRealHistory = hasRealHistory(ticker);
+            const prevCandle = n >= 2 ? candles[n - 2] : last;
+            const prevClose = prevCandle ? prevCandle.close : last.close;
+            const dailyChange = (isRealHistory && prevClose > 0)
+                ? Number((((last.close - prevClose) / prevClose) * 100).toFixed(2))
+                : Number((s.change || 0).toFixed(2));
             const hMeta = isRealHistory ? state.realHistoryMeta[ticker] : null;
             const longEmaPeriod = n >= 200 ? 200 : (n >= 100 ? 100 : Math.max(50, n - 5));
             const ema20Arr = calcEMA(closes, 20), ema50Arr = calcEMA(closes, 50), ema200Arr = calcEMA(closes, longEmaPeriod);
@@ -2302,7 +2652,7 @@
             composite360 = Math.max(5, Math.min(99, composite360));
 
             return {
-                stock: s, candles, last, ema20, ema50, ema200, ema20Arr, ema50Arr, ema200Arr,
+                stock: { ...s, change: dailyChange }, prevClose, dailyChange, candles, last, ema20, ema50, ema200, ema20Arr, ema50Arr, ema200Arr,
                 rsiSeries, rsi, macd, atr, atrSL, target1, target2, psarArr, lastPsar,
                 vol20, relVol, support, resistance, pattern, bullCount, totalSignals: 12,
                 shortV: makeV(signals.slice(0, 4)),
@@ -2351,6 +2701,39 @@
             lastVisibleCandles: [],
             chartLayout: null
         };
+
+        function calcExpectedHorizon(a) {
+            const c = Math.max(0.01, a.last.close);
+            const atr = Math.max(c * 0.012, a.atr || (c * 0.025));
+            const adxBoost = (a.adxObj && a.adxObj.adx >= 25) ? 1.2 : ((a.adxObj && a.adxObj.adx < 18) ? 0.85 : 1.0);
+            const dist1 = Math.max(0, a.target1 - c);
+            const dist2 = Math.max(0, a.target2 - c);
+
+            const t1Min = Math.max(3, Math.min(18, Math.round(dist1 / (atr * 0.62 * adxBoost))));
+            const t1Max = Math.max(t1Min + 3, Math.min(28, Math.round(dist1 / (atr * 0.30 * adxBoost))));
+            const t2Min = Math.max(t1Max, Math.min(35, Math.round(dist2 / (atr * 0.50 * adxBoost))));
+            const t2Max = Math.max(t2Min + 6, Math.min(60, Math.round(dist2 / (atr * 0.24 * adxBoost))));
+
+            const fmtDur = (dMin, dMax) => {
+                if (dMax <= 14) return `${dMin}-${dMax} جلسات`;
+                const wMin = Math.max(1, Math.round(dMin / 5));
+                const wMax = Math.max(wMin + 1, Math.round(dMax / 5));
+                if (wMax <= 7) return `${wMin}-${wMax} أسابيع`;
+                const mMin = Math.max(1, Math.round(wMin / 4));
+                const mMax = Math.max(mMin + 1, Math.round(wMax / 4));
+                return `${mMin}-${mMax} شهور`;
+            };
+
+            const t1Pct = ((a.target1 - c) / c) * 100;
+            const t2Pct = ((a.target2 - c) / c) * 100;
+            return {
+                t1Text: fmtDur(t1Min, t1Max),
+                t2Text: fmtDur(t2Min, t2Max),
+                t1Pct: t1Pct.toFixed(1),
+                t2Pct: t2Pct.toFixed(1),
+                summary: `هدف1 (${fmtDur(t1Min, t1Max)}) • هدف2 (${fmtDur(t2Min, t2Max)})`
+            };
+        }
 
         function getDetailedDecision(a) {
             const s = a.stock;
@@ -3196,16 +3579,142 @@
             if (page === 'learn') setTimeout(drawAuditHistoryChart, 60);
         }
 
-        function evalAuditPick(p) {
-            const curr = getStockMeta(p.ticker).price;
-            const retPct = ((curr - p.entryPrice) / p.entryPrice) * 100;
+        function getPriceForCompareDate(ticker, compareMode = 'current', compareDateStr = '') {
+            const a = analyzeStock(ticker);
+            if (compareMode !== 'custom' || !compareDateStr) {
+                return {
+                    price: a.last.close,
+                    dayChange: a.dailyChange,
+                    dateUsed: a.last.time || new Date().toISOString().slice(0, 10),
+                    isLive: true
+                };
+            }
+            const candles = state.ohlcv[ticker] || a.candles || [];
+            if (candles.length) {
+                let idx = -1;
+                for (let i = candles.length - 1; i >= 0; i--) {
+                    if ((candles[i].time || '') <= compareDateStr) { idx = i; break; }
+                }
+                if (idx >= 0) {
+                    const c = candles[idx];
+                    const prev = idx > 0 ? candles[idx - 1] : c;
+                    const chg = prev && prev.close > 0 ? Number((((c.close - prev.close) / prev.close) * 100).toFixed(2)) : 0;
+                    return { price: c.close, dayChange: chg, dateUsed: c.time, isLive: false };
+                }
+            }
+            return {
+                price: a.last.close,
+                dayChange: a.dailyChange,
+                dateUsed: compareDateStr,
+                isLive: true
+            };
+        }
+
+        function evalAuditPick(p, compareMode = 'current', compareDateStr = '') {
+            const snap = getPriceForCompareDate(p.ticker, compareMode, compareDateStr);
+            const curr = snap.price;
+            const entry = Number(p.entryPrice || p.price || curr);
+            const retPct = entry > 0 ? ((curr - entry) / entry) * 100 : 0;
             let status = '🟡 متعادل', cls = 'bg-amber-500/15 text-amber-400 border-amber-500/35', isWin = false, hitTarget = false;
-            if (curr >= p.target1) { status = '🎯 حقق الهدف'; cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50'; isWin = true; hitTarget = true; }
+            if (curr >= p.target2) { status = '🚀 حقق الهدف 2'; cls = 'bg-emerald-500/25 text-emerald-200 border-emerald-400/60'; isWin = true; hitTarget = true; }
+            else if (curr >= p.target1) { status = '🎯 حقق الهدف 1'; cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50'; isWin = true; hitTarget = true; }
             else if (curr <= p.stopLoss) { status = '🔴 كسر وقف الخسارة'; cls = 'bg-rose-500/15 text-rose-400 border-rose-500/35'; isWin = false; }
-            else if (retPct > 0.8) { status = '🟢 رابح'; cls = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35'; isWin = true; }
-            else if (retPct < -0.8) { status = '🔴 خاسر'; cls = 'bg-rose-500/15 text-rose-400 border-rose-500/35'; isWin = false; }
+            else if (retPct > 0.5) { status = '🟢 رابح'; cls = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35'; isWin = true; }
+            else if (retPct < -0.5) { status = '🔴 خاسر'; cls = 'bg-rose-500/15 text-rose-400 border-rose-500/35'; isWin = false; }
             const progress = Math.max(0, Math.min(100, ((curr - p.stopLoss) / Math.max(0.01, p.target2 - p.stopLoss)) * 100));
-            return { curr, retPct, status, cls, isWin, hitTarget, progress };
+            return {
+                curr,
+                entry,
+                retPct,
+                compDayChange: snap.dayChange,
+                compDateUsed: snap.dateUsed,
+                recDayChange: Number(p.recDayChange ?? p.change ?? 0),
+                status, cls, isWin, hitTarget, progress
+            };
+        }
+
+        function saveTodayRecommendationsSnapshot(silent = false) {
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const picks = computeQuantPicks(state.recsCount).map(p => ({
+                ...p,
+                entryPrice: p.price,
+                recDayChange: Number(p.change || 0)
+            }));
+            state.todayPicks = picks;
+            state.archive[todayStr] = {
+                date: todayStr,
+                count: picks.length,
+                realMarketCount: getRealHistoryCount(),
+                savedAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+                isRealSnapshot: true,
+                picks
+            };
+            state.selectedAuditDate = todayStr;
+            saveAllData();
+            if (state.currentView === 'audit') renderAuditView();
+            if (state.currentView === 'home') renderHomeView();
+            if (!silent) {
+                showToast(`💾 تم حفظ نسخة ترشيحات اليوم (${picks.length} سهم بتاريخ ${todayStr}) في سجل الهيستوري`, 'success');
+            }
+            return todayStr;
+        }
+
+        function deleteSelectedAuditDate() {
+            const d = state.selectedAuditDate;
+            if (!d || !state.archive[d]) { showToast('لا يوجد تاريخ محدد لحذفه', 'warning'); return; }
+            showConfirm('حذف تاريخ من الهيستوري', `هل متأكد من حذف ترشيحات يوم ${d} من سجل المقارنات؟`, () => {
+                delete state.archive[d];
+                const rem = Object.keys(state.archive).sort().reverse();
+                state.selectedAuditDate = rem[0] || null;
+                saveAllData();
+                renderAuditView();
+                renderHomeView();
+                showToast(`🗑️ تم حذف سجل يوم ${d}`, 'info');
+            });
+        }
+
+        function onAuditCompareModeChange(mode) {
+            state.auditCompareMode = mode;
+            const dateInp = document.getElementById('audit-compare-date');
+            if (dateInp) {
+                dateInp.classList.toggle('hidden', mode !== 'custom');
+                if (mode === 'custom' && !state.auditCompareDate) {
+                    state.auditCompareDate = new Date().toISOString().slice(0, 10);
+                    dateInp.value = state.auditCompareDate;
+                }
+            }
+            if (state.selectedAuditDate) renderAuditDayPage(state.selectedAuditDate);
+        }
+
+        function onAuditCompareDateChange(val) {
+            state.auditCompareDate = val;
+            state.auditCompareMode = 'custom';
+            const sel = document.getElementById('audit-compare-mode');
+            if (sel) sel.value = 'custom';
+            if (state.selectedAuditDate) renderAuditDayPage(state.selectedAuditDate);
+        }
+
+        function setQuickCompareOffset(daysOffset) {
+            if (daysOffset === 0) {
+                state.auditCompareMode = 'current';
+                const sel = document.getElementById('audit-compare-mode');
+                const inp = document.getElementById('audit-compare-date');
+                if (sel) sel.value = 'current';
+                if (inp) inp.classList.add('hidden');
+            } else {
+                const baseStr = state.selectedAuditDate || new Date().toISOString().slice(0, 10);
+                const dt = new Date(baseStr + 'T12:00:00');
+                dt.setDate(dt.getDate() + daysOffset);
+                const todayIso = new Date().toISOString().slice(0, 10);
+                const targetIso = dt.toISOString().slice(0, 10);
+                state.auditCompareDate = targetIso > todayIso ? todayIso : targetIso;
+                state.auditCompareMode = 'custom';
+                const sel = document.getElementById('audit-compare-mode');
+                const inp = document.getElementById('audit-compare-date');
+                if (sel) sel.value = 'custom';
+                if (inp) { inp.classList.remove('hidden'); inp.value = state.auditCompareDate; }
+            }
+            if (state.selectedAuditDate) renderAuditDayPage(state.selectedAuditDate);
         }
 
         function computeCumulativeAudit() {
@@ -3213,7 +3722,7 @@
             const byDriver = {};
             Object.values(state.archive).forEach(day => {
                 (day.picks || []).forEach(p => {
-                    const ev = evalAuditPick(p);
+                    const ev = evalAuditPick(p, 'current', '');
                     total++; sumRet += ev.retPct;
                     if (ev.isWin) { wins++; winSum += ev.retPct; } else { losses++; lossSum += ev.retPct; }
                     const drv = p.driver || 'Bar Signals';
@@ -3236,23 +3745,59 @@
             const dates = Object.keys(state.archive).sort().reverse();
             if (!state.selectedAuditDate || !state.archive[state.selectedAuditDate]) state.selectedAuditDate = dates[0] || null;
 
+            const histSel = document.getElementById('audit-history-select');
+            if (histSel) {
+                histSel.innerHTML = dates.length ? '' : '<option value="">-- لا توجد أيام محفوظة بعد --</option>';
+                dates.forEach(d => {
+                    const dayObj = state.archive[d];
+                    const cnt = (dayObj.picks || []).length;
+                    const o = document.createElement('option');
+                    o.value = d;
+                    o.textContent = `📅 ${d} (${cnt} سهم)${dayObj.savedAt ? ` • ${dayObj.savedAt}` : ''}`;
+                    if (d === state.selectedAuditDate) o.selected = true;
+                    histSel.appendChild(o);
+                });
+            }
+
+            const cmpSel = document.getElementById('audit-compare-mode');
+            const cmpInp = document.getElementById('audit-compare-date');
+            if (cmpSel) cmpSel.value = state.auditCompareMode || 'current';
+            if (cmpInp) {
+                cmpInp.classList.toggle('hidden', state.auditCompareMode !== 'custom');
+                if (state.auditCompareDate) cmpInp.value = state.auditCompareDate;
+            }
+
             const pills = document.getElementById('audit-date-pills');
-            pills.innerHTML = '';
+            pills.innerHTML = dates.length ? '' : '<span class="text-xs text-slate-400">اضغط "💾 احفظ ترشيحات اليوم في الهيستوري" لتسجيل أول يوم والمقارنة معه لاحقاً.</span>';
             dates.forEach(d => {
                 const isSel = d === state.selectedAuditDate;
+                const cnt = (state.archive[d].picks || []).length;
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.onclick = () => selectAuditDate(d);
                 btn.className = isSel
                     ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-gold-500 text-navy-950 cursor-pointer'
                     : 'px-3 py-1.5 rounded-xl text-xs font-bold subtle-box text-slate-300 hover:border-gold-500 cursor-pointer';
-                btn.textContent = d;
+                btn.textContent = `${d} (${cnt})`;
                 pills.appendChild(btn);
             });
 
             if (state.selectedAuditDate) {
                 document.getElementById('audit-date-picker').value = state.selectedAuditDate;
                 renderAuditDayPage(state.selectedAuditDate);
+            } else {
+                document.getElementById('audit-day-title').textContent = 'سجل هيستوري الترشيحات فارغ حالياً';
+                document.getElementById('audit-day-list').innerHTML = `
+                    <div class="rounded-2xl card-box border-2 border-dashed border-cyan-500/35 p-7 text-center space-y-3">
+                        <div class="text-4xl">📅</div>
+                        <h3 class="text-base font-black text-white">ابدأ سجل هيستوري الترشيحات اليومي</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">كل ما تضغط "تحديث السوق بالكامل" أو "حفظ ترشيحات اليوم"، البرنامج بيحفظلك قائمة الترشيحات (7 أو 10 أو 15 أو 20 سهم) بأسعارها ونسبة تغيرها في اليوم ده عشان تقارنها بعد أسبوع أو في أي تاريخ.</p>
+                        <button type="button" onclick="saveTodayRecommendationsSnapshot(false)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow cursor-pointer">
+                            💾 احفظ ترشيحات اليوم الآن (${state.recsCount} سهم)
+                        </button>
+                    </div>`;
+                ['day-kpi-count', 'day-kpi-winrate', 'day-kpi-avgret', 'day-kpi-targets'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = '0'; });
+                const bestEl = document.getElementById('day-kpi-best'); if (bestEl) bestEl.textContent = '--';
             }
 
             // Render Page 2 Cumulative Stats
@@ -3279,25 +3824,37 @@
         }
 
         function selectAuditDate(d) {
+            if (!d) return;
             state.selectedAuditDate = d;
             renderAuditView();
+        }
+
+        function getAuditComparisonContext(dateStr) {
+            const mode = state.auditCompareMode || 'current';
+            const targetDate = mode === 'custom' && state.auditCompareDate ? state.auditCompareDate : new Date().toISOString().slice(0, 10);
+            const diffDays = Math.max(0, Math.round((new Date(targetDate + 'T12:00:00') - new Date(dateStr + 'T12:00:00')) / (1000 * 60 * 60 * 24)));
+            const label = mode === 'current'
+                ? `اليوم الحالي (${targetDate})`
+                : `تاريخ ${targetDate}`;
+            return { mode, targetDate, diffDays, label };
         }
 
         function renderAuditDayPage(dateStr) {
             const day = state.archive[dateStr];
             const list = document.getElementById('audit-day-list');
             const title = document.getElementById('audit-day-title');
-            if (!day) {
-                title.textContent = `لا توجد توصيات مسجلة بتاريخ ${dateStr}`;
+            if (!day || !day.picks || !day.picks.length) {
+                title.textContent = `لا توجد ترشيحات مسجلة بتاريخ ${dateStr} — اختر تاريخاً من القائمة أعلاه`;
                 list.innerHTML = '';
                 return;
             }
-            title.textContent = `تقييم توصيات يوم ${dateStr} حتى أسعار اليوم:`;
+            const ctx = getAuditComparisonContext(dateStr);
+            title.textContent = `📊 مقارنة ترشيحات يوم ${dateStr} (${day.picks.length} سهم) مع ${ctx.label}${ctx.diffDays > 0 ? ` — بعد ${ctx.diffDays} يوم` : ' (نفس اليوم)'}:`;
             let wins = 0, targets = 0, sumRet = 0, best = null;
             list.innerHTML = '';
 
             day.picks.forEach(p => {
-                const ev = evalAuditPick(p);
+                const ev = evalAuditPick(p, ctx.mode, ctx.targetDate);
                 if (ev.isWin) wins++;
                 if (ev.hitTarget) targets++;
                 sumRet += ev.retPct;
@@ -3311,19 +3868,36 @@
                             <span class="px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-400 text-xs font-black">#${p.rank}</span>
                             <strong class="text-sm text-white mr-1.5">${p.name}</strong>
                             <span class="font-mono text-xs text-slate-400">${p.ticker}</span>
+                            ${p.score ? `<span class="px-1.5 py-0.5 rounded bg-white/5 text-gold-300 text-[10px] font-bold mr-1">تقييم ${p.score}</span>` : ''}
                         </div>
                         <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${ev.cls}">${ev.status}</span>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">سعر وقت الترشيح</div><div class="font-bold text-white">${fmtPrice(p.entryPrice)}</div></div>
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">السعر الحالي الآن</div><div class="font-black text-gold-400">${fmtPrice(ev.curr)}</div></div>
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">المكسب / الخسارة</div><div class="font-black ${ev.retPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${ev.retPct >= 0 ? '+' : ''}${ev.retPct.toFixed(2)}%</div></div>
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الأهداف / الوقف</div><div class="font-bold text-slate-200">${fmtPrice(p.target1)} / <span class="text-rose-400">${fmtPrice(p.stopLoss)}</span></div></div>
+                        <div class="subtle-box p-2 rounded-xl">
+                            <div class="text-[10px] text-slate-400">يوم التوصية (${dateStr.slice(5)})</div>
+                            <div class="font-black text-white">${fmtPrice(ev.entry)}</div>
+                            <div class="mt-0.5">${fmtPctBadge(ev.recDayChange)}</div>
+                        </div>
+                        <div class="subtle-box p-2 rounded-xl">
+                            <div class="text-[10px] text-slate-400">${ctx.mode === 'current' ? 'اليوم الحالي' : `يوم المقارنة (${ev.compDateUsed.slice(5)})`}</div>
+                            <div class="font-black text-gold-400">${fmtPrice(ev.curr)}</div>
+                            <div class="mt-0.5">${fmtPctBadge(ev.compDayChange)}</div>
+                        </div>
+                        <div class="subtle-box p-2 rounded-xl border ${ev.retPct >= 0 ? 'border-emerald-500/35' : 'border-rose-500/35'}">
+                            <div class="text-[10px] text-slate-400">صافي التغير بين اليومين</div>
+                            <div class="text-base font-black ${ev.retPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}" dir="ltr">${ev.retPct >= 0 ? '+' : ''}${ev.retPct.toFixed(2)}%</div>
+                            <div class="text-[9px] text-slate-400">${ctx.diffDays > 0 ? `خلال ${ctx.diffDays} يوم` : 'فارق فوري'}</div>
+                        </div>
+                        <div class="subtle-box p-2 rounded-xl">
+                            <div class="text-[10px] text-slate-400">هدف 1 / وقف الخسارة</div>
+                            <div class="font-bold text-emerald-400">${fmtPrice(p.target1)}</div>
+                            <div class="text-[10px] font-bold text-rose-400">وقف: ${fmtPrice(p.stopLoss)}</div>
+                        </div>
                     </div>
 
                     <div class="space-y-1">
-                        <div class="flex justify-between text-[10px] text-slate-400"><span>وقف الخسارة</span><span>تقدم السهم نحو الهدف</span><span>الهدف 2</span></div>
+                        <div class="flex justify-between text-[10px] text-slate-400"><span>وقف الخسارة</span><span>تقدم السهم نحو الهدف</span><span>الهدف 2 (${fmtPrice(p.target2)})</span></div>
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                             <div class="h-full ${ev.retPct >= 0 ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${ev.progress}%"></div>
                         </div>
@@ -3331,6 +3905,7 @@
 
                     <div class="flex flex-wrap gap-2 text-[11px] font-bold">
                         <button type="button" onclick="openCompassBoard('${p.ticker}')" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 cursor-pointer">🎬 البوصلة التحليلية</button>
+                        <button type="button" onclick="openReportModal('stock','${p.ticker}')" class="px-3 py-1.5 rounded-xl subtle-box text-gold-300 cursor-pointer">🖨️ تقرير السهم</button>
                         <button type="button" onclick="openInstantPriceModal('${p.ticker}')" class="px-3 py-1.5 rounded-xl subtle-box text-gold-400 cursor-pointer">⚡ تحديث السعر</button>
                         <a href="https://www.mubasher.info/markets/EGX/stocks/${p.ticker}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl subtle-box text-sky-400">📰 مباشر ↗</a>
                     </div>
@@ -3343,7 +3918,7 @@
             const avg = sumRet / day.picks.length;
             document.getElementById('day-kpi-avgret').textContent = `${avg >= 0 ? '+' : ''}${avg.toFixed(2)}%`;
             document.getElementById('day-kpi-targets').textContent = targets;
-            document.getElementById('day-kpi-best').textContent = best ? `${best.ticker} (+${best.ret.toFixed(1)}%)` : '--';
+            document.getElementById('day-kpi-best').textContent = best ? `${best.ticker} (${best.ret >= 0 ? '+' : ''}${best.ret.toFixed(1)}%)` : '--';
         }
 
         function drawAuditHistoryChart() {
@@ -3419,6 +3994,13 @@
         function renderHomeView() {
             const st = calcPortfolioStats();
             const cum = computeCumulativeAudit();
+            const syncLbl = document.getElementById('home-last-sync-label');
+            if (syncLbl) {
+                const realCnt = getRealHistoryCount();
+                syncLbl.textContent = state.lastMarketSync
+                    ? `${state.lastMarketSync} (${realCnt} سهم محدث)`
+                    : (realCnt > 0 ? `${realCnt} سهم محدث` : 'اضغط "تحديث السوق بالكامل" لجلب آخر أسعار اليوم');
+            }
             document.getElementById('home-total-val').textContent = maskEGP(`${Math.round(st.totalVal).toLocaleString('en-US')} ج.م`);
             document.getElementById('home-total-cost').textContent = maskEGP(`${Math.round(st.totalCost).toLocaleString('en-US')} ج.م`);
             const pnlEl = document.getElementById('home-total-pnl');
@@ -3426,10 +4008,14 @@
             pnlEl.className = `text-sm sm:text-base font-black mt-0.5 ${state.privacyMode ? 'privacy-masked' : (st.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400')}`;
             document.getElementById('home-total-pnl-pct').textContent = `${st.pnlPct >= 0 ? '+' : ''}${st.pnlPct.toFixed(2)}%`;
             document.getElementById('home-stock-count').textContent = `${state.portfolio.length} سهم`;
-            document.getElementById('menu-port-count').textContent = state.portfolio.length;
+            const wBadge = document.getElementById('menu-watch-count');
+            if (wBadge) wBadge.textContent = `${state.watchlist.length} سهم`;
+            const mPort = document.getElementById('menu-port-count');
+            if (mPort) mPort.textContent = state.portfolio.length;
             document.getElementById('menu-accuracy-pill').textContent = `دقة ${cum.winRate}%`;
-            document.getElementById('home-alpha-text').textContent = st.pnlPct > -0.46 ? '🏆 متفوق على السوق' : '📉 أقل من السوق';
-            document.getElementById('home-risk-badge').textContent = st.maxW > 25 ? `⚠️ تركز ${st.maxW.toFixed(0)}%` : '✅ متوازن جيداً';
+            document.getElementById('home-alpha-text').textContent = state.portfolio.length ? (st.pnlPct > -0.46 ? '🏆 متفوق على السوق' : '📉 أقل من السوق') : 'أضف أسهمك أولاً';
+            document.getElementById('home-risk-badge').textContent = state.portfolio.length ? (st.maxW > 25 ? `⚠️ تركز ${st.maxW.toFixed(0)}%` : '✅ متوازن جيداً') : 'جاهزة للبناء';
+            updatePrivacyUI();
         }
 
         function renderPortfolioView() {
@@ -3438,10 +4024,24 @@
             document.getElementById('port-kpi-pnl').textContent = `${maskEGP(`${st.pnl >= 0 ? '+' : ''}${Math.round(st.pnl).toLocaleString('en-US')} ج.م`)} (${st.pnlPct.toFixed(1)}%)`;
             document.getElementById('port-kpi-risk').textContent = st.maxW > 25 ? `⚠️ ${st.maxName} (${st.maxW.toFixed(1)}%)` : `✅ متوازن (أعلى سهم ${st.maxW.toFixed(1)}%)`;
 
+            updatePrivacyUI();
             const q = (document.getElementById('port-search-input').value || '').trim().toLowerCase();
             const f = document.getElementById('port-filter-select').value;
             const grid = document.getElementById('portfolio-cards-grid');
             grid.innerHTML = '';
+
+            if (!state.portfolio.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl card-box border-2 border-dashed border-gold-500/40 p-8 text-center space-y-3">
+                        <div class="text-4xl">💼</div>
+                        <h3 class="text-base font-black text-white">محفظتك فاضية وجاهزة تبنيها بنفسك</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">أضف الأسهم اللي معاك بكمياتها ومتوسط أسعار الشراء، وهتظهرلك تلقائياً مع آخر سعر ونسبة التغير عن اليوم السابق وتقارير يومية.</p>
+                        <button type="button" onclick="openAddStockModal('portfolio')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs sm:text-sm font-black shadow-lg cursor-pointer">
+                            + أضف أول سهم في محفظتي
+                        </button>
+                    </div>`;
+                return;
+            }
 
             state.portfolio.filter(s => {
                 if (q && !s.name.toLowerCase().includes(q) && !s.ticker.toLowerCase().includes(q)) return false;
@@ -3468,8 +4068,8 @@
                             </div>
                         </div>
                         <div class="text-left shrink-0">
-                            <div class="text-base font-black text-white">${fmtPrice(s.price)} <span class="text-[10px] text-slate-400">ج.م</span></div>
-                            <div class="text-xs font-extrabold ${s.change >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${s.change >= 0 ? '+' : ''}${Number(s.change).toFixed(2)}%</div>
+                            <div class="text-base font-black text-white">${fmtPrice(a.last.close)} <span class="text-[10px] text-slate-400">ج.م</span></div>
+                            <div class="mt-0.5">${fmtPctBadge(a.dailyChange)}</div>
                         </div>
                     </div>
 
@@ -3508,6 +4108,11 @@
                         </div>
                     </details>
 
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] font-extrabold">
+                        <button type="button" onclick="shareSingleStockWhatsApp('${s.ticker}')" class="py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600/30 cursor-pointer">💬 شير واتساب</button>
+                        <button type="button" onclick="openReportModal('stock','${s.ticker}')" class="py-1.5 rounded-xl bg-gold-500/15 border border-gold-500/35 text-gold-300 hover:bg-gold-500/25 cursor-pointer">🖨️ طباعة / PDF</button>
+                    </div>
+
                     <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
                         <button type="button" onclick="openInstantPriceModal('${s.ticker}')" class="py-1.5 rounded-xl subtle-box text-gold-400 cursor-pointer">⚡ سعر</button>
                         <button type="button" onclick="openVoiceDrawerForStock('${s.ticker}')" class="py-1.5 rounded-xl subtle-box text-purple-300 cursor-pointer">🤖 اسأل</button>
@@ -3541,12 +4146,14 @@
             return pool.map(item => {
                 const a = analyzeStock(item.ticker);
                 const dec = getDetailedDecision(a);
+                const hz = calcExpectedHorizon(a);
                 const score = a.composite360;
                 return {
-                    ticker: item.ticker, name: item.name, index: item.index, price: a.last.close, entryPrice: a.last.close,
+                    ticker: item.ticker, name: item.name, index: item.index, price: a.last.close, change: a.dailyChange, prevClose: a.prevClose, entryPrice: a.last.close,
                     target1: Number(a.target1.toFixed(a.last.close < 5 ? 3 : 2)),
                     target2: Number(a.target2.toFixed(a.last.close < 5 ? 3 : 2)),
                     stopLoss: Number(a.atrSL.toFixed(a.last.close < 5 ? 3 : 2)),
+                    horizonT1: hz.t1Text, horizonT2: hz.t2Text, t1Pct: hz.t1Pct, t2Pct: hz.t2Pct,
                     score, rr: a.rr, bullCount: a.bullCount, pattern: a.pattern.name,
                     minerviniStage: a.minervini.stage, ichimokuStatus: a.ichimoku.status,
                     smartMoneyLabel: a.smartMoney.label, rsRating: a.rsRating.rating,
@@ -3575,13 +4182,9 @@
                 showToast('🌐 جاري سحب تاريخ سنتين (2Y) للسوق المصري بالكامل عشان الترشيحات تتبني على السوق كله...', 'info');
                 await syncAllStocksLive('market');
             }
-            const todayStr = new Date().toISOString().slice(0, 10);
-            state.todayPicks = computeQuantPicks(state.recsCount);
-            state.archive[todayStr] = { picks: state.todayPicks };
-            state.selectedAuditDate = todayStr;
-            saveAllData();
+            const todayStr = saveTodayRecommendationsSnapshot(true);
             renderTodayRecs();
-            showToast(`🏆 تم فحص السوق كله (تاريخ سنتين) وحفظ أفضل ${state.todayPicks.length} أسهم بتاريخ ${todayStr}`, 'success');
+            showToast(`🏆 تم فحص السوق بالكامل (تاريخ سنتين) وحفظ أفضل ${state.todayPicks.length} أسهم في هيستوري يوم ${todayStr}`, 'success');
         }
         function renderTodayRecs() {
             state.todayPicks = computeQuantPicks(state.recsCount);
@@ -3629,9 +4232,9 @@
                         <span class="px-2 py-0.5 rounded-lg subtle-box text-purple-300">🐋 ${p.smartMoneyLabel || 'سيولة'} • RS ${p.rsRating || 80}/99</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">السعر</div><div class="font-black text-white">${fmtPrice(p.price)}</div></div>
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الهدف 1</div><div class="font-extrabold text-emerald-400">${fmtPrice(p.target1)}</div></div>
-                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الهدف 2</div><div class="font-extrabold text-emerald-300">${fmtPrice(p.target2)}</div></div>
+                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">آخر سعر والتغير</div><div class="font-black text-white">${fmtPrice(p.price)}</div><div class="mt-0.5">${fmtPctBadge(p.change)}</div></div>
+                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الهدف 1 (+${p.t1Pct || '--'}%)</div><div class="font-extrabold text-emerald-400">${fmtPrice(p.target1)}</div><div class="text-[9px] text-slate-400">⏱️ ${p.horizonT1 || '--'}</div></div>
+                        <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الهدف 2 (+${p.t2Pct || '--'}%)</div><div class="font-extrabold text-emerald-300">${fmtPrice(p.target2)}</div><div class="text-[9px] text-slate-400">⏱️ ${p.horizonT2 || '--'}</div></div>
                         <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">وقف ATR</div><div class="font-extrabold text-rose-400">${fmtPrice(p.stopLoss)}</div></div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
@@ -3662,7 +4265,7 @@
                 card.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div><h3 class="text-sm font-extrabold text-white">${w.name}</h3><span class="font-mono text-xs text-gold-400 font-bold">${w.ticker}</span></div>
-                        <div class="text-left"><div class="text-base font-black text-white">${fmtPrice(w.price)} ج.م</div><div class="text-[11px] font-bold ${hit ? 'text-emerald-400' : 'text-slate-400'}">${w.targetPrice ? (hit ? '🎯 وصل لسعر الشراء!' : `المستهدف: ${fmtPrice(w.targetPrice)}`) : ''}</div></div>
+                        <div class="text-left"><div class="text-base font-black text-white">${fmtPrice(a.last.close)} ج.م</div><div class="mt-0.5">${fmtPctBadge(a.dailyChange)}</div><div class="text-[10px] font-bold mt-0.5 ${hit ? 'text-emerald-400' : 'text-slate-400'}">${w.targetPrice ? (hit ? '🎯 وصل لسعر الشراء!' : `المستهدف: ${fmtPrice(w.targetPrice)}`) : ''}</div></div>
                     </div>
                     <button type="button" onclick="openCompassBoard('${w.ticker}')" class="w-full py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 text-xs font-black cursor-pointer">🎬 البوصلة التحليلية</button>
                     <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
@@ -3683,6 +4286,120 @@
             openModal('modal-edit-pos');
         }
         function removeWatch(idx) { state.watchlist.splice(idx, 1); saveAllData(); renderWatchlistView(); }
+
+        function populateStudySelect() {
+            const q = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
+            const sel = document.getElementById('study-stock-select');
+            if (!sel) return;
+            const prev = state.studyTicker || 'COMI';
+            const filtered = EGX_DIRECTORY.filter(s => !q || s.name.toLowerCase().includes(q) || s.ticker.toLowerCase().includes(q));
+            sel.innerHTML = '';
+            filtered.forEach(s => {
+                const o = document.createElement('option');
+                o.value = s.ticker;
+                const chg = Number(s.change || 0);
+                o.textContent = `${hasRealHistory(s.ticker) ? '✅ ' : ''}${s.name} (${s.ticker}) — ${fmtPrice(s.price)} (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%)`;
+                if (s.ticker === prev) o.selected = true;
+                sel.appendChild(o);
+            });
+            if (filtered.length && !filtered.some(x => x.ticker === prev)) {
+                state.studyTicker = filtered[0].ticker;
+                sel.value = state.studyTicker;
+                renderStudyView();
+            }
+        }
+
+        function selectStudyStock(tk) {
+            if (!tk) return;
+            state.studyTicker = tk;
+            renderStudyView();
+            if (!hasRealHistory(tk) && (state.settings.proxyUrl || '').trim()) {
+                fetchSingleStockHistory(tk, false, '2y').then(ok => { if (ok) renderStudyView(); });
+            }
+        }
+
+        function renderStudyView() {
+            const box = document.getElementById('study-result-box');
+            if (!box) return;
+            const tk = state.studyTicker || 'COMI';
+            const a = analyzeStock(tk);
+            const s = a.stock;
+            const dec = getDetailedDecision(a);
+            const hz = calcExpectedHorizon(a);
+            const hi52 = a.minervini.hi6m;
+            const lo52 = a.minervini.lo6m;
+            const inPort = state.portfolio.find(x => x.ticker === tk);
+
+            box.innerHTML = `
+                <div class="rounded-2xl card-box p-4 sm:p-5 border border-gold-500/40 space-y-4 shadow-xl">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="font-mono text-xs font-black px-2 py-0.5 rounded bg-gold-500/20 text-gold-300">${s.ticker}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 text-slate-300">${s.index || 'EGX70'}</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${a.isRealHistory ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${a.isRealHistory ? `✅ تاريخ حقيقي ${a.historyCount} جلسة (${a.historyYears} سنة)` : '⚠️ بيانات مبدئية — اضغط تحديث'}</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-black text-white mt-1.5">${s.name}</h3>
+                            <div class="text-[11px] text-slate-400">آخر جلسة: ${a.last.time || '--'} • الإغلاق السابق: ${fmtPrice(a.prevClose)} ج.م</div>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-2xl font-black text-white">${fmtPrice(a.last.close)} <span class="text-xs text-slate-400">ج.م</span></div>
+                            <div class="mt-1 flex items-center justify-end gap-1.5">
+                                ${fmtPctBadge(a.dailyChange)}
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-gold-500/20 text-gold-300 border border-gold-500/35">360°: ${a.composite360}/100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unified Decision Banner -->
+                    <div class="rounded-xl subtle-box p-3.5 border border-white/10 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-gold-400">القرار الاسترشادي الشامل:</span>
+                            <span class="px-3 py-1 rounded-xl text-xs font-black bg-gold-500 text-navy-950">${dec.action}</span>
+                        </div>
+                        <p class="text-xs text-slate-200 leading-relaxed">${dec.reason}</p>
+                        <p class="text-[11px] font-bold text-cyan-300">${dec.portAdvice}</p>
+                    </div>
+
+                    <!-- Primary Study Action Buttons -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-black">
+                        <button type="button" onclick="openCompassBoard('${s.ticker}')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-navy-950 shadow cursor-pointer">🎬 البوصلة (فيديو+صوت)</button>
+                        <button type="button" onclick="openReportModal('stock','${s.ticker}')" class="py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 shadow cursor-pointer">🖨️ تقرير مفصل PDF</button>
+                        <button type="button" onclick="shareSingleStockWhatsApp('${s.ticker}')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">💬 شير مفصل واتساب</button>
+                        <button type="button" onclick="openVoiceDrawerForStock('${s.ticker}')" class="py-2.5 px-3 rounded-xl subtle-box border-purple-500/40 text-purple-300 cursor-pointer">🎙️ اسأل المستشار</button>
+                    </div>
+
+                    <!-- Key Targets, Horizon & Levels -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">هدف 1 (+${hz.t1Pct}%)</div><div class="text-base font-black text-emerald-400">${fmtPrice(a.target1)}</div><div class="text-[10px] text-cyan-300">⏱️ ${hz.t1Text}</div></div>
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">هدف 2 (+${hz.t2Pct}%)</div><div class="text-base font-black text-emerald-300">${fmtPrice(a.target2)}</div><div class="text-[10px] text-cyan-300">⏱️ ${hz.t2Text}</div></div>
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">الدعم / المقاومة</div><div class="font-black text-white">${fmtPrice(a.support)} / ${fmtPrice(a.resistance)}</div><div class="text-[10px] text-slate-400">Pivot: ${fmtPrice(a.pivots.P)}</div></div>
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">وقف الخسارة ATR</div><div class="text-base font-black text-rose-400">${fmtPrice(a.atrSL)}</div><div class="text-[10px] text-gold-300">R/R 1 : ${a.rr}</div></div>
+                    </div>
+
+                    <!-- 3 Timeframes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                        <div class="rounded-xl subtle-box p-3 space-y-1"><div class="flex justify-between font-extrabold"><span>⚡ قصير الأجل</span><span class="px-2 py-0.5 rounded border text-[10px] ${badgeCls(a.shortV.color)}">${trendShortArrow(a.shortV)}</span></div><p class="text-[11px] text-slate-300">${dec.shortDesc}</p></div>
+                        <div class="rounded-xl subtle-box p-3 space-y-1"><div class="flex justify-between font-extrabold"><span>📊 متوسط الأجل</span><span class="px-2 py-0.5 rounded border text-[10px] ${badgeCls(a.medV.color)}">${trendShortArrow(a.medV)}</span></div><p class="text-[11px] text-slate-300">${dec.medDesc}</p></div>
+                        <div class="rounded-xl subtle-box p-3 space-y-1"><div class="flex justify-between font-extrabold"><span>🏛️ طويل الأجل</span><span class="px-2 py-0.5 rounded border text-[10px] ${badgeCls(a.longV.color)}">${trendShortArrow(a.longV)}</span></div><p class="text-[11px] text-slate-300">${dec.longDesc}</p></div>
+                    </div>
+
+                    <!-- Institutional Matrix Summary -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">مينيرفيني (52 أسبوع)</div><div class="font-extrabold text-emerald-300 mt-0.5">${a.minervini.stage}</div><div class="text-[10px] text-slate-400">قمة ${fmtPrice(hi52)} | قاع ${fmtPrice(lo52)}</div></div>
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">سحابة إيشيموكو</div><div class="font-extrabold text-cyan-300 mt-0.5">${a.ichimoku.status}</div><div class="text-[10px] text-slate-400">Tenkan ${fmtPrice(a.ichimoku.tenkan)}</div></div>
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">السيولة الذكية (SMC)</div><div class="font-extrabold text-gold-300 mt-0.5">${a.smartMoney.label}</div><div class="text-[10px] text-slate-400">MFI ${a.smartMoney.mfi.toFixed(0)} | Vol ${a.relVol.toFixed(2)}x</div></div>
+                        <div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">ADX & RS & RSI</div><div class="font-extrabold text-white mt-0.5">RS ${a.rsRating.rating}/99 • RSI ${a.rsi.toFixed(0)}</div><div class="text-[10px] text-slate-400">${a.adxObj.label}</div></div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+                        ${!inPort ? `<button type="button" onclick="openAddStockModal('portfolio'); pickDirStock('${s.ticker}');" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 cursor-pointer">💼 إضافة لمحفظتي</button>` : `<span class="px-3 py-2 rounded-xl subtle-box text-emerald-400">✅ موجود في محفظتك</span>`}
+                        <button type="button" onclick="quickAddWatchlist('${s.ticker}','${s.name.replace(/'/g, '')}',${a.last.close},'${s.index || 'EGX70'}')" class="px-3.5 py-2 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 cursor-pointer">👀 إضافة للمراقبة</button>
+                        <a href="https://www.mubasher.info/markets/EGX/stocks/${s.ticker}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl subtle-box text-sky-400">📰 صفحة مباشر ↗</a>
+                    </div>
+                </div>
+            `;
+        }
 
         function switchToolTab(key) {
             document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === key));
@@ -4160,6 +4877,213 @@
                 .trim();
         }
 
+        function parseSampleRateFromMime(mime) {
+            const m = String(mime || '').match(/rate=(\d+)/i);
+            return m ? parseInt(m[1], 10) : 24000;
+        }
+
+        function pcm16ToWavBase64(pcmBytes, sampleRate = 24000) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+            const blockAlign = numChannels * (bitsPerSample / 8);
+            const dataSize = pcmBytes.length;
+            const buf = new ArrayBuffer(44 + dataSize);
+            const v = new DataView(buf);
+            const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            v.setUint32(4, 36 + dataSize, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            v.setUint32(16, 16, true);
+            v.setUint16(20, 1, true);
+            v.setUint16(22, numChannels, true);
+            v.setUint32(24, sampleRate, true);
+            v.setUint32(28, byteRate, true);
+            v.setUint16(32, blockAlign, true);
+            v.setUint16(34, bitsPerSample, true);
+            writeStr(36, 'data');
+            v.setUint32(40, dataSize, true);
+            new Uint8Array(buf, 44).set(pcmBytes);
+            let bin = '';
+            const arr = new Uint8Array(buf);
+            for (let i = 0; i < arr.length; i += 8192) {
+                bin += String.fromCharCode.apply(null, arr.subarray(i, i + 8192));
+            }
+            return btoa(bin);
+        }
+
+        function playRawPcm16Base64(b64, sampleRate = 24000, rate = 1.0) {
+            return new Promise((resolve) => {
+                if (ttsStopRequested) { resolve(false); return; }
+                const bin = atob(b64);
+                const len = bin.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+
+                const ctx = getOrCreateAudioCtx();
+                if (ctx) {
+                    try {
+                        const numSamples = Math.floor(bytes.length / 2);
+                        const audioBuf = ctx.createBuffer(1, numSamples, sampleRate);
+                        const ch = audioBuf.getChannelData(0);
+                        const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+                        for (let i = 0; i < numSamples; i++) {
+                            ch[i] = dv.getInt16(i * 2, true) / 32768.0;
+                        }
+                        if (ttsStopRequested) { resolve(false); return; }
+                        const src = ctx.createBufferSource();
+                        src.buffer = audioBuf;
+                        src.playbackRate.value = rate || 1.0;
+                        src.connect(ctx.destination);
+                        ttsActiveSource = src;
+                        setRobotState('speaking');
+                        src.onended = () => {
+                            if (ttsActiveSource === src) ttsActiveSource = null;
+                            resolve(true);
+                        };
+                        src.start(0);
+                        return;
+                    } catch {}
+                }
+                // بديل WAV على عنصر <audio>
+                try {
+                    const wavB64 = pcm16ToWavBase64(bytes, sampleRate);
+                    playBase64Audio(wavB64, 'audio/wav', rate).then(resolve);
+                } catch { resolve(false); }
+            });
+        }
+
+        async function playViaGeminiEgyptianTTS(cleanText, rate, onAllDone) {
+            const key = cleanApiKey(state.settings.geminiKey);
+            if (!key) return false;
+            const voiceName = state.settings.geminiVoiceName || 'Charon';
+            const segments = splitArabicChunks(cleanText, 420);
+            const ttsModels = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
+            let playedAny = false;
+
+            for (let sIdx = 0; sIdx < segments.length; sIdx++) {
+                if (ttsStopRequested) return true;
+                const seg = segments[sIdx];
+                const payload = {
+                    contents: [{
+                        role: 'user',
+                        parts: [{
+                            text: `اقرأ الكلام التالي بصوت طبيعي ودافي باللهجة المصرية القاهرية العامية الصميمة (الجيم مصرية غير معطشة وبنبرة كلام عادي طبيعي بدون أي فصحى ولا نشرة أخبار):\n${seg}`
+                        }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['AUDIO'],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName }
+                            }
+                        }
+                    }
+                };
+
+                let inlineAudio = null;
+                for (const model of ttsModels) {
+                    const endpoints = [
+                        { url: `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key } },
+                        { url: `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, headers: { 'Content-Type': 'application/json' } }
+                    ];
+                    for (const ep of endpoints) {
+                        if (ttsStopRequested) return true;
+                        try {
+                            const res = await fetchWithTimeout(ep.url, {
+                                method: 'POST',
+                                headers: ep.headers,
+                                body: JSON.stringify(payload)
+                            }, 16000);
+                            if (!res.ok) continue;
+                            const data = await res.json();
+                            const parts = data?.candidates?.[0]?.content?.parts || [];
+                            const audPart = parts.find(p => p.inlineData && p.inlineData.data);
+                            if (audPart) {
+                                inlineAudio = audPart.inlineData;
+                                break;
+                            }
+                        } catch {}
+                    }
+                    if (inlineAudio) break;
+                }
+
+                if (!inlineAudio) {
+                    if (!playedAny) return false;
+                    break;
+                }
+
+                const mime = (inlineAudio.mimeType || '').toLowerCase();
+                let ok = false;
+                if (mime.includes('l16') || mime.includes('pcm')) {
+                    ok = await playRawPcm16Base64(inlineAudio.data, parseSampleRateFromMime(mime), rate);
+                } else {
+                    ok = await playBase64Audio(inlineAudio.data, inlineAudio.mimeType || 'audio/wav', rate);
+                }
+                if (ok) {
+                    playedAny = true;
+                    ttsLastWorkingEngine = `Gemini AI مصري طبيعي (${voiceName})`;
+                } else if (!playedAny) {
+                    return false;
+                }
+            }
+            setRobotState('idle');
+            if (playedAny && !ttsStopRequested && onAllDone) onAllDone();
+            return playedAny;
+        }
+
+        function hasDeviceEgyptianVoice() {
+            if (!('speechSynthesis' in window)) return false;
+            const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+            return voices.some(v => /ar[-_]eg/i.test(v.lang) || /egypt|مصر|salma|shakir/i.test(v.name || ''));
+        }
+
+        function playViaDeviceEgyptianPromise(chunks, rate) {
+            return new Promise((resolve) => {
+                if (!('speechSynthesis' in window)) { resolve(false); return; }
+                const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+                const egVoice = voices.find(v => /ar[-_]eg/i.test(v.lang) || /egypt|مصر|salma|shakir/i.test(v.name || ''))
+                    || voices.find(v => /^ar/i.test(v.lang));
+                if (!egVoice && !voices.length) { resolve(false); return; }
+                let started = false;
+                let idx = 0;
+                clearTimeout(ttsWatchdogTimer);
+                ttsWatchdogTimer = setTimeout(() => {
+                    if (!started && !ttsStopRequested) {
+                        try { window.speechSynthesis.cancel(); } catch {}
+                        resolve(false);
+                    }
+                }, 1300);
+
+                function next() {
+                    if (ttsStopRequested || idx >= chunks.length) {
+                        clearTimeout(ttsWatchdogTimer);
+                        setRobotState('idle');
+                        resolve(started);
+                        return;
+                    }
+                    const u = new SpeechSynthesisUtterance(chunks[idx++]);
+                    u.lang = (egVoice && egVoice.lang) ? egVoice.lang : 'ar-EG';
+                    if (egVoice) u.voice = egVoice;
+                    u.rate = rate || 1.0;
+                    u.onstart = () => {
+                        started = true;
+                        ttsLastWorkingEngine = egVoice ? `صوت الموبايل (${egVoice.name || egVoice.lang})` : 'صوت الموبايل (ar-EG)';
+                        clearTimeout(ttsWatchdogTimer);
+                        setRobotState('speaking');
+                    };
+                    u.onend = () => next();
+                    u.onerror = () => {
+                        clearTimeout(ttsWatchdogTimer);
+                        if (!started) resolve(false); else next();
+                    };
+                    window.speechSynthesis.speak(u);
+                }
+                next();
+            });
+        }
+
         async function speakArabic(text, onAllDone = null, customRate = null) {
             unlockAudioEngineOnce();
             stopSpeaking();
@@ -4167,19 +5091,36 @@
             const clean = formatTextForEgyptianTTS(text);
             if (!clean) { if (onAllDone) onAllDone(); return; }
 
-            // 0) جسر أندرويد أصلي لو موجود في الـ APK
-            if (tryNativeAndroidBridge(clean, onAllDone)) return;
-
             const rate = customRate || state.settings.speechRate || 1.0;
+            const mode = state.settings.voiceEngine || 'auto';
             const chunks = splitArabicChunks(clean, 140);
 
-            // 1) المحرك الأساسي المضمون 100% على أندرويد APK: سيرفر Apps Script -> Base64 MP3 -> Web Audio API
+            // 1) وضع Gemini AI المصري الطبيعي (أو التلقائي لو مفتاح Gemini موجود)
+            if ((mode === 'gemini' || mode === 'auto') && cleanApiKey(state.settings.geminiKey)) {
+                const okGem = await playViaGeminiEgyptianTTS(clean, rate, onAllDone);
+                if (okGem || ttsStopRequested) return;
+            }
+
+            // 2) وضع صوت الموبايل المصري (ar-EG)
+            if (mode === 'device' || mode === 'auto') {
+                if (mode === 'device' && tryNativeAndroidBridge(clean, onAllDone)) return;
+                if (hasDeviceEgyptianVoice() || mode === 'device') {
+                    const okDev = await playViaDeviceEgyptianPromise(chunks, rate);
+                    if (okDev) { if (!ttsStopRequested && onAllDone) onAllDone(); return; }
+                    if (ttsStopRequested) return;
+                }
+            }
+
+            // 3) جسر أندرويد أصلي لو موجود
+            if (tryNativeAndroidBridge(clean, onAllDone)) return;
+
+            // 4) البديل المضمون 100% على أندرويد APK: سيرفر Apps Script -> Base64 MP3 -> Web Audio API
             if ((state.settings.proxyUrl || '').trim()) {
                 const okProxy = await playViaAppsScriptProxy(chunks, rate, onAllDone);
                 if (okProxy || ttsStopRequested) return;
             }
 
-            // 2) البديل المباشر (روابط صوت مباشرة -> صوت النظام)
+            // 5) البديل الأخير (روابط صوت مباشرة -> صوت النظام)
             playAudioChunksWithProviders(chunks, rate, onAllDone, 0);
         }
 
@@ -4187,13 +5128,15 @@
             unlockAudioEngineOnce();
             const beepOk = playDiagnosticChime();
             ttsLastWorkingEngine = '';
-            showToast(beepOk ? '🔔 جاري اختبار النطق العربي...' : '⏳ جاري اختبار النطق العربي...', 'info');
-            await speakArabic('أهلاً بيك يا مينا، الصوت شغال زي الفل ومظبوط بالعامية المصرية في بوصلة مينا للبورصة المصرية', () => {
+            const mode = state.settings.voiceEngine || 'auto';
+            showToast(beepOk ? `🔔 جاري تجربة الصوت المصري (${mode})...` : '⏳ جاري تجربة الصوت المصري...', 'info');
+            await speakArabic('أهلاً بيك يا مينا، كده الصوت شغال زي الفل بالعامية المصرية في بوصلة مينا للبورصة المصرية', () => {
                 if (ttsLastWorkingEngine) {
-                    showToast(`✅ الصوت يعمل بنجاح عبر: ${ttsLastWorkingEngine}`, 'success');
+                    showToast(`✅ الصوت شغال عبر: ${ttsLastWorkingEngine}`, 'success');
                 } else {
-                    showToast('⚠️ حدث كود Google Apps Script لنسخة 3.0 من الإعدادات لتفعيل الصوت المضمون على الأندرويد', 'warning');
+                    showToast('⚠️ تأكد من مفتاح Gemini أو تحميل صوت ar-EG على الموبايل', 'warning');
                 }
+                updateVoiceStatusUI();
             });
         }
 
@@ -4547,16 +5490,679 @@
             box.textContent = msg;
         }
 
+        function updateVoiceStatusUI() {
+            const box = document.getElementById('voice-engine-status');
+            if (!box) return;
+            const hasKey = !!cleanApiKey(state.settings.geminiKey);
+            const hasEg = hasDeviceEgyptianVoice();
+            const lastEng = ttsLastWorkingEngine ? ` • آخر محرك اشتغل: ${ttsLastWorkingEngine}` : '';
+            box.innerHTML = `حالة المحركات: ${hasKey ? '<span class="text-emerald-400">✅ مفتاح Gemini جاهز للصوت المصري الطبيعي</span>' : '<span class="text-amber-400">⚠️ أضف مفتاح Gemini فوق لتشغيل الصوت المصري الطبيعي</span>'} | ${hasEg ? '<span class="text-cyan-300">✅ صوت الموبايل المصري (ar-EG) متاح</span>' : '<span class="text-slate-400">📱 صوت الموبايل (ar-EG) غير محمل على المتصفح</span>'}${lastEng}`;
+        }
+
+        function saveVoiceSettings() {
+            const eng = document.getElementById('set-voice-engine');
+            const vName = document.getElementById('set-gemini-voice');
+            if (eng) state.settings.voiceEngine = eng.value;
+            if (vName) state.settings.geminiVoiceName = vName.value;
+            saveAllData();
+            updateVoiceStatusUI();
+            showToast('✅ تم حفظ إعدادات الصوت المصري', 'success');
+        }
+
         function renderSettingsView() {
             document.getElementById('set-gemini-key').value = state.settings.geminiKey || '';
             document.getElementById('set-proxy-url').value = state.settings.proxyUrl || '';
             document.getElementById('script-code-textarea').value = APPS_SCRIPT_CODE;
+            const eng = document.getElementById('set-voice-engine');
+            const vName = document.getElementById('set-gemini-voice');
+            if (eng) eng.value = state.settings.voiceEngine || 'auto';
+            if (vName) vName.value = state.settings.geminiVoiceName || 'Charon';
+            updateVoiceStatusUI();
             if (state.settings.geminiKey && state.settings.geminiRoute && state.settings.geminiRoute.model) {
                 const r = state.settings.geminiRoute;
                 setGeminiStatusUI(`✅ متصل تلقائياً بالموديل: ${r.model} (${formatEndpointLabel(r.endpointType)})`, 'success');
             } else {
                 setGeminiStatusUI('', 'info');
             }
+        }
+
+        /* =========================================================================
+           10B. ONE-PAGE PDF/PRINT & WHATSAPP REPORTS ENGINE (RECS / PORTFOLIO / STOCK)
+           ========================================================================= */
+        const activeReportState = {
+            mode: 'recs', // 'recs' | 'portfolio' | 'stock'
+            ticker: null,
+            waText: '',
+            htmlDocTitle: 'Mina_Stock_Compass_Report'
+        };
+
+        function trendShortArrow(v) {
+            if (!v) return '↔';
+            return v.label === 'إيجابي' ? '↗ صاعد' : (v.label === 'سلبي' ? '↘ هابط' : '↔ عرضي');
+        }
+
+        function trendColorHex(v) {
+            if (!v) return '#b45309';
+            return v.label === 'إيجابي' ? '#047857' : (v.label === 'سلبي' ? '#be123c' : '#b45309');
+        }
+
+        function buildRecsWhatsAppText() {
+            const picks = computeQuantPicks(state.recsCount);
+            const today = new Date().toLocaleDateString('ar-EG');
+            const realCnt = getRealHistoryCount();
+            let lines = [
+                `🏆 *مختصر ترشيحات البورصة المصرية — أفضل ${picks.length} أسهم*`,
+                `🧭 *Mina Stock Compass* | By Mina Eid Nakhla`,
+                `📅 ${today} • فحص السوق كله على سنتين (${realCnt} سهم محدث)`,
+                `━━━━━━━━━━━━━━━━━━━━`
+            ];
+            picks.forEach(p => {
+                const medal = p.rank === 1 ? '👑' : `${p.rank}.`;
+                const chg = Number(p.change || 0);
+                const chgTxt = `${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`;
+                lines.push(
+                    `${medal} *${p.name} (${p.ticker})* | *${fmtPrice(p.price)}* (${chgTxt}) | ⭐ *${p.score}/100*`,
+                    `   🎯 هدف1: *${fmtPrice(p.target1)}* (+${p.t1Pct}% / ${p.horizonT1}) • هدف2: *${fmtPrice(p.target2)}* (${p.horizonT2}) • 🛡️ وقف: *${fmtPrice(p.stopLoss)}*`
+                );
+            });
+            lines.push(
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `⚖️ _مختصر تحليلي استرشادي وليس توصية مباشرة بالبيع أو الشراء._`
+            );
+            return lines.join('\n');
+        }
+
+        function buildRecsReportHTML() {
+            const picks = computeQuantPicks(state.recsCount);
+            const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            const realCnt = getRealHistoryCount();
+            const deepCnt = getDeep2YHistoryCount();
+            const denseCls = picks.length <= 10 ? 'rp-dense-sm' : (picks.length <= 15 ? 'rp-dense-md' : 'rp-dense-lg');
+
+            const rows = picks.map(p => {
+                const chg = Number(p.change || 0);
+                return `
+                <tr>
+                    <td style="font-weight:900; color:${p.rank === 1 ? '#b45309' : '#0f172a'};">${p.rank === 1 ? '👑 1' : p.rank}</td>
+                    <td style="text-align:right; font-weight:800; color:#0f172a;">${p.name} <span style="font-family:monospace; color:#b45309; font-size:0.9em;">(${p.ticker})</span></td>
+                    <td style="font-weight:800;">${fmtPrice(p.price)}</td>
+                    <td style="font-weight:800; color:${chg >= 0 ? '#047857' : '#be123c'};" dir="ltr">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</td>
+                    <td style="font-weight:800; color:#047857;">${fmtPrice(p.target1)} <span style="font-size:0.82em;">(+${p.t1Pct}%)</span></td>
+                    <td style="font-weight:800; color:#065f46;">${fmtPrice(p.target2)} <span style="font-size:0.82em;">(+${p.t2Pct}%)</span></td>
+                    <td style="color:#1e40af; font-weight:700;">${p.horizonT1} / ${p.horizonT2}</td>
+                    <td style="font-weight:800; color:#be123c;">${fmtPrice(p.stopLoss)}</td>
+                    <td style="font-weight:900; color:${p.score >= 75 ? '#047857' : '#b45309'};">${p.score}</td>
+                    <td style="font-weight:700; font-size:0.9em;">${(p.actionLabel || '').replace(/[🟢🟡🟠🔴🔥]/g, '').trim()}</td>
+                </tr>`;
+            }).join('');
+
+            return `
+                <div style="border-bottom:2.5px solid #d97706; padding-bottom:5px; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#0f172a;">🏆 مختصر ترشيحات البورصة المصرية — أفضل ${picks.length} أسهم</div>
+                        <div style="font-size:9.5px; font-weight:700; color:#475569;">تحليل السوق كله على سنتين (${realCnt} سهم محدث • ${deepCnt} سهم بـ EMA200 حقيقي)</div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div style="font-size:10.5px; font-weight:900; color:#b45309;" dir="ltr">Mina Stock Compass • By Mina Eid Nakhla</div>
+                        <div style="font-size:9.5px; font-weight:700; color:#334155;">التاريخ: ${today}</div>
+                    </div>
+                </div>
+                <table class="${denseCls}">
+                    <thead>
+                        <tr>
+                            <th style="width:4%">#</th>
+                            <th style="width:22%; text-align:right;">السهم والكود</th>
+                            <th style="width:8%">آخر سعر</th>
+                            <th style="width:8%">التغير %</th>
+                            <th style="width:12%">هدف 1 (%)</th>
+                            <th style="width:12%">هدف 2 (%)</th>
+                            <th style="width:13%">المدة المتوقعة</th>
+                            <th style="width:7%">وقف</th>
+                            <th style="width:5%">360°</th>
+                            <th style="width:9%">القرار</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+                <div style="margin-top:5px; padding-top:4px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.5px; color:#475569;">
+                    <span>⚖️ مختصر تحليلي استرشادي مبني على الأنظمة المؤسسية السبعة، وليس دعوة مباشرة للبيع أو الشراء.</span>
+                    <span style="font-weight:800; color:#0f172a;" dir="ltr">By Mina Eid Nakhla © 2026</span>
+                </div>
+            `;
+        }
+
+        function buildPortfolioWhatsAppText(hideMoney = true) {
+            if (!state.portfolio.length) return 'محفظتك فارغة حالياً — أضف أسهمك أولاً لإصدار التقرير اليومي.';
+            const today = new Date().toLocaleDateString('ar-EG');
+            const st = calcPortfolioStats();
+            let bull = 0, neut = 0, bear = 0;
+            const rows = state.portfolio.map(s => {
+                const a = analyzeStock(s.ticker);
+                const dec = getDetailedDecision(a);
+                const hz = calcExpectedHorizon(a);
+                if (a.composite360 >= 66) bull++; else if (a.composite360 >= 48) neut++; else bear++;
+                const pnlPct = (s.qty > 0 && s.avgCost > 0) ? ((a.last.close - s.avgCost) / s.avgCost) * 100 : 0;
+                return { s, a, dec, hz, pnlPct };
+            });
+
+            const sortedChg = [...rows].sort((x, y) => (y.a.dailyChange || 0) - (x.a.dailyChange || 0));
+            const topUp = sortedChg[0];
+            const topDn = sortedChg[sortedChg.length - 1];
+
+            const lines = [
+                `📊 *مختصر الأداء اليومي للمحفظة (${rows.length} سهم)*`,
+                `🧭 *Mina Stock Compass* | By Mina Eid Nakhla`,
+                `📅 ${today} ${state.lastMarketSync ? `• تحديث: ${state.lastMarketSync}` : ''}`,
+                `📈 صاعد: *${bull}* | 🟡 محايد: *${neut}* | 🔴 ضعيف: *${bear}* | 🎯 أداء المحفظة: *${st.pnlPct >= 0 ? '+' : ''}${st.pnlPct.toFixed(2)}%*` + (!hideMoney ? ` (${st.pnl >= 0 ? '+' : ''}${Math.round(st.pnl).toLocaleString('en-US')} ج.م)` : ''),
+                topUp ? `🔥 الأعلى اليوم: *${topUp.s.name}* (${topUp.a.dailyChange >= 0 ? '+' : ''}${topUp.a.dailyChange.toFixed(2)}%) • ❄️ الأقل: *${topDn.s.name}* (${topDn.a.dailyChange >= 0 ? '+' : ''}${topDn.a.dailyChange.toFixed(2)}%)` : '',
+                `━━━━━━━━━━━━━━━━━━━━`
+            ].filter(Boolean);
+
+            rows.forEach(({ s, a, dec, hz, pnlPct }, idx) => {
+                const dot = a.composite360 >= 66 ? '🟢' : (a.composite360 >= 48 ? '🟡' : '🔴');
+                const chgStr = `${a.dailyChange >= 0 ? '+' : ''}${a.dailyChange.toFixed(2)}%`;
+                const pnlStr = `${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%`;
+                lines.push(
+                    `${idx + 1}. ${dot} *${s.name} (${s.ticker})* | *${fmtPrice(a.last.close)}* (${chgStr}) | ربحك: *${pnlStr}*`,
+                    `   قصير:${trendShortArrow(a.shortV)} | متوسط:${trendShortArrow(a.medV)} | طويل:${trendShortArrow(a.longV)} | هدف1:*${fmtPrice(a.target1)}* (${hz.t1Text}) | وقف:*${fmtPrice(a.atrSL)}* | *${a.composite360}/100*`
+                );
+            });
+            lines.push(`━━━━━━━━━━━━━━━━━━━━`, `⚖️ _مختصر نهاية اليوم — By Mina Eid Nakhla_`);
+            return lines.join('\n');
+        }
+
+        function buildPortfolioReportHTML(hideMoney = true) {
+            if (!state.portfolio.length) {
+                return `<div style="padding:28px; text-align:center; font-size:13px; color:#475569;">محفظتك فارغة حالياً — أضف أسهمك أولاً لإصدار التقرير اليومي.</div>`;
+            }
+            const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            const st = calcPortfolioStats();
+            let bull = 0, neut = 0, bear = 0;
+            const items = state.portfolio.map(s => {
+                const a = analyzeStock(s.ticker);
+                const dec = getDetailedDecision(a);
+                const hz = calcExpectedHorizon(a);
+                if (a.composite360 >= 66) bull++; else if (a.composite360 >= 48) neut++; else bear++;
+                const pnlPct = (s.qty > 0 && s.avgCost > 0) ? ((a.last.close - s.avgCost) / s.avgCost) * 100 : 0;
+                return { s, a, dec, hz, pnlPct };
+            });
+
+            const denseCls = items.length <= 12 ? 'rp-dense-sm' : (items.length <= 17 ? 'rp-dense-md' : 'rp-dense-lg');
+            const rowsHtml = items.map(({ s, a, dec, hz, pnlPct }, i) => {
+                const chg = Number(a.dailyChange || 0);
+                return `
+                    <tr>
+                        <td style="font-weight:800;">${i + 1}</td>
+                        <td style="text-align:right; font-weight:800; color:#0f172a;">${s.name} <span style="font-family:monospace; color:#b45309;">(${s.ticker})</span></td>
+                        <td style="font-weight:800;">${fmtPrice(a.last.close)}</td>
+                        <td style="font-weight:800; color:${chg >= 0 ? '#047857' : '#be123c'};" dir="ltr">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</td>
+                        <td style="font-weight:800; color:${pnlPct >= 0 ? '#047857' : '#be123c'};" dir="ltr">${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%</td>
+                        <td style="font-weight:700; color:${trendColorHex(a.shortV)};">${trendShortArrow(a.shortV)}</td>
+                        <td style="font-weight:700; color:${trendColorHex(a.medV)};">${trendShortArrow(a.medV)}</td>
+                        <td style="font-weight:700; color:${trendColorHex(a.longV)};">${trendShortArrow(a.longV)}</td>
+                        <td style="font-weight:800; color:#047857;">${fmtPrice(a.target1)}<div style="font-size:0.78em; color:#1e40af;">${hz.t1Text}</div></td>
+                        <td style="font-weight:800; color:#be123c;">${fmtPrice(a.atrSL)}</td>
+                        <td style="font-weight:900; color:${a.composite360 >= 66 ? '#047857' : (a.composite360 >= 48 ? '#b45309' : '#be123c')};">${a.composite360}</td>
+                        <td style="font-weight:700; font-size:0.88em;">${dec.action.replace(/[🟢🟡🟠🔴🔥]/g, '').trim()}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const moneySummary = hideMoney
+                ? `العائد الإجمالي: <strong style="color:${st.pnlPct >= 0 ? '#047857' : '#be123c'};" dir="ltr">${st.pnlPct >= 0 ? '+' : ''}${st.pnlPct.toFixed(2)}%</strong> • الأسهم: <strong>${items.length}</strong>`
+                : `القيمة: <strong>${Math.round(st.totalVal).toLocaleString('en-US')} ج.م</strong> • الربح/الخسارة: <strong style="color:${st.pnl >= 0 ? '#047857' : '#be123c'};">${st.pnl >= 0 ? '+' : ''}${Math.round(st.pnl).toLocaleString('en-US')} ج.م (${st.pnlPct.toFixed(2)}%)</strong>`;
+
+            return `
+                <div style="border-bottom:2.5px solid #059669; padding-bottom:5px; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                        <div style="font-size:14px; font-weight:900; color:#0f172a;">📊 مختصر الأداء اليومي للمحفظة (${items.length} سهم)</div>
+                        <div style="font-size:9.5px; color:#334155;">${moneySummary} | <span style="color:#047857; font-weight:800;">صاعد: ${bull}</span> • <span style="color:#b45309; font-weight:800;">محايد: ${neut}</span> • <span style="color:#be123c; font-weight:800;">ضعيف: ${bear}</span></div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div style="font-size:10.5px; font-weight:900; color:#b45309;" dir="ltr">Mina Stock Compass • By Mina Eid Nakhla</div>
+                        <div style="font-size:9.5px; font-weight:700; color:#334155;">التاريخ: ${today}</div>
+                    </div>
+                </div>
+                <table class="${denseCls}">
+                    <thead>
+                        <tr>
+                            <th style="width:3%">#</th>
+                            <th style="width:20%; text-align:right;">السهم</th>
+                            <th style="width:7%">آخر سعر</th>
+                            <th style="width:7%">التغير %</th>
+                            <th style="width:7%">ربحك %</th>
+                            <th style="width:8%">قصير</th>
+                            <th style="width:8%">متوسط</th>
+                            <th style="width:8%">طويل</th>
+                            <th style="width:10%">هدف1 / مدة</th>
+                            <th style="width:7%">وقف</th>
+                            <th style="width:5%">360°</th>
+                            <th style="width:10%">القرار</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+                <div style="margin-top:5px; padding-top:4px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; font-size:8.5px; color:#475569;">
+                    <span>⚖️ مختصر نهاية اليوم الاسترشادي مبني على الأنظمة الفنية السبعة وتاريخ السنتين الحقيقي.</span>
+                    <span style="font-weight:800; color:#0f172a;" dir="ltr">By Mina Eid Nakhla © 2026</span>
+                </div>
+            `;
+        }
+
+        function buildSingleStockWhatsAppText(ticker, hideMoney = true) {
+            const a = analyzeStock(ticker);
+            const s = a.stock;
+            const dec = getDetailedDecision(a);
+            const hz = calcExpectedHorizon(a);
+            const today = new Date().toLocaleDateString('ar-EG');
+            const chg = Number(a.dailyChange || 0);
+            const hi52 = a.minervini.hi6m, lo52 = a.minervini.lo6m;
+            const pos52 = hi52 > lo52 ? Math.round(((a.last.close - lo52) / (hi52 - lo52)) * 100) : 50;
+            const lines = [
+                `📌 *الدراسة الفنية والمؤسسية المفصلة: ${s.name} (${s.ticker})*`,
+                `🧭 *Mina Stock Compass* | By Mina Eid Nakhla`,
+                `📅 التاريخ: ${today} | آخر جلسة: ${a.last.time || '--'}`,
+                `📚 عمق التحليل: ${a.isRealHistory ? `سجل حقيقي ${a.historyCount} جلسة (${a.historyYears} سنة: ${a.historyFrom} ← ${a.historyTo})` : 'بيانات مبدئية'}`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `💵 *آخر سعر:* ${fmtPrice(a.last.close)} ج.م (*${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%* عن إغلاق سابق ${fmtPrice(a.prevClose)})`,
+                `⭐ *التقييم الشامل 360°:* *${a.composite360}/100* (فني: ${a.techScore} | سيولة: ${a.flowScore})`,
+                `🏷️ *القرار الاسترشادي:* *${dec.action}*`,
+                `📝 *السبب الفني:* ${dec.reason}`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `🎯 *خطة الأهداف وإدارة المخاطر:*`,
+                `• منطقة الشراء / التجميع المفضلة: *${fmtPrice(Math.min(a.last.close, a.pivots.P))} – ${fmtPrice(a.last.close)} ج.م*`,
+                `• 🎯 الهدف الأول: *${fmtPrice(a.target1)} ج.م* (+${hz.t1Pct}% • المدة المتوقعة: *${hz.t1Text}*)`,
+                `• 🚀 الهدف الثاني: *${fmtPrice(a.target2)} ج.م* (+${hz.t2Pct}% • المدة المتوقعة: *${hz.t2Text}*)`,
+                `• 🛡️ وقف الخسارة العلمي (ATR): *${fmtPrice(a.atrSL)} ج.م* (العائد للمخاطرة *1 : ${a.rr}*)`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `📐 *المستويات السعرية ونطاق 52 أسبوع:*`,
+                `• نقطة الارتكاز (Pivot): *${fmtPrice(a.pivots.P)}*`,
+                `• الدعوم: S1 *${fmtPrice(a.support)}* | S2 *${fmtPrice(a.pivots.S2)}*`,
+                `• المقاومات: R1 *${fmtPrice(a.resistance)}* | R2 *${fmtPrice(a.pivots.R2)}*`,
+                `• نطاق 52 أسبوع: أدنى *${fmtPrice(lo52)}* — أعلى *${fmtPrice(hi52)}* (السعر عند ${pos52}% من النطاق)`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `📈 *تحليل الاتجاهات الثلاثة:*`,
+                `• ⚡ قصير الأجل (${trendShortArrow(a.shortV)}): ${dec.shortDesc}`,
+                `• 📊 متوسط الأجل (${trendShortArrow(a.medV)}): ${dec.medDesc}`,
+                `• 🏛️ طويل الأجل (${trendShortArrow(a.longV)}): ${dec.longDesc}`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `🌐 *قراءة الأنظمة المؤسسية السبعة:*`,
+                `1️⃣ مينيرفيني الأمريكي: *${a.minervini.stage}* (${a.minervini.passed}/5 ${a.minervini.isVCP ? '• انضغاط VCP 🔥' : ''})`,
+                `2️⃣ سحابة إيشيموكو: *${a.ichimoku.status}* (Tenkan ${fmtPrice(a.ichimoku.tenkan)} | Kijun ${fmtPrice(a.ichimoku.kijun)})`,
+                `3️⃣ سيولة صناع السوق (SMC): *${a.smartMoney.label}* (MFI ${a.smartMoney.mfi.toFixed(0)} | CMF ${a.smartMoney.cmf.toFixed(2)} | حجم ${a.relVol.toFixed(2)}x)`,
+                `4️⃣ قوة الاتجاه ADX: *${a.adxObj.label}* (+DI ${a.adxObj.plusDI.toFixed(0)} / -DI ${a.adxObj.minusDI.toFixed(0)})`,
+                `5️⃣ قناة بولينجر: ${a.bollinger.isSqueeze ? '🔥 Squeeze (انفجار سعري قريب)' : `عرض ${a.bollinger.bandwidth.toFixed(1)}%`} (علوي ${fmtPrice(a.bollinger.lastUpper)} | سفلي ${fmtPrice(a.bollinger.lastLower)})`,
+                `6️⃣ القوة النسبية RS: *${a.rsRating.label}* (20يوم: ${a.rsRating.r20.toFixed(1)}% | 60يوم: ${a.rsRating.r60.toFixed(1)}% | سنة: ${a.rsRating.r240.toFixed(1)}%)`,
+                `7️⃣ بار سيجنال وباقي المؤشرات: *${a.bullCount}/12* | SAR *${a.lastPsar.isBull ? 'صاعد' : 'هابط'}* (${fmtPrice(a.lastPsar.value)}) | RSI *${a.rsi.toFixed(1)}* | MACD *${a.macd.macd >= a.macd.signal ? 'إيجابي' : 'سلبي'}*`,
+                `📊 المتوسطات: EMA20 *${fmtPrice(a.ema20)}* | EMA50 *${fmtPrice(a.ema50)}* | EMA${a.longEmaPeriod} *${fmtPrice(a.ema200)}*`,
+                `🎨 النموذج الكلاسيكي: *${a.pattern.name}* (${a.pattern.bias})`
+            ];
+            if (a.intel) {
+                lines.push(
+                    `━━━━━━━━━━━━━━━━━━━━`,
+                    `🧠 *التحليل المالي والأخبار 360° (مالي ${a.intel.fundScore}/100 • خبري ${a.intel.newsScore}/100):*`,
+                    `• 💰 مالي: ${a.intel.fundamentalText}`,
+                    `• 🎁 أرباح وتوزيعات: ${a.intel.dividendsText}`,
+                    `• 📰 إفصاحات: ${a.intel.newsText}`
+                );
+            }
+            if (s.qty > 0 && s.avgCost > 0) {
+                const pnlPct = ((a.last.close - s.avgCost) / s.avgCost) * 100;
+                const pnlVal = (a.last.close - s.avgCost) * s.qty;
+                lines.push(`━━━━━━━━━━━━━━━━━━━━`, `💼 *وضعك في المحفظة:* متوسطك *${fmtPrice(s.avgCost)}* • العائد *${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%*` + (!hideMoney ? ` (${pnlVal >= 0 ? '+' : ''}${Math.round(pnlVal).toLocaleString('en-US')} ج.م • ${Number(s.qty).toLocaleString('en-US')} سهم)` : ''));
+            }
+            lines.push(`━━━━━━━━━━━━━━━━━━━━`, `⚖️ _دراسة تحليلية استرشادية شاملة وليست توصية مباشرة للبيع أو الشراء._`);
+            return lines.join('\n');
+        }
+
+        function buildSingleStockReportHTML(ticker, hideMoney = true) {
+            const a = analyzeStock(ticker);
+            const s = a.stock;
+            const dec = getDetailedDecision(a);
+            const hz = calcExpectedHorizon(a);
+            const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            const chg = Number(a.dailyChange || 0);
+            const hi52 = a.minervini.hi6m, lo52 = a.minervini.lo6m;
+            const pos52 = hi52 > lo52 ? Math.round(((a.last.close - lo52) / (hi52 - lo52)) * 100) : 50;
+            const pnlPct = (s.qty > 0 && s.avgCost > 0) ? ((a.last.close - s.avgCost) / s.avgCost) * 100 : null;
+            const pnlVal = (s.qty > 0 && s.avgCost > 0) ? (a.last.close - s.avgCost) * s.qty : null;
+            const intelHtml = a.intel ? `
+                <div style="border:1.2px solid #7c3aed; border-radius:8px; padding:6px 9px; background:#f5f3ff; margin-bottom:7px; font-size:9.5px; line-height:1.35;">
+                    <div style="font-weight:900; color:#5b21b6; margin-bottom:3px;">🧠 التحليل المالي والأرباح والإفصاحات 360° (مالي: ${a.intel.fundScore}/100 | خبري: ${a.intel.newsScore}/100)</div>
+                    <div><strong>💰 مالي:</strong> ${a.intel.fundamentalText} &nbsp;|&nbsp; <strong>🎁 توزيعات:</strong> ${a.intel.dividendsText} &nbsp;|&nbsp; <strong>📰 إفصاحات:</strong> ${a.intel.newsText}</div>
+                </div>` : '';
+
+            return `
+                <div style="border-bottom:2.5px solid #d97706; padding-bottom:6px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div style="font-size:16px; font-weight:900; color:#0f172a;">📌 الدراسة الفنية والمؤسسية المفصلة: ${s.name} <span style="font-family:monospace; color:#b45309;">(${s.ticker})</span></div>
+                        <div style="font-size:9.8px; color:#475569;">المؤشر: ${s.index || 'EGX70'} • آخر جلسة: ${a.last.time || '--'} • ${a.isRealHistory ? `سجل تاريخي حقيقي ${a.historyCount} جلسة (${a.historyYears} سنة: ${a.historyFrom} ← ${a.historyTo})` : 'بيانات مبدئية'}</div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div style="font-size:10.5px; font-weight:900; color:#b45309;" dir="ltr">Mina Stock Compass • By Mina Eid Nakhla</div>
+                        <div style="font-size:9.5px; font-weight:700; color:#334155;">تاريخ التقرير: ${today}</div>
+                    </div>
+                </div>
+
+                <!-- 4 Core KPI Boxes -->
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px; text-align:center;">
+                    <div style="border:1.4px solid #cbd5e1; border-radius:9px; padding:6px; background:#f8fafc;">
+                        <div style="font-size:9px; color:#64748b;">آخر سعر والتغير اليومي</div>
+                        <div style="font-size:15.5px; font-weight:900; color:#0f172a;">${fmtPrice(a.last.close)} ج.م</div>
+                        <div style="font-size:10px; font-weight:800; color:${chg >= 0 ? '#047857' : '#be123c'};" dir="ltr">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}% (سابق ${fmtPrice(a.prevClose)})</div>
+                    </div>
+                    <div style="border:1.4px solid #d97706; border-radius:9px; padding:6px; background:#fffbeb;">
+                        <div style="font-size:9px; color:#92400e;">التقييم الشامل 360° والقرار</div>
+                        <div style="font-size:16px; font-weight:900; color:#b45309;">${a.composite360} / 100</div>
+                        <div style="font-size:9.5px; font-weight:800; color:#0f172a;">${dec.action}</div>
+                    </div>
+                    <div style="border:1.4px solid #10b981; border-radius:9px; padding:6px; background:#ecfdf5;">
+                        <div style="font-size:9px; color:#065f46;">الأهداف والمدة المتوقعة</div>
+                        <div style="font-size:10.5px; font-weight:900; color:#047857;">هدف1: ${fmtPrice(a.target1)} (+${hz.t1Pct}%) • ${hz.t1Text}</div>
+                        <div style="font-size:10px; font-weight:800; color:#065f46;">هدف2: ${fmtPrice(a.target2)} (+${hz.t2Pct}%) • ${hz.t2Text}</div>
+                    </div>
+                    <div style="border:1.4px solid #f43f5e; border-radius:9px; padding:6px; background:#fff1f2;">
+                        <div style="font-size:9px; color:#9f1239;">وقف الخسارة العلمي ATR</div>
+                        <div style="font-size:15px; font-weight:900; color:#be123c;">${fmtPrice(a.atrSL)} ج.م</div>
+                        <div style="font-size:9.5px; font-weight:800; color:#334155;">عائد/مخاطرة: 1 : ${a.rr} • دخول: ${fmtPrice(Math.min(a.last.close, a.pivots.P))}</div>
+                    </div>
+                </div>
+
+                <!-- Executive Summary & Portfolio Advice -->
+                <div style="border:1px solid #cbd5e1; border-radius:8px; padding:6px 10px; background:#f8fafc; margin-bottom:8px; font-size:10px; line-height:1.4;">
+                    <div><strong>📋 الخلاصة التنفيذية:</strong> ${dec.reason} • <strong>نطاق 52 أسبوع:</strong> قاع ${fmtPrice(lo52)} — قمة ${fmtPrice(hi52)} (السعر عند <strong>${pos52}%</strong> من النطاق).</div>
+                    <div style="margin-top:2px; color:#1e3a8a; font-weight:800;">${pnlPct !== null ? `💼 وضعك في المحفظة: متوسطك ${fmtPrice(s.avgCost)} ج.م • النتيجة: ${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%${!hideMoney ? ` (${pnlVal >= 0 ? '+' : ''}${Math.round(pnlVal).toLocaleString('en-US')} ج.م • ${Number(s.qty).toLocaleString('en-US')} سهم)` : ''}` : dec.portAdvice}</div>
+                </div>
+
+                <!-- 3 Timeframes Table -->
+                <table class="rp-dense-md" style="margin-bottom:8px;">
+                    <thead>
+                        <tr><th style="width:33.3%">⚡ قصير الأجل (أيام - أسبوعين)</th><th style="width:33.3%">📊 متوسط الأجل (شهر - 3 شهور)</th><th style="width:33.4%">🏛️ طويل الأجل (استثماري)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color:${trendColorHex(a.shortV)}; font-size:10.5px;">${trendShortArrow(a.shortV)}</strong><div style="font-size:9.2px; color:#334155; margin-top:2px;">${dec.shortDesc}</div></td>
+                            <td><strong style="color:${trendColorHex(a.medV)}; font-size:10.5px;">${trendShortArrow(a.medV)}</strong><div style="font-size:9.2px; color:#334155; margin-top:2px;">${dec.medDesc}</div></td>
+                            <td><strong style="color:${trendColorHex(a.longV)}; font-size:10.5px;">${trendShortArrow(a.longV)}</strong><div style="font-size:9.2px; color:#334155; margin-top:2px;">${dec.longDesc}</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Complete 7 Wall Street Systems + Full Key Levels Table -->
+                <table class="rp-dense-md" style="margin-bottom:7px;">
+                    <thead>
+                        <tr>
+                            <th style="width:22%">النظام المؤسسي / المؤشر</th>
+                            <th style="width:38%">القراءة التفصيلية</th>
+                            <th style="width:24%">المستوى السعري / العائد</th>
+                            <th style="width:16%">القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="font-weight:800;">1. مينيرفيني (Stage + VCP)</td><td>${a.minervini.stage} (${a.minervini.passed}/5 معايير${a.minervini.isVCP ? ' • VCP 🔥' : ''})</td><td style="font-weight:800;">نقطة الارتكاز (Pivot P)</td><td style="font-weight:800;">${fmtPrice(a.pivots.P)}</td></tr>
+                        <tr><td style="font-weight:800;">2. سحابة إيشيموكو اليابانية</td><td>${a.ichimoku.status} (Tenkan ${fmtPrice(a.ichimoku.tenkan)} | Kijun ${fmtPrice(a.ichimoku.kijun)})</td><td style="font-weight:800;">دعم S1 / دعم S2</td><td style="font-weight:800; color:#047857;">${fmtPrice(a.support)} / ${fmtPrice(a.pivots.S2)}</td></tr>
+                        <tr><td style="font-weight:800;">3. سيولة صناع السوق (SMC)</td><td>${a.smartMoney.label} (MFI ${a.smartMoney.mfi.toFixed(0)} | CMF ${a.smartMoney.cmf.toFixed(2)} | OBV ${a.smartMoney.obvSlopeUp ? 'صاعد' : 'هابط'})</td><td style="font-weight:800;">مقاومة R1 / مقاومة R2</td><td style="font-weight:800; color:#b45309;">${fmtPrice(a.resistance)} / ${fmtPrice(a.pivots.R2)}</td></tr>
+                        <tr><td style="font-weight:800;">4. قوة الاتجاه ADX 14</td><td>${a.adxObj.label} (+DI: ${a.adxObj.plusDI.toFixed(0)} مقابل -DI: ${a.adxObj.minusDI.toFixed(0)})</td><td style="font-weight:800;">المتوسطات EMA 20 / 50</td><td>${fmtPrice(a.ema20)} / ${fmtPrice(a.ema50)}</td></tr>
+                        <tr><td style="font-weight:800;">5. بولينجر & التذبذب</td><td>${a.bollinger.isSqueeze ? '🔥 Squeeze (انفجار قريب)' : `نطاق طبيعي (${a.bollinger.bandwidth.toFixed(1)}%)`} | علوي ${fmtPrice(a.bollinger.lastUpper)} • سفلي ${fmtPrice(a.bollinger.lastLower)}</td><td style="font-weight:800;">المتوسط الطويل EMA ${a.longEmaPeriod}</td><td style="font-weight:800;">${fmtPrice(a.ema200)}</td></tr>
+                        <tr><td style="font-weight:800;">6. القوة النسبية (IBD RS)</td><td>${a.rsRating.label} • عائد 20ي: ${a.rsRating.r20.toFixed(1)}% | 60ي: ${a.rsRating.r60.toFixed(1)}% | سنة: ${a.rsRating.r240.toFixed(1)}%</td><td style="font-weight:800;">السيولة النسبية (20 يوم)</td><td style="font-weight:800;">${a.relVol.toFixed(2)}x</td></tr>
+                        <tr><td style="font-weight:800;">7. بار سيجنال + SAR + زخم</td><td>بار سيجنال ${a.bullCount}/12 • SAR ${a.lastPsar.isBull ? 'صاعد' : 'هابط'} (${fmtPrice(a.lastPsar.value)}) • RSI ${a.rsi.toFixed(1)} • MACD ${a.macd.macd >= a.macd.signal ? 'إيجابي' : 'سلبي'}</td><td style="font-weight:800;">التذبذب اليومي (ATR 14)</td><td>${fmtPrice(a.atr)} ج.م</td></tr>
+                        <tr><td style="font-weight:800;">8. النموذج الكلاسيكي</td><td colspan="3" style="text-align:right; font-weight:700;">${a.pattern.name} (${a.pattern.bias}) • مستوى العنق / الارتكاز: ${fmtPrice(a.pattern.neckline)} ج.م</td></tr>
+                    </tbody>
+                </table>
+
+                ${intelHtml}
+
+                <div style="margin-top:5px; padding-top:4px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; font-size:8.5px; color:#475569;">
+                    <span>⚖️ تنويه: دراسة تحليلية استرشادية شاملة مبنية على البيانات التاريخية الحقيقية وليست دعوة مباشرة للبيع أو الشراء.</span>
+                    <span style="font-weight:800; color:#0f172a;" dir="ltr">Mina Stock Compass — By Mina Eid Nakhla © 2026</span>
+                </div>
+            `;
+        }
+
+        function buildAuditComparisonWhatsAppText() {
+            const d = state.selectedAuditDate;
+            const day = d ? state.archive[d] : null;
+            if (!day || !day.picks || !day.picks.length) return 'لا توجد ترشيحات محفوظة للمقارنة حالياً.';
+            const ctx = getAuditComparisonContext(d);
+            let wins = 0, sumRet = 0;
+            const evals = day.picks.map(p => {
+                const ev = evalAuditPick(p, ctx.mode, ctx.targetDate);
+                if (ev.isWin) wins++;
+                sumRet += ev.retPct;
+                return { p, ev };
+            });
+            const wr = Math.round((wins / day.picks.length) * 100);
+            const avgRet = sumRet / day.picks.length;
+
+            const lines = [
+                `📅 *تقرير مقارنة هيستوري الترشيحات (${day.picks.length} سهم)*`,
+                `🧭 *Mina Stock Compass* | By Mina Eid Nakhla`,
+                `📌 يوم التوصية: *${d}* ⬅️ المقارنة مع: *${ctx.label}*${ctx.diffDays > 0 ? ` (بعد ${ctx.diffDays} يوم)` : ''}`,
+                `🏆 نسبة النجاح: *${wr}%* | 📊 متوسط التغير بين اليومين: *${avgRet >= 0 ? '+' : ''}${avgRet.toFixed(2)}%*`,
+                `━━━━━━━━━━━━━━━━━━━━`
+            ];
+            evals.forEach(({ p, ev }) => {
+                lines.push(
+                    `#${p.rank} *${p.name} (${p.ticker})* — ${ev.status}`,
+                    `   يوم التوصية: *${fmtPrice(ev.entry)}* (${ev.recDayChange >= 0 ? '+' : ''}${ev.recDayChange.toFixed(2)}%) ⬅️ المقارنة: *${fmtPrice(ev.curr)}* (${ev.compDayChange >= 0 ? '+' : ''}${ev.compDayChange.toFixed(2)}%)`,
+                    `   📈 صافي الفرق: *${ev.retPct >= 0 ? '+' : ''}${ev.retPct.toFixed(2)}%* | هدف1: ${fmtPrice(p.target1)} | وقف: ${fmtPrice(p.stopLoss)}`
+                );
+            });
+            lines.push(`━━━━━━━━━━━━━━━━━━━━`, `⚖️ _مقارنة أداء تاريخية — By Mina Eid Nakhla_`);
+            return lines.join('\n');
+        }
+
+        function buildAuditComparisonReportHTML() {
+            const d = state.selectedAuditDate;
+            const day = d ? state.archive[d] : null;
+            if (!day || !day.picks || !day.picks.length) {
+                return `<div style="padding:24px; text-align:center; font-size:13px; color:#475569;">لا توجد ترشيحات محفوظة للمقارنة حالياً.</div>`;
+            }
+            const ctx = getAuditComparisonContext(d);
+            let wins = 0, sumRet = 0, targets = 0;
+            const evals = day.picks.map(p => {
+                const ev = evalAuditPick(p, ctx.mode, ctx.targetDate);
+                if (ev.isWin) wins++;
+                if (ev.hitTarget) targets++;
+                sumRet += ev.retPct;
+                return { p, ev };
+            });
+            const wr = Math.round((wins / day.picks.length) * 100);
+            const avgRet = sumRet / day.picks.length;
+            const denseCls = day.picks.length <= 10 ? 'rp-dense-sm' : (day.picks.length <= 15 ? 'rp-dense-md' : 'rp-dense-lg');
+
+            const rowsHtml = evals.map(({ p, ev }) => `
+                <tr>
+                    <td style="font-weight:900;">${p.rank}</td>
+                    <td style="text-align:right; font-weight:800; color:#0f172a;">${p.name} <span style="font-family:monospace; color:#b45309;">(${p.ticker})</span></td>
+                    <td style="font-weight:800;">${fmtPrice(ev.entry)}</td>
+                    <td style="font-weight:700; color:${ev.recDayChange >= 0 ? '#047857' : '#be123c'};" dir="ltr">${ev.recDayChange >= 0 ? '+' : ''}${ev.recDayChange.toFixed(2)}%</td>
+                    <td style="font-weight:800; color:#1e3a8a;">${fmtPrice(ev.curr)}</td>
+                    <td style="font-weight:700; color:${ev.compDayChange >= 0 ? '#047857' : '#be123c'};" dir="ltr">${ev.compDayChange >= 0 ? '+' : ''}${ev.compDayChange.toFixed(2)}%</td>
+                    <td style="font-weight:900; color:${ev.retPct >= 0 ? '#047857' : '#be123c'}; background:${ev.retPct >= 0 ? '#ecfdf5' : '#fff1f2'};" dir="ltr">${ev.retPct >= 0 ? '+' : ''}${ev.retPct.toFixed(2)}%</td>
+                    <td style="font-weight:700; color:#047857;">${fmtPrice(p.target1)}</td>
+                    <td style="font-weight:700; color:#be123c;">${fmtPrice(p.stopLoss)}</td>
+                    <td style="font-weight:800; font-size:0.88em;">${ev.status.replace(/[🎯🚀🟢🟡🔴]/g, '').trim()}</td>
+                </tr>
+            `).join('');
+
+            return `
+                <div style="border-bottom:2.5px solid #0284c7; padding-bottom:5px; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                        <div style="font-size:14.5px; font-weight:900; color:#0f172a;">📅 تقرير مقارنة هيستوري الترشيحات (${day.picks.length} سهم)</div>
+                        <div style="font-size:9.8px; font-weight:700; color:#334155;">يوم التوصية: <strong>${d}</strong> ⬅️ المقارنة مع: <strong>${ctx.label}</strong>${ctx.diffDays > 0 ? ` (بعد ${ctx.diffDays} يوم)` : ''} | نجاح: <strong style="color:#047857;">${wr}%</strong> • متوسط التغير: <strong style="color:${avgRet >= 0 ? '#047857' : '#be123c'};" dir="ltr">${avgRet >= 0 ? '+' : ''}${avgRet.toFixed(2)}%</strong> • حقق الهدف: <strong>${targets}</strong></div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div style="font-size:10.5px; font-weight:900; color:#b45309;" dir="ltr">Mina Stock Compass • By Mina Eid Nakhla</div>
+                        <div style="font-size:9.5px; font-weight:700; color:#334155;">تاريخ الطباعة: ${new Date().toLocaleDateString('ar-EG')}</div>
+                    </div>
+                </div>
+                <table class="${denseCls}">
+                    <thead>
+                        <tr>
+                            <th style="width:4%">#</th>
+                            <th style="width:22%; text-align:right;">السهم والكود</th>
+                            <th style="width:9%">سعر التوصية</th>
+                            <th style="width:8%">تغير يومها</th>
+                            <th style="width:9%">سعر المقارنة</th>
+                            <th style="width:8%">تغير يومها</th>
+                            <th style="width:11%">صافي الفرق %</th>
+                            <th style="width:8%">هدف 1</th>
+                            <th style="width:8%">وقف</th>
+                            <th style="width:13%">الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+                <div style="margin-top:5px; padding-top:4px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; font-size:8.5px; color:#475569;">
+                    <span>⚖️ مقارنة آلية مسجلة بين سعر يوم الترشيح وسعر يوم المقارنة المحدد لقياس دقة التوصيات بشفافية.</span>
+                    <span style="font-weight:800; color:#0f172a;" dir="ltr">By Mina Eid Nakhla © 2026</span>
+                </div>
+            `;
+        }
+
+        function shareAuditComparisonWhatsApp() {
+            if (!state.selectedAuditDate || !state.archive[state.selectedAuditDate]) {
+                showToast('احفظ ترشيحات اليوم أو اختر تاريخاً من الهيستوري أولاً', 'warning');
+                return;
+            }
+            openWhatsAppText(buildAuditComparisonWhatsAppText());
+        }
+
+        function openWhatsAppText(text) {
+            copyTextSilent(text);
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            const w = window.open(url, '_blank');
+            if (!w) window.location.href = url;
+            showToast('💬 جاري فتح واتساب (وتم نسخ النص احتياطياً في الحافظة)', 'success');
+        }
+
+        function copyTextSilent(text) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+                }
+            } catch {}
+        }
+
+        function shareRecsWhatsApp() {
+            openWhatsAppText(buildRecsWhatsAppText());
+        }
+
+        function sharePortfolioWhatsApp() {
+            if (!state.portfolio.length) { showToast('أضف أسهم لمحفظتك أولاً لإصدار التقرير اليومي', 'warning'); return; }
+            openWhatsAppText(buildPortfolioWhatsAppText(state.privacyMode));
+        }
+
+        function shareSingleStockWhatsApp(ticker) {
+            openWhatsAppText(buildSingleStockWhatsAppText(ticker, state.privacyMode));
+        }
+
+        function openReportModal(mode, ticker = null) {
+            if (mode === 'portfolio' && !state.portfolio.length) {
+                showToast('محفظتك فارغة حالياً — أضف أسهمك أولاً لعرض التقرير اليومي', 'warning');
+                navigateTo('portfolio');
+                return;
+            }
+            if (mode === 'audit' && (!state.selectedAuditDate || !state.archive[state.selectedAuditDate])) {
+                showToast('اختر تاريخاً من الهيستوري أو احفظ ترشيحات اليوم أولاً', 'warning');
+                return;
+            }
+            activeReportState.mode = mode;
+            activeReportState.ticker = ticker;
+            const hideCb = document.getElementById('report-hide-money');
+            const hideWrap = document.getElementById('report-privacy-wrap');
+            if (hideCb) hideCb.checked = true;
+            if (hideWrap) hideWrap.classList.toggle('hidden', mode === 'recs' || mode === 'audit');
+            refreshActiveReportModal();
+            openModal('modal-report-sheet');
+        }
+
+        function refreshActiveReportModal() {
+            const hideMoney = !!document.getElementById('report-hide-money')?.checked;
+            const area = document.getElementById('report-print-area');
+            const titleEl = document.getElementById('report-modal-title');
+            const todayTag = new Date().toISOString().slice(0, 10);
+
+            if (activeReportState.mode === 'recs') {
+                titleEl.textContent = `🏆 تقرير ترشيحات السوق — أفضل ${state.recsCount} أسهم (صفحة واحدة A4)`;
+                area.innerHTML = buildRecsReportHTML();
+                activeReportState.waText = buildRecsWhatsAppText();
+                activeReportState.htmlDocTitle = `Mina_Top_${state.recsCount}_Recs_${todayTag}`;
+            } else if (activeReportState.mode === 'portfolio') {
+                titleEl.textContent = `📊 التقرير اليومي الشامل للمحفظة (${state.portfolio.length} سهم — صفحة واحدة A4)`;
+                area.innerHTML = buildPortfolioReportHTML(hideMoney);
+                activeReportState.waText = buildPortfolioWhatsAppText(hideMoney);
+                activeReportState.htmlDocTitle = `Mina_Portfolio_Daily_${todayTag}`;
+            } else if (activeReportState.mode === 'audit') {
+                const d = state.selectedAuditDate;
+                const ctx = getAuditComparisonContext(d);
+                titleEl.textContent = `📅 مقارنة ترشيحات ${d} مع ${ctx.label} (صفحة واحدة A4)`;
+                area.innerHTML = buildAuditComparisonReportHTML();
+                activeReportState.waText = buildAuditComparisonWhatsAppText();
+                activeReportState.htmlDocTitle = `Mina_Compare_${d}_vs_${ctx.targetDate}`;
+            } else if (activeReportState.mode === 'stock' && activeReportState.ticker) {
+                const m = getStockMeta(activeReportState.ticker);
+                titleEl.textContent = `📌 تقرير سهم ${m.name} (${m.ticker}) — صفحة واحدة A4`;
+                area.innerHTML = buildSingleStockReportHTML(activeReportState.ticker, hideMoney);
+                activeReportState.waText = buildSingleStockWhatsAppText(activeReportState.ticker, hideMoney);
+                activeReportState.htmlDocTitle = `Mina_Stock_${m.ticker}_${todayTag}`;
+            }
+        }
+
+        function closeReportModal() {
+            closeModal('modal-report-sheet');
+        }
+
+        function printCurrentReport() {
+            showToast('🖨️ جاري فتح نافذة الطباعة / الحفظ كملف PDF (صفحة واحدة)...', 'info');
+            setTimeout(() => {
+                try { window.print(); } catch {
+                    showToast('⚠️ لو الطباعة مقفولة في الـ APK، اضغط "📥 حفظ ملف للطباعة" وافتحه من كروم', 'warning');
+                }
+            }, 220);
+        }
+
+        function sendCurrentReportWhatsApp() {
+            openWhatsAppText(activeReportState.waText);
+        }
+
+        function copyCurrentReportText() {
+            copyTextSilent(activeReportState.waText);
+            showToast('📋 تم نسخ نص التقرير جاهز للصق في واتساب', 'success');
+        }
+
+        function downloadCurrentReportHTML() {
+            const inner = document.getElementById('report-print-area').innerHTML;
+            const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${activeReportState.htmlDocTitle}</title>
+            <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+            <style>
+                @page { size: A4 portrait; margin: 6mm; }
+                body { font-family: 'Cairo', sans-serif; background: #fff; color: #0f172a; margin: 0; padding: 10px; }
+                table { width: 100%; border-collapse: collapse; }
+                th, td { border: 1px solid #cbd5e1; text-align: center; vertical-align: middle; }
+                th { background: #0f172a; color: #fbbf24; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                tr:nth-child(even) td { background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                .rp-dense-sm th, .rp-dense-sm td { padding: 5px 5px; font-size: 11px; line-height: 1.3; }
+                .rp-dense-md th, .rp-dense-md td { padding: 3.5px 4px; font-size: 10px; line-height: 1.22; }
+                .rp-dense-lg th, .rp-dense-lg td { padding: 2.5px 3px; font-size: 9px; line-height: 1.15; }
+                .print-bar { text-align:center; margin-bottom:10px; }
+                .print-bar button { padding:8px 18px; background:#d97706; color:#fff; border:none; border-radius:8px; font-family:Cairo; font-weight:800; cursor:pointer; }
+                @media print { .print-bar { display:none; } body { padding:0; } }
+            </style></head><body>
+            <div class="print-bar"><button onclick="window.print()">🖨️ طباعة / حفظ PDF (صفحة واحدة)</button></div>
+            ${inner}
+            </body></html>`;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${activeReportState.htmlDocTitle}.html`;
+            a.click();
+            showToast('📥 تم حفظ التقرير — افتحه في Chrome واضغط طباعة لحفظه PDF في صفحة واحدة', 'success');
         }
         function toggleKeyMask() { const i = document.getElementById('set-gemini-key'); i.type = i.type === 'password' ? 'text' : 'password'; }
         async function saveAndTestGemini() {
@@ -4629,6 +6235,12 @@
                     ...state.watchlist.map(s => s.ticker)
                 ]);
                 targets = Array.from(set);
+                if (!targets.length) {
+                    isSyncingNow = false;
+                    wrap.classList.add('hidden');
+                    showToast('محفظتك والمراقبة فارغتان حالياً — أضف أسهمك أو اضغط "تحديث السوق بالكامل"', 'warning');
+                    return;
+                }
                 txt.textContent = `🔄 جاري سحب تاريخ سنتين (2Y) للمحفظة والمراقبة (${targets.length} سهم)...`;
             }
 
@@ -4689,12 +6301,16 @@
                 await saveRealOhlcvCache();
                 saveAllData();
                 state.todayPicks = computeQuantPicks(state.recsCount);
+                if (mode === 'market') {
+                    saveTodayRecommendationsSnapshot(true);
+                }
                 renderHomeView();
                 if (state.currentView === 'portfolio') renderPortfolioView();
                 if (state.currentView === 'recs') renderTodayRecs();
                 if (state.currentView === 'audit') renderAuditView();
                 if (state.currentView === 'watchlist') renderWatchlistView();
-                showToast(`✅ تم تحديث ${ok} سهم من ${mode === 'market' ? 'السوق المصري بالكامل' : 'محفظتك والمراقبة'} بنجاح!`, 'success');
+                if (state.currentView === 'study') { populateStudySelect(); renderStudyView(); }
+                showToast(`✅ تم تحديث ${ok} سهم من ${mode === 'market' ? 'السوق المصري بالكامل وحفظ نسخة ترشيحات اليوم بالهيستوري' : 'محفظتك والمراقبة'} بنجاح!`, 'success');
             } else {
                 showToast('تعذر سحب البيانات — تأكد من رابط السكريبت والإنترنت', 'error');
             }
@@ -4728,7 +6344,7 @@
         function showTerm(key) { const t = TERM_GLOSSARY[key]; if (!t) return; document.getElementById('term-title').textContent = t.title; document.getElementById('term-body').textContent = t.body; openModal('modal-term'); }
         function showConfirm(title, msg, onOk) { document.getElementById('confirm-title').textContent = title; document.getElementById('confirm-msg').textContent = msg; document.getElementById('confirm-ok-btn').onclick = () => { closeModal('modal-confirm'); onOk(); }; openModal('modal-confirm'); }
         function confirmDeletePortfolio(tk) { const s = state.portfolio.find(x => x.ticker === tk); if (!s) return; showConfirm('حذف سهم', `هل متأكد من حذف "${s.name}"؟`, () => { state.portfolio = state.portfolio.filter(x => x.ticker !== tk); saveAllData(); renderPortfolioView(); renderHomeView(); }); }
-        function confirmReset19() { showConfirm('استعادة الـ 19 سهم', 'سيتم استرجاع أسهمك الـ 19 الافتراضية. متابعة؟', () => { state.portfolio = JSON.parse(JSON.stringify(DEFAULT_19_STOCKS)); saveAllData(); renderHomeView(); renderPortfolioView(); showToast('✅ تمت الاستعادة', 'success'); }); }
+        function confirmClearPortfolio() { showConfirm('تفريغ المحفظة', 'هل متأكد من مسح كل أسهم المحفظة الحالية للبدء من الصفر؟', () => { state.portfolio = []; saveAllData(); renderHomeView(); renderPortfolioView(); showToast('✅ تم تفريغ المحفظة للبدء من الصفر', 'success'); }); }
 
         function renderDirSelect() {
             const q = (document.getElementById('dir-search').value || '').trim().toLowerCase();
