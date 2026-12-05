@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mina Stock Compass Pro 360° | بوصلة مينا المؤسسية للبورصة المصرية</title>
+    <title>Mina Stock Compass Pro 360° | By Mina Eid Nakhla</title>
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,8 +155,11 @@
                     <path d="M18 32 L32 38 L46 21 L51 16 M45 16 H51 V22" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <div>
-                    <div class="text-sm sm:text-base font-black text-white leading-tight">Mina Stock Compass</div>
-                    <div class="text-[11px] font-semibold text-gold-400">بوصلة مينا 360° • أنظمة وول ستريت للبورصة المصرية</div>
+                    <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <span class="text-sm sm:text-base font-black text-white leading-tight">Mina Stock Compass</span>
+                        <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase text-amber-300 bg-gold-500/15 border border-gold-500/35 px-2 py-0.5 rounded-md leading-none" dir="ltr">By Mina Eid Nakhla</span>
+                    </div>
+                    <div class="text-[11px] font-semibold text-gold-400 mt-0.5">بوصلة مينا 360° • أنظمة وول ستريت للبورصة المصرية</div>
                 </div>
             </button>
 
@@ -1758,6 +1761,9 @@
         function getRealHistoryCount() {
             return EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker)).length;
         }
+        function getDeep2YHistoryCount() {
+            return EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker) && (state.ohlcv[item.ticker]?.length || 0) >= 200).length;
+        }
 
         function ensureSeries(ticker, price, change = 0) {
             // 1. الأولوية القصوى: الشموع التاريخية الحقيقية المسحوبة من السوق (6 شهور / سنة)
@@ -2149,17 +2155,25 @@
             return { mfi, cmf, obvSlopeUp, label, color, score };
         }
 
-        function calcMinerviniTemplate(candles, ema50, ema200) {
+        function calcMinerviniTemplate(candles, ema50, ema200, ema200Arr = null) {
             const n = candles.length;
             const last = candles[n - 1].close;
-            const hi6m = Math.max(...candles.map(c => c.high));
-            const lo6m = Math.min(...candles.map(c => c.low));
+            // نافذة 52 أسبوع حقيقية (252 جلسة) عند توفر بيانات السنتين
+            const w52 = candles.slice(-Math.min(n, 252));
+            const hi52 = Math.max(...w52.map(c => c.high));
+            const lo52 = Math.min(...w52.map(c => c.low));
+            let ema200Rising = true;
+            if (ema200Arr && n > 25) {
+                const prev200 = ema200Arr[n - 22];
+                if (prev200 != null) ema200Rising = ema200 >= prev200 * 0.998;
+            }
             let passed = 0;
             if (last > ema50) passed++;
-            if (last > ema200) passed++;
+            if (last > ema200 && ema200Rising) passed++;
             if (ema50 > ema200) passed++;
-            if (last >= lo6m * 1.18) passed++;
-            if (last >= hi6m * 0.78) passed++;
+            if (last >= lo52 * 1.18) passed++;
+            if (last >= hi52 * 0.78) passed++;
+            const hi6m = hi52, lo6m = lo52;
 
             const avgRng = (slice) => slice.reduce((a, c) => a + ((c.high - c.low) / Math.max(0.01, c.close)), 0) / Math.max(1, slice.length);
             const r10 = avgRng(candles.slice(-10));
@@ -2193,12 +2207,15 @@
                 const prev = candles[Math.max(0, n - 1 - days)].close;
                 return prev > 0 ? ((candles[n - 1].close - prev) / prev) * 100 : 0;
             };
+            // حساب القوة النسبية على مدى متعدد الفصول (حتى سنتين) مثل نظام IBD المؤسسي
             const r20 = ret(20), r60 = ret(60);
-            const rawMom = r20 * 0.6 + r60 * 0.4;
-            const rating = Math.max(5, Math.min(99, Math.round(52 + rawMom * 1.9)));
+            const r120 = n > 125 ? ret(120) : r60;
+            const r240 = n > 245 ? ret(240) : r120;
+            const rawMom = (r20 * 0.35) + (r60 * 0.25) + (r120 * 0.20) + (r240 * 0.20);
+            const rating = Math.max(5, Math.min(99, Math.round(50 + rawMom * 1.35)));
             const color = rating >= 75 ? 'emerald' : (rating >= 48 ? 'amber' : 'rose');
             const label = rating >= 80 ? `قيادي (${rating}/99) 🏆` : (rating >= 55 ? `جيد (${rating}/99)` : `ضعيف (${rating}/99)`);
-            return { rating, r20, r60, color, label };
+            return { rating, r20, r60, r120, r240, color, label };
         }
 
         function calcPivotPoints(candles) {
@@ -2261,7 +2278,7 @@
             const ichimoku = calcIchimoku(candles);
             const adxObj = calcADX(candles, 14);
             const smartMoney = calcSmartMoney(candles, relVol);
-            const minervini = calcMinerviniTemplate(candles, ema50, ema200);
+            const minervini = calcMinerviniTemplate(candles, ema50, ema200, ema200Arr);
             const rsRating = calcRelativeStrengthRating(ticker, candles);
             const pivots = calcPivotPoints(candles);
 
@@ -2295,9 +2312,17 @@
                 bollinger, ichimoku, adxObj, smartMoney, minervini, rsRating, pivots,
                 techScore, flowScore, composite360, intel, fundObj,
                 isRealHistory, longEmaPeriod,
+                hasTrueEma200: isRealHistory && n >= 200,
                 historyCount: n,
                 historyFrom: hMeta ? hMeta.from : (candles[0]?.time || ''),
-                historyTo: hMeta ? hMeta.to : (last?.time || '')
+                historyTo: hMeta ? hMeta.to : (last?.time || ''),
+                historyYears: (() => {
+                    const fStr = hMeta ? hMeta.from : (candles[0]?.time || '');
+                    const tStr = hMeta ? hMeta.to : (last?.time || '');
+                    if (!fStr || !tStr) return 0;
+                    const diffDays = (new Date(tStr) - new Date(fStr)) / (1000 * 60 * 60 * 24);
+                    return diffDays > 0 ? Number((diffDays / 365.25).toFixed(1)) : 0;
+                })()
             };
         }
 
@@ -2333,26 +2358,27 @@
             const sc = a.composite360;
             let action = 'احتفاظ ومراقبة 🟡';
             let actionPlain = 'احتفاظ ومراقبة';
+            let actionEgyptian = 'إننا نحتفظ بيه ونراقبه كويس';
             let tone = 'amber';
             let reason = '';
 
             if (sc >= 80 && a.rsi < 78) {
-                action = 'شراء قوي مؤسسي 🟢🔥'; actionPlain = 'شراء قوي بتوافق الأنظمة العالمية'; tone = 'emerald';
+                action = 'شراء قوي مؤسسي 🟢🔥'; actionPlain = 'شراء قوي بتوافق الأنظمة العالمية'; actionEgyptian = 'شرا قوي جداً، لأن أغلب الأنظمة والمؤشرات متفقة على صعوده'; tone = 'emerald';
                 reason = `توافق مؤسسي مرتفع (${sc}/100): ${a.minervini.stage} + إيشيموكو (${a.ichimoku.status}) + ${a.smartMoney.label}.`;
             } else if (sc >= 66 && a.rsi < 79) {
-                action = 'شراء وتجميع 🟢'; actionPlain = 'شراء وتجميع تدريجي'; tone = 'emerald';
+                action = 'شراء وتجميع 🟢'; actionPlain = 'شراء وتجميع تدريجي'; actionEgyptian = 'شرا وتجميع على مراحل، لأن السيولة والزخم في صالحه'; tone = 'emerald';
                 reason = `الزخم والسيولة في صالح السهم (${sc}/100) مع قوة نسبية ${a.rsRating.rating}/99 وهدف أول ${fmtPrice(a.target1)} ج.م.`;
             } else if (sc >= 66 && a.rsi >= 79) {
-                action = 'احتفاظ (تشبع شرائي) 🟡'; actionPlain = 'احتفاظ مع جني أرباح جزئي'; tone = 'amber';
+                action = 'احتفاظ (تشبع شرائي) 🟡'; actionPlain = 'احتفاظ مع جني أرباح جزئي'; actionEgyptian = 'نحتفظ بيه أو نجني جزء من المكسب، بس بلاش نجري وراه دلوقتي عشان متضخم شوية ومحتاج يريّح'; tone = 'amber';
                 reason = `السهم قوي (${sc}/100) لكنه وصل لتشبع شرائي (RSI ${a.rsi.toFixed(0)})؛ الأفضل انتظار تهدئة قبل الشراء الجديد.`;
             } else if (sc >= 50) {
-                action = 'احتفاظ ومراقبة 🟡'; actionPlain = 'احتفاظ ومراقبة'; tone = 'amber';
+                action = 'احتفاظ ومراقبة 🟡'; actionPlain = 'احتفاظ ومراقبة'; actionEgyptian = 'نحتفظ بيه ونتابعه، لحد ما نشوف هيعدي المقاومة ولا هيثبت عند الدعم'; tone = 'amber';
                 reason = `توازن بين القوى الشرائية والبيعية (${sc}/100)؛ راقب اختراق المقاومة ${fmtPrice(a.resistance)} أو ثبات الدعم ${fmtPrice(a.support)}.`;
             } else if (sc >= 38) {
-                action = 'تخفيف وحذر 🟠'; actionPlain = 'تخفيف وحذر'; tone = 'rose';
+                action = 'تخفيف وحذر 🟠'; actionPlain = 'تخفيف وحذر'; actionEgyptian = 'نخفف منه ونخلي بالنا كويس، ونلتزم بوقف الخسارة من غير تهاون'; tone = 'rose';
                 reason = `ضعف في الزخم والسيولة (${sc}/100) مع إشارة ${a.smartMoney.label}؛ الالتزام الصارم بوقف ${fmtPrice(a.atrSL)} ج.م ضروري.`;
             } else {
-                action = 'تجنب / بيع فني 🔴'; actionPlain = 'تجنب أو بيع لحماية السيولة'; tone = 'rose';
+                action = 'تجنب / بيع فني 🔴'; actionPlain = 'تجنب أو بيع لحماية السيولة'; actionEgyptian = 'الأحسن نبعد عنه دلوقتي أو نبيع عشان نحافظ على السيولة بتاعتنا لفرصة أقوى'; tone = 'rose';
                 reason = `إجماع سلبي للأنظمة العالمية (${sc}/100): ${a.minervini.stage}، تحت سحابة إيشيموكو، وضعف السيولة المؤسسية.`;
             }
 
@@ -2373,7 +2399,7 @@
             const medDesc = `إيشيموكو: ${a.ichimoku.status}، ADX: ${a.adxObj.label}، والماكد ${a.macd.macd >= a.macd.signal ? 'تقاطع إيجابي' : 'سلبي'}.`;
             const longDesc = `نموذج مينيرفيني: ${a.minervini.stage} (${a.minervini.passed}/5)، السعر ${c >= a.ema200 ? 'فوق' : 'تحت'} EMA${a.longEmaPeriod} (${fmtPrice(a.ema200)})، والنموذج: ${a.pattern.name}.`;
 
-            return { action, actionPlain, tone, reason, portAdvice, shortDesc, medDesc, longDesc };
+            return { action, actionPlain, actionEgyptian, tone, reason, portAdvice, shortDesc, medDesc, longDesc };
         }
 
         function renderIntel360Box(ticker, intel) {
@@ -2467,12 +2493,47 @@
         function buildCompassScripts(a) {
             const s = a.stock;
             const dec = getDetailedDecision(a);
+            const trendEg = (v) => v.label === 'إيجابي' ? 'طالع وإيجابي' : (v.label === 'سلبي' ? 'نازل وضعيف شوية' : 'ماشي بالعرض ولسه بيجمع');
+            const histPhrase = a.isRealHistory
+                ? (a.historyYears >= 1.7 ? `بيانات حقيقية لمدة حوالي ${a.historyYears} سنة` : `تاريخ حقيقي ${a.historyCount} جلسة`)
+                : `بيانات مبدئية قبل التحديث`;
+
+            const patMap = {
+                head_shoulders: 'نموذج راس وكتفين، وده نموذج انعكاسي بيقولنا نخلي بالنا من جني الأرباح',
+                inv_head_shoulders: 'نموذج راس وكتفين مقلوب، وده نموذج إيجابي حلو جداً وبداية انطلاقة',
+                double_bottom: 'نموذج قاع مزدوج، يعني السهم عمل أرضية قوية ومستعد يطلع',
+                double_top: 'نموذج قمة مزدوجة، يعني السهم خبط في سقف قوي ومحتاج يريّح شوية',
+                channel: `قناة سعرية واضحة وحركته فيها ${a.last.close >= a.ema50 ? 'مايلة للصعود' : 'مايلة للهدوء والتصحيح'}`
+            };
+            const patEg = patMap[a.pattern.type] || 'حركة سعرية واضحة بين دعم ومقاومة';
+
+            const volEg = a.relVol >= 1.35
+                ? `عالي جداً، حوالي ${a.relVol.toFixed(1)} ضعف المتوسط، يعني فيه دخول سيولة جامد`
+                : (a.relVol <= 0.7 ? `هادي وأقل من المتوسط، يعني السوق مستني إشارة` : `طبيعي ومتوازن قريب من متوسط آخر عشرين يوم`);
+
+            const rsiVal = Math.round(a.rsi);
+            const rsiEg = rsiVal >= 72
+                ? `يعني السهم سخن شوية وممكن يهدى ويريّح، فبلاش نجري وراه`
+                : (rsiVal <= 35 ? `يعني عليه بيع زيادة أوي وممكن يعمل ارتدادة حلوة لو ظهر مشتري` : `يعني متوازن ومفيش عليه ضغط بيع ولا شرا مبالغ فيه`);
+
+            const smcEg = a.smartMoney.score >= 75
+                ? 'فيه تجميع واضح من السيولة الكبيرة'
+                : (a.smartMoney.score <= 35 ? 'فيه خروج سيولة وتصريف، فنخلي بالنا' : 'السيولة متوازنة بين البياع والمشتري');
+
+            let portNote = '';
+            if (s.qty > 0 && s.avgCost > 0) {
+                const pnlPct = ((a.last.close - s.avgCost) / s.avgCost) * 100;
+                portNote = pnlPct >= 0
+                    ? ` وبما إن السهم معاك في المحفظة ومتوسطك ${fmtPrice(s.avgCost)} جنيه، فإنت كسبان فيه، تقدر ترفع وقف حماية المكسب بتاعك.`
+                    : ` وبما إن متوسطك في المحفظة ${fmtPrice(s.avgCost)} جنيه، استنى إشارة ارتداد مؤكدة قبل أي تبريد.`;
+            }
+
             return [
-                `أهلاً يا مينا في البوصلة التحليلية لسهم ${s.name}. السعر الحالي ${fmtPrice(a.last.close)} جنيه. الاتجاه قصير الأجل ${a.shortV.label}، المتوسط ${a.medV.label}، والطويل ${a.longV.label}.`,
-                `على الشارت، بيظهر ${a.pattern.name} بحالة ${a.pattern.bias}. أقرب دعم قوي عند ${fmtPrice(a.support)} جنيه، والمقاومة الرئيسية عند ${fmtPrice(a.resistance)} جنيه.`,
-                `نقاط البارابوليك سار حالياً ${a.lastPsar.isBull ? 'إيجابية تحت الشموع' : 'سلبية فوق الشموع'}، ومؤشر البار سيجنال مسجل ${a.bullCount} من 12 إشارة إيجابية.`,
-                `حجم التداول النسبي ${a.relVol.toFixed(2)} ضعف متوسط عشرين يوم، ومؤشر القوة النسبية RSI عند ${a.rsi.toFixed(0)}، والماكد ${a.macd.macd >= a.macd.signal ? 'إيجابي' : 'سلبي'}.`,
-                `التوصية النهائية للسهم هي: ${dec.actionPlain}. الهدف الأول ${fmtPrice(a.target1)}، الهدف الثاني ${fmtPrice(a.target2)}، ووقف الخسارة العلمي عند ${fmtPrice(a.atrSL)} جنيه.`
+                `بص يا مينا، تعال نشوف سوا إيه حكاية سهم ${s.name} على ${histPhrase}. السهم شغال دلوقتي على سعر ${fmtPrice(a.last.close)} جنيه. على المدى القصير اتجاهه ${trendEg(a.shortV)}، وعلى المتوسط ${trendEg(a.medV)}، وعلى المدى الطويل ${trendEg(a.longV)}.`,
+                `لما نبص على الرسم البياني بتاعه، هنلاقي عامل ${patEg}. أهم منطقة دعم شايلة السهم دلوقتي عند ${fmtPrice(a.support)} جنيه، وأول مقاومة تقيلة قدامه عند ${fmtPrice(a.resistance)} جنيه.`,
+                `بالنسبة للأنظمة العالمية، نقط البارابوليك سار دلوقتي ${a.lastPsar.isBull ? 'خضرا تحت الشموع يعني بتدعم الطلوع' : 'حمرا فوق الشموع يعني بتدينا جرس إنذار'}. وكمان السهم واخد ${a.bullCount} إشارة إيجابية من أصل اتناشر في البار سيجنال، وتقييمه الشامل واصل لـ ${a.composite360} من مية.`,
+                `تعال نبص على السيولة والزخم. حجم التداول النهارده ${volEg}، وحالة الفلوس بتقول إن ${smcEg}. ومؤشر القوة النسبية واقف عند ${rsiVal}، ${rsiEg}، والماكد ${a.macd.macd >= a.macd.signal ? 'إيجابي وبيزق السهم لفوق' : 'سلبي ومحتاج يهدى شوية'}.`,
+                `الخلاصة يا مينا، قرار البوصلة لسهم ${s.name} هو ${dec.actionEgyptian}. عندك الهدف الأول عند ${fmtPrice(a.target1)} جنيه، والهدف التاني عند ${fmtPrice(a.target2)} جنيه، وخلي وقف الخسارة بتاعك عند ${fmtPrice(a.atrSL)} جنيه عشان تأمن نفسك.${portNote} بالتوفيق يا ريس.`
             ];
         }
 
@@ -2772,7 +2833,7 @@
   "fundamentalText": "جملتين باللهجة المصرية عن التحليل المالي (الربحية، مضاعف الربحية P/E أو القيمة العادلة ونشاط الشركة)",
   "dividendsText": "جملة أو جملتين عن آخر نتائج الأعمال والأرباح والتوزيعات النقدية/الأسهم المجانية إن وجدت",
   "newsText": "جملة أو جملتين عن آخر الإفصاحات والأخبار على مباشر مصر وتأثيرها على السهم",
-  "voiceSummary": "جملة قصيرة واحدة باللهجة المصرية تلخص الوضع المالي والخبري للسهم"
+  "voiceSummary": "جملة قصيرة بالعامية المصرية العادية من غير فصحى ولا رموز إنجليزية تلخص الوضع المالي والأخبار عشان تتقرأ بالصوت"
 }`;
             const sysText = 'أنت كبير محللين ماليين في البورصة المصرية ووول ستريت. أرجع JSON صالح فقط بالمفاتيح المطلوبة بدقة وموضوعية.';
 
@@ -3475,7 +3536,7 @@
         }
         function computeQuantPicks(count) {
             const realItems = EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker));
-            // لو فيه أسهم بسجل تاريخي حقيقي (سنتين / المتاح)، الترشيحات تعتمد عليها فقط ولا تخلطها أبداً بأسهم غير محدثة!
+            // الترشيحات تتبني على السوق كله ببياناته التاريخية الحقيقية (سنتين 2Y / المتاح) ومش على حركة يوم واحد أبداً
             const pool = (state.recsStrictRealOnly && realItems.length > 0) ? realItems : EGX_DIRECTORY;
             return pool.map(item => {
                 const a = analyzeStock(item.ticker);
@@ -3491,17 +3552,27 @@
                     smartMoneyLabel: a.smartMoney.label, rsRating: a.rsRating.rating,
                     actionLabel: dec.action,
                     isRealHistory: a.isRealHistory,
+                    hasTrueEma200: a.hasTrueEma200,
+                    historyYears: a.historyYears,
                     historyCount: a.historyCount,
                     historyFrom: a.historyFrom,
                     historyTo: a.historyTo,
                     driver: a.minervini.passed >= 4 ? 'Minervini Stage 2' : (a.ichimoku.score >= 76 ? 'Ichimoku Cloud' : 'Smart Money & Bar Signals'),
                     shortV: a.shortV, medV: a.medV, longV: a.longV
                 };
-            }).sort((x, y) => y.score - x.score).slice(0, count).map((x, i) => ({ ...x, rank: i + 1 }));
+            }).sort((x, y) => {
+                // الترتيب الأساسي بأعلى تقييم مؤسسي 360° (على تاريخ السنتين بالكامل) مع تفضيل الأسهم المكتملة بـ EMA200 حقيقي عند التساوي
+                if (y.score !== x.score) return y.score - x.score;
+                if (y.hasTrueEma200 !== x.hasTrueEma200) return y.hasTrueEma200 ? 1 : -1;
+                return (y.rsRating || 0) - (x.rsRating || 0);
+            }).slice(0, count).map((x, i) => ({ ...x, rank: i + 1 }));
         }
         async function runMarketScan() {
-            if (getRealHistoryCount() === 0 && (state.settings.proxyUrl || '').trim()) {
-                showToast('🌐 جاري سحب السجل التاريخي الحقيقي (6 شهور) للسوق أولاً قبل استخراج التوصيات...', 'info');
+            const realCnt = getRealHistoryCount();
+            const deepCnt = getDeep2YHistoryCount();
+            // لو السوق كله مش متحدث أو التاريخ قديم أقل من سنتين، اسحب تاريخ السنتين للسوق كله الأول تلقائياً
+            if ((realCnt < Math.min(50, EGX_DIRECTORY.length) || deepCnt < Math.floor(realCnt * 0.6)) && (state.settings.proxyUrl || '').trim()) {
+                showToast('🌐 جاري سحب تاريخ سنتين (2Y) للسوق المصري بالكامل عشان الترشيحات تتبني على السوق كله...', 'info');
                 await syncAllStocksLive('market');
             }
             const todayStr = new Date().toISOString().slice(0, 10);
@@ -3509,17 +3580,17 @@
             state.archive[todayStr] = { picks: state.todayPicks };
             state.selectedAuditDate = todayStr;
             saveAllData();
-            document.getElementById('recs-status-bar').textContent = `✅ تم فحص السوق المصري وحفظ أفضل ${state.todayPicks.length} أسهم بتاريخ ${todayStr}`;
             renderTodayRecs();
-            showToast(`🏆 تم حفظ ترشيحات اليوم (${todayStr}) في سجل التقييم`, 'success');
+            showToast(`🏆 تم فحص السوق كله (تاريخ سنتين) وحفظ أفضل ${state.todayPicks.length} أسهم بتاريخ ${todayStr}`, 'success');
         }
         function renderTodayRecs() {
             state.todayPicks = computeQuantPicks(state.recsCount);
             const realCnt = getRealHistoryCount();
+            const deepCnt = getDeep2YHistoryCount();
             const statusBar = document.getElementById('recs-status-bar');
             if (statusBar) {
                 if (realCnt > 0) {
-                    statusBar.innerHTML = `<span class="text-emerald-400">✅ الترشيحات مبنية حصرياً على سجل تاريخي حقيقي (سنتين / المتاح) لعدد <strong>${realCnt}</strong> سهم محدث من إجمالي ${EGX_DIRECTORY.length} سهم</span>${realCnt < 40 ? '<span class="text-gold-300">💡 اضغط "🌐 تحديث السوق كله" لضم باقي أسهم البورصة</span>' : ''}`;
+                    statusBar.innerHTML = `<span class="text-emerald-400">✅ التحليل الشامل للسوق كله: <strong>${realCnt}</strong> سهم محدث من أصل ${EGX_DIRECTORY.length} (منهم <strong>${deepCnt}</strong> سهم بتاريخ سنتين + EMA200 حقيقي) — والترشيحات مرتبة من الأعلى للأقل</span>${realCnt < 80 ? '<span class="text-gold-300">💡 اضغط "🌐 تحديث السوق كله" لضم باقي أسهم البورصة</span>' : ''}`;
                 } else {
                     statusBar.innerHTML = `<span class="text-rose-400">⚠️ تنبيه هام: لم يتم سحب السجل التاريخي الحقيقي (سنتين) بعد! اضغط "🌐 تحديث السوق كله" لجلب سنتين بيانات حقيقية قبل الاعتماد على أي توصية.</span>`;
                 }
@@ -3528,16 +3599,21 @@
             list.innerHTML = '';
             state.todayPicks.forEach(p => {
                 const isFirst = p.rank === 1;
+                const histBadgeText = p.isRealHistory
+                    ? (p.hasTrueEma200
+                        ? `✅ تحليل ${p.historyYears >= 1 ? p.historyYears + ' سنة' : p.historyCount + ' جلسة'} (${p.historyCount} يوم • EMA200 حقيقي)`
+                        : `✅ تاريخ حقيقي (${p.historyCount} جلسة • سهم حديث)`)
+                    : '⚠️ غير محدث (تقديري)';
                 const card = document.createElement('div');
                 card.className = `rounded-2xl p-4 sm:p-5 space-y-3 ${isFirst ? 'card-box border-2 border-gold-500 bg-gradient-to-l from-gold-500/10 to-navy-800 shadow-xl' : 'card-box'}`;
                 card.innerHTML = `
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${isFirst ? 'bg-gold-500 text-navy-950' : 'subtle-box text-gold-400'}">${isFirst ? '👑 #1 الأفضل اليوم' : `المركز #${p.rank}`}</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${isFirst ? 'bg-gold-500 text-navy-950' : 'subtle-box text-gold-400'}">${isFirst ? '👑 #1 الأفضل في السوق' : `المركز #${p.rank}`}</span>
                                 <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 text-[10px] font-bold">${p.index}</span>
                                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">R/R 1:${p.rr}</span>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${p.isRealHistory ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-rose-500/20 text-rose-300 border border-rose-500/35'}">${p.isRealHistory ? `✅ تاريخ حقيقي (${p.historyCount} جلسة)` : '⚠️ غير محدث (تقديري)'}</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${p.isRealHistory ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-rose-500/20 text-rose-300 border border-rose-500/35'}">${histBadgeText}</span>
                             </div>
                             <h3 class="text-base font-black text-white mt-1.5">${p.name} <span class="font-mono text-xs text-gold-400">${p.ticker}</span></h3>
                         </div>
@@ -3700,7 +3776,7 @@
             m.classList.remove('hidden'); m.classList.add('flex');
             document.getElementById('drawer-tts-toggle').textContent = state.settings.autoSpeak ? '🔊 صوت: مفعل' : '🔇 صامت';
             if (!state.chatHistory.length) {
-                state.chatHistory.push({ role: 'model', text: 'أهلاً يا مينا! 👋 أنا مستشارك الصوتي في **Mina Stock Compass**. اضغط الميكروفون 🎙️ واسألني في أي سهم أو في محفظتك!' });
+                state.chatHistory.push({ role: 'model', text: 'أهلاً بيك يا مينا! 👋 أنا مستشارك الصوتي في **Mina Stock Compass**. دوس على الميكروفون 🎙️ واسألني في أي سهم أو في محفظتك وأنا معاك!' });
             }
             renderChatMessages();
         }
@@ -4054,15 +4130,41 @@
             return false;
         }
 
+        function formatTextForEgyptianTTS(text) {
+            return (text || '')
+                .replace(/[#*_`~]/g, ' ')
+                .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ')
+                .replace(/ج\.م/g, ' جنيه ')
+                .replace(/360°/g, ' تلتمية وستين درجة ')
+                .replace(/EMA\s*200/gi, ' المتوسط المتين ')
+                .replace(/EMA\s*50/gi, ' المتوسط الخمسين ')
+                .replace(/EMA\s*20/gi, ' المتوسط العشرين ')
+                .replace(/Parabolic\s*SAR/gi, ' البارابوليك سار ')
+                .replace(/Bar\s*Signals/gi, ' البار سيجنال ')
+                .replace(/\bRSI\b/gi, ' مؤشر القوة النسبية ')
+                .replace(/\bMACD\b/gi, ' مؤشر الماكد ')
+                .replace(/\bADX\b/gi, ' مؤشر قوة الاتجاه ')
+                .replace(/\bMFI\b/gi, ' مؤشر السيولة ')
+                .replace(/\bATR\b/gi, ' التذبذب العلمي ')
+                .replace(/\bVCP\b/gi, ' انضغاط سعري ')
+                .replace(/Stage\s*2/gi, ' المرحلة التانية الصاعدة ')
+                .replace(/Stage\s*4/gi, ' المرحلة الرابعة الهابطة ')
+                .replace(/R\/R/gi, ' العائد للمخاطرة ')
+                .replace(/EGX\s*30/gi, ' إيجي إكس تلاتين ')
+                .replace(/EGX\s*70/gi, ' إيجي إكس سبعين ')
+                .replace(/\b2Y\b/gi, ' سنتين ')
+                .replace(/%/g, ' في المية ')
+                .replace(/\s*\|\s*/g, '، ')
+                .replace(/[()]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
         async function speakArabic(text, onAllDone = null, customRate = null) {
             unlockAudioEngineOnce();
             stopSpeaking();
             ttsStopRequested = false;
-            const clean = (text || '')
-                .replace(/[#*_`]/g, ' ')
-                .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
+            const clean = formatTextForEgyptianTTS(text);
             if (!clean) { if (onAllDone) onAllDone(); return; }
 
             // 0) جسر أندرويد أصلي لو موجود في الـ APK
@@ -4086,7 +4188,7 @@
             const beepOk = playDiagnosticChime();
             ttsLastWorkingEngine = '';
             showToast(beepOk ? '🔔 جاري اختبار النطق العربي...' : '⏳ جاري اختبار النطق العربي...', 'info');
-            await speakArabic('أهلاً يا مينا، الصوت شغال تمام في بوصلة مينا المؤسسية للبورصة المصرية', () => {
+            await speakArabic('أهلاً بيك يا مينا، الصوت شغال زي الفل ومظبوط بالعامية المصرية في بوصلة مينا للبورصة المصرية', () => {
                 if (ttsLastWorkingEngine) {
                     showToast(`✅ الصوت يعمل بنجاح عبر: ${ttsLastWorkingEngine}`, 'success');
                 } else {
@@ -4161,11 +4263,12 @@
                         const fdec = getDetailedDecision(fa);
                         focusDetail = `\n- بيانات السهم المطلوب (${matchedInChat.name} - ${matchedInChat.ticker}): السعر ${fmtPrice(fa.last.close)}، التقييم الشامل 360°=${fa.composite360}/100، القرار=${fdec.actionPlain}، مينيرفيني=${fa.minervini.stage}، إيشيموكو=${fa.ichimoku.status}، سيولة صناع السوق=${fa.smartMoney.label}، ADX=${fa.adxObj.label}، RS=${fa.rsRating.rating}/99، دعم=${fmtPrice(fa.support)}، مقاومة=${fmtPrice(fa.resistance)}، وقف=${fmtPrice(fa.atrSL)}.`;
                     }
-                    const sysPrompt = `أنت المستشار المؤسسي الصوتي لمينا في البورصة المصرية (Mina Stock Compass Pro 360°).
-- اجمع في إجابتك بين التحليل الفني العالمي (مينيرفيني، إيشيموكو، سيولة صناع السوق، ADX) والتحليل المالي والأخبار/الإفصاحات.
-- رد باللهجة المصرية الواضحة والمختصرة (4 إلى 6 أسطر) واذكر بوضوح القرار الاسترشادي (شراء / احتفاظ / تخفيف) مع التنويه أنه رأي تحليلي وليس دعوة مباشرة.
+                    const sysPrompt = `أنت المستشار الصوتي الشخصي لمينا في البورصة المصرية (Mina Stock Compass - By Mina Eid Nakhla).
+- اتكلم بالعامية المصرية العادية السلسة زي ما صحابك بيكلموك بالظبط (مثلاً: بص يا مينا، السهم ده شغال حلو، خلي بالك من الدعم ده...)، ابعد تماماً عن الفصحى والتنوين والرموز الإنجليزية الكتير عشان الكلام هيتقرأ بالصوت.
+- اجمع في إجابتك بين التحليل الفني على تاريخ السنتين (مينيرفيني، إيشيموكو، سيولة صناع السوق، قوة الاتجاه) والتحليل المالي والأخبار.
+- خلي الرد مركز وواضح (4 إلى 6 جمل قصيرة) وقول القرار الاسترشادي بوضوح (شرا / احتفاظ / تخفيف) مع التنويه البسيط إنه رأي تحليلي مش توصية مباشرة.
 - محفظة مينا: ${port}.
-- أقوى 3 أسهم بالتقييم الشامل اليوم: ${top3}.${focusDetail}`;
+- أقوى 3 أسهم بالتقييم الشامل في السوق كله النهارده: ${top3}.${focusDetail}`;
 
                     const res = await callGeminiAPI(recentTurns, sysPrompt, true);
                     reply = (res && res.text) ? res.text.trim() : '';
@@ -4179,11 +4282,12 @@
                 const errNote = apiErr ? `\n- ⚠️ *(ملاحظة: تعذر الاتصال بـ Gemini API: ${apiErr.slice(0, 90)})*` : (!hasKey ? '\n- 💡 *(أضف مفتاح Gemini في الإعدادات لإجابات ذكاء اصطناعي أوسع)*' : '');
                 if (matched) {
                     const a = analyzeStock(matched.ticker);
-                    reply = `### تحليل ${matched.name} (${matched.ticker})\n- السعر الحالي: **${fmtPrice(a.last.close)} ج.م** | بار سيجنال: **${a.bullCount}/12**\n- النموذج: **${a.pattern.name}** | الدعم: **${fmtPrice(a.support)}** | المقاومة: **${fmtPrice(a.resistance)}** | وقف ATR: **${fmtPrice(a.atrSL)} ج.م**.\n- الهدف الأول: **${fmtPrice(a.target1)}** | الهدف الثاني: **${fmtPrice(a.target2)}**.${errNote}`;
+                    const dec = getDetailedDecision(a);
+                    reply = `### بص يا مينا ده ملخص سهم ${matched.name} (${matched.ticker})\n- السهم شغال دلوقتي على **${fmtPrice(a.last.close)} جنيه**، وواخد تقييم عام **${a.composite360} من مية**، والقرار الاسترشادي هو **${dec.actionEgyptian}**.\n- عندك دعم مهم عند **${fmtPrice(a.support)} جنيه**، وأول مقاومة قدامه عند **${fmtPrice(a.resistance)} جنيه**، ووقف الخسارة عند **${fmtPrice(a.atrSL)} جنيه**.\n- الهدف الأولاني **${fmtPrice(a.target1)} جنيه**، والهدف التاني **${fmtPrice(a.target2)} جنيه**.${errNote}`;
                 } else {
                     const cum = computeCumulativeAudit();
                     const top = computeQuantPicks(3);
-                    reply = `### ملخص سريع يا مينا\n- محفظتك فيها **${state.portfolio.length} سهم**، ودقة سجل توصياتنا حتى الآن **${cum.winRate}%**.\n- أقوى 3 أسهم فنياً اليوم: **${top[0].name} (${top[0].ticker})**، و**${top[1].name} (${top[1].ticker})**، و**${top[2].name} (${top[2].ticker})**.${errNote}`;
+                    reply = `### بص يا مينا ده ملخص سريع للوضع\n- محفظتك فيها **${state.portfolio.length} سهم**، ودقة سجل التوصيات بتاعنا لحد دلوقتي واصلة لـ **${cum.winRate} في المية**.\n- أقوى تلات أسهم في السوق كله دلوقتي هما **${top[0].name}**، و**${top[1].name}**، و**${top[2].name}**.${errNote}`;
                 }
             }
 
