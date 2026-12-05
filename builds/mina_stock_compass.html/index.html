@@ -662,7 +662,7 @@
                 <!-- Google Apps Script Auto-Sync -->
                 <div class="rounded-2xl card-box p-4 sm:p-5 space-y-3">
                     <h3 class="text-sm sm:text-base font-extrabold text-emerald-400">2. رابط السحب التلقائي (Google Apps Script)</h3>
-                    <p class="text-xs text-slate-400">يسحب أسعار الإغلاق التاريخية (.CA) وأخبار مباشر مجاناً وأوتوماتيكياً.</p>
+                    <p class="text-xs text-slate-400">يسحب السجل التاريخي الحقيقي (سنتين / 5 سنين) ويشغّل النطق الصوتي العربي المضمون على الأندرويد APK.</p>
                     <input id="set-proxy-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl subtle-box px-3 py-2.5 text-xs font-mono text-emerald-400">
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="saveAndTestProxy()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">حفظ واختبار السحب</button>
@@ -760,10 +760,13 @@
                 <div class="px-3 sm:px-4 py-2 bg-navy-900/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div id="cb-history-badge" class="font-extrabold text-slate-300 flex items-center gap-1.5">--</div>
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="setCompassRange('all')" data-crange="all" class="cb-range-btn px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-black cursor-pointer">6 شهور (الكل)</button>
-                        <button type="button" onclick="setCompassRange('3m')" data-crange="3m" class="cb-range-btn px-2.5 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">3 شهور</button>
-                        <button type="button" onclick="setCompassRange('1m')" data-crange="1m" class="cb-range-btn px-2.5 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">شهر</button>
-                        <button type="button" id="cb-fetch-hist-btn" onclick="fetchSingleStockHistory(compassState.ticker, true)" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500/45 text-emerald-300 font-extrabold cursor-pointer">🔄 سحب تاريخ السهم</button>
+                        <button type="button" onclick="setCompassRange('all')" data-crange="all" class="cb-range-btn px-2 py-1 rounded-lg bg-gold-500 text-navy-950 font-black cursor-pointer">الكل (2Y+)</button>
+                        <button type="button" onclick="setCompassRange('1y')" data-crange="1y" class="cb-range-btn px-2 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">سنة</button>
+                        <button type="button" onclick="setCompassRange('6m')" data-crange="6m" class="cb-range-btn px-2 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">6 شهور</button>
+                        <button type="button" onclick="setCompassRange('3m')" data-crange="3m" class="cb-range-btn px-2 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">3 شهور</button>
+                        <button type="button" onclick="setCompassRange('1m')" data-crange="1m" class="cb-range-btn px-2 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer">شهر</button>
+                        <button type="button" id="cb-fetch-hist-btn" onclick="fetchSingleStockHistory(compassState.ticker, true, '2y')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500/45 text-emerald-300 font-extrabold cursor-pointer">🔄 تحديث سنتين</button>
+                        <button type="button" id="cb-fetch-max-btn" onclick="fetchSingleStockHistory(compassState.ticker, true, '5y')" class="px-2.5 py-1 rounded-lg bg-cyan-600/25 border border-cyan-500/45 text-cyan-300 font-extrabold cursor-pointer">📥 5 سنين / أقصى تاريخ</button>
                     </div>
                 </div>
 
@@ -1322,13 +1325,75 @@
         };
 
         const APPS_SCRIPT_CODE = `function doGet(e) {
-  var ticker = (e && e.parameter && e.parameter.symbol) ? e.parameter.symbol : 'COMI.CA';
-  var out = { symbol: ticker, candles: [], fundamentals: null, error: null };
-  try {
-    var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?range=1y&interval=1d';
-    var resp = UrlFetchApp.fetch(yUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
+  var params = (e && e.parameter) ? e.parameter : {};
+  var mode = params.mode || 'stock';
+
+  // =========================================================================
+  // MODE 1: محرك النطق العربي المضمون لتطبيقات الأندرويد APK (Base64 MP3)
+  // =========================================================================
+  if (mode === 'tts') {
+    var text = (params.text || '').toString().trim().slice(0, 190);
+    var lang = params.lang || 'ar';
+    var ttsOut = { ok: false, mime: 'audio/mpeg', base64: '', provider: '', error: null };
+    if (!text) {
+      ttsOut.error = 'Empty text';
+      return ContentService.createTextOutput(JSON.stringify(ttsOut)).setMimeType(ContentService.MimeType.JSON);
+    }
+    var urls = [
+      { name: 'google_tw', url: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(text) },
+      { name: 'google_gtx', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(text) },
+      { name: 'zeina', url: 'https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=' + encodeURIComponent(text) }
+    ];
+    for (var u = 0; u < urls.length; u++) {
+      try {
+        var r = UrlFetchApp.fetch(urls[u].url, {
+          muteHttpExceptions: true,
+          followRedirects: true,
+          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
+        });
+        if (r.getResponseCode() === 200) {
+          var bytes = r.getBlob().getBytes();
+          if (bytes && bytes.length > 400) {
+            ttsOut.ok = true;
+            ttsOut.provider = urls[u].name;
+            ttsOut.base64 = Utilities.base64Encode(bytes);
+            break;
+          }
+        }
+      } catch (err) {
+        ttsOut.error = err.toString();
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(ttsOut)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // =========================================================================
+  // MODE 2: سحب السجل التاريخي الحقيقي لأسهم البورصة المصرية (2y افتراضي + 5y/max)
+  // =========================================================================
+  var ticker = params.symbol ? params.symbol : 'COMI.CA';
+  var range = params.range ? params.range : '2y';
+  var allowedRanges = { '6mo': 1, '1y': 1, '2y': 1, '3y': 1, '5y': 1, 'max': 1 };
+  if (!allowedRanges[range]) range = '2y';
+
+  var out = { symbol: ticker, range: range, candles: [], fundamentals: null, error: null };
+
+  function fetchChart(rng) {
+    var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?range=' + encodeURIComponent(rng) + '&interval=1d';
+    var resp = UrlFetchApp.fetch(yUrl, {
+      muteHttpExceptions: true,
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }
+    });
     var json = JSON.parse(resp.getContentText());
-    var chart = json.chart && json.chart.result && json.chart.result[0];
+    return json.chart && json.chart.result && json.chart.result[0];
+  }
+
+  try {
+    var chart = fetchChart(range);
+    // لو السهم حديث الإدراج ولم يرجع بيانات للمدى المطلوب، نسحب أقصى فترة متاحة تلقائياً
+    if ((!chart || !chart.timestamp || chart.timestamp.length < 15) && range !== 'max') {
+      chart = fetchChart('max');
+      out.range = 'max';
+    }
     if (chart && chart.meta) {
       out.fundamentals = {
         currency: chart.meta.currency || 'EGP',
@@ -1354,7 +1419,9 @@
         }
       }
     }
-  } catch (err) { out.error = err.toString(); }
+  } catch (err) {
+    out.error = err.toString();
+  }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }`;
 
@@ -1512,34 +1579,101 @@
             } catch { state.realHistoryMeta = {}; }
         }
 
-        function saveRealOhlcvCache() {
+        const IDB_NAME = 'MinaStockCompassDB';
+        const IDB_STORE = 'ohlcv_history';
+        let idbConn = null;
+
+        function openHistoryDB() {
+            return new Promise((resolve) => {
+                if (idbConn) { resolve(idbConn); return; }
+                if (!('indexedDB' in window)) { resolve(null); return; }
+                try {
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = (ev) => {
+                        const db = ev.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE, { keyPath: 'ticker' });
+                        }
+                    };
+                    req.onsuccess = (ev) => { idbConn = ev.target.result; resolve(idbConn); };
+                    req.onerror = () => resolve(null);
+                } catch { resolve(null); }
+            });
+        }
+
+        async function loadRealOhlcvFromIDB() {
+            const db = await openHistoryDB();
+            if (!db) return 0;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const store = tx.objectStore(IDB_STORE);
+                    const req = store.getAll();
+                    req.onsuccess = () => {
+                        const items = req.result || [];
+                        let loaded = 0;
+                        items.forEach(entry => {
+                            if (entry && entry.ticker && Array.isArray(entry.rows) && entry.rows.length >= 15) {
+                                state.ohlcv[entry.ticker] = entry.rows.map(r => ({
+                                    time: r[0], open: r[1], high: r[2], low: r[3], close: r[4], volume: r[5] || 0
+                                }));
+                                state.realHistoryMeta[entry.ticker] = {
+                                    count: entry.rows.length,
+                                    from: entry.from || entry.rows[0][0],
+                                    to: entry.to || entry.rows[entry.rows.length - 1][0],
+                                    range: entry.range || (entry.rows.length >= 400 ? '2y' : '1y'),
+                                    syncedAt: entry.syncedAt || ''
+                                };
+                                loaded++;
+                            }
+                        });
+                        resolve(loaded);
+                    };
+                    req.onerror = () => resolve(0);
+                } catch { resolve(0); }
+            });
+        }
+
+        async function saveRealOhlcvCache(singleTicker = null) {
+            const tickers = singleTicker ? [singleTicker] : Object.keys(state.realHistoryMeta || {});
+            const db = await openHistoryDB();
+            if (db) {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    const store = tx.objectStore(IDB_STORE);
+                    tickers.forEach(tk => {
+                        const arr = state.ohlcv[tk];
+                        if (Array.isArray(arr) && arr.length >= 15) {
+                            const m = state.realHistoryMeta[tk] || {};
+                            store.put({
+                                ticker: tk,
+                                from: m.from || arr[0].time,
+                                to: m.to || arr[arr.length - 1].time,
+                                range: m.range || '2y',
+                                syncedAt: m.syncedAt || '',
+                                rows: arr.map(c => [c.time, c.open, c.high, c.low, c.close, c.volume || 0])
+                            });
+                        }
+                    });
+                    return;
+                } catch {}
+            }
+            // بديل في حال عدم توفر IndexedDB
             const pack = {};
-            const tickers = Object.keys(state.realHistoryMeta || {});
-            tickers.forEach(tk => {
+            Object.keys(state.realHistoryMeta || {}).slice(0, 45).forEach(tk => {
                 const arr = state.ohlcv[tk];
-                if (Array.isArray(arr) && arr.length >= 20) {
+                if (Array.isArray(arr) && arr.length >= 15) {
                     const m = state.realHistoryMeta[tk];
                     pack[tk] = {
                         from: m.from || arr[0].time,
                         to: m.to || arr[arr.length - 1].time,
+                        range: m.range || '2y',
                         syncedAt: m.syncedAt || '',
-                        rows: arr.map(c => [c.time, c.open, c.high, c.low, c.close, c.volume || 0])
+                        rows: arr.slice(-260).map(c => [c.time, c.open, c.high, c.low, c.close, c.volume || 0])
                     };
                 }
             });
-            try {
-                localStorage.setItem(KEYS.OHLCV_CACHE, JSON.stringify(pack));
-            } catch {
-                // لو الذاكرة امتلأت، احتفظ بأسهم المحفظة والمراقبة وأقوى 40 سهم
-                const keep = new Set([
-                    ...state.portfolio.map(s => s.ticker),
-                    ...state.watchlist.map(s => s.ticker),
-                    ...Object.keys(pack).slice(0, 40)
-                ]);
-                const trimmed = {};
-                keep.forEach(tk => { if (pack[tk]) trimmed[tk] = pack[tk]; });
-                try { localStorage.setItem(KEYS.OHLCV_CACHE, JSON.stringify(trimmed)); } catch {}
-            }
+            try { localStorage.setItem(KEYS.OHLCV_CACHE, JSON.stringify(pack)); } catch {}
         }
 
         function saveAllData() {
@@ -1618,7 +1752,7 @@
         }
 
         function hasRealHistory(ticker) {
-            return !!(state.realHistoryMeta && state.realHistoryMeta[ticker] && state.ohlcv[ticker] && state.ohlcv[ticker].length >= 20);
+            return !!(state.realHistoryMeta && state.realHistoryMeta[ticker] && state.ohlcv[ticker] && state.ohlcv[ticker].length >= 15);
         }
 
         function getRealHistoryCount() {
@@ -2346,9 +2480,12 @@
             const badge = document.getElementById('cb-history-badge');
             if (!badge || !a) return;
             if (a.isRealHistory) {
-                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ سجل حقيقي (${a.historyCount} جلسة): ${a.historyFrom} ← ${a.historyTo}</span>`;
+                const emaNote = a.historyCount >= 200
+                    ? `• EMA200 حقيقي ✅`
+                    : `• سهم حديث الإدراج (المتاح منذ البداية، EMA${a.longEmaPeriod})`;
+                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ سجل حقيقي (${a.historyCount} جلسة): ${a.historyFrom} ← ${a.historyTo} ${emaNote}</span>`;
             } else {
-                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">⚠️ بيانات تقديرية (غير محدثة) — اضغط "سحب تاريخ السهم" لجلب 6 شهور حقيقية</span>`;
+                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">⚠️ بيانات تقديرية — اضغط "تحديث سنتين" لسحب السجل التاريخي الحقيقي</span>`;
             }
         }
 
@@ -2358,31 +2495,32 @@
             document.querySelectorAll('.cb-range-btn').forEach(b => {
                 const act = b.dataset.crange === rangeKey;
                 b.className = act
-                    ? 'cb-range-btn px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-black cursor-pointer'
-                    : 'cb-range-btn px-2.5 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer';
+                    ? 'cb-range-btn px-2 py-1 rounded-lg bg-gold-500 text-navy-950 font-black cursor-pointer'
+                    : 'cb-range-btn px-2 py-1 rounded-lg subtle-box text-slate-300 font-bold cursor-pointer';
             });
             if (compassState.analysis) {
                 drawCompassCanvas(compassState.analysis, compassState.scene, 1, performance.now());
             }
         }
 
-        async function fetchSingleStockHistory(ticker, manualClick = false) {
+        async function fetchSingleStockHistory(ticker, manualClick = false, reqRange = '2y') {
             const url = (state.settings.proxyUrl || '').trim();
             if (!url) {
-                if (manualClick) showToast('أضف رابط Google Apps Script في الإعدادات أولاً لسحب الـ 6 شهور الحقيقية', 'warning');
+                if (manualClick) showToast('أضف رابط Google Apps Script في الإعدادات أولاً لسحب التاريخ الحقيقي', 'warning');
                 return false;
             }
-            const btn = document.getElementById('cb-fetch-hist-btn');
+            const btn = document.getElementById(reqRange === '5y' ? 'cb-fetch-max-btn' : 'cb-fetch-hist-btn');
             const badge = document.getElementById('cb-history-badge');
+            const prevLabel = btn ? btn.textContent : '';
             if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري السحب...'; }
-            if (badge && !hasRealHistory(ticker)) {
-                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 border border-gold-500/40">⏳ جاري سحب السجل التاريخي الحقيقي (6 شهور+) لسهم ${ticker}...</span>`;
+            if (badge && (manualClick || !hasRealHistory(ticker))) {
+                badge.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 border border-gold-500/40">⏳ جاري سحب السجل التاريخي الحقيقي (${reqRange === '5y' ? '5 سنين / الأقصى' : 'سنتين'}) لسهم ${ticker}...</span>`;
             }
             try {
                 const sep = url.includes('?') ? '&' : '?';
-                const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(ticker)}.CA`, {}, 14000);
+                const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(ticker)}.CA&range=${encodeURIComponent(reqRange)}`, {}, 15000);
                 const d = await r.json();
-                if (d.candles && d.candles.length >= 20) {
+                if (d.candles && d.candles.length >= 15) {
                     const last = d.candles[d.candles.length - 1];
                     const prev = d.candles[d.candles.length - 2] || last;
                     const chg = prev.close ? Number((((last.close - prev.close) / prev.close) * 100).toFixed(2)) : 0;
@@ -2399,6 +2537,7 @@
                         count: d.candles.length,
                         from: d.candles[0].time,
                         to: last.time,
+                        range: d.range || reqRange,
                         syncedAt: new Date().toLocaleString('ar-EG')
                     };
                     if (d.fundamentals) state.fundamentals[ticker] = d.fundamentals;
@@ -2407,7 +2546,7 @@
                     if (!mc.prices) mc.prices = {};
                     mc.prices[ticker] = { price: last.close, change: chg, date: last.time };
                     localStorage.setItem(KEYS.MARKET_CACHE, JSON.stringify(mc));
-                    saveRealOhlcvCache();
+                    await saveRealOhlcvCache(ticker);
                     saveAllData();
 
                     if (compassState.ticker === ticker) {
@@ -2416,7 +2555,7 @@
                         document.getElementById('cb-stock-subtitle').textContent = `${compassState.analysis.stock.name} (${ticker}) • ${fmtPrice(compassState.analysis.last.close)} ج.م`;
                         updateCompassHistoryBadge(compassState.analysis);
                         renderCompassDetailPanel(compassState.analysis);
-                        drawCompassCanvas(compassState.analysis, compassState.scene, 1, performance.now());
+                        setCompassRange('all');
                         document.getElementById('cb-subtitle-text').textContent = compassState.scripts[compassState.scene] || '';
                     }
                     renderHomeView();
@@ -2425,12 +2564,12 @@
                     if (manualClick) showToast(`✅ تم سحب ${d.candles.length} جلسة حقيقية لسهم ${ticker} (${d.candles[0].time} ← ${last.time})`, 'success');
                     return true;
                 } else {
-                    if (manualClick) showToast(`⚠️ تعذر جلب سجل تاريخي كافٍ لرمز ${ticker}.CA من Yahoo`, 'warning');
+                    if (manualClick) showToast(`⚠️ تعذر جلب سجل تاريخي كافٍ لرمز ${ticker}.CA`, 'warning');
                 }
             } catch {
                 if (manualClick) showToast('⚠️ تعذر الاتصال بالسكريبت — تأكد من الإنترنت', 'error');
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = '🔄 سحب تاريخ السهم'; }
+                if (btn) { btn.disabled = false; btn.textContent = prevLabel; }
                 if (compassState.ticker === ticker && compassState.analysis) updateCompassHistoryBadge(compassState.analysis);
             }
             return false;
@@ -2713,7 +2852,9 @@
             // Slice candles according to selected range (DEFAULT = ALL 6 MONTHS / 1 YEAR!)
             const totalN = a.candles.length;
             let countToShow = totalN;
-            if (compassState.chartRange === '3m') countToShow = Math.min(totalN, 65);
+            if (compassState.chartRange === '1y') countToShow = Math.min(totalN, 250);
+            else if (compassState.chartRange === '6m') countToShow = Math.min(totalN, 128);
+            else if (compassState.chartRange === '3m') countToShow = Math.min(totalN, 65);
             else if (compassState.chartRange === '1m') countToShow = Math.min(totalN, 24);
             const candles = a.candles.slice(-countToShow);
             const offset = totalN - candles.length;
@@ -3334,7 +3475,7 @@
         }
         function computeQuantPicks(count) {
             const realItems = EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker));
-            // لو فيه أسهم بسجل تاريخي حقيقي (6 شهور+)، الترشيحات تعتمد عليها فقط ولا تخلطها أبداً بأسهم غير محدثة!
+            // لو فيه أسهم بسجل تاريخي حقيقي (سنتين / المتاح)، الترشيحات تعتمد عليها فقط ولا تخلطها أبداً بأسهم غير محدثة!
             const pool = (state.recsStrictRealOnly && realItems.length > 0) ? realItems : EGX_DIRECTORY;
             return pool.map(item => {
                 const a = analyzeStock(item.ticker);
@@ -3378,9 +3519,9 @@
             const statusBar = document.getElementById('recs-status-bar');
             if (statusBar) {
                 if (realCnt > 0) {
-                    statusBar.innerHTML = `<span class="text-emerald-400">✅ الترشيحات مبنية حصرياً على سجل تاريخي حقيقي (6 شهور+) لعدد <strong>${realCnt}</strong> سهم محدث من إجمالي ${EGX_DIRECTORY.length} سهم</span>${realCnt < 40 ? '<span class="text-gold-300">💡 اضغط "🌐 تحديث السوق كله" لضم باقي أسهم البورصة</span>' : ''}`;
+                    statusBar.innerHTML = `<span class="text-emerald-400">✅ الترشيحات مبنية حصرياً على سجل تاريخي حقيقي (سنتين / المتاح) لعدد <strong>${realCnt}</strong> سهم محدث من إجمالي ${EGX_DIRECTORY.length} سهم</span>${realCnt < 40 ? '<span class="text-gold-300">💡 اضغط "🌐 تحديث السوق كله" لضم باقي أسهم البورصة</span>' : ''}`;
                 } else {
-                    statusBar.innerHTML = `<span class="text-rose-400">⚠️ تنبيه هام: لم يتم سحب شموع الـ 6 شهور الحقيقية بعد! اضغط "🌐 تحديث السوق كله" لجلب 6 شهور بيانات حقيقية قبل الاعتماد على أي توصية.</span>`;
+                    statusBar.innerHTML = `<span class="text-rose-400">⚠️ تنبيه هام: لم يتم سحب السجل التاريخي الحقيقي (سنتين) بعد! اضغط "🌐 تحديث السوق كله" لجلب سنتين بيانات حقيقية قبل الاعتماد على أي توصية.</span>`;
                 }
             }
             const list = document.getElementById('recs-cards-list');
@@ -3610,6 +3751,9 @@
         let ttsStopRequested = false;
         let ttsUnlocked = false;
         let ttsWatchdogTimer = null;
+        let ttsAudioCtx = null;
+        let ttsActiveSource = null;
+        let ttsLastWorkingEngine = '';
         let cachedVoices = [];
         if ('speechSynthesis' in window) {
             const loadV = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
@@ -3617,23 +3761,150 @@
             window.speechSynthesis.onvoiceschanged = loadV;
         }
 
-        // فك قفل الصوت في متصفح الأندرويد WebView مع أول لمسة في التطبيق
+        function getOrCreateAudioCtx() {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!ttsAudioCtx) {
+                try { ttsAudioCtx = new AC(); } catch { return null; }
+            }
+            if (ttsAudioCtx.state === 'suspended') {
+                try { ttsAudioCtx.resume(); } catch {}
+            }
+            return ttsAudioCtx;
+        }
+
+        // فك قفل الصوت في الأندرويد WebView (Web Audio API + HTML5 Audio) مع أول لمسة
         function unlockAudioEngineOnce() {
-            if (ttsUnlocked) return;
-            ttsUnlocked = true;
-            const player = document.getElementById('msc-tts-player');
-            if (player) {
+            const ctx = getOrCreateAudioCtx();
+            if (ctx) {
                 try {
-                    player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-                    player.play().then(() => { player.pause(); player.currentTime = 0; }).catch(() => {});
+                    const buf = ctx.createBuffer(1, 1, 22050);
+                    const src = ctx.createBufferSource();
+                    src.buffer = buf;
+                    src.connect(ctx.destination);
+                    src.start(0);
                 } catch {}
             }
-            if ('speechSynthesis' in window) {
-                try { window.speechSynthesis.getVoices(); } catch {}
+            if (!ttsUnlocked) {
+                ttsUnlocked = true;
+                const player = document.getElementById('msc-tts-player');
+                if (player) {
+                    try {
+                        player.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+                        player.play().then(() => { player.pause(); player.currentTime = 0; }).catch(() => {});
+                    } catch {}
+                }
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.getVoices(); } catch {}
+                }
             }
         }
-        document.addEventListener('touchstart', unlockAudioEngineOnce, { once: true, passive: true });
-        document.addEventListener('click', unlockAudioEngineOnce, { once: true, passive: true });
+        document.addEventListener('touchstart', unlockAudioEngineOnce, { passive: true });
+        document.addEventListener('click', unlockAudioEngineOnce, { passive: true });
+
+        function playDiagnosticChime() {
+            const ctx = getOrCreateAudioCtx();
+            if (!ctx) return false;
+            try {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.19);
+                return true;
+            } catch { return false; }
+        }
+
+        function base64ToArrayBuffer(b64) {
+            const bin = atob(b64);
+            const len = bin.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes.buffer;
+        }
+
+        function playBase64Audio(base64, mime, rate) {
+            return new Promise(async (resolve) => {
+                if (ttsStopRequested) { resolve(false); return; }
+                // 1) تشغيل عبر Web Audio API (لا يتأثر بقفل Autoplay بعد طلبات الإنترنت في الأندرويد WebView!)
+                const ctx = getOrCreateAudioCtx();
+                if (ctx && typeof ctx.decodeAudioData === 'function') {
+                    try {
+                        const ab = base64ToArrayBuffer(base64);
+                        const audioBuf = await new Promise((resDec, rejDec) => {
+                            const p = ctx.decodeAudioData(ab.slice(0), resDec, rejDec);
+                            if (p && typeof p.then === 'function') p.then(resDec, rejDec);
+                        });
+                        if (ttsStopRequested) { resolve(false); return; }
+                        const src = ctx.createBufferSource();
+                        src.buffer = audioBuf;
+                        src.playbackRate.value = rate || 1.0;
+                        src.connect(ctx.destination);
+                        ttsActiveSource = src;
+                        setRobotState('speaking');
+                        src.onended = () => {
+                            if (ttsActiveSource === src) ttsActiveSource = null;
+                            resolve(true);
+                        };
+                        src.start(0);
+                        return;
+                    } catch {}
+                }
+                // 2) بديل عبر عنصر <audio> ببيانات Data URI المحلية
+                const player = document.getElementById('msc-tts-player');
+                if (!player) { resolve(false); return; }
+                let done = false;
+                const finish = (ok) => {
+                    if (done) return;
+                    done = true;
+                    player.onplaying = null; player.onended = null; player.onerror = null;
+                    resolve(ok);
+                };
+                player.onplaying = () => setRobotState('speaking');
+                player.onended = () => finish(true);
+                player.onerror = () => finish(false);
+                try {
+                    player.src = `data:${mime || 'audio/mpeg'};base64,${base64}`;
+                    player.playbackRate = rate || 1.0;
+                    const p = player.play();
+                    if (p && typeof p.catch === 'function') p.catch(() => finish(false));
+                } catch { finish(false); }
+            });
+        }
+
+        async function playViaAppsScriptProxy(chunks, rate, onAllDone) {
+            const url = (state.settings.proxyUrl || '').trim();
+            if (!url) return false;
+            const sep = url.includes('?') ? '&' : '?';
+            let playedAny = false;
+            for (let i = 0; i < chunks.length; i++) {
+                if (ttsStopRequested) return true;
+                try {
+                    const r = await fetchWithTimeout(`${url}${sep}mode=tts&lang=ar&text=${encodeURIComponent(chunks[i])}`, {}, 10000);
+                    const d = await r.json();
+                    if (d && d.ok && d.base64) {
+                        const ok = await playBase64Audio(d.base64, d.mime || 'audio/mpeg', rate);
+                        if (ok) {
+                            playedAny = true;
+                            ttsLastWorkingEngine = `Apps Script (${d.provider || 'MP3'})`;
+                        }
+                    } else {
+                        if (!playedAny) return false;
+                    }
+                } catch {
+                    if (!playedAny) return false;
+                }
+            }
+            setRobotState('idle');
+            if (playedAny && !ttsStopRequested && onAllDone) onAllDone();
+            return playedAny;
+        }
 
         function splitArabicChunks(text, maxLen = 140) {
             const sentences = text.split(/(?<=[.!؟،\n])\s+/);
@@ -3684,7 +3955,7 @@
                 u.lang = (arVoice && arVoice.lang) ? arVoice.lang : 'ar-EG';
                 if (arVoice) u.voice = arVoice;
                 u.rate = rate || 1.0;
-                u.onstart = () => { started = true; clearTimeout(ttsWatchdogTimer); setRobotState('speaking'); };
+                u.onstart = () => { started = true; ttsLastWorkingEngine = 'صوت النظام (Web Speech)'; clearTimeout(ttsWatchdogTimer); setRobotState('speaking'); };
                 u.onend = () => next();
                 u.onerror = () => {
                     clearTimeout(ttsWatchdogTimer);
@@ -3699,14 +3970,12 @@
         function playAudioChunksWithProviders(chunks, rate, onAllDone, providerIdx = 0) {
             const player = document.getElementById('msc-tts-player');
             const providers = [
-                // 1) صوت Zeina العربي الطبيعي (Amazon Polly عبر StreamElements — شغال ممتاز في الأندرويد APK)
-                (q) => `https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=${encodeURIComponent(q)}`,
-                // 2) صوت جوجل العربي المباشر (gtx بدون Referer)
-                (q) => `https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q=${encodeURIComponent(q)}`
+                { name: 'Google Direct', fn: (q) => `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${encodeURIComponent(q)}` },
+                { name: 'Google GTX', fn: (q) => `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q=${encodeURIComponent(q)}` },
+                { name: 'Zeina Polly', fn: (q) => `https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text=${encodeURIComponent(q)}` }
             ];
 
             if (!player || providerIdx >= providers.length) {
-                // آخر بديل: محرك النظام الداخلي
                 speakViaBrowserSynth(chunks, rate, onAllDone, () => {
                     setRobotState('idle');
                     if (onAllDone) onAllDone();
@@ -3724,9 +3993,7 @@
                     if (!ttsStopRequested && onAllDone) onAllDone();
                     return;
                 }
-                const chunkText = chunks[idx];
-                const url = providers[providerIdx](chunkText);
-
+                const url = providers[providerIdx].fn(chunks[idx]);
                 let handled = false;
                 const failOver = () => {
                     if (handled || ttsStopRequested) return;
@@ -3742,6 +4009,7 @@
 
                 player.onplaying = () => {
                     anyPlayed = true;
+                    ttsLastWorkingEngine = providers[providerIdx].name;
                     clearTimeout(ttsWatchdogTimer);
                     setRobotState('speaking');
                 };
@@ -3756,7 +4024,7 @@
 
                 ttsWatchdogTimer = setTimeout(() => {
                     if (!anyPlayed && !handled && !ttsStopRequested) failOver();
-                }, 4000);
+                }, 3500);
 
                 try {
                     player.src = url;
@@ -3770,7 +4038,24 @@
             next();
         }
 
-        function speakArabic(text, onAllDone = null, customRate = null) {
+        function tryNativeAndroidBridge(clean, onAllDone) {
+            const bridges = [window.Android, window.AndroidTTS, window.NativeTTS, window.TTS, window.MinaBridge, window.AppBridge];
+            for (const b of bridges) {
+                if (b && typeof b.speak === 'function') {
+                    try {
+                        b.speak(clean);
+                        ttsLastWorkingEngine = 'جسر أندرويد الأصلي';
+                        setRobotState('speaking');
+                        setTimeout(() => { setRobotState('idle'); if (onAllDone) onAllDone(); }, Math.min(12000, Math.max(2500, clean.length * 65)));
+                        return true;
+                    } catch {}
+                }
+            }
+            return false;
+        }
+
+        async function speakArabic(text, onAllDone = null, customRate = null) {
+            unlockAudioEngineOnce();
             stopSpeaking();
             ttsStopRequested = false;
             const clean = (text || '')
@@ -3780,32 +4065,48 @@
                 .trim();
             if (!clean) { if (onAllDone) onAllDone(); return; }
 
-            // لو التطبيق مدمج معه جسر صوت أندرويد أصلي
-            if (window.Android && typeof window.Android.speak === 'function') {
-                try {
-                    window.Android.speak(clean);
-                    if (onAllDone) setTimeout(onAllDone, Math.min(12000, Math.max(3000, clean.length * 65)));
-                    return;
-                } catch {}
-            }
+            // 0) جسر أندرويد أصلي لو موجود في الـ APK
+            if (tryNativeAndroidBridge(clean, onAllDone)) return;
 
             const rate = customRate || state.settings.speechRate || 1.0;
             const chunks = splitArabicChunks(clean, 140);
 
-            // نبدأ بمحرك الصوت الأونلاين المضمون على أندرويد APK (Zeina -> Google GTX -> صوت النظام)
+            // 1) المحرك الأساسي المضمون 100% على أندرويد APK: سيرفر Apps Script -> Base64 MP3 -> Web Audio API
+            if ((state.settings.proxyUrl || '').trim()) {
+                const okProxy = await playViaAppsScriptProxy(chunks, rate, onAllDone);
+                if (okProxy || ttsStopRequested) return;
+            }
+
+            // 2) البديل المباشر (روابط صوت مباشرة -> صوت النظام)
             playAudioChunksWithProviders(chunks, rate, onAllDone, 0);
         }
 
-        function testVoiceEngineNow() {
+        async function testVoiceEngineNow() {
             unlockAudioEngineOnce();
-            showToast('🔊 جاري اختبار محرك الصوت (Zeina / Google / النظام)... تأكد أن صوت الموبايل عالي', 'info');
-            speakArabic('أهلاً يا مينا، الصوت شغال تمام في بوصلة مينا المؤسسية للبورصة المصرية');
+            const beepOk = playDiagnosticChime();
+            ttsLastWorkingEngine = '';
+            showToast(beepOk ? '🔔 جاري اختبار النطق العربي...' : '⏳ جاري اختبار النطق العربي...', 'info');
+            await speakArabic('أهلاً يا مينا، الصوت شغال تمام في بوصلة مينا المؤسسية للبورصة المصرية', () => {
+                if (ttsLastWorkingEngine) {
+                    showToast(`✅ الصوت يعمل بنجاح عبر: ${ttsLastWorkingEngine}`, 'success');
+                } else {
+                    showToast('⚠️ حدث كود Google Apps Script لنسخة 3.0 من الإعدادات لتفعيل الصوت المضمون على الأندرويد', 'warning');
+                }
+            });
         }
 
         function stopSpeaking() {
             ttsStopRequested = true;
             clearTimeout(ttsWatchdogTimer);
+            if (ttsActiveSource) {
+                try { ttsActiveSource.onended = null; ttsActiveSource.stop(); } catch {}
+                ttsActiveSource = null;
+            }
             if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
+            const bridges = [window.Android, window.AndroidTTS, window.NativeTTS, window.TTS, window.MinaBridge, window.AppBridge];
+            for (const b of bridges) {
+                if (b && typeof b.stopSpeaking === 'function') { try { b.stopSpeaking(); } catch {} }
+            }
             const player = document.getElementById('msc-tts-player');
             if (player) {
                 try {
@@ -4217,14 +4518,14 @@
                     ...EGX_DIRECTORY.map(s => s.ticker)
                 ]);
                 targets = Array.from(set);
-                txt.textContent = `🌐 جاري تحديث السوق المصري بالكامل (${targets.length} سهم)...`;
+                txt.textContent = `🌐 جاري سحب تاريخ سنتين (2Y) للسوق المصري بالكامل (${targets.length} سهم)...`;
             } else {
                 const set = new Set([
                     ...state.portfolio.map(s => s.ticker),
                     ...state.watchlist.map(s => s.ticker)
                 ]);
                 targets = Array.from(set);
-                txt.textContent = `🔄 جاري تحديث المحفظة والمراقبة (${targets.length} سهم)...`;
+                txt.textContent = `🔄 جاري سحب تاريخ سنتين (2Y) للمحفظة والمراقبة (${targets.length} سهم)...`;
             }
 
             let ok = 0, done = 0;
@@ -4236,7 +4537,7 @@
                 const batch = targets.slice(i, i + BATCH_SIZE);
                 await Promise.all(batch.map(async (tk) => {
                     try {
-                        const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(tk)}.CA`, {}, 12000);
+                        const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(tk)}.CA&range=2y`, {}, 15000);
                         const d = await r.json();
                         if (d.candles && d.candles.length >= 10) {
                             const last = d.candles[d.candles.length - 1];
@@ -4281,7 +4582,7 @@
                 marketCache.lastSync = new Date().toLocaleString('ar-EG');
                 state.lastMarketSync = marketCache.lastSync;
                 localStorage.setItem(KEYS.MARKET_CACHE, JSON.stringify(marketCache));
-                saveRealOhlcvCache();
+                await saveRealOhlcvCache();
                 saveAllData();
                 state.todayPicks = computeQuantPicks(state.recsCount);
                 renderHomeView();
@@ -4426,10 +4727,21 @@
             setTimeout(() => el.remove(), 3200);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             loadAllData();
             updatePrivacyUI();
             navigateTo('home');
+            const hadLegacy = Object.keys(state.realHistoryMeta || {}).length;
+            const idbLoaded = await loadRealOhlcvFromIDB();
+            if (hadLegacy > 0 && idbLoaded === 0) {
+                await saveRealOhlcvCache();
+            }
+            if (idbLoaded > 0) {
+                state.todayPicks = computeQuantPicks(state.recsCount);
+                renderHomeView();
+                if (state.currentView === 'portfolio') renderPortfolioView();
+                if (state.currentView === 'recs') renderTodayRecs();
+            }
         });
     </script>
 </body>
