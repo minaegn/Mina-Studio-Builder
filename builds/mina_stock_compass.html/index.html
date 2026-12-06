@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Mina Stock Compass Pro 360° | By Mina Eid Nakhla</title>
+<title>Mina Stock Compass Pro 360° v3.0 | By Mina Eid Nakhla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -315,7 +315,7 @@ page-break-inside: avoid !important;
 </div>
 <div>
 <div class="text-base sm:text-lg font-black text-gold-400">ترشيحات السوق</div>
-<div class="text-[11px] text-slate-300 mt-0.5">أفضل 7 لـ 20 سهم على تحليل سنتين</div>
+<div class="text-[11px] text-slate-300 mt-0.5">ترشيحات السوق + ✨ الفرص الذهبية للشراء</div>
 </div>
 </button>
 <button type="button" onclick="navigateTo('watchlist')" class="aspect-[1.15/1] sm:aspect-[1.45/1] rounded-2xl card-box border-sky-500/45 bg-gradient-to-br from-navy-800 to-sky-950/35 hover:border-sky-400 p-4 sm:p-5 text-right shadow-xl transition hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between">
@@ -474,11 +474,11 @@ page-break-inside: avoid !important;
 </div>
 <div id="portfolio-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 </section>
-<section id="view-recs" class="app-view space-y-5">
+<section id="view-recs" class="app-view space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div class="flex items-center gap-2.5">
 <button type="button" onclick="navigateTo('home')" class="px-3 py-2 rounded-xl card-box hover:border-gold-500 text-xs font-bold text-gold-400 cursor-pointer">← الرئيسية</button>
-<h2 class="text-lg sm:text-xl font-black text-white">🏆 ترشيحات السوق اليوم</h2>
+<h2 class="text-lg sm:text-xl font-black text-white">🏆 ترشيحات السوق والفرص الذهبية</h2>
 </div>
 <div class="flex flex-wrap items-center gap-1.5">
 <button type="button" onclick="saveTodayRecommendationsSnapshot(false)" class="px-3 py-1.5 rounded-xl bg-emerald-600/25 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold cursor-pointer">
@@ -489,6 +489,23 @@ page-break-inside: avoid !important;
 </button>
 </div>
 </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<button type="button" onclick="switchRecsTab('market')" data-recstab="market" class="sub-tab active py-3 px-4 rounded-2xl text-right card-box border transition cursor-pointer flex items-center justify-between gap-2">
+<div>
+<div class="text-xs sm:text-sm font-black">🏆 1. ترشيحات السوق (الأقوى فنياً 360°)</div>
+<div class="text-[10px] opacity-85 mt-0.5">القسم الأساسي كما هو — أفضل 7 لـ 20 سهم على تحليل سنتين</div>
+</div>
+<span class="text-xl shrink-0">📊</span>
+</button>
+<button type="button" onclick="switchRecsTab('golden')" data-recstab="golden" class="sub-tab py-3 px-4 rounded-2xl text-right card-box border border-gold-500/45 transition cursor-pointer flex items-center justify-between gap-2">
+<div>
+<div class="text-xs sm:text-sm font-black">✨ 2. الترشيحات الذهبية وفرص الشراء والاستثمار</div>
+<div class="text-[10px] opacity-85 mt-0.5">أفضل 10 فرص دخول حقيقية الآن (فني + مالي + أخبار بدون مطاردة قمم)</div>
+</div>
+<span class="text-xl shrink-0">💎</span>
+</button>
+</div>
+<div id="recs-panel-market" class="space-y-4">
 <div class="rounded-2xl card-box p-4 sm:p-5 border border-gold-500/35 bg-gradient-to-l from-gold-500/10 via-navy-800 to-navy-800 space-y-3.5">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div class="text-xs font-bold text-slate-300">عدد الأسهم المرشحة (البورصة المصرية فقط):</div>
@@ -511,18 +528,71 @@ page-break-inside: avoid !important;
 ➕ زود سهم كمان
 </button>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-<button type="button" onclick="shareRecsWhatsApp()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition cursor-pointer">
-<span>💬</span><span>مشاركة تقرير الترشيحات على واتساب (نص منسق)</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+<button type="button" onclick="shareRecsWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+<span>💬</span><span>مشاركة الترشيحات (واتساب)</span>
 </button>
-<button type="button" onclick="openReportModal('recs')" class="py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-300 font-black text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition cursor-pointer">
-<span>🖨️</span><span>طباعة / حفظ PDF (كل الأسهم في صفحة واحدة)</span>
+<button type="button" onclick="openReportModal('recs')" class="py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-300 font-black text-xs shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+<span>🖨️</span><span>تقرير الأهداف والقرار (PDF)</span>
+</button>
+<button type="button" onclick="openReportModal('recs_history')" class="py-2.5 px-3 rounded-xl bg-gradient-to-l from-purple-600/35 to-gold-500/25 hover:brightness-110 border border-gold-400/55 text-gold-300 font-black text-xs shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+<span>📊</span><span>مقارنة الأسعار (أسبوع/شهر/سنة/سنتين)</span>
 </button>
 </div>
 <div id="recs-status-bar" class="text-[11px] font-bold text-gold-400 flex flex-wrap justify-between gap-2"></div>
 <div class="text-[10px] text-slate-400 border-t border-white/10 pt-2">⚖️ تنويه: الترشيحات مرتبة وفق التقييم المؤسسي الشامل 360° (مينيرفيني + إيشيموكو + سيولة صناع السوق + ADX + القوة النسبية + التحليل المالي والخبري)، وهي توصية تحليلية استرشادية وليست دعوة مباشرة للبيع أو الشراء.</div>
 </div>
 <div id="recs-cards-list" class="space-y-4"></div>
+</div>
+<div id="recs-panel-golden" class="hidden space-y-4">
+<div class="rounded-2xl card-box p-4 sm:p-5 border-2 border-gold-500/50 bg-gradient-to-l from-amber-500/15 via-navy-800 to-emerald-950/30 space-y-3.5 shadow-xl">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div>
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gold-500 text-navy-950">✨ TOP 10 فرص دخول</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">بدون مطاردة قمم متضخمة</span>
+</div>
+<h3 class="text-base sm:text-lg font-black text-gold-300 mt-1.5">✨ الترشيحات الذهبية وفرص الشراء والاستثمار في البورصة المصرية</h3>
+<p class="text-[11px] text-slate-300 leading-relaxed mt-0.5">يختار من السوق المصري كله <strong>أفضل 10 أسهم مناسبة للدخول حالياً</strong> بربحية متوقعة عالية؛ لا يشترط أن تكون الأعلى صعوداً في الماضي، بل تركز على <strong>نقطة الدخول الذهبية + التجميع المؤسسي + مساحة الصعود + التحليل المالي والأخبار</strong>.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="text-[11px] font-bold text-slate-400 ml-1">فلتر نوع الفرصة:</span>
+<button type="button" onclick="setGoldenFilter('all')" data-gfilter="all" class="gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-gold-500 text-navy-950 cursor-pointer">✨ الكل (أفضل 10)</button>
+<button type="button" onclick="setGoldenFilter('squeeze')" data-gfilter="squeeze" class="gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold subtle-box text-slate-200 cursor-pointer">🔥 انفجار قريب</button>
+<button type="button" onclick="setGoldenFilter('value')" data-gfilter="value" class="gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold subtle-box text-slate-200 cursor-pointer">💎 قيمة وتجميع</button>
+<button type="button" onclick="setGoldenFilter('pullback')" data-gfilter="pullback" class="gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold subtle-box text-slate-200 cursor-pointer">🎯 ارتداد دعم</button>
+<button type="button" onclick="setGoldenFilter('breakout')" data-gfilter="breakout" class="gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold subtle-box text-slate-200 cursor-pointer">🚀 اختراق مبكر</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<button type="button" id="btn-golden-ai-scan" onclick="runGoldenOpportunitiesAIScan()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-gold-500 to-emerald-500 text-white font-black text-xs sm:text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+🧠 فحص الذكاء الاصطناعي الشامل (مالي + أخبار + فني) لاختيار أفضل 10 فرص ذهبية
+</button>
+<button type="button" onclick="syncAllStocksLive('market')" class="px-3.5 py-3 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs cursor-pointer">
+🌐 تحديث السوق كله
+</button>
+<button type="button" onclick="renderGoldenOpportunities(true)" class="px-3.5 py-3 rounded-xl subtle-box hover:border-gold-500 text-gold-400 font-extrabold text-xs cursor-pointer">
+🔄 تحديث الفرز
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+<button type="button" onclick="shareGoldenOpportunitiesWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+<span>💬</span><span>مشاركة الفرص الذهبية (واتساب)</span>
+</button>
+<button type="button" onclick="openReportModal('recs_golden')" class="py-2.5 px-3 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/55 text-gold-300 font-black text-xs shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+<span>🖨️</span><span>تقرير الفرص الذهبية (PDF)</span>
+</button>
+<button type="button" onclick="openReportModal('recs_golden_history')" class="py-2.5 px-3 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/45 text-purple-200 font-black text-xs shadow flex items-center justify-center gap-1.5 transition cursor-pointer">
+<span>📊</span><span>مقارنة أسعار الذهبية (أسبوع/شهر/سنة/سنتين)</span>
+</button>
+</div>
+<div id="golden-ai-market-note" class="hidden rounded-xl bg-purple-950/45 border border-purple-400/45 p-3 text-xs text-purple-100 leading-relaxed"></div>
+<div id="golden-summary-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
+<div id="golden-status-bar" class="text-[11px] font-bold text-gold-300 flex flex-wrap justify-between gap-2"></div>
+<div class="text-[10px] text-slate-400 border-t border-white/10 pt-2">⚖️ تنويه: الترشيحات الذهبية دراسة تحليلية استرشادية مبنية على جودة نقطة الدخول، السيولة المؤسسية، مساحة الصعود، والتحليل المالي والخبري، وليست دعوة مباشرة للبيع أو الشراء. إدارة المخاطر والالتزام بوقف الخسارة مسؤولية المستثمر.</div>
+</div>
+<div id="golden-cards-list" class="space-y-4"></div>
+</div>
 </section>
 <section id="view-audit" class="app-view space-y-5">
 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1198,6 +1268,13 @@ page-break-inside: avoid !important;
 </div>
 <button type="button" onclick="closeReportModal()" class="w-8 h-8 rounded-xl card-box text-slate-300 hover:text-white font-bold cursor-pointer">✕</button>
 </div>
+<div id="report-recs-switcher" class="no-print hidden px-3 sm:px-4 py-2 bg-navy-900/90 border-b border-white/10 flex flex-wrap items-center gap-2">
+<span class="text-[11px] font-bold text-slate-400">نوع التقرير:</span>
+<button type="button" id="rep-sw-recs" onclick="switchRecsReportTab('recs')" class="px-2.5 py-1.5 rounded-xl text-xs font-black bg-gold-500 text-navy-950 cursor-pointer">🏆 الأهداف والقرار</button>
+<button type="button" id="rep-sw-hist" onclick="switchRecsReportTab('recs_history')" class="px-2.5 py-1.5 rounded-xl text-xs font-black subtle-box text-slate-200 cursor-pointer">📊 مقارنة الأسعار</button>
+<button type="button" id="rep-sw-golden" onclick="switchRecsReportTab('recs_golden')" class="px-2.5 py-1.5 rounded-xl text-xs font-black subtle-box text-slate-200 cursor-pointer">✨ الفرص الذهبية (أفضل 10)</button>
+<button type="button" id="rep-sw-golden-hist" onclick="switchRecsReportTab('recs_golden_history')" class="px-2.5 py-1.5 rounded-xl text-xs font-black subtle-box text-slate-200 cursor-pointer">📈 مقارنة أسعار الذهبية</button>
+</div>
 <div class="no-print px-3 sm:px-4 py-2.5 bg-navy-950/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
 <label id="report-privacy-wrap" class="inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer select-none">
 <input id="report-hide-money" type="checkbox" onchange="refreshActiveReportModal()" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
@@ -1232,7 +1309,7 @@ const DEFAULT_19_STOCKS = [
 { ticker: 'OBRI', name: 'العبور للاستثمار العقاري', price: 22.96, change: -0.52, index: 'EGX70', qty: 500, avgCost: 23.10 },
 { ticker: 'ELSH', name: 'الشمس للإسكان', price: 10.99, change: -0.72, index: 'EGX70', qty: 1000, avgCost: 10.80 },
 { ticker: 'SIPC', name: 'سبأ الدولية للأدوية', price: 4.65, change: -0.85, index: 'EGX70', qty: 2000, avgCost: 4.70 },
-{ ticker: 'OFH',  name: 'أوراسكوم المالية (او بي)', price: 0.737, change: -0.94, index: 'EGX70', qty: 10000, avgCost: 0.72 },
+{ ticker: 'OFH',  name: 'أو بي المالية القابضة (أوراسكوم المالية سابقاً)', price: 0.737, change: -0.94, index: 'EGX70', qty: 10000, avgCost: 0.72 },
 { ticker: 'GIHD', name: 'الغربية الإسلامية', price: 48.41, change: -1.39, index: 'EGX70', qty: 250, avgCost: 47.50 },
 { ticker: 'ODIN', name: 'أودن المالية', price: 2.08, change: -1.42, index: 'EGX70', qty: 4000, avgCost: 2.12 },
 { ticker: 'ELKA', name: 'القاهرة للإسكان', price: 1.45, change: -2.03, index: 'EGX70', qty: 5000, avgCost: 1.48 },
@@ -1244,7 +1321,7 @@ const DEFAULT_19_STOCKS = [
 { ticker: 'ISMQ', name: 'الحديد والصلب للمناجم', price: 6.78, change: -3.42, index: 'EGX70', qty: 1500, avgCost: 6.85 }
 ];
 const EGX_DIRECTORY = [
-...DEFAULT_19_STOCKS.map(s => ({ ticker: s.ticker, name: s.name, price: s.price, index: s.index })),
+...DEFAULT_19_STOCKS.map(s => ({ ticker: s.ticker, name: s.name, price: s.price, index: s.index, currency: s.currency || 'EGP' })),
 // --- أسهم EGX30 القيادية (محدثة 2026) ---
 { ticker: 'COMI', name: 'البنك التجاري الدولي - مصر', price: 84.50, index: 'EGX30' },
 { ticker: 'TMGH', name: 'مجموعة طلعت مصطفى القابضة', price: 62.40, index: 'EGX30' },
@@ -1269,10 +1346,12 @@ const EGX_DIRECTORY = [
 { ticker: 'HELI', name: 'مصر الجديدة للإسكان والتعمير', price: 10.60, index: 'EGX30' },
 { ticker: 'ORAS', name: 'أوراسكوم كونستراكشون', price: 285.00, index: 'EGX30' },
 { ticker: 'ORHD', name: 'أوراسكوم للتنمية مصر', price: 16.50, index: 'EGX30' },
-{ ticker: 'EKHO', name: 'القابضة المصرية الكويتية', price: 35.40, index: 'EGX30' },
+{ ticker: 'EKHO', name: 'القابضة المصرية الكويتية (بالدولار)', price: 0.78, index: 'EGX30', currency: 'USD' },
+{ ticker: 'EKHOA', name: 'القابضة المصرية الكويتية (بالجنيه)', price: 38.00, index: 'EGX30', currency: 'EGP' },
 { ticker: 'ADIB', name: 'مصرف أبو ظبي الإسلامي - مصر', price: 43.50, index: 'EGX30' },
 { ticker: 'CIEB', name: 'بنك كريدي أجريكول مصر', price: 22.90, index: 'EGX30' },
-{ ticker: 'FAIT', name: 'بنك فيصل الإسلامي المصري', price: 35.60, index: 'EGX30' },
+{ ticker: 'FAIT', name: 'بنك فيصل الإسلامي المصري (بالجنيه)', price: 35.60, index: 'EGX30', currency: 'EGP' },
+{ ticker: 'FAITA', name: 'بنك فيصل الإسلامي المصري (بالدولار)', price: 1.00, index: 'EGX30', currency: 'USD' },
 { ticker: 'HDBK', name: 'بنك التعمير والإسكان', price: 54.00, index: 'EGX30' },
 { ticker: 'QNBA', name: 'بنك قطر الوطني (QNB مصر)', price: 32.50, index: 'EGX30' },
 { ticker: 'BTFH', name: 'بلتون القابضة', price: 3.32, index: 'EGX30' },
@@ -1281,8 +1360,7 @@ const EGX_DIRECTORY = [
 { ticker: 'RMDA', name: 'العاشر من رمضان للأدوية (راميدا)', price: 3.58, index: 'EGX30' },
 // --- أسهم جديدة ومحدثة الأسماء والرموز (2025 - 2026) ---
 { ticker: 'CRST', name: 'كريستمارك للمقاولات والتطوير العقاري (ليفت سلاب سابقاً)', price: 1.05, index: 'EGX70' },
-{ ticker: 'OPFH', name: 'أو بي المالية القابضة (أوراسكوم المالية سابقاً)', price: 0.74, index: 'EGX70' },
-{ ticker: 'AMII', name: 'العربية للمحابس (الرمز المحدث AMII)', price: 3.20, index: 'EGX70' },
+{ ticker: 'ARVA', name: 'العربية للمحابس', price: 3.20, index: 'EGX70' },
 { ticker: 'GBIM', name: 'جي بي آي للاستثمارات (المصريين للاستثمار سابقاً)', price: 1.85, index: 'EGX70' },
 { ticker: 'PHGC', name: 'بريميم هيلثكير جروب (سيتي لاب سابقاً)', price: 0.45, index: 'EGX70' },
 { ticker: 'UBEE', name: 'المصرف المتحد', price: 14.20, index: 'EGX70' },
@@ -1290,7 +1368,7 @@ const EGX_DIRECTORY = [
 { ticker: 'BONY', name: 'بنيان للتنمية والتجارة', price: 4.50, index: 'EGX70' },
 { ticker: 'VALU', name: 'فاليو للتمويل الاستهلاكي (U)', price: 12.40, index: 'EGX70' },
 { ticker: 'HALN', name: 'إم إن تي تيك القابضة (حالا)', price: 18.50, index: 'EGX70' },
-{ ticker: 'CCID', name: 'تنمية الصناعات الكيماوية (سيد)', price: 10.00, index: 'EGX70' },
+{ ticker: 'CIDG', name: 'تنمية الصناعات الكيماوية (سيد)', price: 10.00, index: 'EGX70' },
 // --- باقي أسهم EGX70 و EGX100 والسوق الرئيسي ---
 { ticker: 'AMER', name: 'مجموعة عامر القابضة (عامر جروب)', price: 1.28, index: 'EGX70' },
 { ticker: 'DSCW', name: 'دايس للملابس الجاهزة', price: 2.25, index: 'EGX70' },
@@ -1300,8 +1378,8 @@ const EGX_DIRECTORY = [
 { ticker: 'ISPH', name: 'ابن سينا فارما', price: 5.80, index: 'EGX70' },
 { ticker: 'CANA', name: 'بنك قناة السويس', price: 19.40, index: 'EGX70' },
 { ticker: 'EXPA', name: 'البنك المصري لتنمية الصادرات', price: 21.80, index: 'EGX70' },
-{ ticker: 'EGBE', name: 'البنك المصري الخليجي (EGBank)', price: 0.34, index: 'EGX70' },
-{ ticker: 'SAIB', name: 'بنك الشركة المصرفية العربية (سايب)', price: 4.10, index: 'EGX100' },
+{ ticker: 'EGBE', name: 'البنك المصري الخليجي (EGBank - بالدولار)', price: 0.34, index: 'EGX70', currency: 'USD' },
+{ ticker: 'SAIB', name: 'بنك الشركة المصرفية العربية (سايب - بالدولار)', price: 4.10, index: 'EGX100', currency: 'USD' },
 { ticker: 'EFIC', name: 'المالية والصناعية المصرية', price: 94.00, index: 'EGX70' },
 { ticker: 'KZPC', name: 'كفر الزيات للمبيدات والكيماويات', price: 11.20, index: 'EGX70' },
 { ticker: 'MCQE', name: 'مصر للأسمنت - قنا', price: 26.80, index: 'EGX70' },
@@ -1352,6 +1430,7 @@ const EGX_DIRECTORY = [
 { ticker: 'UEFM', name: 'مطاحن مصر العليا', price: 230.00, index: 'EGX70' },
 { ticker: 'SUGR', name: 'الدلتا للسكر', price: 58.00, index: 'EGX70' },
 { ticker: 'ISMA', name: 'الإسماعيلية مصر للدواجن', price: 10.40, index: 'EGX70' },
+{ ticker: 'INFI', name: 'الإسماعيلية الوطنية للصناعات الغذائية (فوديكو)', price: 65.00, index: 'EGX70' },
 { ticker: 'ZEOT', name: 'الزيوت المستخلصة ومنتجاتها', price: 2.35, index: 'EGX70' },
 { ticker: 'AFDI', name: 'الأهلي للتنمية والاستثمار', price: 28.50, index: 'EGX70' },
 { ticker: 'ANFI', name: 'الإسكندرية الوطنية للاستثمارات المالية', price: 26.50, index: 'EGX70' },
@@ -1398,11 +1477,11 @@ const EGX_DIRECTORY = [
 { ticker: 'UNIP', name: 'يونيفرسال لصناعة مواد التعبئة والتغليف', price: 0.72, index: 'EGX70' },
 { ticker: 'EPPK', name: 'الأهرام للطباعة والتغليف', price: 11.20, index: 'EGX100' },
 { ticker: 'RAKT', name: 'العامة لصناعة الورق (راكتا)', price: 19.50, index: 'EGX70' },
-{ ticker: 'MOIL', name: 'الخدمات الملاحية والبترولية (ماريديف)', price: 0.24, index: 'EGX70' },
+{ ticker: 'MOIL', name: 'الخدمات الملاحية والبترولية (ماريديف - بالدولار)', price: 0.24, index: 'EGX70', currency: 'USD' },
 { ticker: 'GOCO', name: 'جولدن كوست السخنة للاستثمار السياحي', price: 1.15, index: 'EGX70' },
-{ ticker: 'ICID', name: 'الإسماعيلية الجديدة للتطوير والتنمية العمرانية', price: 22.50, index: 'EGX70' },
-{ ticker: 'IDRE', name: 'الإسماعيلية للتطوير العقاري', price: 21.00, index: 'EGX70' },
-{ ticker: 'KRDI', name: 'الخليجية الكندية للاستثمار العقاري', price: 2.30, index: 'EGX70' },
+{ ticker: 'ICID', name: 'العالمية للاستثمار والتنمية', price: 17.81, index: 'EGX70' },
+{ ticker: 'IDRE', name: 'الإسماعيلية الجديدة للتطوير والتنمية العمرانية', price: 21.00, index: 'EGX70' },
+{ ticker: 'CCRS', name: 'الخليجية الكندية للاستثمار العقاري', price: 2.30, index: 'EGX70' },
 { ticker: 'TANM', name: 'تنمية للاستثمار العقاري', price: 3.10, index: 'EGX70' },
 { ticker: 'GDWA', name: 'جدوى للتنمية الصناعية', price: 5.40, index: 'EGX70' },
 { ticker: 'ASPI', name: 'أسباير كابيتال القابضة للاستثمارات المالية', price: 0.34, index: 'EGX70' },
@@ -1475,13 +1554,14 @@ const APPS_SCRIPT_CODE = `function doGet(e) {
 
   // =========================================================================
   // MODE 2: سحب السجل التاريخي الحقيقي لأسهم البورصة المصرية (2y افتراضي + 5y/max)
+  // مع تحقق أمان للرمز والعملة وتنظيف الشموع المكررة أو الناقصة
   // =========================================================================
-  var ticker = params.symbol ? params.symbol : 'COMI.CA';
+  var ticker = (params.symbol ? params.symbol : 'COMI.CA').toString().trim().toUpperCase();
   var range = params.range ? params.range : '2y';
-  var allowedRanges = { '6mo': 1, '1y': 1, '2y': 1, '3y': 1, '5y': 1, 'max': 1 };
+  var allowedRanges = { '6mo': 1, '1y': 1, '2y': 1, '5y': 1, 'max': 1 };
   if (!allowedRanges[range]) range = '2y';
 
-  var out = { symbol: ticker, range: range, candles: [], fundamentals: null, error: null };
+  var out = { symbol: ticker, returnedSymbol: '', range: range, candles: [], fundamentals: null, error: null };
 
   function fetchChart(rng) {
     var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?range=' + encodeURIComponent(rng) + '&interval=1d';
@@ -1489,6 +1569,7 @@ const APPS_SCRIPT_CODE = `function doGet(e) {
       muteHttpExceptions: true,
       headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }
     });
+    if (resp.getResponseCode() !== 200) return null;
     var json = JSON.parse(resp.getContentText());
     return json.chart && json.chart.result && json.chart.result[0];
   }
@@ -1501,8 +1582,11 @@ const APPS_SCRIPT_CODE = `function doGet(e) {
       out.range = 'max';
     }
     if (chart && chart.meta) {
+      out.returnedSymbol = (chart.meta.symbol || ticker).toString().toUpperCase();
       out.fundamentals = {
-        currency: chart.meta.currency || 'EGP',
+        symbol: out.returnedSymbol,
+        shortName: chart.meta.shortName || chart.meta.longName || '',
+        currency: (chart.meta.currency || 'EGP').toString().toUpperCase(),
         high52: chart.meta.fiftyTwoWeekHigh || null,
         low52: chart.meta.fiftyTwoWeekLow || null,
         prevClose: chart.meta.chartPreviousClose || null,
@@ -1511,18 +1595,26 @@ const APPS_SCRIPT_CODE = `function doGet(e) {
     }
     if (chart && chart.timestamp && chart.indicators && chart.indicators.quote && chart.indicators.quote[0]) {
       var ts = chart.timestamp, q = chart.indicators.quote[0];
+      var byDate = {};
       for (var i = 0; i < ts.length; i++) {
-        if (q.open[i] != null && q.close[i] != null) {
-          var d = new Date(ts[i] * 1000);
-          out.candles.push({
-            time: d.toISOString().slice(0, 10),
-            open: Number(q.open[i].toFixed(3)),
-            high: Number(q.high[i].toFixed(3)),
-            low: Number(q.low[i].toFixed(3)),
-            close: Number(q.close[i].toFixed(3)),
-            volume: q.volume[i] || 0
-          });
+        var o = q.open[i], h = q.high[i], l = q.low[i], c = q.close[i];
+        if (o != null && c != null && !isNaN(o) && !isNaN(c) && o > 0 && c > 0) {
+          var hi = (h != null && !isNaN(h) && h > 0) ? Math.max(h, o, c) : Math.max(o, c);
+          var lo = (l != null && !isNaN(l) && l > 0) ? Math.min(l, o, c) : Math.min(o, c);
+          var dStr = new Date(ts[i] * 1000).toISOString().slice(0, 10);
+          byDate[dStr] = {
+            time: dStr,
+            open: Number(Number(o).toFixed(3)),
+            high: Number(Number(hi).toFixed(3)),
+            low: Number(Number(lo).toFixed(3)),
+            close: Number(Number(c).toFixed(3)),
+            volume: Math.max(0, Number(q.volume[i] || 0))
+          };
         }
+      }
+      var keys = Object.keys(byDate).sort();
+      for (var k = 0; k < keys.length; k++) {
+        out.candles.push(byDate[keys[k]]);
       }
     }
   } catch (err) {
@@ -1543,7 +1635,8 @@ LEARNED: 'msc_v5_learned_rules',
 PRIVACY: 'msc_v5_privacy',
 MARKET_CACHE: 'msc_v5_market_cache',
 INTEL_CACHE: 'msc_v5_intel_360',
-OHLCV_CACHE: 'msc_v5_real_ohlcv_6m'
+OHLCV_CACHE: 'msc_v5_real_ohlcv_6m',
+GOLDEN_AI: 'msc_v5_golden_ai'
 };
 let state = {
 currentView: 'home',
@@ -1555,7 +1648,11 @@ privacyMode: true,
 studyTicker: 'COMI',
 ohlcv: {},
 recsCount: 7,
+recsActiveTab: 'market',
+goldenFilter: 'all',
 todayPicks: [],
+goldenPicks: [],
+goldenAiScan: null,
 archive: {},
 selectedAuditDate: null,
 auditCompareMode: 'current',
@@ -1633,11 +1730,23 @@ w.price = mc.prices[w.ticker].price;
 w.change = mc.prices[w.ticker].change || 0;
 }
 });
+// تصحيح تلقائي لأي اسم قديم مخزن لرموز تم تدقيقها في الدليل
+const NAME_CORRECTIONS = {
+ICID: 'العالمية للاستثمار والتنمية',
+IDRE: 'الإسماعيلية الجديدة للتطوير والتنمية العمرانية'
+};
+[...state.portfolio, ...state.watchlist].forEach(item => {
+if (item && NAME_CORRECTIONS[item.ticker]) item.name = NAME_CORRECTIONS[item.ticker];
+});
 }
 } catch {}
 try {
 state.intelCache = JSON.parse(localStorage.getItem(KEYS.INTEL_CACHE) || '{}');
 } catch { state.intelCache = {}; }
+try {
+const gRaw = localStorage.getItem(KEYS.GOLDEN_AI);
+state.goldenAiScan = gRaw ? JSON.parse(gRaw) : null;
+} catch { state.goldenAiScan = null; }
 // استعادة الشموع التاريخية الحقيقية (6 شهور / سنة) المحفوظة بشكل دائم
 try {
 const rawOhlcv = JSON.parse(localStorage.getItem(KEYS.OHLCV_CACHE) || '{}');
@@ -1759,6 +1868,7 @@ localStorage.setItem(KEYS.ARCHIVE, JSON.stringify(state.archive));
 localStorage.setItem(KEYS.LEARNED, JSON.stringify(state.learnedRules));
 localStorage.setItem(KEYS.PRIVACY, String(state.privacyMode));
 try { localStorage.setItem(KEYS.INTEL_CACHE, JSON.stringify(state.intelCache || {})); } catch {}
+try { if (state.goldenAiScan) localStorage.setItem(KEYS.GOLDEN_AI, JSON.stringify(state.goldenAiScan)); } catch {}
 }
 /* =========================================================================
 3. PRIVACY MODE
@@ -1806,7 +1916,7 @@ document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active',
 window.scrollTo({ top: 0, behavior: 'instant' });
 if (viewId === 'home') renderHomeView();
 if (viewId === 'portfolio') renderPortfolioView();
-if (viewId === 'recs') renderTodayRecs();
+if (viewId === 'recs') { switchRecsTab(state.recsActiveTab || 'market'); }
 if (viewId === 'study') { populateStudySelect(); renderStudyView(); }
 if (viewId === 'audit') renderAuditView();
 if (viewId === 'watchlist') renderWatchlistView();
@@ -1819,6 +1929,94 @@ if (viewId === 'settings') renderSettingsView();
 function fmtPrice(v) {
 if (v === null || v === undefined || isNaN(v)) return '--';
 return v < 5 ? Number(v).toFixed(3) : Number(v).toFixed(2);
+}
+function getStockCurrency(ticker) {
+const f = state.fundamentals && state.fundamentals[ticker];
+if (f && f.currency) return String(f.currency).toUpperCase();
+const d = EGX_DIRECTORY.find(s => s.ticker === ticker);
+if (d && d.currency) return String(d.currency).toUpperCase();
+return 'EGP';
+}
+function isUsdStock(ticker) {
+return getStockCurrency(ticker) === 'USD';
+}
+function getCurrencyUnit(ticker) {
+return isUsdStock(ticker) ? '$' : 'ج.م';
+}
+function fmtPriceWithCurr(v, ticker) {
+if (v === null || v === undefined || isNaN(v)) return '--';
+return isUsdStock(ticker) ? `${fmtPrice(v)} $` : fmtPrice(v);
+}
+function sanitizeAndVerifyCandles(ticker, d) {
+if (!d || !Array.isArray(d.candles) || d.candles.length < 10) return null;
+// تحقق أمان: تأكد إن الرمز اللي راجع من Yahoo مطابق للرمز المطلوب عشان مفيش أي تداخل بين الأسهم
+const retSym = (d.returnedSymbol || (d.fundamentals && d.fundamentals.symbol) || '').toString().trim().toUpperCase().replace(/\.CA$/i, '');
+if (retSym && retSym !== String(ticker).trim().toUpperCase()) return null;
+const byDate = new Map();
+d.candles.forEach(c => {
+if (!c || !c.time) return;
+const o = Number(c.open), cl = Number(c.close);
+if (!isFinite(o) || !isFinite(cl) || o <= 0 || cl <= 0) return;
+const hi = isFinite(Number(c.high)) && Number(c.high) > 0 ? Math.max(Number(c.high), o, cl) : Math.max(o, cl);
+const lo = isFinite(Number(c.low)) && Number(c.low) > 0 ? Math.min(Number(c.low), o, cl) : Math.min(o, cl);
+const t = String(c.time).slice(0, 10);
+byDate.set(t, { time: t, open: o, high: hi, low: lo, close: cl, volume: Math.max(0, Number(c.volume) || 0) });
+});
+const cleaned = Array.from(byDate.values()).sort((a, b) => a.time.localeCompare(b.time));
+return cleaned.length >= 10 ? cleaned : null;
+}
+function findHistoricalAnchor(candles, lastDateStr, daysAgo, maxToleranceDays) {
+if (!Array.isArray(candles) || candles.length < 2 || !lastDateStr) return null;
+const DAY_MS = 86400000;
+const lastMs = new Date(lastDateStr + 'T12:00:00').getTime();
+if (!isFinite(lastMs)) return null;
+const targetMs = lastMs - (daysAgo * DAY_MS);
+let best = null;
+for (let i = candles.length - 1; i >= 0; i--) {
+const cMs = new Date(candles[i].time + 'T12:00:00').getTime();
+if (cMs <= targetMs) {
+if ((targetMs - cMs) <= maxToleranceDays * DAY_MS) best = candles[i];
+break;
+}
+}
+// في حالة مدى السنتين بالظبط من Yahoo أحياناً أول شمعة بتكون بعد (اليوم - 730) بـ 2 لـ 10 أيام بسبب الإجازات
+if (!best) {
+const firstMs = new Date(candles[0].time + 'T12:00:00').getTime();
+if (isFinite(firstMs) && firstMs > targetMs && (firstMs - targetMs) <= maxToleranceDays * DAY_MS) {
+best = candles[0];
+}
+}
+if (!best || !best.close || best.close <= 0) return null;
+const lastClose = candles[candles.length - 1].close;
+return {
+price: best.close,
+date: best.time,
+pct: ((lastClose - best.close) / best.close) * 100
+};
+}
+function getHistoricalPriceComparison(ticker) {
+const a = analyzeStock(ticker);
+const candles = a.candles || [];
+const last = candles[candles.length - 1];
+const lastDate = last ? last.time : '';
+const isReal = a.isRealHistory;
+return {
+ticker,
+name: a.stock.name,
+currency: getStockCurrency(ticker),
+isUsd: isUsdStock(ticker),
+isRealHistory: isReal,
+historyCount: candles.length,
+historyFrom: candles[0]?.time || '',
+lastDate,
+lastPrice: last ? last.close : a.stock.price,
+dailyChange: a.dailyChange,
+score: a.composite360,
+week:  findHistoricalAnchor(candles, lastDate, 7, 7),
+month: findHistoricalAnchor(candles, lastDate, 30, 12),
+year:  isReal ? findHistoricalAnchor(candles, lastDate, 365, 18) : null,
+twoYears: isReal ? findHistoricalAnchor(candles, lastDate, 730, 28) : null
+};
 }
 function seededRand(seed) { const x = Math.sin(seed) * 10000; return x - Math.floor(x); }
 function getStockMeta(ticker) {
@@ -2640,9 +2838,10 @@ try {
 const sep = url.includes('?') ? '&' : '?';
 const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(ticker)}.CA&range=${encodeURIComponent(reqRange)}`, {}, 15000);
 const d = await r.json();
-if (d.candles && d.candles.length >= 15) {
-const last = d.candles[d.candles.length - 1];
-const prev = d.candles[d.candles.length - 2] || last;
+const cleanedCandles = sanitizeAndVerifyCandles(ticker, d);
+if (cleanedCandles && cleanedCandles.length >= 15) {
+const last = cleanedCandles[cleanedCandles.length - 1];
+const prev = cleanedCandles[cleanedCandles.length - 2] || last;
 const chg = prev.close ? Number((((last.close - prev.close) / prev.close) * 100).toFixed(2)) : 0;
 const pItem = state.portfolio.find(x => x.ticker === ticker);
 if (pItem) { pItem.price = last.close; pItem.change = chg; }
@@ -2650,10 +2849,10 @@ const wItem = state.watchlist.find(x => x.ticker === ticker);
 if (wItem) { wItem.price = last.close; wItem.change = chg; }
 const dItem = EGX_DIRECTORY.find(x => x.ticker === ticker);
 if (dItem) { dItem.price = last.close; dItem.change = chg; }
-state.ohlcv[ticker] = d.candles;
+state.ohlcv[ticker] = cleanedCandles;
 state.realHistoryMeta[ticker] = {
-count: d.candles.length,
-from: d.candles[0].time,
+count: cleanedCandles.length,
+from: cleanedCandles[0].time,
 to: last.time,
 range: d.range || reqRange,
 syncedAt: new Date().toLocaleString('ar-EG')
@@ -2676,7 +2875,7 @@ document.getElementById('cb-subtitle-text').textContent = compassState.scripts[c
 }
 renderHomeView();
 if (state.currentView === 'portfolio') renderPortfolioView();
-if (state.currentView === 'recs') renderTodayRecs();
+if (state.currentView === 'recs') { renderTodayRecs(); if (state.recsActiveTab === 'golden') renderGoldenOpportunities(false); }
 if (manualClick) showToast(`✅ تم سحب ${d.candles.length} جلسة حقيقية لسهم ${ticker} (${d.candles[0].time} ← ${last.time})`, 'success');
 return true;
 } else {
@@ -3713,7 +3912,23 @@ renderTodayRecs();
 showToast(`➕ تم توسيع القائمة إلى ${state.recsCount} سهم`, 'info');
 }
 function computeQuantPicks(count) {
-const realItems = EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker));
+let realItems = EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker));
+// فلتر أمان: استبعاد الأسهم الموقوفة أو المشطوبة اللي آخر جلسة تداول ليها أقدم من 45 يوم عن أحدث جلسة في السوق
+if (realItems.length >= 20) {
+const maxMs = Math.max(...realItems.map(it => {
+const to = state.realHistoryMeta[it.ticker]?.to || '';
+const ms = to ? new Date(to + 'T12:00:00').getTime() : 0;
+return isFinite(ms) ? ms : 0;
+}));
+if (maxMs > 0) {
+const fresh = realItems.filter(it => {
+const to = state.realHistoryMeta[it.ticker]?.to || '';
+const ms = to ? new Date(to + 'T12:00:00').getTime() : 0;
+return isFinite(ms) && (maxMs - ms) <= 45 * 86400000;
+});
+if (fresh.length >= Math.min(count, 10)) realItems = fresh;
+}
+}
 // الترشيحات تتبني على السوق كله ببياناته التاريخية الحقيقية (سنتين 2Y / المتاح) ومش على حركة يوم واحد أبداً
 const pool = (state.recsStrictRealOnly && realItems.length > 0) ? realItems : EGX_DIRECTORY;
 return pool.map(item => {
@@ -3805,7 +4020,7 @@ card.innerHTML = `
 <span class="px-2 py-0.5 rounded-lg subtle-box text-purple-300">🐋 ${p.smartMoneyLabel || 'سيولة'} • RS ${p.rsRating || 80}/99</span>
 </div>
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-<div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">آخر سعر والتغير</div><div class="font-black text-white">${fmtPrice(p.price)}</div><div class="mt-0.5">${fmtPctBadge(p.change)}</div></div>
+<div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">آخر سعر والتغير ${isUsdStock(p.ticker) ? '(بالدولار $)' : ''}</div><div class="font-black text-white">${fmtPriceWithCurr(p.price, p.ticker)}</div><div class="mt-0.5">${fmtPctBadge(p.change)}</div></div>
 <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الهدف 1 (+${p.t1Pct || '--'}%)</div><div class="font-extrabold text-emerald-400">${fmtPrice(p.target1)}</div><div class="text-[9px] text-slate-400">⏱️ ${p.horizonT1 || '--'}</div></div>
 <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">الهدف 2 (+${p.t2Pct || '--'}%)</div><div class="font-extrabold text-emerald-300">${fmtPrice(p.target2)}</div><div class="text-[9px] text-slate-400">⏱️ ${p.horizonT2 || '--'}</div></div>
 <div class="subtle-box p-2 rounded-xl"><div class="text-[10px] text-slate-400">وقف ATR</div><div class="font-extrabold text-rose-400">${fmtPrice(p.stopLoss)}</div></div>
@@ -3820,6 +4035,494 @@ card.innerHTML = `
 list.appendChild(card);
 });
 }
+
+/* =========================================================================
+   8B. GOLDEN BUY & INVESTMENT OPPORTUNITIES ENGINE (TOP 10 REAL ENTRIES)
+   ========================================================================= */
+function switchRecsTab(tabKey) {
+state.recsActiveTab = (tabKey === 'golden') ? 'golden' : 'market';
+document.querySelectorAll('[data-recstab]').forEach(b => {
+b.classList.toggle('active', b.dataset.recstab === state.recsActiveTab);
+});
+const mPanel = document.getElementById('recs-panel-market');
+const gPanel = document.getElementById('recs-panel-golden');
+if (mPanel) mPanel.classList.toggle('hidden', state.recsActiveTab !== 'market');
+if (gPanel) gPanel.classList.toggle('hidden', state.recsActiveTab !== 'golden');
+if (state.recsActiveTab === 'golden') {
+renderGoldenOpportunities(false);
+} else {
+renderTodayRecs();
+}
+}
+function setGoldenFilter(fKey) {
+state.goldenFilter = fKey || 'all';
+document.querySelectorAll('.gfilter-btn').forEach(b => {
+const act = b.dataset.gfilter === state.goldenFilter;
+b.className = act
+? 'gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-gold-500 text-navy-950 cursor-pointer'
+: 'gfilter-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold subtle-box text-slate-200 cursor-pointer';
+});
+renderGoldenOpportunities(false);
+}
+function getFreshMarketPool(minFallbackCount = 10) {
+let realItems = EGX_DIRECTORY.filter(item => hasRealHistory(item.ticker));
+if (realItems.length >= 20) {
+const maxMs = Math.max(...realItems.map(it => {
+const to = state.realHistoryMeta[it.ticker]?.to || '';
+const ms = to ? new Date(to + 'T12:00:00').getTime() : 0;
+return isFinite(ms) ? ms : 0;
+}));
+if (maxMs > 0) {
+const fresh = realItems.filter(it => {
+const to = state.realHistoryMeta[it.ticker]?.to || '';
+const ms = to ? new Date(to + 'T12:00:00').getTime() : 0;
+return isFinite(ms) && (maxMs - ms) <= 45 * 86400000;
+});
+if (fresh.length >= minFallbackCount) realItems = fresh;
+}
+}
+return (state.recsStrictRealOnly && realItems.length > 0) ? realItems : EGX_DIRECTORY;
+}
+function analyzeGoldenOpportunity(item) {
+const a = analyzeStock(item.ticker);
+const h = getHistoricalPriceComparison(item.ticker);
+const hz = calcExpectedHorizon(a);
+const c = Math.max(0.001, a.last.close);
+const hi52 = Math.max(c, a.minervini.hi6m || c);
+const lo52 = Math.min(c, a.minervini.lo6m || c);
+const roomTo52H = ((hi52 - c) / c) * 100;
+const extFromEma20 = a.ema20 > 0 ? ((c - a.ema20) / a.ema20) * 100 : 0;
+const distToSupport = a.support > 0 ? ((c - a.support) / a.support) * 100 : 5;
+const r1w = (h.week && isFinite(h.week.pct)) ? h.week.pct : 0;
+const r1m = (h.month && isFinite(h.month.pct)) ? h.month.pct : 0;
+const r1y = (h.year && isFinite(h.year.pct)) ? h.year.pct : 0;
+const stopDistPct = ((c - a.atrSL) / c) * 100;
+const rrVal = parseFloat(a.rr) || 1.5;
+
+// 1) مؤشر جودة نقطة الدخول وعدم مطاردة القمم (Anti-Chasing Entry Quality: 0-100)
+let entryScore = 50;
+if (a.rsi >= 42 && a.rsi <= 62) entryScore += 24;
+else if (a.rsi >= 34 && a.rsi < 42) entryScore += (a.smartMoney.obvSlopeUp || a.macd.macd >= a.macd.signal ? 22 : 10);
+else if (a.rsi > 62 && a.rsi <= 68) entryScore += 12;
+else if (a.rsi > 68 && a.rsi <= 74) entryScore -= 14;
+else if (a.rsi > 74) entryScore -= 34;
+else if (a.rsi < 34) entryScore += (a.smartMoney.obvSlopeUp ? 12 : -8);
+
+if (extFromEma20 >= -3.5 && extFromEma20 <= 5.5) entryScore += 18;
+else if (extFromEma20 > 5.5 && extFromEma20 <= 10) entryScore += 6;
+else if (extFromEma20 > 12) entryScore -= 22;
+else if (extFromEma20 < -10) entryScore -= 12;
+
+if (distToSupport >= 0 && distToSupport <= 7.5) entryScore += 12;
+else if (distToSupport > 16) entryScore -= 10;
+
+let isChasing = false;
+if (r1w >= 16) { entryScore -= 22; isChasing = true; }
+else if (r1w >= 10 && a.rsi > 66) { entryScore -= 12; }
+if (r1m >= 38) { entryScore -= 26; isChasing = true; }
+else if (r1m >= 24 && a.rsi > 65) { entryScore -= 14; }
+if (r1y >= 200 && a.rsi >= 64) { entryScore -= 18; isChasing = true; }
+if (a.rsi >= 73) isChasing = true;
+entryScore = Math.max(5, Math.min(99, Math.round(entryScore)));
+
+// 2) مساحة الصعود والعائد مقابل المخاطرة (Upside & Value Room: 0-100)
+let upsideScore = 45;
+if (roomTo52H >= 15 && roomTo52H <= 65 && a.smartMoney.score >= 52) upsideScore += 24;
+else if (roomTo52H >= 6 && roomTo52H < 15) upsideScore += 16;
+else if (roomTo52H > 65 && roomTo52H <= 115 && (a.smartMoney.obvSlopeUp || a.macd.macd >= a.macd.signal)) upsideScore += 14;
+else if (roomTo52H < 4 && (a.bollinger.isSqueeze || a.minervini.isVCP) && a.rsi < 66) upsideScore += 18;
+else if (roomTo52H < 4 && a.rsi >= 68) upsideScore -= 14;
+
+if (rrVal >= 2.5) upsideScore += 18;
+else if (rrVal >= 1.9) upsideScore += 12;
+else if (rrVal < 1.4) upsideScore -= 10;
+
+if (stopDistPct > 0 && stopDistPct <= 9.5) upsideScore += 12;
+else if (stopDistPct > 15) upsideScore -= 12;
+upsideScore = Math.max(10, Math.min(99, Math.round(upsideScore)));
+
+// 3) التجميع المؤسسي والانضغاط السعري وبداية الانعكاس (Accumulation & Setup: 0-100)
+let setupScore = Math.round(a.smartMoney.score * 0.45 + (a.bullCount / 12) * 32 + a.ichimoku.score * 0.15 + a.adxObj.score * 0.08);
+if (a.bollinger.isSqueeze) setupScore += 14;
+if (a.minervini.isVCP) setupScore += 14;
+if (a.macd.macd >= a.macd.signal) setupScore += 8;
+if (a.lastPsar.isBull) setupScore += 6;
+if (c >= a.ema50 && c >= a.ema200) setupScore += 8;
+else if (c >= a.ema20 && a.smartMoney.obvSlopeUp) setupScore += 6;
+const isFallingKnife = (c < a.ema50 && c < a.ema200 && a.smartMoney.score < 42 && a.macd.macd < a.macd.signal);
+if (isFallingKnife) setupScore -= 30;
+setupScore = Math.max(5, Math.min(99, Math.round(setupScore)));
+
+// 4) دمج الذكاء الاصطناعي (التحليل المالي والأخبار والمحفزات) لو متوفر
+const aiEntry = (state.goldenAiScan && state.goldenAiScan.items && state.goldenAiScan.items[item.ticker]) ? state.goldenAiScan.items[item.ticker] : null;
+const intel = state.intelCache && state.intelCache[item.ticker] ? state.intelCache[item.ticker] : null;
+const aiFundScore = aiEntry && isFinite(Number(aiEntry.fundScore)) ? Number(aiEntry.fundScore) : (intel && isFinite(Number(intel.fundScore)) ? Number(intel.fundScore) : null);
+const aiNewsScore = aiEntry && isFinite(Number(aiEntry.newsScore)) ? Number(aiEntry.newsScore) : (intel && isFinite(Number(intel.newsScore)) ? Number(intel.newsScore) : null);
+
+let goldenScore = Math.round(entryScore * 0.37 + upsideScore * 0.26 + setupScore * 0.37);
+if (aiFundScore !== null && aiNewsScore !== null) {
+goldenScore = Math.round(entryScore * 0.25 + upsideScore * 0.18 + setupScore * 0.25 + aiFundScore * 0.19 + aiNewsScore * 0.13);
+if (aiEntry && aiEntry.isAiPicked) goldenScore = Math.min(99, goldenScore + 8);
+}
+if (isChasing) goldenScore = Math.min(goldenScore, 64);
+if (isFallingKnife) goldenScore = Math.min(goldenScore, 45);
+goldenScore = Math.max(5, Math.min(99, goldenScore));
+
+// 5) تصنيف نوع الفرصة الذهبية بوضوح
+let oppCategory = 'value';
+let oppLabel = '💎 فرصة قيمة وتجميع ذكي';
+let oppColor = 'emerald';
+if ((a.bollinger.isSqueeze || a.minervini.isVCP) && a.smartMoney.score >= 55 && !isChasing) {
+oppCategory = 'squeeze';
+oppLabel = '🔥 انفجار سعري قريب (Squeeze / VCP)';
+oppColor = 'gold';
+} else if (c >= a.ema50 && distToSupport <= 8.5 && a.rsi >= 38 && a.rsi <= 58) {
+oppCategory = 'pullback';
+oppLabel = '🎯 ارتداد ذهبي من دعم قوي (تصحيح صحي)';
+oppColor = 'cyan';
+} else if (a.minervini.passed >= 3 && a.lastPsar.isBull && a.rsi >= 50 && a.rsi <= 65 && r1m < 24) {
+oppCategory = 'breakout';
+oppLabel = '🚀 اختراق مبكر لبداية موجة صاعدة';
+oppColor = 'emerald';
+} else if (roomTo52H >= 15 && a.smartMoney.score >= 52) {
+oppCategory = 'value';
+oppLabel = '💎 فرصة قيمة وتجميع ذكي (مساحة صعود عالية)';
+oppColor = 'emerald';
+} else {
+oppCategory = 'pullback';
+oppLabel = '🎯 منطقة تجميع ودخول تدريجي';
+oppColor = 'cyan';
+}
+
+// 6) تقدير منطقة الدخول المثالية ومستوى المخاطرة
+const entryLow = Math.max(a.atrSL * 1.015, Math.min(c, a.pivots.S1, a.ema20) * 0.995);
+const entryHigh = Math.max(c, c * 1.012);
+let riskLevel = 'متوسطة';
+let riskColor = 'amber';
+if (stopDistPct <= 8.5 && a.smartMoney.score >= 65 && !isChasing) { riskLevel = 'منخفضة (دخول آمن)'; riskColor = 'emerald'; }
+else if (stopDistPct > 13 || isChasing || a.smartMoney.score < 45) { riskLevel = 'مرتفعة نسبياً'; riskColor = 'rose'; }
+
+// 7) سبب الدخول المقنع بالعامية المصرية الواضحة
+const quantReasons = [];
+if (a.bollinger.isSqueeze || a.minervini.isVCP) quantReasons.push('السهم في حالة ضغط سعري (Squeeze/VCP) بيجهز لانطلاقة قوية');
+if (a.smartMoney.score >= 68) quantReasons.push(`فيه ${a.smartMoney.label} واضح قبل ما السعر يجري`);
+if (roomTo52H >= 14) quantReasons.push(`لسه قدامه مساحة صعود ${roomTo52H.toFixed(0)}% عشان يرجع لقمته السنوية (${fmtPriceWithCurr(hi52, item.ticker)})`);
+if (a.rsi >= 38 && a.rsi <= 62) quantReasons.push(`مؤشر RSI هادي عند ${a.rsi.toFixed(0)} (مش متضخم ولا مطاردة قمة)`);
+if (distToSupport <= 8) quantReasons.push(`قريب جداً من دعم قوي عند ${fmtPriceWithCurr(a.support, item.ticker)} فالمخاطرة محدودة`);
+if (!quantReasons.length) quantReasons.push(`توازن ممتاز بين نقطة الدخول (${fmtPriceWithCurr(c, item.ticker)}) والعائد للمخاطرة 1:${a.rr}`);
+
+const whyNow = (aiEntry && aiEntry.whyNow) ? aiEntry.whyNow : quantReasons.slice(0, 3).join('، ') + '.';
+const financialText = (aiEntry && aiEntry.financialText) ? aiEntry.financialText : (intel ? intel.fundamentalText : '');
+const newsText = (aiEntry && aiEntry.newsText) ? aiEntry.newsText : (intel ? intel.newsText : '');
+const riskNote = (aiEntry && aiEntry.riskNote) ? aiEntry.riskNote : `التزم بوقف الخسارة العلمي عند ${fmtPriceWithCurr(a.atrSL, item.ticker)} (${stopDistPct.toFixed(1)}% مخاطرة) ووزّع دخولك على دفعتين.`;
+const goldenVerdict = (aiEntry && aiEntry.verdict) ? aiEntry.verdict : (goldenScore >= 78 ? 'فرصة شراء ذهبية 🔥' : (goldenScore >= 66 ? 'فرصة تجميع وشراء 🟢' : 'فرصة مراقبة ودخول جزئي 🟡'));
+
+return {
+ticker: item.ticker,
+name: item.name,
+index: item.index,
+price: c,
+change: a.dailyChange,
+entryLow: Number(entryLow.toFixed(c < 5 ? 3 : 2)),
+entryHigh: Number(entryHigh.toFixed(c < 5 ? 3 : 2)),
+target1: Number(a.target1.toFixed(c < 5 ? 3 : 2)),
+target2: Number(a.target2.toFixed(c < 5 ? 3 : 2)),
+stopLoss: Number(a.atrSL.toFixed(c < 5 ? 3 : 2)),
+horizonT1: hz.t1Text,
+horizonT2: hz.t2Text,
+t1Pct: hz.t1Pct,
+t2Pct: hz.t2Pct,
+rr: a.rr,
+stopDistPct: Number(stopDistPct.toFixed(1)),
+score: goldenScore,
+tech360Score: a.composite360,
+entryScore,
+upsideScore,
+setupScore,
+aiFundScore,
+aiNewsScore,
+isAiVerified: !!(aiEntry && aiEntry.isAiPicked),
+oppCategory,
+oppLabel,
+oppColor,
+riskLevel,
+riskColor,
+isChasing,
+isFallingKnife,
+rsi: a.rsi,
+roomTo52H: Number(roomTo52H.toFixed(1)),
+hi52,
+lo52,
+r1w: h.week ? h.week.pct : null,
+r1m: h.month ? h.month.pct : null,
+r1y: h.year ? h.year.pct : null,
+smartMoneyLabel: a.smartMoney.label,
+minerviniStage: a.minervini.stage,
+ichimokuStatus: a.ichimoku.status,
+rsRating: a.rsRating.rating,
+isRealHistory: a.isRealHistory,
+hasTrueEma200: a.hasTrueEma200,
+historyCount: a.historyCount,
+whyNow,
+financialText,
+newsText,
+riskNote,
+goldenVerdict,
+actionLabel: goldenVerdict,
+aiRank: (aiEntry && isFinite(Number(aiEntry.rank))) ? Number(aiEntry.rank) : 999
+};
+}
+function computeGoldenOpportunities(count = 10, filterCat = 'all') {
+const pool = getFreshMarketPool(10);
+const analyzed = pool.map(item => analyzeGoldenOpportunity(item));
+const filteredOutChasers = analyzed.filter(x => x.isChasing).length;
+const nonFalling = analyzed.filter(x => !x.isFallingKnife);
+const working = nonFalling.length >= count ? nonFalling : analyzed;
+working.sort((x, y) => {
+if (x.isAiVerified !== y.isAiVerified) return x.isAiVerified ? -1 : 1;
+if (x.isAiVerified && y.isAiVerified && x.aiRank !== y.aiRank) return x.aiRank - y.aiRank;
+if (y.score !== x.score) return y.score - x.score;
+if (y.entryScore !== x.entryScore) return y.entryScore - x.entryScore;
+return (parseFloat(y.rr) || 0) - (parseFloat(x.rr) || 0);
+});
+let finalList = working;
+if (filterCat && filterCat !== 'all') {
+finalList = working.filter(x => x.oppCategory === filterCat);
+}
+const picks = finalList.slice(0, count).map((x, i) => ({ ...x, rank: i + 1 }));
+return { picks, totalScanned: pool.length, filteredOutChasers };
+}
+function renderGoldenOpportunities(showFeedback = false) {
+const res = computeGoldenOpportunities(10, state.goldenFilter || 'all');
+state.goldenPicks = res.picks;
+const realCnt = getRealHistoryCount();
+const aiScan = state.goldenAiScan;
+const aiNoteBox = document.getElementById('golden-ai-market-note');
+if (aiNoteBox) {
+if (aiScan && aiScan.marketNote) {
+aiNoteBox.classList.remove('hidden');
+aiNoteBox.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-1"><strong class="text-purple-200">🧠 خلاصة الذكاء الاصطناعي الشامل للسوق (مالي + أخبار + فني):</strong><span class="text-[10px] text-purple-300">آخر فحص AI: ${aiScan.updatedAt || '--'}</span></div><div>${aiScan.marketNote}</div>`;
+} else {
+aiNoteBox.classList.add('hidden');
+aiNoteBox.innerHTML = '';
+}
+}
+const sumStrip = document.getElementById('golden-summary-strip');
+if (sumStrip && res.picks.length) {
+const avgUpside = res.picks.reduce((s, p) => s + (parseFloat(p.t2Pct) || 0), 0) / res.picks.length;
+const avgRsi = res.picks.reduce((s, p) => s + (p.rsi || 50), 0) / res.picks.length;
+const avgRR = res.picks.reduce((s, p) => s + (parseFloat(p.rr) || 1.5), 0) / res.picks.length;
+const aiCount = res.picks.filter(p => p.isAiVerified).length;
+sumStrip.innerHTML = `
+<div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">متوسط العائد للهدف 2</div><div class="text-sm font-black text-emerald-400" dir="ltr">+${avgUpside.toFixed(1)}%</div></div>
+<div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">متوسط RSI (هدوء الدخول)</div><div class="text-sm font-black text-cyan-300">${avgRsi.toFixed(0)} / 100</div></div>
+<div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">متوسط العائد/مخاطرة</div><div class="text-sm font-black text-gold-400">1 : ${avgRR.toFixed(1)}</div></div>
+<div class="rounded-xl subtle-box p-2.5"><div class="text-[10px] text-slate-400">حالة الفحص المالي والأخبار</div><div class="text-xs font-black mt-0.5 ${aiCount > 0 ? 'text-purple-300' : 'text-amber-300'}">${aiCount > 0 ? `✅ معزز AI (${aiCount}/10)` : 'فني + سيولة (اضغط 🧠 AI)'}</div></div>
+`;
+} else if (sumStrip) {
+sumStrip.innerHTML = '';
+}
+const statusBar = document.getElementById('golden-status-bar');
+if (statusBar) {
+if (realCnt > 0) {
+statusBar.innerHTML = `<span class="text-emerald-400">✅ تم فحص <strong>${res.totalScanned}</strong> سهم محدث في البورصة المصرية • استبعاد/تخفيض <strong>${res.filteredOutChasers}</strong> سهم متضخم لمنع مطاردة القمم</span>${!aiScan ? '<span class="text-purple-300">💡 اضغط زر "🧠 فحص الذكاء الاصطناعي الشامل" لدمج التحليل المالي والأخبار الآن</span>' : ''}`;
+} else {
+statusBar.innerHTML = `<span class="text-rose-400">⚠️ لم يتم سحب السجل التاريخي الحقيقي (سنتين) بعد — اضغط "🌐 تحديث السوق كله" أولاً عشان الفرص الذهبية تتبني على بيانات السوق الحقيقية.</span>`;
+}
+}
+const list = document.getElementById('golden-cards-list');
+if (!list) return;
+list.innerHTML = '';
+if (!res.picks.length) {
+list.innerHTML = `<div class="rounded-2xl card-box p-6 text-center text-xs text-slate-400 space-y-2"><div>لا توجد أسهم مطابقة لهذا الفلتر حالياً.</div><button type="button" onclick="setGoldenFilter('all')" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-black cursor-pointer">عرض كل أفضل 10 فرص ذهبية</button></div>`;
+return;
+}
+const fmtMiniRet = (val) => {
+if (val === null || val === undefined || !isFinite(val)) return '<span class="text-slate-500">—</span>';
+const cls = val >= 0 ? 'text-emerald-400' : 'text-rose-400';
+return `<span class="${cls}" dir="ltr">${val >= 0 ? '+' : ''}${val.toFixed(1)}%</span>`;
+};
+res.picks.forEach(p => {
+const isTop = p.rank <= 3;
+const riskCls = p.riskColor === 'emerald' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' : (p.riskColor === 'rose' ? 'bg-rose-500/15 text-rose-300 border-rose-500/35' : 'bg-amber-500/15 text-amber-300 border-amber-500/35');
+const oppCls = p.oppColor === 'gold' ? 'bg-gold-500/20 text-gold-300 border-gold-500/45' : (p.oppColor === 'cyan' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40');
+const aiBlock = (p.financialText || p.newsText) ? `
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+${p.financialText ? `<div class="rounded-xl bg-purple-950/35 border border-purple-500/35 p-2.5"><div class="font-extrabold text-gold-300 mb-0.5">💰 التحليل المالي والقيمة العادلة ${p.aiFundScore ? `(${p.aiFundScore}/100)` : ''}</div><div class="text-slate-200 leading-relaxed">${p.financialText}</div></div>` : ''}
+${p.newsText ? `<div class="rounded-xl bg-cyan-950/35 border border-cyan-500/35 p-2.5"><div class="font-extrabold text-cyan-300 mb-0.5">📰 الأخبار والمحفزات ${p.aiNewsScore ? `(${p.aiNewsScore}/100)` : ''}</div><div class="text-slate-200 leading-relaxed">${p.newsText}</div></div>` : ''}
+</div>` : '';
+const card = document.createElement('div');
+card.className = `rounded-2xl p-4 sm:p-5 space-y-3 ${p.rank === 1 ? 'card-box border-2 border-gold-400 bg-gradient-to-l from-gold-500/15 via-navy-800 to-emerald-950/25 shadow-xl' : (isTop ? 'card-box border border-gold-500/45' : 'card-box')}`;
+card.innerHTML = `
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div>
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${p.rank === 1 ? 'bg-gold-500 text-navy-950' : (isTop ? 'bg-gold-500/25 text-gold-300 border border-gold-500/40' : 'subtle-box text-gold-400')}">${p.rank === 1 ? '🌟 #1 الفرصة الذهبية الأولى' : `فرصة ذهبية #${p.rank}`}</span>
+<span class="px-2 py-0.5 rounded-lg text-[10px] font-black border ${oppCls}">${p.oppLabel}</span>
+<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border ${riskCls}">المخاطرة: ${p.riskLevel}</span>
+${p.isAiVerified ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-purple-600/35 text-purple-200 border border-purple-400/50">🧠 معتمد AI (مالي+أخبار)</span>' : ''}
+</div>
+<h3 class="text-base font-black text-white mt-1.5">${p.name} <span class="font-mono text-xs text-gold-400">${p.ticker}</span> ${isUsdStock(p.ticker) ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px]">دولار $</span>' : ''}</h3>
+</div>
+<div class="text-left">
+<div class="text-[10px] text-slate-400">درجة الفرصة الذهبية</div>
+<div class="text-2xl font-black ${p.score >= 78 ? 'text-gold-400' : 'text-emerald-400'}">${p.score}<span class="text-xs opacity-70">/100</span></div>
+<div class="text-[10px] font-extrabold text-emerald-300">${p.goldenVerdict}</div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+<div class="subtle-box p-2 rounded-xl border border-gold-500/25">
+<div class="text-[10px] text-slate-400">آخر سعر / منطقة الدخول</div>
+<div class="font-black text-white">${fmtPriceWithCurr(p.price, p.ticker)}</div>
+<div class="text-[10px] font-bold text-gold-300 mt-0.5">دخول: ${fmtPrice(p.entryLow)} – ${fmtPrice(p.entryHigh)}</div>
+</div>
+<div class="subtle-box p-2 rounded-xl">
+<div class="text-[10px] text-slate-400">الهدف 1 (+${p.t1Pct}%)</div>
+<div class="font-extrabold text-emerald-400">${fmtPriceWithCurr(p.target1, p.ticker)}</div>
+<div class="text-[9px] text-slate-400">⏱️ ${p.horizonT1}</div>
+</div>
+<div class="subtle-box p-2 rounded-xl">
+<div class="text-[10px] text-slate-400">الهدف 2 (+${p.t2Pct}%)</div>
+<div class="font-extrabold text-emerald-300">${fmtPriceWithCurr(p.target2, p.ticker)}</div>
+<div class="text-[9px] text-cyan-300">مساحة لقمة السنة: ${p.roomTo52H}%</div>
+</div>
+<div class="subtle-box p-2 rounded-xl">
+<div class="text-[10px] text-slate-400">وقف ATR / العائد</div>
+<div class="font-extrabold text-rose-400">${fmtPriceWithCurr(p.stopLoss, p.ticker)}</div>
+<div class="text-[10px] font-black text-cyan-300">R/R 1 : ${p.rr}</div>
+</div>
+</div>
+<div class="rounded-xl bg-navy-950/75 border border-white/10 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-300">
+<span>📅 أسبوع: ${fmtMiniRet(p.r1w)}</span>
+<span>🗓️ شهر: ${fmtMiniRet(p.r1m)}</span>
+<span>📈 سنة: ${fmtMiniRet(p.r1y)}</span>
+<span>⚖️ RSI: <strong class="${p.rsi <= 64 ? 'text-emerald-400' : 'text-amber-300'}">${p.rsi.toFixed(0)}</strong></span>
+<span>🐋 ${p.smartMoneyLabel}</span>
+</div>
+<div class="rounded-xl subtle-box p-3 border-r-4 border-r-gold-400 space-y-1.5 text-xs">
+<div class="font-black text-gold-300">💡 ليه السهم ده فرصة دخول حقيقية دلوقتي؟</div>
+<p class="text-slate-100 leading-relaxed">${p.whyNow}</p>
+<div class="text-[11px] text-amber-300/90 font-bold pt-1 border-t border-white/10">🛡️ إدارة المخاطرة: ${p.riskNote}</div>
+</div>
+${aiBlock}
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px] font-bold">
+<button type="button" onclick="openCompassBoard('${p.ticker}')" class="py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 cursor-pointer">🎬 البوصلة</button>
+<button type="button" onclick="quickAddWatchlist('${p.ticker}','${p.name.replace(/'/g, '')}',${p.price},'${p.index}')" class="py-2 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/35 cursor-pointer">➕ للمراقبة</button>
+<button type="button" onclick="openVoiceDrawerForStock('${p.ticker}')" class="py-2 rounded-xl subtle-box text-gold-400 cursor-pointer">🎙️ اسأل</button>
+<button type="button" onclick="openReportModal('stock','${p.ticker}')" class="py-2 rounded-xl subtle-box text-amber-300 cursor-pointer">🖨️ PDF السهم</button>
+<a href="https://www.mubasher.info/markets/EGX/stocks/${p.ticker}" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 py-2 rounded-xl subtle-box text-sky-400 text-center">📰 مباشر ↗</a>
+</div>
+`;
+list.appendChild(card);
+});
+if (showFeedback) showToast(`✨ تم تحديث فرز أفضل ${res.picks.length} فرص ذهبية للدخول`, 'success');
+}
+async function runGoldenOpportunitiesAIScan() {
+if (!cleanApiKey(state.settings.geminiKey)) {
+showToast('⚠️ أضف مفتاح Gemini API في الإعدادات أولاً لتفعيل الفحص المالي والخبري الشامل بالذكاء الاصطناعي', 'warning');
+navigateTo('settings');
+return;
+}
+const realCnt = getRealHistoryCount();
+if (realCnt < 30 && (state.settings.proxyUrl || '').trim()) {
+showToast('🌐 جاري تحديث السوق المصري أولاً لكي يختار الذكاء الاصطناعي من السوق بالكامل...', 'info');
+await syncAllStocksLive('market');
+}
+const btn = document.getElementById('btn-golden-ai-scan');
+const oldTxt = btn ? btn.textContent : '';
+if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الفحص المالي والخبري والفني الشامل لأقوى 20 مرشح...'; }
+showToast('🧠 جاري تشغيل فحص الذكاء الاصطناعي 360° (مالي + أخبار مباشر + فني) لاختيار أفضل 10 فرص دخول الآن...', 'info');
+try {
+const { picks: candidates } = computeGoldenOpportunities(20, 'all');
+const candSummary = candidates.map((c, idx) =>
+`${idx + 1}. ${c.ticker} (${c.name}) | سعر:${fmtPrice(c.price)}${isUsdStock(c.ticker) ? '$' : 'EGP'} | أسبوع:${c.r1w !== null ? c.r1w.toFixed(1) + '%' : 'N/A'} | شهر:${c.r1m !== null ? c.r1m.toFixed(1) + '%' : 'N/A'} | سنة:${c.r1y !== null ? c.r1y.toFixed(1) + '%' : 'N/A'} | RSI:${c.rsi.toFixed(0)} | بُعد عن قمة52أسبوع:${c.roomTo52H}% | سيولة:${c.smartMoneyLabel} | R/R:1:${c.rr} | نوع:${c.oppLabel}`
+).join('\n');
+
+const prompt = `أنت كبير مديري الاستثمار والمحللين الماليين والفنيين في البورصة المصرية (EGX).
+أمامك أفضل 20 مرشحاً تم فرزهم فنياً من السوق المصري بالكامل لأنهم في مناطق دخول مناسبة وليسوا في قمم متضخمة:
+${candSummary}
+
+المطلوب بدقة:
+استخدم معرفتك والبحث عن أحدث القوائم المالية (الربحية، مضاعف الربحية P/E، القيمة العادلة، التوزيعات النقدية/المجانية) وآخر أخبار وإفصاحات البورصة المصرية ومباشر، واختر أفضل 10 أسهم فقط تمثل حالياً أقوى فرص شراء واستثمار حقيقية بربحية متوقعة عالية (ليست مجرد الأسهم التي ارتفعت في الماضي، بل الأفضل للدخول الآن).
+
+أرجع النتيجة بصيغة JSON صالحة فقط بدون أي نص خارج الـ JSON:
+{
+  "marketNote": "جملتين بالعامية المصرية الواضحة تلخص توجه الفرص الذهبية حالياً في البورصة المصرية وأهم القطاعات الواعدة للدخول",
+  "top10": [
+    {
+      "ticker": "الكود الإنجليزي مطابقاً للقائمة فوق",
+      "rank": 1,
+      "fundScore": 85,
+      "newsScore": 80,
+      "verdict": "فرصة شراء ذهبية 🔥",
+      "whyNow": "جملة أو جملتين بالعامية المصرية الواضحة تشرح ليه السهم ده بالذات فرصة دخول ممتازة دلوقتي ومتوقع يعمل ربحية عالية",
+      "financialText": "ملخص مالي مركز (مضاعف الربحية/نمو الأرباح/القيمة العادلة/توزيعات)",
+      "newsText": "أهم المحفزات أو الإفصاحات والأخبار الحديثة على السهم أو قطاعه",
+      "riskNote": "جملة قصيرة عن أهم مخاطرة نراعيها في السهم"
+    }
+  ]
+}`;
+const sysText = 'أنت مستشار استثماري محترف في البورصة المصرية. أرجع JSON صالح فقط يحتوي على top10 بالضبط من الرموز الموجودة في القائمة المعطاة، وبالتحليل الموضوعي الدقيق.';
+let rawText = '';
+try {
+const r1 = await callGeminiAPI([{ role: 'user', parts: [{ text: prompt }] }], sysText, true);
+rawText = (r1 && r1.text) ? r1.text.trim() : '';
+} catch {
+const r2 = await callGeminiAPI([{ role: 'user', parts: [{ text: prompt }] }], sysText, false);
+rawText = (r2 && r2.text) ? r2.text.trim() : '';
+}
+if (!rawText) throw new Error('لم يرجع رد من الذكاء الاصطناعي');
+const match = rawText.match(/\{[\s\S]*\}/);
+const parsed = JSON.parse(match ? match[0] : rawText);
+const list10 = Array.isArray(parsed.top10) ? parsed.top10 : [];
+if (!list10.length) throw new Error('تنسيق الرد غير مكتمل');
+
+const validTickers = new Set(EGX_DIRECTORY.map(d => d.ticker));
+const itemsMap = {};
+const nowStr = new Date().toLocaleString('ar-EG');
+list10.forEach((it, idx) => {
+const tk = String(it.ticker || '').trim().toUpperCase().replace(/\.CA$/i, '');
+if (!tk || !validTickers.has(tk)) return;
+const fSc = Math.max(15, Math.min(99, Number(it.fundScore) || 72));
+const nSc = Math.max(15, Math.min(99, Number(it.newsScore) || 70));
+itemsMap[tk] = {
+rank: Number(it.rank) || (idx + 1),
+fundScore: fSc,
+newsScore: nSc,
+verdict: it.verdict || 'فرصة شراء ذهبية 🔥',
+whyNow: it.whyNow || '',
+financialText: it.financialText || '',
+newsText: it.newsText || '',
+riskNote: it.riskNote || '',
+isAiPicked: true
+};
+state.intelCache[tk] = {
+...(state.intelCache[tk] || {}),
+fundScore: fSc,
+newsScore: nSc,
+fundamentalText: it.financialText || (state.intelCache[tk]?.fundamentalText || '--'),
+dividendsText: state.intelCache[tk]?.dividendsText || 'تم الفحص ضمن مسح الفرص الذهبية الشامل.',
+newsText: it.newsText || (state.intelCache[tk]?.newsText || '--'),
+updatedAt: new Date().toLocaleDateString('ar-EG')
+};
+});
+if (!Object.keys(itemsMap).length) throw new Error('لم يتم التعرف على رموز الأسهم في الرد');
+state.goldenAiScan = {
+updatedAt: nowStr,
+marketNote: parsed.marketNote || 'تم اختيار أفضل 10 فرص دخول حقيقية بالدمج بين التحليل الفني والمالي والأخبار.',
+items: itemsMap
+};
+state.goldenFilter = 'all';
+saveAllData();
+setGoldenFilter('all');
+showToast(`✨ تم اختيار وترتيب أفضل ${Object.keys(itemsMap).length} فرص ذهبية بالتحليل المالي والأخبار والفني!`, 'success');
+} catch (err) {
+showToast(`⚠️ تعذر إتمام الفحص الشامل: ${(err && err.message) ? err.message.slice(0, 90) : 'راجع المفتاح والإنترنت'}`, 'error');
+} finally {
+if (btn) { btn.disabled = false; btn.textContent = oldTxt; }
+}
+}
+
 function quickAddWatchlist(ticker, name, price, index) {
 if (!state.watchlist.find(w => w.ticker === ticker)) {
 state.watchlist.unshift({ ticker, name, price, change: 0, index, targetPrice: Number((price * 0.98).toFixed(2)) });
@@ -5059,8 +5762,8 @@ const chg = Number(p.change || 0);
 return `
 <tr>
 <td style="font-weight:900; color:${p.rank === 1 ? '#b45309' : '#0f172a'};">${p.rank === 1 ? '👑 1' : p.rank}</td>
-<td style="text-align:right; font-weight:800; color:#0f172a;">${p.name} <span style="font-family:monospace; color:#b45309; font-size:0.9em;">(${p.ticker})</span></td>
-<td style="font-weight:800;">${fmtPrice(p.price)}</td>
+<td style="text-align:right; font-weight:800; color:#0f172a;">${p.name} <span style="font-family:monospace; color:#b45309; font-size:0.9em;">(${p.ticker})</span>${isUsdStock(p.ticker) ? ' <span style="color:#0369a1; font-weight:900;">[$]</span>' : ''}</td>
+<td style="font-weight:800;">${fmtPriceWithCurr(p.price, p.ticker)}</td>
 <td style="font-weight:800; color:${chg >= 0 ? '#047857' : '#be123c'};" dir="ltr">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</td>
 <td style="font-weight:800; color:#047857;">${fmtPrice(p.target1)} <span style="font-size:0.82em;">(+${p.t1Pct}%)</span></td>
 <td style="font-weight:800; color:#065f46;">${fmtPrice(p.target2)} <span style="font-size:0.82em;">(+${p.t2Pct}%)</span></td>
@@ -5104,6 +5807,229 @@ return `
 </div>
 `;
 }
+
+function fmtHistCellHtml(obj, isUsd) {
+if (!obj) {
+return `<span style="color:#94a3b8; font-weight:700;">—</span>`;
+}
+const pTxt = isUsd ? `${fmtPrice(obj.price)} $` : fmtPrice(obj.price);
+const pct = Number(obj.pct || 0);
+const clr = pct >= 0 ? '#047857' : '#be123c';
+const bg = pct >= 100 ? '#dcfce7' : (pct >= 0 ? '#f0fdf4' : '#fff1f2');
+return `<div style="font-weight:800; color:#0f172a;">${pTxt}</div><div style="font-size:0.84em; font-weight:900; color:${clr}; background:${bg}; border-radius:4px; padding:0 3px; display:inline-block; margin-top:1px;" dir="ltr">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</div>`;
+}
+function fmtHistTextPart(label, obj, isUsd) {
+if (!obj) return `${label}: —`;
+const pTxt = isUsd ? `${fmtPrice(obj.price)}$` : fmtPrice(obj.price);
+const pct = Number(obj.pct || 0);
+return `${label}: *${pTxt}* (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%)`;
+}
+function buildRecsHistoryWhatsAppText(customPicks = null, customHeaderTitle = null) {
+const picks = customPicks || computeQuantPicks(state.recsCount);
+const today = new Date().toLocaleDateString('ar-EG');
+const realCnt = getRealHistoryCount();
+const hdr = customHeaderTitle || `تقرير مقارنة الأسعار التاريخية لترشيحات السوق — أفضل ${picks.length} أسهم`;
+const lines = [
+`📊 *${hdr}*`,
+`🧭 *Mina Stock Compass* | By Mina Eid Nakhla`,
+`📅 ${today} • آخر سعر مقابل (أسبوع / شهر / سنة / سنتين) — (${realCnt} سهم محدث)`,
+`━━━━━━━━━━━━━━━━━━━━`
+];
+picks.forEach(p => {
+const h = getHistoricalPriceComparison(p.ticker);
+const medal = p.rank === 1 ? '👑' : `${p.rank}.`;
+const chg = Number(h.dailyChange || 0);
+const curTag = h.isUsd ? ' [دولار $]' : '';
+lines.push(
+`${medal} *${h.name} (${h.ticker})*${curTag}`,
+`   💵 آخر سعر: *${fmtPriceWithCurr(h.lastPrice, h.ticker)}* (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%) | ⭐ 360°: *${p.score}*`,
+`   📅 ${fmtHistTextPart('أسبوع', h.week, h.isUsd)} | ${fmtHistTextPart('شهر', h.month, h.isUsd)}`,
+`   📈 ${fmtHistTextPart('سنة', h.year, h.isUsd)} | ${fmtHistTextPart('سنتين', h.twoYears, h.isUsd)}`
+);
+});
+lines.push(
+`━━━━━━━━━━━━━━━━━━━━`,
+`💡 كل الأسعار بالجنيه المصري ما عدا الأسهم المعلّمة بـ ($) بالدولار الأمريكي.`,
+`⚖️ _تقرير مقارنة تاريخية استرشادي، وليس دعوة مباشرة للبيع أو الشراء._`,
+`By Mina Eid Nakhla`
+);
+return lines.join('\n');
+}
+function buildRecsHistoryReportHTML(customPicks = null, customHeaderTitle = null) {
+const picks = customPicks || computeQuantPicks(state.recsCount);
+const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+const realCnt = getRealHistoryCount();
+const deepCnt = getDeep2YHistoryCount();
+const denseCls = picks.length <= 10 ? 'rp-dense-sm' : (picks.length <= 15 ? 'rp-dense-md' : 'rp-dense-lg');
+const comps = picks.map(p => ({ p, h: getHistoricalPriceComparison(p.ticker) }));
+const hasAnyUsd = comps.some(x => x.h.isUsd);
+const hasAnyEstimated = comps.some(x => !x.h.isRealHistory);
+const valid1Y = comps.filter(x => x.h.year && isFinite(x.h.year.pct));
+const valid2Y = comps.filter(x => x.h.twoYears && isFinite(x.h.twoYears.pct));
+const valid1M = comps.filter(x => x.h.month && isFinite(x.h.month.pct));
+const top1Y = valid1Y.length ? [...valid1Y].sort((a, b) => b.h.year.pct - a.h.year.pct)[0] : null;
+const top2Y = valid2Y.length ? [...valid2Y].sort((a, b) => b.h.twoYears.pct - a.h.twoYears.pct)[0] : null;
+const avg1M = valid1M.length ? valid1M.reduce((s, x) => s + x.h.month.pct, 0) / valid1M.length : null;
+const avg1Y = valid1Y.length ? valid1Y.reduce((s, x) => s + x.h.year.pct, 0) / valid1Y.length : null;
+const avg2Y = valid2Y.length ? valid2Y.reduce((s, x) => s + x.h.twoYears.pct, 0) / valid2Y.length : null;
+const warnBanner = hasAnyEstimated ? `
+<div style="margin-bottom:6px; padding:4px 8px; border-radius:6px; background:#fffbeb; border:1px solid #f59e0b; font-size:9px; font-weight:800; color:#92400e;">
+⚠️ ملاحظة: بعض الأسهم لم يُسحب سجل السنتين الحقيقي لها بعد — اضغط "🌐 تحديث السوق بالكامل" من الشاشة الرئيسية لضمان دقة أسعار السنة والسنتين لكل الأسهم.
+</div>` : '';
+const rows = comps.map(({ p, h }) => {
+const chg = Number(h.dailyChange || 0);
+return `
+<tr>
+<td style="font-weight:900; color:${p.rank === 1 ? '#b45309' : '#0f172a'};">${p.rank === 1 ? '👑 1' : p.rank}</td>
+<td style="text-align:right; font-weight:800; color:#0f172a;">${h.name} <span style="font-family:monospace; color:#b45309; font-size:0.88em;">(${h.ticker})</span>${h.isUsd ? ' <span style="color:#0369a1; font-weight:900;">[$]</span>' : ''}</td>
+<td><div style="font-weight:900; color:#0f172a;">${fmtPriceWithCurr(h.lastPrice, h.ticker)}</div><div style="font-size:0.82em; font-weight:800; color:${chg >= 0 ? '#047857' : '#be123c'};" dir="ltr">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</div></td>
+<td>${fmtHistCellHtml(h.week, h.isUsd)}</td>
+<td>${fmtHistCellHtml(h.month, h.isUsd)}</td>
+<td>${fmtHistCellHtml(h.year, h.isUsd)}</td>
+<td>${fmtHistCellHtml(h.twoYears, h.isUsd)}</td>
+<td style="font-weight:900; color:${p.score >= 75 ? '#047857' : '#b45309'};">${p.score}</td>
+</tr>`;
+}).join('');
+const summaryBar = `
+<div style="margin-top:6px; padding:5px 8px; border-radius:7px; background:#f8fafc; border:1px solid #cbd5e1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; font-size:8.8px; color:#1e293b;">
+<span>📈 <strong>متوسط عائد القائمة:</strong> شهر <strong style="color:${(avg1M||0)>=0?'#047857':'#be123c'};" dir="ltr">${avg1M !== null ? `${avg1M>=0?'+':''}${avg1M.toFixed(1)}%` : '—'}</strong> • سنة <strong style="color:${(avg1Y||0)>=0?'#047857':'#be123c'};" dir="ltr">${avg1Y !== null ? `${avg1Y>=0?'+':''}${avg1Y.toFixed(1)}%` : '—'}</strong> • سنتين <strong style="color:${(avg2Y||0)>=0?'#047857':'#be123c'};" dir="ltr">${avg2Y !== null ? `${avg2Y>=0?'+':''}${avg2Y.toFixed(1)}%` : '—'}</strong></span>
+<span>🏆 <strong>الأعلى سنوياً:</strong> ${top1Y ? `${top1Y.h.ticker} (<span dir="ltr">+${top1Y.h.year.pct.toFixed(1)}%</span>)` : '—'} ${top2Y ? `• <strong>الأعلى في سنتين:</strong> ${top2Y.h.ticker} (<span dir="ltr">+${top2Y.h.twoYears.pct.toFixed(1)}%</span>)` : ''}</span>
+</div>`;
+return `
+<div style="border-bottom:2.5px solid #7c3aed; padding-bottom:5px; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+<div>
+<div style="font-size:14.2px; font-weight:900; color:#0f172a;">📊 ${customHeaderTitle || `مقارنة الأسعار التاريخية لترشيحات السوق — أفضل ${picks.length} أسهم`}</div>
+<div style="font-size:9.3px; font-weight:700; color:#475569;">آخر إغلاق مقارنةً بأسعار (أسبوع / شهر / سنة / سنتين) ونسبة التغير (%) • (${realCnt} سهم محدث • ${deepCnt} ببيانات سنتين)</div>
+</div>
+<div style="text-align:left;">
+<div style="font-size:10.5px; font-weight:900; color:#b45309;" dir="ltr">Mina Stock Compass • By Mina Eid Nakhla</div>
+<div style="font-size:9.5px; font-weight:700; color:#334155;">التاريخ: ${today}</div>
+</div>
+</div>
+${warnBanner}
+<table class="${denseCls}">
+<thead>
+<tr>
+<th style="width:4%">#</th>
+<th style="width:24%; text-align:right;">السهم والكود</th>
+<th style="width:11%">آخر سعر</th>
+<th style="width:14%">من أسبوع (%)</th>
+<th style="width:14%">من شهر (%)</th>
+<th style="width:14%">من سنة (%)</th>
+<th style="width:14%">من سنتين (%)</th>
+<th style="width:5%">360°</th>
+</tr>
+</thead>
+<tbody>${rows}</tbody>
+</table>
+${summaryBar}
+<div style="margin-top:5px; padding-top:4px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.3px; color:#475569;">
+<span>⚖️ ${hasAnyUsd ? 'كل الأسعار بالجنيه المصري ما عدا الأسهم المعلّمة بـ [$] بالدولار • ' : ''}علامة (—) تعني سهم حديث الإدراج أو لا توجد جلسة سابقة لتلك الفترة.</span>
+<span style="font-weight:800; color:#0f172a;" dir="ltr">By Mina Eid Nakhla © 2026</span>
+</div>
+`;
+}
+
+function buildGoldenWhatsAppText() {
+const { picks } = computeGoldenOpportunities(10, 'all');
+const today = new Date().toLocaleDateString('ar-EG');
+const realCnt = getRealHistoryCount();
+const aiUsed = picks.some(p => p.isAiVerified);
+const lines = [
+`✨ *الترشيحات الذهبية وفرص الشراء والاستثمار — أفضل ${picks.length} فرص دخول الآن*`,
+`🧭 *Mina Stock Compass* | By Mina Eid Nakhla`,
+`📅 ${today} • فحص السوق كله (${realCnt} سهم)${aiUsed ? ' + 🧠 تحليل AI مالي وأخبار' : ' • فرز فني وسيولة مؤسسية'}`,
+`━━━━━━━━━━━━━━━━━━━━`
+];
+if (state.goldenAiScan && state.goldenAiScan.marketNote) {
+lines.push(`🧠 *رؤية السوق:* ${state.goldenAiScan.marketNote}`, `━━━━━━━━━━━━━━━━━━━━`);
+}
+picks.forEach(p => {
+const medal = p.rank === 1 ? '🌟' : `${p.rank}.`;
+const chg = Number(p.change || 0);
+const curTag = isUsdStock(p.ticker) ? ' [$]' : '';
+lines.push(
+`${medal} *${p.name} (${p.ticker})*${curTag} | ⭐ *${p.score}/100* — ${p.oppLabel}`,
+`   💵 السعر: *${fmtPriceWithCurr(p.price, p.ticker)}* (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%) | منطقة الدخول: *${fmtPrice(p.entryLow)}–${fmtPrice(p.entryHigh)}*`,
+`   🎯 هدف1: *${fmtPriceWithCurr(p.target1, p.ticker)}* (+${p.t1Pct}%) • هدف2: *${fmtPriceWithCurr(p.target2, p.ticker)}* (+${p.t2Pct}%) • 🛡️ وقف: *${fmtPriceWithCurr(p.stopLoss, p.ticker)}* (R/R 1:${p.rr})`,
+`   💡 ${p.whyNow}`
+);
+});
+lines.push(
+`━━━━━━━━━━━━━━━━━━━━`,
+`⚖️ _فرص دخول استرشادية مبنية على جودة الدخول وتجنب مطاردة القمم، وليست دعوة مباشرة للبيع أو الشراء._`,
+`By Mina Eid Nakhla`
+);
+return lines.join('\n');
+}
+function buildGoldenReportHTML() {
+const { picks, totalScanned, filteredOutChasers } = computeGoldenOpportunities(10, 'all');
+const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+const aiUsed = picks.some(p => p.isAiVerified);
+const hasAnyUsd = picks.some(p => isUsdStock(p.ticker));
+const rows = picks.map(p => {
+const chg = Number(p.change || 0);
+const shortReason = (p.whyNow || '').slice(0, 115) + ((p.whyNow || '').length > 115 ? '...' : '');
+return `
+<tr>
+<td style="font-weight:900; color:${p.rank === 1 ? '#b45309' : '#0f172a'};">${p.rank === 1 ? '🌟 1' : p.rank}</td>
+<td style="text-align:right; font-weight:800; color:#0f172a;">
+<div>${p.name} <span style="font-family:monospace; color:#b45309;">(${p.ticker})</span>${isUsdStock(p.ticker) ? ' <span style="color:#0369a1; font-weight:900;">[$]</span>' : ''}</div>
+<div style="font-size:0.8em; font-weight:700; color:#475569;">${p.oppLabel.replace(/[🔥💎🎯🚀]/g, '').trim()}${p.isAiVerified ? ' • AI ✓' : ''}</div>
+</td>
+<td>
+<div style="font-weight:900;">${fmtPriceWithCurr(p.price, p.ticker)}</div>
+<div style="font-size:0.8em; font-weight:800; color:${chg >= 0 ? '#047857' : '#be123c'};" dir="ltr">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</div>
+</td>
+<td style="font-weight:800; color:#1e3a8a; font-size:0.9em;">${fmtPrice(p.entryLow)}–${fmtPrice(p.entryHigh)}</td>
+<td style="font-weight:800; color:#047857;">${fmtPriceWithCurr(p.target1, p.ticker)}<div style="font-size:0.8em;">(+${p.t1Pct}%)</div></td>
+<td style="font-weight:800; color:#065f46;">${fmtPriceWithCurr(p.target2, p.ticker)}<div style="font-size:0.8em;">(+${p.t2Pct}%)</div></td>
+<td style="font-weight:800; color:#be123c;">${fmtPriceWithCurr(p.stopLoss, p.ticker)}<div style="font-size:0.78em; color:#334155;">1:${p.rr}</div></td>
+<td style="font-weight:900; color:${p.score >= 78 ? '#b45309' : '#047857'};">${p.score}<div style="font-size:0.76em; color:#475569;">RSI ${p.rsi.toFixed(0)}</div></td>
+<td style="text-align:right; font-size:0.84em; color:#1e293b; line-height:1.25;">${shortReason}</td>
+</tr>`;
+}).join('');
+const aiNoteHtml = (state.goldenAiScan && state.goldenAiScan.marketNote)
+? `<div style="margin-bottom:6px; padding:5px 8px; border-radius:7px; background:#f5f3ff; border:1px solid #c4b5fd; font-size:9px; color:#3b0764;"><strong>🧠 رؤية الذكاء الاصطناعي للسوق (مالي + أخبار):</strong> ${state.goldenAiScan.marketNote}</div>`
+: '';
+return `
+<div style="border-bottom:2.5px solid #d97706; padding-bottom:5px; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+<div>
+<div style="font-size:14.2px; font-weight:900; color:#0f172a;">✨ الترشيحات الذهبية وفرص الشراء والاستثمار — أفضل ${picks.length} فرص دخول الآن</div>
+<div style="font-size:9.2px; font-weight:700; color:#475569;">فرز السوق المصري بالكامل (${totalScanned} سهم • استبعاد ${filteredOutChasers} سهم متضخم) ${aiUsed ? '• معزز بالتحليل المالي والأخبار AI ✅' : '• تحليل فني وسيولة مؤسسية ونقاط دخول'}</div>
+</div>
+<div style="text-align:left;">
+<div style="font-size:10.5px; font-weight:900; color:#b45309;" dir="ltr">Mina Stock Compass • By Mina Eid Nakhla</div>
+<div style="font-size:9.5px; font-weight:700; color:#334155;">التاريخ: ${today}</div>
+</div>
+</div>
+${aiNoteHtml}
+<table class="rp-dense-sm">
+<thead>
+<tr>
+<th style="width:4%">#</th>
+<th style="width:19%; text-align:right;">السهم ونوع الفرصة</th>
+<th style="width:9%">آخر سعر</th>
+<th style="width:11%">منطقة الدخول</th>
+<th style="width:10%">هدف 1 (%)</th>
+<th style="width:10%">هدف 2 (%)</th>
+<th style="width:9%">وقف / R:R</th>
+<th style="width:6%">الدرجة</th>
+<th style="width:22%; text-align:right;">سبب الدخول والمحفز</th>
+</tr>
+</thead>
+<tbody>${rows}</tbody>
+</table>
+<div style="margin-top:6px; padding-top:4px; border-top:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; font-size:8.4px; color:#475569;">
+<span>⚖️ ${hasAnyUsd ? 'الأسهم المعلّمة بـ [$] بالدولار الأمريكي • ' : ''}فرص دخول استرشادية مصممة لتجنب مطاردة القمم والتركيز على العائد مقابل المخاطرة، وليست دعوة مباشرة للبيع أو الشراء.</span>
+<span style="font-weight:800; color:#0f172a;" dir="ltr">By Mina Eid Nakhla © 2026</span>
+</div>
+`;
+}
+function shareGoldenOpportunitiesWhatsApp() {
+openWhatsAppText(buildGoldenWhatsAppText());
+}
+
 function buildPortfolioWhatsAppText(hideMoney = true) {
 if (!state.portfolio.length) return 'محفظتك فارغة حالياً — أضف أسهمك أولاً لإصدار التقرير اليومي.';
 const today = new Date().toLocaleDateString('ar-EG');
@@ -5530,20 +6456,58 @@ activeReportState.ticker = ticker;
 const hideCb = document.getElementById('report-hide-money');
 const hideWrap = document.getElementById('report-privacy-wrap');
 if (hideCb) hideCb.checked = true;
-if (hideWrap) hideWrap.classList.toggle('hidden', mode === 'recs' || mode === 'audit');
+if (hideWrap) hideWrap.classList.toggle('hidden', mode === 'recs' || mode === 'recs_history' || mode === 'recs_golden' || mode === 'recs_golden_history' || mode === 'audit');
 refreshActiveReportModal();
 openModal('modal-report-sheet');
+}
+function switchRecsReportTab(nextMode) {
+activeReportState.mode = nextMode;
+refreshActiveReportModal();
 }
 function refreshActiveReportModal() {
 const hideMoney = !!document.getElementById('report-hide-money')?.checked;
 const area = document.getElementById('report-print-area');
 const titleEl = document.getElementById('report-modal-title');
 const todayTag = new Date().toISOString().slice(0, 10);
+const swWrap = document.getElementById('report-recs-switcher');
+const swMap = {
+recs: document.getElementById('rep-sw-recs'),
+recs_history: document.getElementById('rep-sw-hist'),
+recs_golden: document.getElementById('rep-sw-golden'),
+recs_golden_history: document.getElementById('rep-sw-golden-hist')
+};
+const isRecsFamily = Object.prototype.hasOwnProperty.call(swMap, activeReportState.mode);
+if (swWrap) swWrap.classList.toggle('hidden', !isRecsFamily);
+if (isRecsFamily) {
+Object.entries(swMap).forEach(([k, btnEl]) => {
+if (!btnEl) return;
+btnEl.className = activeReportState.mode === k
+? 'px-2.5 py-1.5 rounded-xl text-xs font-black bg-gold-500 text-navy-950 cursor-pointer'
+: 'px-2.5 py-1.5 rounded-xl text-xs font-black subtle-box text-slate-200 cursor-pointer';
+});
+}
 if (activeReportState.mode === 'recs') {
 titleEl.textContent = `🏆 تقرير ترشيحات السوق — أفضل ${state.recsCount} أسهم (صفحة واحدة A4)`;
 area.innerHTML = buildRecsReportHTML();
 activeReportState.waText = buildRecsWhatsAppText();
 activeReportState.htmlDocTitle = `Mina_Top_${state.recsCount}_Recs_${todayTag}`;
+} else if (activeReportState.mode === 'recs_history') {
+titleEl.textContent = `📊 مقارنة الأسعار التاريخية للترشيحات — أفضل ${state.recsCount} أسهم (أسبوع / شهر / سنة / سنتين)`;
+area.innerHTML = buildRecsHistoryReportHTML();
+activeReportState.waText = buildRecsHistoryWhatsAppText();
+activeReportState.htmlDocTitle = `Mina_Top_${state.recsCount}_History_Compare_${todayTag}`;
+} else if (activeReportState.mode === 'recs_golden') {
+titleEl.textContent = `✨ الترشيحات الذهبية وفرص الشراء والاستثمار — أفضل 10 فرص دخول (صفحة واحدة A4)`;
+area.innerHTML = buildGoldenReportHTML();
+activeReportState.waText = buildGoldenWhatsAppText();
+activeReportState.htmlDocTitle = `Mina_Golden_Top10_Opportunities_${todayTag}`;
+} else if (activeReportState.mode === 'recs_golden_history') {
+const { picks: gPicks } = computeGoldenOpportunities(10, 'all');
+const gTitle = `مقارنة الأسعار التاريخية للفرص الذهبية — أفضل ${gPicks.length} فرص دخول`;
+titleEl.textContent = `📈 ${gTitle} (أسبوع / شهر / سنة / سنتين)`;
+area.innerHTML = buildRecsHistoryReportHTML(gPicks, gTitle);
+activeReportState.waText = buildRecsHistoryWhatsAppText(gPicks, gTitle);
+activeReportState.htmlDocTitle = `Mina_Golden_Top10_History_${todayTag}`;
 } else if (activeReportState.mode === 'portfolio') {
 titleEl.textContent = `📊 التقرير اليومي الشامل للمحفظة (${state.portfolio.length} سهم — صفحة واحدة A4)`;
 area.innerHTML = buildPortfolioReportHTML(hideMoney);
@@ -5939,9 +6903,10 @@ await Promise.all(batch.map(async (tk) => {
 try {
 const r = await fetchWithTimeout(`${url}${sep}symbol=${encodeURIComponent(tk)}.CA&range=2y`, {}, 15000);
 const d = await r.json();
-if (d.candles && d.candles.length >= 10) {
-const last = d.candles[d.candles.length - 1];
-const prev = d.candles[d.candles.length - 2] || last;
+const cleanedCandles = sanitizeAndVerifyCandles(tk, d);
+if (cleanedCandles && cleanedCandles.length >= 10) {
+const last = cleanedCandles[cleanedCandles.length - 1];
+const prev = cleanedCandles[cleanedCandles.length - 2] || last;
 const chg = prev.close ? Number((((last.close - prev.close) / prev.close) * 100).toFixed(2)) : 0;
 // تحديث في المحفظة والمراقبة ودليل السوق والشموع التاريخية
 const pItem = state.portfolio.find(x => x.ticker === tk);
@@ -5950,10 +6915,10 @@ const wItem = state.watchlist.find(x => x.ticker === tk);
 if (wItem) { wItem.price = last.close; wItem.change = chg; }
 const dItem = EGX_DIRECTORY.find(x => x.ticker === tk);
 if (dItem) { dItem.price = last.close; dItem.change = chg; }
-state.ohlcv[tk] = d.candles;
+state.ohlcv[tk] = cleanedCandles;
 state.realHistoryMeta[tk] = {
-count: d.candles.length,
-from: d.candles[0].time,
+count: cleanedCandles.length,
+from: cleanedCandles[0].time,
 to: last.time,
 syncedAt: new Date().toLocaleString('ar-EG')
 };
@@ -5986,7 +6951,7 @@ saveTodayRecommendationsSnapshot(true);
 }
 renderHomeView();
 if (state.currentView === 'portfolio') renderPortfolioView();
-if (state.currentView === 'recs') renderTodayRecs();
+if (state.currentView === 'recs') { renderTodayRecs(); if (state.recsActiveTab === 'golden') renderGoldenOpportunities(false); }
 if (state.currentView === 'audit') renderAuditView();
 if (state.currentView === 'watchlist') renderWatchlistView();
 if (state.currentView === 'study') { populateStudySelect(); renderStudyView(); }
@@ -5996,7 +6961,7 @@ showToast('تعذر سحب البيانات — تأكد من رابط السك�
 }
 }
 function exportBackupJSON() {
-const jsonStr = JSON.stringify({ portfolio: state.portfolio, watchlist: state.watchlist, journal: state.journal, archive: state.archive, learnedRules: state.learnedRules }, null, 2);
+const jsonStr = JSON.stringify({ portfolio: state.portfolio, watchlist: state.watchlist, journal: state.journal, archive: state.archive, learnedRules: state.learnedRules, goldenAiScan: state.goldenAiScan }, null, 2);
 const fileName = `Mina_Stock_Compass_${new Date().toISOString().slice(0, 10)}.json`;
 deliverFileCrossPlatform(utf8ToBase64(jsonStr), fileName, 'application/json', false);
 }
@@ -6011,6 +6976,7 @@ if (Array.isArray(p.watchlist)) state.watchlist = p.watchlist;
 if (Array.isArray(p.journal)) state.journal = p.journal;
 if (p.archive) state.archive = p.archive;
 if (Array.isArray(p.learnedRules)) state.learnedRules = p.learnedRules;
+if (p.goldenAiScan) state.goldenAiScan = p.goldenAiScan;
 saveAllData(); renderHomeView(); showToast('✅ تمت الاستعادة بنجاح', 'success');
 } catch { showToast('ملف غير صالح', 'error'); }
 };
@@ -6134,7 +7100,7 @@ if (idbLoaded > 0) {
 state.todayPicks = computeQuantPicks(state.recsCount);
 renderHomeView();
 if (state.currentView === 'portfolio') renderPortfolioView();
-if (state.currentView === 'recs') renderTodayRecs();
+if (state.currentView === 'recs') { renderTodayRecs(); if (state.recsActiveTab === 'golden') renderGoldenOpportunities(false); }
 }
 });
 </script>
