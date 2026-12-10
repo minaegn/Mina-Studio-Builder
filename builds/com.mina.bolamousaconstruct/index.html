@@ -473,7 +473,7 @@ async function openLive(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('الكاميرا المباشرة مش متاحة هنا — استخدم «صوّر»');return}
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false});
     $('#camVideo').srcObject=camStream;$('#camwrap').classList.add('on');
-  }catch(e){toast('الكاميرا مش متاحة — استخدم «صوّر»')}
+  }catch(e){toast(inWV()?'الكاميرا مقفولة: فعّل صلاحية «الكاميرا» في Mina APK Studio وابني التطبيق تاني، أو استخدم «صوّر»':'الكاميرا مش متاحة — استخدم «صوّر»',5000)}
 }
 function closeLive(){$('#camwrap').classList.remove('on');if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}$('#camVideo').srcObject=null}
 function shootLive(){var v=$('#camVideo');if(!v.videoWidth)return;var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
@@ -895,10 +895,23 @@ function buildCsv(){
   return '﻿'+L.join('\r\n');
 }
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
-/* المشاركة: جوّه التطبيق (Capacitor) أو المتصفح */
+/* ===== المشاركة والحفظ: متوافقة مع Mina APK Studio (MinaNative) + المتصفح ===== */
+function NB(){return window.MinaNative||null}
+function inWV(){var ua=navigator.userAgent||'';return !!window.MinaNative||/; wv\)/i.test(ua)||(/\bAndroid\b/i.test(ua)&&/\bVersion\/\d+\.\d+\b/i.test(ua))}
 function cap(){var C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins||{}:null}
 function blobB64(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(b)})}
+/* فتح رابط خارجي (واتساب) — في الـ WebView لازم من غير _blank */
+function openExt(url){
+  var N=NB();
+  try{if(N&&typeof N.openUrl==='function'){N.openUrl(url);return true}}catch(e){}
+  try{var a=document.createElement('a');a.href=url;if(!inWV()){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();return true}
+  catch(e){try{location.href=url;return true}catch(e2){return false}}
+}
 async function shareFile(file,text){
+  var N=NB();
+  if(N&&typeof N.shareBase64File==='function'){
+    try{N.shareBase64File(await blobB64(file),file.name,file.type||'application/octet-stream');return true}catch(e){}
+  }
   var P=cap();
   if(P&&P.Filesystem&&P.Share){
     try{var w=await P.Filesystem.writeFile({path:file.name,data:await blobB64(file),directory:'CACHE'});
@@ -909,30 +922,37 @@ async function shareFile(file,text){
   return false;
 }
 async function saveFile(file){
+  var N=NB();
+  if(N&&typeof N.saveBase64File==='function'){
+    try{N.saveBase64File(await blobB64(file),file.name,file.type||'application/octet-stream');toast('اتحفظ في التنزيلات: '+file.name,3500);return}catch(e){}
+  }
   var P=cap();
-  if(P&&P.Filesystem){
-    try{await P.Filesystem.writeFile({path:file.name,data:await blobB64(file),directory:'DOCUMENTS'});toast('اتحفظ في المستندات: '+file.name,3500);return}catch(e){}
+  if(P&&P.Filesystem){try{await P.Filesystem.writeFile({path:file.name,data:await blobB64(file),directory:'DOCUMENTS'});toast('اتحفظ في المستندات: '+file.name,3500);return}catch(e){}}
+  if(inWV()){
+    /* الـ WebView ما بيعرفش ينزّل blob — نفتح المشاركة بدل الحفظ */
     if(await shareFile(file,''))return;
+    toast('الحفظ مش متاح في نسخة التطبيق دي — استخدم أزرار واتساب أو «نسخ النص»',4500);return;
   }
   dl(file,file.name);toast('اتحفظ '+file.name);
 }
 async function shareText(txt){
+  if(!inWV()&&navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
   var P=cap();
   if(P&&P.Share){try{await P.Share.share({text:txt,dialogTitle:'ابعت التقرير'});return}catch(e){if(/cancel/i.test(String(e&&e.message)))return}}
-  if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
-  var u='https://wa.me/?text='+encodeURIComponent(txt);
-  if(u.length<7000){window.open(u,'_blank');return}
-  copyText(txt,'التقرير طويل — اتنسخ، الصقه في واتساب');
+  copyText(txt,'');
+  var u='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);
+  if(u.length>60000){toast('التقرير طويل جداً — اتنسخ، افتح واتساب والصقه',4500);return}
+  openExt(u);
 }
 function copyText(s,msg){
-  function fb(){var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');toast(msg||'اتنسخ')}catch(e){toast('النسخ مش متاح')}ta.remove()}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){toast(msg||'اتنسخ',3000)},fb);else fb();
+  function fb(){var ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-9999px';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,s.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(msg)toast(ok?msg:'النسخ مش متاح هنا')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){if(msg)toast(msg,3000)},fb);else fb();
 }
 /* طباعة: صفحات التقرير نفسها */
 async function printReport(){
   if(!state.rows.length){toast('مفيش بيانات');return}
-  if(cap()){toast('الطباعة من جوّه التطبيق: هنفتحلك الـ PDF، اطبعه من «مشاركة ← طباعة»',4000);return exportRun('wa')}
+  if(cap()||inWV()){toast('من جوّه التطبيق: هيفتحلك الـ PDF في المشاركة، اختار «طباعة»',4500);return exportRun('wa')}
   $('#ovTitle').textContent='بنجهّز للطباعة…';$('#ovSub').textContent='';$('#ovSteps').innerHTML='';busy(true);
   try{var pages=await buildPages(true);busy(false);
     var box=document.getElementById('printPages');box.innerHTML='';
@@ -1043,6 +1063,7 @@ async function exportRun(kind){
     if(kind==='wa'||kind==='waimg'){
       var cap1='تقرير حصر حديد'+(sheetTitle()?' — '+sheetTitle():'')+' — الإجمالي '+fmt(totals().wW,1)+' كجم';
       if(await shareFile(f,cap1))return;
+      if(inWV()){toast('إرسال الملفات مش مدعوم في نسخة التطبيق دي — هبعتلك التقرير نص',4500);setTimeout(function(){shareText(buildText())},1200);return}
       dl(f,f.name);toast('الملف اتنزّل — ابعته من واتساب كمرفق',3500);return}
     await saveFile(f);
   }catch(e){busy(false);console.error(e);toast('حصلت مشكلة في تجهيز التقرير')}
