@@ -6,11 +6,11 @@
   <title>مركز مايكل لصيانة السيارات | إدارة م. مايكل إسحاق</title>
   <style>
     /* ==========================================================================
-       1. المتغيرات والأساسيات (100% مستقلة أوفلاين بدون أي روابط خارجية)
+       1. المتغيرات والتنسيقات الأساسية (مستقلة 100% بدون أي روابط خارجية)
        ========================================================================== */
     :root {
       --navy: #0f172a;
-      --navy-2: #1e293b;
+      --navy-light: #1e293b;
       --royal: #1d4ed8;
       --royal-dark: #1e40af;
       --royal-soft: #dbeafe;
@@ -35,7 +35,7 @@
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
       --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.10);
       --shadow-lg: 0 14px 30px rgba(15, 23, 42, 0.25);
-      --font-sans: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-sans: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
     }
 
     * {
@@ -61,7 +61,7 @@
       cursor: pointer;
       border: none;
       outline: none;
-      min-height: 40px;
+      min-height: 42px;
       transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
 
@@ -89,8 +89,8 @@
 
     textarea {
       resize: vertical;
-      min-height: 96px;
-      line-height: 1.6;
+      min-height: 104px;
+      line-height: 1.65;
     }
 
     .hidden {
@@ -104,7 +104,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 80px;
+      padding-bottom: 82px;
     }
 
     @media (min-width: 768px) {
@@ -121,7 +121,7 @@
     }
 
     .top-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #ffffff;
       border-bottom: 4px solid var(--amber-bright);
       position: sticky;
@@ -194,8 +194,9 @@
 
     .desktop-nav-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 0;
+      overflow-x: auto;
     }
 
     .nav-tab {
@@ -203,11 +204,12 @@
       color: var(--text-muted);
       font-size: 14px;
       font-weight: 800;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: var(--radius-md);
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .nav-tab:hover {
@@ -221,7 +223,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* شريط التنقل السفلي للموبايل */
+    /* شريط التنقل السفلي للموبايل (5 تبويبات) */
     .mobile-nav {
       position: fixed;
       bottom: 0;
@@ -230,7 +232,7 @@
       background: var(--navy);
       border-top: 2px solid var(--amber-bright);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       z-index: 45;
       padding: 4px 2px;
     }
@@ -248,21 +250,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      font-size: 11px;
+      gap: 2px;
+      padding: 5px 1px;
+      font-size: 10.5px;
       font-weight: 800;
       border-radius: 8px;
-      min-height: 52px;
+      min-height: 54px;
     }
 
     .mob-tab.active {
       color: #fbbf24;
-      background: rgba(245, 158, 11, 0.15);
+      background: rgba(245, 158, 11, 0.16);
     }
 
     /* ==========================================================================
-       3. البطاقات، الأزرار، الشارات، والكتالوج
+       3. البطاقات، الأزرار، الشارات، والجداول
        ========================================================================== */
     main {
       flex: 1;
@@ -331,7 +333,7 @@
     }
 
     .btn-navy { background: var(--navy); color: #fbbf24; }
-    .btn-navy:hover { background: var(--navy-2); }
+    .btn-navy:hover { background: var(--navy-light); }
 
     .btn-cobalt { background: var(--royal); color: #ffffff; }
     .btn-cobalt:hover { background: var(--royal-dark); }
@@ -386,7 +388,7 @@
     }
 
     .kpi-val {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       margin-top: 4px;
       color: var(--navy);
@@ -494,40 +496,7 @@
       margin-bottom: 4px;
     }
 
-    .autocomplete-wrap {
-      position: relative;
-    }
-
-    .autocomplete-list {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border: 1.5px solid var(--royal);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      max-height: 190px;
-      overflow-y: auto;
-      z-index: 60;
-      box-shadow: var(--shadow-md);
-    }
-
-    .autocomplete-item {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-soft);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    .autocomplete-item:hover {
-      background: var(--royal-soft);
-    }
-
-    /* كتالوج قطع الغيار الجاهز (Catalog Picker) */
+    /* كتالوج قطع الغيار الجاهز */
     .catalog-box {
       background: #f8fafc;
       border: 1.5px solid #93c5fd;
@@ -562,7 +531,7 @@
     }
 
     .catalog-results-list {
-      max-height: 210px;
+      max-height: 200px;
       overflow-y: auto;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -643,6 +612,15 @@
       background: var(--bg-subtle);
     }
 
+    /* صناديق النسخ الاحتياطي المقسمة */
+    .backup-section-box {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+      background: var(--bg-subtle);
+    }
+
     /* ==========================================================================
        4. النوافذ المنبثقة (Modals) والإشعارات (Toast)
        ========================================================================== */
@@ -685,7 +663,7 @@
 
     .modal-head h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       color: var(--navy);
     }
@@ -755,8 +733,10 @@
       text-align: center;
     }
 
-    /* حاوية الطباعة المباشرة للمتصفح */
-    #browser-print-sheet {
+    /* ==========================================================================
+       5. تنسيقات الطباعة النظيفة (Direct @media print)
+       ========================================================================== */
+    #print-sheet-area {
       display: none;
     }
 
@@ -777,15 +757,101 @@
       .toast-host {
         display: none !important;
       }
-      #browser-print-sheet {
+      #print-sheet-area {
         display: block !important;
         width: 100% !important;
-        text-align: center;
+        direction: rtl !important;
+        color: #000000 !important;
+        background: #ffffff !important;
       }
-      #browser-print-sheet img {
-        max-width: 100%;
-        height: auto;
-      }
+    }
+
+    .doc-box {
+      font-family: var(--font-sans);
+      color: #000000;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .doc-head {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .doc-meta-grid {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .doc-fault-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .doc-table th, .doc-table td {
+      border: 1px solid #0f172a;
+      padding: 6px 8px;
+      text-align: right;
+    }
+
+    .doc-table th {
+      background: #e2e8f0;
+      font-weight: 800;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .doc-totals-box {
+      background: #f1f5f9;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .doc-foot {
+      border-top: 1.5px dashed #334155;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
     }
   </style>
 </head>
@@ -811,7 +877,7 @@
             </div>
             <div>
               <h1 id="hdrCenterName" class="brand-title">مركز مايكل لصيانة السيارات</h1>
-              <p id="hdrManagerName" class="brand-sub">إدارة م. مايكل إسحاق | نظام التوكيلات لإدارة الصيانة والمخزن الداخلي</p>
+              <p id="hdrManagerName" class="brand-sub">إدارة م. مايكل إسحاق — نظام التوكيلات لإدارة الصيانة والمخزون</p>
             </div>
           </div>
 
@@ -822,13 +888,14 @@
       </div>
     </header>
 
-    <!-- شريط التنقل للكمبيوتر -->
+    <!-- شريط التنقل للكمبيوتر (5 تبويبات رئيسية) -->
     <nav class="desktop-nav">
       <div class="container">
         <div class="desktop-nav-row">
           <button type="button" id="dtab-jobs" class="nav-tab active" onclick="switchTab('jobs')">🔧 أوامر الشغل</button>
-          <button type="button" id="dtab-store" class="nav-tab" onclick="switchTab('store')">📦 المخزن وكتالوج القطع</button>
-          <button type="button" id="dtab-stats" class="nav-tab" onclick="switchTab('stats')">📊 الإحصائيات والعملاء</button>
+          <button type="button" id="dtab-store" class="nav-tab" onclick="switchTab('store')">📦 المخزن الداخلي</button>
+          <button type="button" id="dtab-reports" class="nav-tab" onclick="switchTab('reports')">📊 التقارير والجرد</button>
+          <button type="button" id="dtab-stats" class="nav-tab" onclick="switchTab('stats')">📈 الإحصائيات والعملاء</button>
           <button type="button" id="dtab-settings" class="nav-tab" onclick="switchTab('settings')">⚙️ الإعدادات والنسخ الاحتياطي</button>
         </div>
       </div>
@@ -840,11 +907,11 @@
       <!-- شريط تنبيه البيانات التجريبية -->
       <div id="demoNoticeBanner" class="demo-banner hidden">
         <div style="font-size:13px; font-weight:800; color:#78350f;">
-          💡 معروض حالياً بيانات تجريبية للتجربة فقط. يمكنك مسحها والبدء ببضاعة المركز الحقيقية فوراً.
+          💡 معروض حالياً بيانات تجريبية للتجربة فقط. يمكنك مسحها والبدء ببيانات المركز الحقيقية فوراً.
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm btn-danger" onclick="promptClearDemoData()">
-            🧹 بدء مخزن جديد (مسح البيانات التجريبية)
+            🧹 بدء مخزن جديد — مسح البيانات التجريبية
           </button>
           <button type="button" class="btn btn-sm btn-outline" onclick="hideDemoBanner()">إخفاء</button>
         </div>
@@ -878,7 +945,7 @@
             <div>
               <h2 class="card-title">أوامر الشغل واستقبال السيارات</h2>
               <p style="margin:2px 0 0; font-size:12px; color:#64748b; font-weight:700;">
-                اختر العميل من أسماء الموبايل، سجّل العطل بالتفصيل، وتابع المدفوع والمتبقي لكل سيارة
+                اختر العميل من دليل الهاتف، سجّل العطل في مربع النص، وتابع المدفوع والمتبقي لكل سيارة
               </p>
             </div>
             <button type="button" class="btn btn-cobalt" onclick="openNewJobModal()">
@@ -902,11 +969,10 @@
       </section>
 
       <!-- ====================================================================
-           التبويب 2: المخزن وكتالوج قطع الغيار الجاهز (Store & Standard Catalog)
+           التبويب 2: المخزن الداخلي وكتالوج قطع الغيار الجاهز
            ==================================================================== -->
       <section id="tab-store" class="hidden">
         
-        <!-- شريط الباركود + كتالوج المسميات + التوريد -->
         <div class="card" style="background:var(--navy); color:#ffffff;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <div style="flex:1; min-width:220px; position:relative; display:flex; align-items:center;">
@@ -915,16 +981,16 @@
             </div>
             <button type="button" class="btn btn-sm btn-outline" onclick="openCameraBarcode('store')" style="background:#334155; color:#ffffff; border-color:#475569;">📷 كاميرا</button>
             <button type="button" class="btn btn-sm btn-emerald" onclick="openPartEditorModal()">+ توريد / ربط باركود من الكتالوج</button>
-            <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="openCatalogBrowserModal()">📚 تصفح كتالوج المسميات (150+)</button>
+            <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="openCatalogBrowserModal()">📚 كتالوج المسميات (160+)</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">مخزن قطع الغيار الفعلي بالمركز</h2>
+              <h2 class="card-title">مخزن قطع الغيار الداخلي بالمركز</h2>
               <p style="margin:2px 0 0; font-size:12px; color:#64748b; font-weight:700;">
-                يعرض القطع الموردة فعلياً للمركز برصيدها والباركود الخاص بها للصرف في أوامر الشغل
+                يعرض القطع الموردة فعلياً للمركز برصيدها المتبقي والباركود الخاص بها للصرف في أوامر الشغل
               </p>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -946,7 +1012,7 @@
                   <th>القسم</th>
                   <th>السيارات المتوافقة</th>
                   <th>الرف</th>
-                  <th style="text-align:center;">الرصيد الحالي</th>
+                  <th style="text-align:center;">الرصيد المتبقي</th>
                   <th>سعر التوريد</th>
                   <th>سعر التركيب</th>
                   <th style="text-align:center;">إجراءات</th>
@@ -959,7 +1025,67 @@
       </section>
 
       <!-- ====================================================================
-           التبويب 3: الإحصائيات والعملاء
+           التبويب 3: التقارير والجرد الشامل (5 أوضاع تقارير احترافية)
+           ==================================================================== -->
+      <section id="tab-reports" class="hidden">
+        
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 التقارير الدورية وطباعة جرد المخزون</h2>
+              <p style="margin:2px 0 0; font-size:12px; color:#64748b; font-weight:700;">
+                استعرض واطبع وشارك تقارير شغل اليوم، الشهر، فترة مخصصة، الكل، أو جرد المخزون المتبقي
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-emerald" onclick="openCurrentReportOutputModal()">
+              🖨️ طباعة / مشاركة التقرير المعروض
+            </button>
+          </div>
+
+          <!-- أزرار أوضاع التقارير الخمسة -->
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <button type="button" id="repMode-today" class="btn btn-sm btn-navy" onclick="setReportMode('today')">📅 تقرير شغل اليوم</button>
+            <button type="button" id="repMode-month" class="btn btn-sm btn-outline" onclick="setReportMode('month')">🗓️ تقرير شغل الشهر</button>
+            <button type="button" id="repMode-range" class="btn btn-sm btn-outline" onclick="setReportMode('range')">⏱️ تقرير فترة مخصصة</button>
+            <button type="button" id="repMode-all" class="btn btn-sm btn-outline" onclick="setReportMode('all')">📚 تقرير الكل</button>
+            <button type="button" id="repMode-stocktake" class="btn btn-sm btn-soft-amber" onclick="setReportMode('stocktake')">📦 طباعة جرد المخزون المتبقي</button>
+          </div>
+
+          <!-- أدوات اختيار الشهر (تظهر في وضع الشهر) -->
+          <div id="repFilterMonthBox" class="hidden" style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label class="field-label" style="margin:0;">اختر الشهر:</label>
+            <input type="month" id="repMonthInput" onchange="renderReportsTab()" style="width:190px;" />
+          </div>
+
+          <!-- أدوات اختيار الفترة من تاريخ إلى تاريخ (تظهر في وضع الفترة المخصصة) -->
+          <div id="repFilterRangeBox" class="hidden" style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <label class="field-label" style="margin:0;">من تاريخ:</label>
+              <input type="date" id="repDateFrom" onchange="renderReportsTab()" style="width:170px;" />
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <label class="field-label" style="margin:0;">إلى تاريخ:</label>
+              <input type="date" id="repDateTo" onchange="renderReportsTab()" style="width:170px;" />
+            </div>
+          </div>
+
+          <!-- شريط ملخص مؤشرات التقرير -->
+          <div id="repKpiSummaryGrid" class="kpi-grid"></div>
+
+          <!-- جدول التقرير التفصيلي -->
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead id="repTableHead"></thead>
+              <tbody id="repTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ====================================================================
+           التبويب 4: الإحصائيات والعملاء
            ==================================================================== -->
       <section id="tab-stats" class="hidden">
         
@@ -982,7 +1108,7 @@
             <div class="kpi-card">
               <div class="kpi-label">إجمالي العملاء المسجلين</div>
               <div id="stTotalCustomers" class="kpi-val" style="color:#1d4ed8;">0</div>
-              <div class="kpi-sub">عميل في قاعدة بيانات المركز</div>
+              <div class="kpi-sub">عميل مسجل بالمركز</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">سيارات الشهر المختار</div>
@@ -1038,18 +1164,12 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">👥 دليل العملاء وجهات الاتصال المحفوظة</h2>
+              <h2 class="card-title">👥 كشف العملاء والسيارات المسجلة بالمركز</h2>
               <p style="margin:2px 0 0; font-size:12px; color:#64748b; font-weight:700;">
-                يشمل جميع العملاء المسجلين في أوامر الشغل أو المستوردين من أسماء الموبايل
+                بيانات العملاء والسيارات التي لها أوامر شغل بالمركز (منفصلة عن دليل تليفونات الهاتف الشخصي)
               </p>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <label class="btn btn-sm btn-cobalt" style="cursor:pointer;">
-                📲 استيراد أسماء الموبايل (.vcf)
-                <input type="file" accept=".vcf,text/vcard,text/x-vcard" onchange="handleVcfImport(event)" class="hidden" />
-              </label>
-              <input type="text" id="customersSearchInput" oninput="renderCustomersDirectory()" placeholder="ابحث بالاسم أو الهاتف..." style="width:200px; padding:6px 10px;" />
-            </div>
+            <input type="text" id="customersSearchInput" oninput="renderCustomersDirectory()" placeholder="ابحث باسم العميل، الهاتف، أو السيارة..." style="max-width:260px;" />
           </div>
 
           <div class="table-wrap">
@@ -1059,7 +1179,7 @@
                   <th>#</th>
                   <th>اسم العميل</th>
                   <th>رقم الهاتف</th>
-                  <th>آخر سيارة مسجلة</th>
+                  <th>السيارة واللوحة</th>
                   <th style="text-align:center;">عدد الزيارات</th>
                   <th style="text-align:center;">إجراء</th>
                 </tr>
@@ -1072,10 +1192,10 @@
       </section>
 
       <!-- ====================================================================
-           التبويب 4: الإعدادات والنسخ الاحتياطي الكامل
+           التبويب 5: الإعدادات والنسخ الاحتياطي المقسم (Split Backup & Restore)
            ==================================================================== -->
       <section id="tab-settings" class="hidden">
-        <div style="max-width:860px; margin:0 auto;">
+        <div style="max-width:900px; margin:0 auto;">
 
           <div class="card">
             <div class="card-head">
@@ -1113,40 +1233,76 @@
           <div class="card" style="border: 2px solid #1d4ed8;">
             <div class="card-head">
               <div>
-                <h2 class="card-title">💾 النسخ الاحتياطي والاسترجاع الكامل (Backup & Restore)</h2>
+                <h2 class="card-title">💾 النسخ الاحتياطي والاسترجاع المقسم (Backup & Restore)</h2>
                 <p style="margin:2px 0 0; font-size:12px; color:#475569; font-weight:700;">
-                  يحفظ ويسترجع قاعدة البيانات بالكامل (العملاء + أوامر الشغل + المدفوعات + المخزون + المسميات المخصصة)
+                  يعمل داخل تطبيق الأندرويد APK وعلى الكمبيوتر بدون أي خطأ "تعذر الوصول" عبر المشاركة المباشرة أو اللصق أو الملفات
                 </p>
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; margin-bottom:14px;">
-              <button type="button" class="btn btn-navy" onclick="createFullBackup()">
-                ⬇️ تصدير نسخة احتياطية كاملة (Backup)
-              </button>
-
-              <label class="btn btn-emerald" style="cursor:pointer;">
-                ⬆️ استرجاع من ملف نسخة احتياطية (Restore)
-                <input type="file" accept=".json,application/json" onchange="handleRestoreBackupFile(event)" class="hidden" />
-              </label>
-
-              <button type="button" class="btn btn-soft-cobalt" onclick="openPasteRestoreModal()">
-                📋 استرجاع بلصق نص النسخة (بديل للموبايل)
-              </button>
-
-              <button type="button" class="btn btn-outline" onclick="exportExcelCsvReport()">
-                📊 تصدير المخزن والعملاء Excel (CSV)
-              </button>
+            <!-- القسم 1: نسخ احتياطي واستيراد للمخزون المتبقي فقط -->
+            <div class="backup-section-box">
+              <div style="font-weight:900; font-size:15px; color:#0f172a; margin-bottom:4px;">
+                1️⃣ نسخ احتياطي واستيراد للمخزون المتبقي فقط (قطع الغيار والباركود)
+              </div>
+              <p style="font-size:12px; color:#475569; font-weight:600; margin:0 0 10px;">
+                يحفظ ويسترجع رصيد قطع الغيار المتبقية بالمخزن والأسعار والباركود والكتالوج المخصص فقط.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-sm btn-emerald" onclick="openBackupExportModal('INVENTORY_ONLY')">
+                  ⬆️ تصدير / مشاركة نسخة المخزون المتبقي
+                </button>
+                <button type="button" class="btn btn-sm btn-soft-emerald" onclick="openBackupRestoreModal('INVENTORY_ONLY')">
+                  ⬇️ استيراد / استرجاع المخزون المتبقي
+                </button>
+              </div>
             </div>
 
+            <!-- القسم 2: نسخ احتياطي واستيراد لكشف العملاء والسيارات والأعطال وأوامر الشغل -->
+            <div class="backup-section-box">
+              <div style="font-weight:900; font-size:15px; color:#0f172a; margin-bottom:4px;">
+                2️⃣ نسخ احتياطي واستيراد لكشف العملاء والسيارات وأوامر الشغل
+              </div>
+              <p style="font-size:12px; color:#475569; font-weight:600; margin:0 0 10px;">
+                يحفظ ويسترجع كشف العملاء المسجلين بالمركز وبيانات سياراتهم والأعطال والمدفوعات وأوامر الشغل (منفصل عن دليل تليفونات الهاتف).
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-sm btn-cobalt" onclick="openBackupExportModal('CUSTOMERS_CARS_JOBS')">
+                  ⬆️ تصدير / مشاركة كشف العملاء والسيارات
+                </button>
+                <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="openBackupRestoreModal('CUSTOMERS_CARS_JOBS')">
+                  ⬇️ استيراد / استرجاع كشف العملاء والسيارات
+                </button>
+              </div>
+            </div>
+
+            <!-- القسم 3: نسخ احتياطي شامل للنظام بالكامل -->
+            <div class="backup-section-box" style="margin-bottom:14px;">
+              <div style="font-weight:900; font-size:15px; color:#0f172a; margin-bottom:4px;">
+                3️⃣ نسخ احتياطي واسترجاع شامل للنظام بالكامل
+              </div>
+              <p style="font-size:12px; color:#475569; font-weight:600; margin:0 0 10px;">
+                يجمع المخزون المتبقي + كشف العملاء والسيارات + أوامر الشغل + إعدادات المركز في نسخة واحدة لنقلها للكمبيوتر أو استعادتها.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-sm btn-navy" onclick="openBackupExportModal('FULL_BACKUP')">
+                  ⬆️ تصدير / مشاركة النسخة الشاملة الكاملة
+                </button>
+                <button type="button" class="btn btn-sm btn-soft-amber" onclick="openBackupRestoreModal('FULL_BACKUP')">
+                  ⬇️ استيراد / استرجاع النسخة الشاملة
+                </button>
+              </div>
+            </div>
+
+            <!-- أدوات دليل الهاتف والبيانات التجريبية -->
             <div style="padding-top:12px; border-top:1.5px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <label class="btn btn-sm btn-soft-amber" style="cursor:pointer;">
-                  📲 استيراد جهات اتصال الهاتف (.vcf)
-                  <input type="file" accept=".vcf,text/vcard,text/x-vcard" onchange="handleVcfImport(event)" class="hidden" />
+                <label class="btn btn-sm btn-soft-cobalt" style="cursor:pointer;">
+                  📲 استيراد دليل تليفونات الهاتف (.vcf)
+                  <input type="file" accept=".vcf,text/vcard,text/x-vcard" onchange="handleVcfFileImport(event)" class="hidden" />
                 </label>
                 <button type="button" class="btn btn-sm btn-soft-danger" onclick="promptClearDemoData()">
-                  🧹 مسح البيانات التجريبية (بدء مخزن فارغ)
+                  🧹 بدء مخزن جديد — مسح البيانات التجريبية
                 </button>
               </div>
               <button type="button" class="btn btn-sm btn-outline" onclick="promptLoadDemoData()">
@@ -1180,15 +1336,19 @@
     <nav class="mobile-nav no-print">
       <button type="button" id="mtab-jobs" class="mob-tab active" onclick="switchTab('jobs')">
         <span>🔧</span>
-        <span>أوامر الشغل</span>
+        <span>الشغل</span>
       </button>
       <button type="button" id="mtab-store" class="mob-tab" onclick="switchTab('store')">
         <span>📦</span>
         <span>المخزن</span>
       </button>
-      <button type="button" id="mtab-stats" class="mob-tab" onclick="switchTab('stats')">
+      <button type="button" id="mtab-reports" class="mob-tab" onclick="switchTab('reports')">
         <span>📊</span>
-        <span>الإحصائيات</span>
+        <span>التقارير</span>
+      </button>
+      <button type="button" id="mtab-stats" class="mob-tab" onclick="switchTab('stats')">
+        <span>📈</span>
+        <span>العملاء</span>
       </button>
       <button type="button" id="mtab-settings" class="mob-tab" onclick="switchTab('settings')">
         <span>⚙️</span>
@@ -1198,8 +1358,8 @@
 
   </div>
 
-  <!-- حاوية الطباعة المباشرة للمتصفح -->
-  <div id="browser-print-sheet"></div>
+  <!-- حاوية الطباعة النظيفة (تظهر فقط عند الطباعة المباشرة @media print) -->
+  <div id="print-sheet-area"></div>
 
   <!-- ========================================================================
        النوافذ المنبثقة (Modals)
@@ -1217,14 +1377,11 @@
         <div class="span-2">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
             <label class="field-label" style="margin:0;">اسم العميل *</label>
-            <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="pickCustomerFromMobileContacts()">
-              📲 اختيار من أسماء الموبايل
+            <button type="button" class="btn btn-sm btn-cobalt" onclick="openPhonebookPickerFlow()">
+              📲 اختيار من دليل الهاتف
             </button>
           </div>
-          <div class="autocomplete-wrap">
-            <input type="text" id="njCustomerName" placeholder="اكتب اسم العميل أو اختر من أسماء الموبايل..." oninput="onCustomerNameTyping(this.value)" autocomplete="off" />
-            <div id="njCustomerSuggestions" class="autocomplete-list hidden"></div>
-          </div>
+          <input type="text" id="njCustomerName" placeholder="اكتب اسم العميل أو اضغط اختيار من دليل الهاتف..." autocomplete="off" />
         </div>
 
         <div>
@@ -1265,7 +1422,33 @@
     </div>
   </div>
 
-  <!-- 2. نافذة إدارة أمر الشغل -->
+  <!-- 2. نافذة اختيار العميل من دليل الهاتف والعملاء السابقين (Smart Phonebook Picker) -->
+  <div id="modalPhonebookPicker" class="modal-overlay hidden">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>📲 اختيار عميل من دليل الهاتف أو العملاء السابقين</h3>
+        <button type="button" class="btn-x" onclick="closeModal('modalPhonebookPicker')">✕</button>
+      </div>
+
+      <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:10px; padding:10px 12px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <span style="font-size:12px; font-weight:800; color:#1e3a8a;">
+          لفتح أسماء تليفونك المحمول مباشرة داخل التطبيق:
+        </span>
+        <label class="btn btn-sm btn-cobalt" style="cursor:pointer;">
+          📂 فتح / استيراد دليل الهاتف (.vcf)
+          <input type="file" accept=".vcf,text/vcard,text/x-vcard" onchange="handleVcfFileImport(event, true)" class="hidden" />
+        </label>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <input type="text" id="pbSearchInput" oninput="renderPhonebookPickerList()" placeholder="🔍 ابحث بالاسم أو رقم التليفون..." />
+      </div>
+
+      <div id="pbListContainer" style="max-height:300px; overflow-y:auto; border:1px solid #cbd5e1; border-radius:10px;"></div>
+    </div>
+  </div>
+
+  <!-- 3. نافذة إدارة أمر الشغل -->
   <div id="modalJobEditor" class="modal-overlay hidden">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
@@ -1360,13 +1543,13 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn btn-emerald" onclick="markJobFullyPaid()">
-              ✓ تم الدفع بالكامل (تسليم تلقائي)
+              ✅ تحصيل المتبقي بالكامل (تسليم تلقائي)
             </button>
-            <button type="button" class="btn btn-amber" onclick="openInvoiceExportModal(session.activeJobId)">
-              🖨️ طباعة / PDF / صورة الفاتورة
+            <button type="button" class="btn btn-amber" onclick="openJobOutputPreview(session.activeJobId)">
+              🖨️ معاينة وطباعة الفاتورة
             </button>
-            <button type="button" class="btn btn-cobalt" onclick="sendJobToWhatsApp(session.activeJobId)">
-              📲 واتساب
+            <button type="button" class="btn btn-cobalt" onclick="sendJobWhatsAppDirect(session.activeJobId)">
+              💬 واتساب
             </button>
           </div>
 
@@ -1379,36 +1562,45 @@
     </div>
   </div>
 
-  <!-- 3. نافذة معاينة الفاتورة والطباعة وتصدير PDF وصورة PNG -->
-  <div id="modalInvoiceExport" class="modal-overlay hidden">
+  <!-- 4. نافذة المعاينة والطباعة والمشاركة الآمنة للـ APK (APK-Safe Output Modal) -->
+  <div id="modalUniversalOutput" class="modal-overlay hidden">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3>📄 معاينة الفاتورة — طباعة / PDF / صورة</h3>
-        <button type="button" class="btn-x" onclick="closeModal('modalInvoiceExport')">✕</button>
+        <h3 id="uoModalTitle">🖨️ معاينة وطباعة ومشاركة</h3>
+        <button type="button" class="btn-x" onclick="closeModal('modalUniversalOutput')">✕</button>
       </div>
 
+      <!-- 5 طرق مضمونة 100% تعمل داخل Android APK WebView وعلى الكمبيوتر -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:8px; margin-bottom:14px;">
-        <button type="button" class="btn btn-navy" onclick="handlePrintInvoiceAction()">
-          🖨️ طباعة الفاتورة
+        <button type="button" class="btn btn-emerald" onclick="uoSendWhatsApp()">
+          💬 إرسال واتساب مباشر
         </button>
-        <button type="button" class="btn btn-danger" onclick="handleExportPdfAction()">
-          📕 حفظ / مشاركة PDF
+        <button type="button" class="btn btn-cobalt" onclick="uoNativeShareText()">
+          📤 طباعة / مشاركة الهاتف (RawBT)
         </button>
-        <button type="button" class="btn btn-cobalt" onclick="handleExportPngAction()">
-          🖼️ حفظ / مشاركة صورة
+        <button type="button" class="btn btn-amber" onclick="uoCopyPlainText()">
+          📋 نسخ النص للطباعة
         </button>
-        <button type="button" class="btn btn-emerald" onclick="sendJobToWhatsApp(session.exportJobId)">
-          📲 إرسال واتساب
+        <button type="button" class="btn btn-navy" onclick="uoBrowserPrint()">
+          🖨️ طباعة مباشرة (كمبيوتر)
+        </button>
+        <button type="button" class="btn btn-outline" onclick="uoSaveDataHtml()">
+          💾 حفظ نسخة قابلة للطباعة
         </button>
       </div>
 
-      <div style="background:#f1f5f9; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; text-align:center; max-height:68vh; overflow-y:auto;">
-        <img id="invoiceCanvasPreviewImg" alt="معاينة الفاتورة" style="max-width:100%; height:auto; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.12);" />
-      </div>
+      <!-- المعاينة البصرية للمستند -->
+      <div id="uoVisualPreview" style="border:1.5px solid #cbd5e1; border-radius:12px; padding:12px; background:#ffffff; max-height:55vh; overflow-y:auto; margin-bottom:12px;"></div>
+
+      <!-- مربع النص الجاهز للنسخ اليدوي في أي وقت -->
+      <details style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 12px;">
+        <summary style="font-size:12px; font-weight:800; color:#475569; cursor:pointer;">عرض النص الخام للمستند (للنسخ اليدوي السريع)</summary>
+        <textarea id="uoRawTextBox" rows="6" readonly style="margin-top:8px; font-size:12px; background:#ffffff;"></textarea>
+      </details>
     </div>
   </div>
 
-  <!-- 4. نافذة توريد / تعريف قطعة غيار مع البحث اللحظي في الكتالوج القياسي -->
+  <!-- 5. نافذة توريد / تعريف قطعة غيار مع البحث اللحظي في الكتالوج القياسي -->
   <div id="modalPartEditor" class="modal-overlay hidden">
     <div class="modal-dialog modal-xl" style="max-width:680px;">
       <div class="modal-head">
@@ -1419,7 +1611,6 @@
       <input type="hidden" id="pePartId" />
 
       <div class="form-grid form-grid-2">
-        <!-- الخطوة 1: الباركود -->
         <div class="span-2">
           <label class="field-label">1️⃣ كود / باركود القطعة الأساسي على العلبة</label>
           <div style="display:flex; gap:6px;">
@@ -1429,19 +1620,13 @@
           </div>
         </div>
 
-        <!-- الخطوة 2: البحث في كتالوج قطع الغيار القياسي الجاهز -->
-        <div class="span-2 catalog-box" id="peCatalogSection">
+        <div class="span-2 catalog-box">
           <label class="field-label" style="color:#1e40af; font-size:13px;">2️⃣ ابحث في كتالوج قطع الغيار الجاهز واختر المسمى القياسي بضغطة واحدة:</label>
           <input type="text" id="peCatalogSearchInput" oninput="renderInlineCatalogPicker()" placeholder="🔍 اكتب أول حرفين للبحث (مثال: تيل، فلتر، مساعد، سير، حساس، بوجيهات)..." style="margin-bottom:8px;" autocomplete="off" />
-
-          <!-- أزرار الأقسام الثمانية -->
           <div id="peCategoryPills" class="cat-pills-row"></div>
-
-          <!-- نتائج البحث في الكتالوج -->
           <div id="peCatalogResults" class="catalog-results-list"></div>
         </div>
 
-        <!-- اسم القطعة والقسم (يُملأ تلقائياً من الكتالوج أو يُكتب يدوياً) -->
         <div>
           <label class="field-label">اسم قطعة الغيار المختار (أو اكتب اسماً جديداً) *</label>
           <input type="text" id="peName" placeholder="يُملأ تلقائياً عند الاختيار من الكتالوج..." />
@@ -1461,7 +1646,6 @@
           </select>
         </div>
 
-        <!-- السيارة المتوافقة مع أزرار ماركات سريعة -->
         <div class="span-2">
           <label class="field-label">3️⃣ ماركة وموديل السيارة المتوافقة</label>
           <input type="text" id="peCars" list="carBrandsDatalist" placeholder="مثال: هيونداي إلنترا / نيسان صني N17" />
@@ -1514,17 +1698,13 @@
     </div>
   </div>
 
-  <!-- 5. نافذة متصفح كتالوج المسميات القياسي الشامل (Catalog Browser) -->
+  <!-- 6. نافذة متصفح كتالوج المسميات القياسي الشامل -->
   <div id="modalCatalogBrowser" class="modal-overlay hidden">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3>📚 كتالوج المسميات القياسي لقطع غيار السيارات</h3>
         <button type="button" class="btn-x" onclick="closeModal('modalCatalogBrowser')">✕</button>
       </div>
-
-      <p style="font-size:12.5px; color:#475569; font-weight:700; margin-top:0;">
-        يضم هذا الدليل المسميات القياسية المتعارف عليها في مراكز الصيانة والتوكيلات. اضغط <b>"+ ربط باركود وتوريد"</b> بجانب أي قطعة لإدخالها مخزنك الفعلي فوراً.
-      </p>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <input type="text" id="cbSearchInput" oninput="renderFullCatalogBrowser()" placeholder="🔍 ابحث في الكتالوج بالكامل..." style="flex:1; min-width:220px;" />
@@ -1549,7 +1729,7 @@
     </div>
   </div>
 
-  <!-- 6. نافذة إضافة مسمى قياسي جديد إلى الكتالوج -->
+  <!-- 7. نافذة إضافة مسمى قياسي جديد إلى الكتالوج -->
   <div id="modalAddCatalogTerm" class="modal-overlay hidden">
     <div class="modal-dialog" style="max-width:440px;">
       <div class="modal-head">
@@ -1582,7 +1762,7 @@
     </div>
   </div>
 
-  <!-- 7. نافذة توريد سريع لصنف موجود بالفعل بالمخزن (+ توريد) -->
+  <!-- 8. نافذة توريد سريع لصنف موجود بالفعل بالمخزن -->
   <div id="modalStockIn" class="modal-overlay hidden">
     <div class="modal-dialog" style="max-width:440px;">
       <div class="modal-head">
@@ -1615,25 +1795,63 @@
     </div>
   </div>
 
-  <!-- 8. نافذة استرجاع النسخة الاحتياطية بلصق النص -->
-  <div id="modalPasteRestore" class="modal-overlay hidden">
+  <!-- 9. نافذة تصدير النسخة الاحتياطية الآمنة للـ APK (APK-Safe Backup Export) -->
+  <div id="modalBackupExport" class="modal-overlay hidden">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3>📋 استرجاع نسخة احتياطية بلصق النص</h3>
-        <button type="button" class="btn-x" onclick="closeModal('modalPasteRestore')">✕</button>
+        <h3 id="beModalTitle">⬆️ تصدير نسخة احتياطية</h3>
+        <button type="button" class="btn-x" onclick="closeModal('modalBackupExport')">✕</button>
       </div>
-      <p style="font-size:12px; color:#475569; font-weight:700; margin-top:0;">
-        افتح ملف النسخة الاحتياطية (.json)، انسخ محتواه بالكامل والصقه في المربع بالأسفل ثم اضغط استرجاع:
-      </p>
-      <textarea id="pasteRestoreTextarea" rows="6" dir="ltr" placeholder='{"schemaVersion":"2.1", ...}'></textarea>
+
+      <p id="beSummaryDesc" style="font-size:13px; color:#334155; font-weight:700; margin-top:0;"></p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:12px;">
+        <button type="button" class="btn btn-emerald" onclick="beShareOrWhatsApp()">
+          📲 مشاركة / حفظ على الهاتف (واتساب / تليجرام)
+        </button>
+        <button type="button" class="btn btn-amber" onclick="beCopyJson()">
+          📋 نسخ كود النسخة الاحتياطية
+        </button>
+        <button type="button" class="btn btn-navy" onclick="beDownloadFileSafe()">
+          💾 تنزيل ملف (.json)
+        </button>
+      </div>
+
+      <label class="field-label">محتوى النسخة الاحتياطية (JSON):</label>
+      <textarea id="beJsonTextBox" rows="7" dir="ltr" readonly style="font-size:11.5px; background:#f8fafc;"></textarea>
+    </div>
+  </div>
+
+  <!-- 10. نافذة استرجاع / استيراد النسخة الاحتياطية (APK-Safe Backup Restore) -->
+  <div id="modalBackupRestore" class="modal-overlay hidden">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="brModalTitle">⬇️ استيراد / استرجاع نسخة احتياطية</h3>
+        <button type="button" class="btn-x" onclick="closeModal('modalBackupRestore')">✕</button>
+      </div>
+
+      <p id="brSummaryDesc" style="font-size:12.5px; color:#475569; font-weight:700; margin-top:0;"></p>
+
+      <div style="margin-bottom:12px;">
+        <label class="btn btn-cobalt" style="width:100%; cursor:pointer;">
+          📂 اختر ملف النسخة الاحتياطية (.json) من الجهاز
+          <input type="file" accept=".json,application/json,text/plain" onchange="brHandleFileSelected(event)" class="hidden" />
+        </label>
+      </div>
+
+      <label class="field-label">أو الصق نص النسخة الاحتياطية هنا مباشرة:</label>
+      <textarea id="brPasteBox" rows="6" dir="ltr" placeholder='{"backupType":"...", ...}'></textarea>
+
       <div style="display:flex; gap:8px; margin-top:14px;">
-        <button type="button" class="btn btn-emerald" style="flex:1;" onclick="executePasteRestore()">✓ استرجاع البيانات الآن</button>
-        <button type="button" class="btn btn-outline" onclick="closeModal('modalPasteRestore')">إلغاء</button>
+        <button type="button" class="btn btn-emerald" style="flex:1;" onclick="brExecuteFromText()">
+          ✓ استرجاع البيانات الآن
+        </button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalBackupRestore')">إلغاء</button>
       </div>
     </div>
   </div>
 
-  <!-- 9. نافذة مسح الباركود بالكاميرا -->
+  <!-- 11. نافذة مسح الباركود بالكاميرا -->
   <div id="modalCamera" class="modal-overlay hidden">
     <div class="modal-dialog" style="max-width:430px;">
       <div class="modal-head">
@@ -1650,7 +1868,7 @@
     </div>
   </div>
 
-  <!-- 10. نافذة التأكيد المخصصة (بديل window.confirm) -->
+  <!-- 12. نافذة التأكيد المخصصة (بديل window.confirm) -->
   <div id="modalConfirm" class="modal-overlay hidden">
     <div class="modal-dialog" style="max-width:410px;">
       <div class="modal-head">
@@ -1705,13 +1923,13 @@
   </div>
 
   <!-- ========================================================================
-       المنطق البرمجي المتكامل (JavaScript - 100% مستقل وجاهز للـ APK)
+       المنطق البرمجي المتكامل (JavaScript - 100% مستقل وآمن داخل APK)
        ======================================================================== -->
   <script>
-    const DB_KEY = 'michael_auto_center_pro_v2_1';
+    const DB_KEY = 'michael_auto_center_final_v3';
 
     // ========================================================================
-    // الكتالوج القياسي الشامل لقطع غيار السيارات (150+ مسمى قياسي في 8 أقسام)
+    // الكتالوج القياسي الشامل لقطع غيار السيارات (160+ مسمى قياسي في 8 أقسام)
     // ========================================================================
     const STANDARD_PARTS_CATALOG = [
       // 1. زيوت وفلاتر
@@ -1943,8 +2161,8 @@
       ];
 
       const customers = [
-        { id: 'cust_1', name: 'أ. كريم محمود', phone: '01001234567', lastCar: 'هيونداي إلنترا HD 2019', visits: 1, isDemo: true },
-        { id: 'cust_2', name: 'د. هاني سامي', phone: '01229876543', lastCar: 'نيسان صني N17 2021', visits: 1, isDemo: true }
+        { id: 'cust_1', name: 'أ. كريم محمود', phone: '01001234567', lastCar: 'هيونداي إلنترا HD 2019', lastPlate: 'أ ب ج 4521', visits: 1, isDemo: true },
+        { id: 'cust_2', name: 'د. هاني سامي', phone: '01229876543', lastCar: 'نيسان صني N17 2021', lastPlate: 'س ص ع 8810', visits: 1, isDemo: true }
       ];
 
       const jobs = [
@@ -1996,7 +2214,7 @@
 
     // قاعدة البيانات الموحدة
     let store = {
-      schemaVersion: '2.1',
+      schemaVersion: '3.0',
       centerInfo: {
         centerName: 'مركز مايكل لصيانة السيارات',
         managerName: 'م. مايكل إسحاق',
@@ -2005,20 +2223,22 @@
         currency: 'ج.م'
       },
       roCounter: 1003,
-      customers: [],
-      inventory: [],
-      jobCards: [],
-      customCatalog: [] // مسميات يضيفها المستخدم وتندمج مع الكتالوج القياسي
+      customers: [],      // كشف العملاء والسيارات التي لها أوامر شغل بالمركز
+      phoneContacts: [],  // دليل تليفونات الهاتف المستورد (.vcf)
+      inventory: [],      // المخزن الفعلي لقطع الغيار
+      jobCards: [],       // أوامر الشغل
+      customCatalog: []   // مسميات إضافية يضيفها المستخدم للكتالوج
     };
 
     let session = {
       jobStatusFilter: 'all',
       storeFilterMode: 'all',
+      reportMode: 'today', // today | month | range | all | stocktake
       inlineCatalogCategory: 'الكل',
       browserCatalogCategory: 'الكل',
       activeJobId: null,
-      exportJobId: null,
-      lastRenderedCanvas: null,
+      activeOutputPayload: { title: '', html: '', text: '', waPhone: '', filename: '' },
+      activeBackupType: 'FULL_BACKUP',
       camContext: 'store',
       camStream: null,
       camTimer: null,
@@ -2032,10 +2252,11 @@
       const saved = SafeStorage.load();
       if (saved && saved.schemaVersion) {
         store = {
-          schemaVersion: '2.1',
+          schemaVersion: '3.0',
           centerInfo: { ...store.centerInfo, ...(saved.centerInfo || {}) },
           roCounter: saved.roCounter || 1001,
           customers: Array.isArray(saved.customers) ? saved.customers : [],
+          phoneContacts: Array.isArray(saved.phoneContacts) ? saved.phoneContacts : [],
           inventory: Array.isArray(saved.inventory) ? saved.inventory : [],
           jobCards: Array.isArray(saved.jobCards) ? saved.jobCards : [],
           customCatalog: Array.isArray(saved.customCatalog) ? saved.customCatalog : []
@@ -2049,7 +2270,11 @@
       }
 
       applyHeaderBranding();
-      document.getElementById('statsMonthPicker').value = getTodayIso().slice(0, 7);
+      const today = getTodayIso();
+      document.getElementById('statsMonthPicker').value = today.slice(0, 7);
+      document.getElementById('repMonthInput').value = today.slice(0, 7);
+      document.getElementById('repDateFrom').value = today;
+      document.getElementById('repDateTo').value = today;
 
       document.getElementById('storeBarcodeField').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -2062,12 +2287,6 @@
         if (e.key === 'Enter') {
           e.preventDefault();
           checkBarcodeInsideEditor();
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.autocomplete-wrap')) {
-          document.getElementById('njCustomerSuggestions').classList.add('hidden');
         }
       });
 
@@ -2107,7 +2326,7 @@
       const cName = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
       const mName = store.centerInfo.managerName || 'م. مايكل إسحاق';
       document.getElementById('hdrCenterName').textContent = cName;
-      document.getElementById('hdrManagerName').textContent = `إدارة ${mName} | نظام التوكيلات لإدارة الصيانة والمخزن الداخلي`;
+      document.getElementById('hdrManagerName').textContent = `إدارة ${mName} — نظام التوكيلات لإدارة الصيانة والمخزون`;
     }
 
     function updateDemoBanner() {
@@ -2126,10 +2345,10 @@
     }
 
     // ========================================================================
-    // 2. التنقل والنوافذ المنبثقة
+    // 2. التنقل بين التبويبات الخمسة
     // ========================================================================
     function switchTab(tabId) {
-      ['jobs', 'store', 'stats', 'settings'].forEach(t => {
+      ['jobs', 'store', 'reports', 'stats', 'settings'].forEach(t => {
         const view = document.getElementById(`tab-${t}`);
         const dBtn = document.getElementById(`dtab-${t}`);
         const mBtn = document.getElementById(`mtab-${t}`);
@@ -2146,6 +2365,7 @@
 
       if (tabId === 'jobs') renderJobsTab();
       if (tabId === 'store') renderStoreTable();
+      if (tabId === 'reports') renderReportsTab();
       if (tabId === 'stats') renderStatsTab();
       if (tabId === 'settings') loadSettingsForm();
     }
@@ -2154,6 +2374,7 @@
       updateDemoBanner();
       renderJobsTab();
       renderStoreTable();
+      renderReportsTab();
       renderStatsTab();
     }
 
@@ -2180,460 +2401,112 @@
     }
 
     // ========================================================================
-    // 3. كتالوج قطع الغيار القياسي والبحث اللحظي وربط الباركود
+    // 3. ربط دليل الهاتف واختيار العميل (Android Native / Web API / VCF Picker)
     // ========================================================================
-    function renderCategoryPills(containerId, activeCat, onSelectFnName) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = CATALOG_CATEGORIES.map(cat => `
-        <button type="button" class="cat-pill ${cat === activeCat ? 'active' : ''}" onclick="${onSelectFnName}('${cat}')">
-          ${cat}
-        </button>
-      `).join('');
-    }
-
-    function setInlineCatalogCategory(cat) {
-      session.inlineCatalogCategory = cat;
-      renderInlineCatalogPicker();
-    }
-
-    function renderInlineCatalogPicker() {
-      renderCategoryPills('peCategoryPills', session.inlineCatalogCategory, 'setInlineCatalogCategory');
-      const query = (document.getElementById('peCatalogSearchInput').value || '').toLowerCase().trim();
-      const resultsBox = document.getElementById('peCatalogResults');
-      const catalog = getCombinedCatalog();
-
-      const filtered = catalog.filter(item => {
-        const matchCat = session.inlineCatalogCategory === 'الكل' || item.category === session.inlineCatalogCategory;
-        const matchText = !query || item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
-        return matchCat && matchText;
-      }).slice(0, 40);
-
-      if (filtered.length === 0) {
-        resultsBox.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; font-size:12.5px; font-weight:700;">لا يوجد مسمى مطابق في الكتالوج — يمكنك كتابة اسم القطعة مباشرة في الحقل بالأسفل وسيُحفظ تلقائياً</div>`;
-        return;
-      }
-
-      resultsBox.innerHTML = filtered.map(item => `
-        <div class="catalog-row-item" onclick="selectCatalogItemForEditor('${item.name.replace(/'/g, "\\'")}', '${item.category.replace(/'/g, "\\'")}')">
-          <span style="font-weight:800; font-size:13px; color:#0f172a;">${item.name}</span>
-          <span class="badge badge-cat">${item.category}</span>
-        </div>
-      `).join('');
-    }
-
-    function selectCatalogItemForEditor(name, category) {
-      document.getElementById('peName').value = name;
-      document.getElementById('peCategory').value = category;
-      toast(`تم اختيار: ${name}`);
-      document.getElementById('peCars').focus();
-    }
-
-    function appendCarMake(makeStr) {
-      const inp = document.getElementById('peCars');
-      if (makeStr === 'جميع السيارات') {
-        inp.value = 'جميع السيارات';
-      } else {
-        inp.value = makeStr;
-      }
-      inp.focus();
-    }
-
-    // متصفح الكتالوج الشامل (Catalog Browser)
-    function openCatalogBrowserModal() {
-      session.browserCatalogCategory = 'الكل';
-      document.getElementById('cbSearchInput').value = '';
-      renderFullCatalogBrowser();
-      openModal('modalCatalogBrowser');
-    }
-
-    function setBrowserCatalogCategory(cat) {
-      session.browserCatalogCategory = cat;
-      renderFullCatalogBrowser();
-    }
-
-    function renderFullCatalogBrowser() {
-      renderCategoryPills('cbCategoryPills', session.browserCatalogCategory, 'setBrowserCatalogCategory');
-      const q = (document.getElementById('cbSearchInput').value || '').toLowerCase().trim();
-      const catalog = getCombinedCatalog();
-
-      const filtered = catalog.filter(item => {
-        const matchCat = session.browserCatalogCategory === 'الكل' || item.category === session.browserCatalogCategory;
-        const matchQ = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      const tbody = document.getElementById('cbTableBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b; font-weight:700;">لا توجد نتائج مطابقة</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((item, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td style="font-weight:800;">${item.name}</td>
-          <td><span class="badge badge-cat">${item.category}</span></td>
-          <td style="text-align:center;">
-            <button type="button" class="btn btn-sm btn-emerald" onclick="bindCatalogItemToStore('${item.name.replace(/'/g, "\\'")}', '${item.category.replace(/'/g, "\\'")}')">
-              + ربط باركود وتوريد
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function bindCatalogItemToStore(name, category) {
-      closeModal('modalCatalogBrowser');
-      openPartEditorModal(null, '', name, category);
-    }
-
-    function openAddCustomCatalogItemPrompt() {
-      document.getElementById('newCatTermName').value = '';
-      openModal('modalAddCatalogTerm');
-    }
-
-    function saveNewCatalogTerm() {
-      const name = document.getElementById('newCatTermName').value.trim();
-      const category = document.getElementById('newCatTermCategory').value;
-      if (!name) {
-        toast('يرجى إدخال اسم القطعة القياسي', true);
-        return;
-      }
-      const exists = getCombinedCatalog().some(i => i.name.toLowerCase() === name.toLowerCase());
-      if (!exists) {
-        store.customCatalog.unshift({ name, category });
-        persistStore();
-      }
-      closeModal('modalAddCatalogTerm');
-      renderFullCatalogBrowser();
-      toast(`تمت إضافة "${name}" إلى كتالوج قطع الغيار بنجاح`);
-    }
-
-    // ========================================================================
-    // 4. إدارة المخزن الفعلي والتوريد
-    // ========================================================================
-    function setStoreFilterMode(mode) {
-      session.storeFilterMode = mode;
-      document.getElementById('sf-all').className = mode === 'all' ? 'btn btn-sm btn-navy' : 'btn btn-sm btn-outline';
-      document.getElementById('sf-low').className = mode === 'low' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline';
-      renderStoreTable();
-    }
-
-    function renderStoreTable() {
-      const q = (document.getElementById('storeFilterInput').value || '').toLowerCase().trim();
-      const tbody = document.getElementById('storeTableBody');
-
-      const list = store.inventory.filter(p => {
-        const matchQ = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.barcode.toLowerCase().includes(q) ||
-          (p.category && p.category.toLowerCase().includes(q)) ||
-          (p.compatibleCars && p.compatibleCars.toLowerCase().includes(q)) ||
-          (p.shelf && p.shelf.toLowerCase().includes(q));
-        const matchMode = session.storeFilterMode === 'all' || p.qty <= p.minStock;
-        return matchQ && matchMode;
-      });
-
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:26px; color:#64748b; font-weight:800;">لا توجد قطع غيار مطابقة في المخزن الفعلي. اضغط "+ توريد / ربط باركود من الكتالوج" لإضافة بضاعة.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map(p => {
-        const badgeCls = p.qty <= p.minStock ? 'badge-low' : 'badge-ok';
-        return `
-          <tr>
-            <td style="font-family:monospace; font-size:12px;" dir="ltr">${p.barcode}</td>
-            <td style="font-weight:800;">${p.name}</td>
-            <td><span class="badge badge-cat">${p.category || 'عام'}</span></td>
-            <td style="font-size:12px; color:#475569;">${p.compatibleCars || '-'}</td>
-            <td style="font-size:12px; font-weight:700;">${p.shelf || '-'}</td>
-            <td style="text-align:center;"><span class="badge ${badgeCls}">${p.qty} قطعة</span></td>
-            <td>${fmtMoney(p.supplyCost)}</td>
-            <td style="font-weight:800; color:#059669;">${fmtMoney(p.clientPrice)}</td>
-            <td style="text-align:center; white-space:nowrap;">
-              <button type="button" class="btn btn-sm btn-soft-emerald" onclick="openStockInModal('${p.id}')">+ توريد</button>
-              <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="openPartEditorModal('${p.id}')">تعديل</button>
-              <button type="button" class="btn btn-sm btn-soft-danger" onclick="promptDeletePart('${p.id}')">حذف</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function openPartEditorModal(partId = null, prefillCode = '', prefillName = '', prefillCat = 'زيوت وفلاتر') {
-      const isEdit = Boolean(partId);
-      document.getElementById('peModalTitle').textContent = isEdit
-        ? 'تعديل بيانات قطعة غيار بالمخزن'
-        : '📦 توريد وربط باركود بكتالوج قطع الغيار';
-      document.getElementById('pePartId').value = partId || '';
-
-      session.inlineCatalogCategory = 'الكل';
-      document.getElementById('peCatalogSearchInput').value = '';
-      renderInlineCatalogPicker();
-
-      if (isEdit) {
-        const p = store.inventory.find(i => i.id === partId);
-        if (!p) return;
-        document.getElementById('peBarcode').value = p.barcode;
-        document.getElementById('peName').value = p.name;
-        document.getElementById('peCategory').value = p.category || 'زيوت وفلاتر';
-        document.getElementById('peCars').value = p.compatibleCars || '';
-        document.getElementById('peShelf').value = p.shelf || '';
-        document.getElementById('peMinStock').value = p.minStock;
-        document.getElementById('peQty').value = p.qty;
-        document.getElementById('peCost').value = p.supplyCost;
-        document.getElementById('pePrice').value = p.clientPrice;
-      } else {
-        document.getElementById('peBarcode').value = prefillCode;
-        document.getElementById('peName').value = prefillName;
-        document.getElementById('peCategory').value = prefillCat;
-        document.getElementById('peCars').value = '';
-        document.getElementById('peShelf').value = '';
-        document.getElementById('peMinStock').value = 2;
-        document.getElementById('peQty').value = 1;
-        document.getElementById('peCost').value = '';
-        document.getElementById('pePrice').value = '';
-      }
-
-      openModal('modalPartEditor');
-    }
-
-    function checkBarcodeInsideEditor() {
-      const code = document.getElementById('peBarcode').value.trim();
-      if (!code) return;
-      const existing = store.inventory.find(p => p.barcode.toLowerCase() === code.toLowerCase());
-      if (existing) {
-        closeModal('modalPartEditor');
-        toast(`هذا الباركود مسجل مسبقاً باسم "${existing.name}" — تم فتح التوريد السريع`);
-        openStockInModal(existing.id);
-      } else {
-        toast('باركود جديد — ابحث في الكتالوج بالأسفل واختر اسم القطعة');
-        document.getElementById('peCatalogSearchInput').focus();
-      }
-    }
-
-    function autoGenBarcode() {
-      document.getElementById('peBarcode').value = 'MC-' + Math.floor(100000 + Math.random() * 900000);
-    }
-
-    function savePartEditor() {
-      const editId = document.getElementById('pePartId').value;
-      let barcode = document.getElementById('peBarcode').value.trim();
-      const name = document.getElementById('peName').value.trim();
-      const category = document.getElementById('peCategory').value;
-      const compatibleCars = document.getElementById('peCars').value.trim();
-      const shelf = document.getElementById('peShelf').value.trim();
-      const minStock = Math.max(0, parseInt(document.getElementById('peMinStock').value) || 0);
-      const qty = Math.max(0, parseInt(document.getElementById('peQty').value) || 0);
-      const supplyCost = Math.max(0, parseFloat(document.getElementById('peCost').value) || 0);
-      const clientPrice = Math.max(0, parseFloat(document.getElementById('pePrice').value) || 0);
-
-      if (!name) {
-        toast('يرجى اختيار اسم القطعة من الكتالوج أو كتابته', true);
-        return;
-      }
-      if (!barcode) {
-        barcode = 'MC-' + Math.floor(100000 + Math.random() * 900000);
-      }
-
-      // إذا أدخل المستخدم اسماً جديداً غير موجود في الكتالوج، نضيفه تلقائياً لـ customCatalog
-      const inCatalog = getCombinedCatalog().some(c => c.name.toLowerCase() === name.toLowerCase());
-      if (!inCatalog) {
-        store.customCatalog.unshift({ name, category });
-      }
-
-      if (editId) {
-        const idx = store.inventory.findIndex(p => p.id === editId);
-        if (idx !== -1) {
-          store.inventory[idx] = {
-            ...store.inventory[idx],
-            barcode, name, category, compatibleCars, shelf, minStock, qty, supplyCost, clientPrice,
-            isDemo: false
-          };
+    async function openPhonebookPickerFlow() {
+      // 1. محاولة استدعاء جسر أندرويد الأصلي إن وُجد في غلاف التطبيق
+      try {
+        if (window.Android && typeof window.Android.pickContact === 'function') {
+          window.Android.pickContact();
+          return;
         }
-        toast('تم تحديث بيانات القطعة بالمخزن');
-      } else {
-        const existingIdx = store.inventory.findIndex(p => p.barcode.toLowerCase() === barcode.toLowerCase());
-        if (existingIdx !== -1) {
-          // إذا كان الباركود موجوداً، نزوّد الكمية ونحدّث البيانات
-          store.inventory[existingIdx].qty += qty;
-          store.inventory[existingIdx].supplyCost = supplyCost || store.inventory[existingIdx].supplyCost;
-          store.inventory[existingIdx].clientPrice = clientPrice || store.inventory[existingIdx].clientPrice;
-          store.inventory[existingIdx].isDemo = false;
-          toast(`الباركود مسجل مسبقاً — تمت إضافة +${qty} قطعة إلى "${store.inventory[existingIdx].name}"`);
-        } else {
-          store.inventory.unshift({
-            id: 'pt_' + Date.now(),
-            barcode, name, category, compatibleCars, shelf, minStock, qty, supplyCost, clientPrice,
-            isDemo: false
-          });
-          toast(`تم ربط الباركود وإضافة "${name}" إلى المخزن بنجاح`);
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts) {
+          const res = await window.Capacitor.Plugins.Contacts.pickContact({ projection: { name: true, phones: true } });
+          if (res && res.contact) {
+            const cName = res.contact.name?.display || '';
+            const cPhone = res.contact.phones?.[0]?.number || '';
+            fillPickedCustomer(cName, cPhone, '', '');
+            return;
+          }
         }
-      }
+      } catch (e) {}
 
-      persistStore();
-      closeModal('modalPartEditor');
-      refreshAllViews();
-    }
-
-    function openStockInModal(partId) {
-      const p = store.inventory.find(i => i.id === partId);
-      if (!p) return;
-      document.getElementById('siPartId').value = p.id;
-      document.getElementById('siPartInfoBox').innerHTML = `
-        <div style="font-weight:900; font-size:15px;">${p.name}</div>
-        <div style="font-size:12px; color:#475569;">الباركود: <span dir="ltr">${p.barcode}</span> | الرصيد الحالي: <b>${p.qty} قطعة</b></div>
-      `;
-      document.getElementById('siQty').value = 1;
-      document.getElementById('siCost').value = p.supplyCost || 0;
-      document.getElementById('siClientPrice').value = p.clientPrice || 0;
-      openModal('modalStockIn');
-    }
-
-    function submitStockInModal() {
-      const id = document.getElementById('siPartId').value;
-      const p = store.inventory.find(i => i.id === id);
-      if (!p) return;
-      const qty = Math.max(1, parseInt(document.getElementById('siQty').value) || 1);
-      const cost = Math.max(0, parseFloat(document.getElementById('siCost').value) || 0);
-      const price = Math.max(0, parseFloat(document.getElementById('siClientPrice').value) || 0);
-
-      p.qty += qty;
-      p.supplyCost = cost;
-      p.clientPrice = price;
-      p.isDemo = false;
-
-      persistStore();
-      closeModal('modalStockIn');
-      refreshAllViews();
-      toast(`تم توريد +${qty} قطعة من "${p.name}" للمخزن`);
-    }
-
-    function promptDeletePart(partId) {
-      const p = store.inventory.find(i => i.id === partId);
-      if (!p) return;
-      askConfirm(
-        'حذف قطعة من المخزن',
-        `هل تريد حذف "${p.name}" من قائمة المخزن الفعلي؟`,
-        () => {
-          store.inventory = store.inventory.filter(i => i.id !== partId);
-          persistStore();
-          refreshAllViews();
-          toast(`تم حذف "${p.name}"`);
-        },
-        'نعم، حذف',
-        true
-      );
-    }
-
-    function handleStoreBarcodeSearch() {
-      const inp = document.getElementById('storeBarcodeField');
-      const code = inp.value.trim();
-      if (!code) return;
-      inp.value = '';
-
-      const found = store.inventory.find(p => p.barcode.toLowerCase() === code.toLowerCase());
-      if (found) {
-        toast(`القطعة مسجلة بالمخزن: ${found.name} (الرصيد: ${found.qty})`);
-        openStockInModal(found.id);
-      } else {
-        toast(`باركود جديد (${code}) — اختر اسم القطعة من الكتالوج لربطه به`);
-        openPartEditorModal(null, code);
-      }
-    }
-
-    // ========================================================================
-    // 5. إدارة العملاء وجهات الاتصال (Contacts + VCF)
-    // ========================================================================
-    function upsertCustomerRecord(name, phone, carModel = '', incrementVisit = false) {
-      const cleanName = (name || '').trim();
-      const cleanPhone = (phone || '').trim();
-      if (!cleanName) return;
-
-      let existing = store.customers.find(c =>
-        (cleanPhone && c.phone === cleanPhone) ||
-        c.name.toLowerCase() === cleanName.toLowerCase()
-      );
-
-      if (existing) {
-        existing.name = cleanName;
-        if (cleanPhone) existing.phone = cleanPhone;
-        if (carModel) existing.lastCar = carModel;
-        if (incrementVisit) existing.visits = (existing.visits || 0) + 1;
-        existing.isDemo = false;
-      } else {
-        store.customers.unshift({
-          id: 'cust_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-          name: cleanName,
-          phone: cleanPhone,
-          lastCar: carModel,
-          visits: incrementVisit ? 1 : 0,
-          isDemo: false
-        });
-      }
-    }
-
-    async function pickCustomerFromMobileContacts() {
+      // 2. محاولة استدعاء واجهة المتصفح القياسية Contact Picker API
       if ('contacts' in navigator && 'select' in navigator.contacts) {
         try {
           const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
           if (picked && picked.length > 0) {
-            const contact = picked[0];
-            const cName = (contact.name && contact.name[0]) ? contact.name[0].trim() : '';
-            const cTel = (contact.tel && contact.tel[0]) ? contact.tel[0].replace(/\s+/g, '').trim() : '';
-            if (cName) document.getElementById('njCustomerName').value = cName;
-            if (cTel) document.getElementById('njCustomerPhone').value = cTel;
-            upsertCustomerRecord(cName, cTel);
-            persistStore();
-            toast(`تم سحب العميل: ${cName}`);
+            const cName = (picked[0].name && picked[0].name[0]) ? picked[0].name[0].trim() : '';
+            const cTel = (picked[0].tel && picked[0].tel[0]) ? picked[0].tel[0].replace(/\s+/g, '').trim() : '';
+            fillPickedCustomer(cName, cTel, '', '');
             return;
           }
         } catch (err) {}
       }
 
-      if (store.customers.length > 0) {
-        onCustomerNameTyping('');
-        document.getElementById('njCustomerName').focus();
-        toast('اختر من قائمة أسماء العملاء المسجلين بالأسفل، أو استورد أسماء الموبايل (.vcf) من الإعدادات');
-      } else {
-        toast('للوصول لكل أسماء الموبايل داخل APK: افتح الإعدادات واضغط "استيراد جهات اتصال الهاتف (.vcf)" مرة واحدة', true);
-      }
+      // 3. البديل الذكي المضمون داخل WebView: فتح نافذة دليل الهاتف والعملاء السابقين
+      document.getElementById('pbSearchInput').value = '';
+      renderPhonebookPickerList();
+      openModal('modalPhonebookPicker');
     }
 
-    function onCustomerNameTyping(query) {
-      const box = document.getElementById('njCustomerSuggestions');
-      const q = (query || '').toLowerCase().trim();
-      const matches = store.customers.filter(c =>
-        !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q))
-      ).slice(0, 12);
+    // دالة استقبال الاسم والرقم إذا تم استدعاؤها من جسر Android WebView خارجي
+    window.onAndroidContactPicked = function(name, phone) {
+      fillPickedCustomer(name || '', phone || '', '', '');
+    };
 
-      if (matches.length === 0) {
-        box.classList.add('hidden');
+    function fillPickedCustomer(name, phone, carModel, plateNumber) {
+      if (name) document.getElementById('njCustomerName').value = name;
+      if (phone) document.getElementById('njCustomerPhone').value = phone;
+      if (carModel && !document.getElementById('njCarModel').value) {
+        document.getElementById('njCarModel').value = carModel;
+      }
+      if (plateNumber && !document.getElementById('njPlateNumber').value) {
+        document.getElementById('njPlateNumber').value = plateNumber;
+      }
+      closeModal('modalPhonebookPicker');
+      toast(`تم اختيار العميل: ${name}`);
+    }
+
+    function renderPhonebookPickerList() {
+      const q = (document.getElementById('pbSearchInput').value || '').toLowerCase().trim();
+      const box = document.getElementById('pbListContainer');
+
+      // دمج عملاء المركز السابقين + دليل التليفونات المستورد
+      const combined = [];
+      store.customers.forEach(c => {
+        combined.push({
+          source: 'عميل سابق بالمركز',
+          name: c.name,
+          phone: c.phone || '',
+          car: c.lastCar || '',
+          plate: c.lastPlate || ''
+        });
+      });
+      store.phoneContacts.forEach(pc => {
+        const alreadyIn = combined.some(x => (pc.phone && x.phone === pc.phone) || x.name === pc.name);
+        if (!alreadyIn) {
+          combined.push({
+            source: 'دليل الهاتف',
+            name: pc.name,
+            phone: pc.phone || '',
+            car: '',
+            plate: ''
+          });
+        }
+      });
+
+      const filtered = combined.filter(item =>
+        !q || item.name.toLowerCase().includes(q) || (item.phone && item.phone.includes(q)) || (item.car && item.car.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div style="padding:20px; text-align:center; color:#64748b; font-size:13px; font-weight:700;">لا توجد أسماء مطابقة. اضغط بالأعلى على <b>"📂 فتح / استيراد دليل الهاتف (.vcf)"</b> لاختيار أسماء من تليفونك.</div>`;
         return;
       }
 
-      box.innerHTML = matches.map(c => `
-        <div class="autocomplete-item" onclick="selectSuggestedCustomer('${c.id}')">
+      box.innerHTML = filtered.slice(0, 80).map(item => `
+        <div onclick="fillPickedCustomer('${item.name.replace(/'/g, "\\'")}', '${item.phone.replace(/'/g, "\\'")}', '${item.car.replace(/'/g, "\\'")}', '${item.plate.replace(/'/g, "\\'")}')" style="padding:10px 12px; border-bottom:1px solid #e2e8f0; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <div style="font-weight:800; color:#0f172a;">${c.name}</div>
-            ${c.lastCar ? `<div style="font-size:11px; color:#64748b;">🚗 ${c.lastCar}</div>` : ''}
+            <div style="font-weight:800; font-size:13.5px; color:#0f172a;">${item.name}</div>
+            <div style="font-size:11px; color:#64748b;">
+              <span class="badge ${item.source === 'دليل الهاتف' ? 'badge-cat' : 'badge-ok'}" style="padding:1px 6px; font-size:10px;">${item.source}</span>
+              ${item.car ? ` • 🚗 ${item.car}` : ''}
+            </div>
           </div>
-          <span style="font-family:monospace; font-size:12px; color:#1d4ed8; font-weight:800;" dir="ltr">${c.phone || ''}</span>
+          <span dir="ltr" style="font-family:monospace; font-size:12.5px; font-weight:800; color:#1d4ed8;">${item.phone || '-'}</span>
         </div>
       `).join('');
-      box.classList.remove('hidden');
-    }
-
-    function selectSuggestedCustomer(custId) {
-      const c = store.customers.find(item => item.id === custId);
-      if (!c) return;
-      document.getElementById('njCustomerName').value = c.name;
-      if (c.phone) document.getElementById('njCustomerPhone').value = c.phone;
-      if (c.lastCar && !document.getElementById('njCarModel').value) {
-        document.getElementById('njCarModel').value = c.lastCar;
-      }
-      document.getElementById('njCustomerSuggestions').classList.add('hidden');
     }
 
     function decodeVcfQuotedPrintable(str) {
@@ -2654,7 +2527,7 @@
       }
     }
 
-    function handleVcfImport(event) {
+    function handleVcfFileImport(event, refreshPicker = false) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2676,25 +2549,60 @@
             }
             const rawTel = telMatch ? telMatch[1].replace(/[^\d+]/g, '').trim() : '';
             if (rawName) {
-              upsertCustomerRecord(rawName, rawTel, '', false);
-              importedCount++;
+              const exists = store.phoneContacts.some(pc => (rawTel && pc.phone === rawTel) || pc.name === rawName);
+              if (!exists) {
+                store.phoneContacts.push({ name: rawName, phone: rawTel });
+                importedCount++;
+              }
             }
           }
         });
 
         persistStore();
-        refreshAllViews();
-        toast(`تم استيراد ${importedCount} اسم من جهات اتصال الموبايل بنجاح!`);
+        if (refreshPicker) renderPhonebookPickerList();
+        toast(`تم تحميل ${importedCount} اسم من دليل تليفونات الهاتف بنجاح!`);
         event.target.value = '';
       };
       reader.readAsText(file);
     }
 
+    // تسجيل العميل والسيارة في كشف عملاء المركز (منفصل عن دليل الهاتف)
+    function upsertCenterCustomer(name, phone, carModel = '', plateNumber = '', incrementVisit = false) {
+      const cleanName = (name || '').trim();
+      const cleanPhone = (phone || '').trim();
+      if (!cleanName) return;
+
+      let existing = store.customers.find(c =>
+        (cleanPhone && c.phone === cleanPhone) ||
+        c.name.toLowerCase() === cleanName.toLowerCase()
+      );
+
+      if (existing) {
+        existing.name = cleanName;
+        if (cleanPhone) existing.phone = cleanPhone;
+        if (carModel) existing.lastCar = carModel;
+        if (plateNumber) existing.lastPlate = plateNumber;
+        if (incrementVisit) existing.visits = (existing.visits || 0) + 1;
+        existing.isDemo = false;
+      } else {
+        store.customers.unshift({
+          id: 'cust_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          name: cleanName,
+          phone: cleanPhone,
+          lastCar: carModel,
+          lastPlate: plateNumber,
+          visits: incrementVisit ? 1 : 0,
+          isDemo: false
+        });
+      }
+    }
+
     // ========================================================================
-    // 6. أوامر الشغل والمدفوع والمتبقي والحالتان فقط
+    // 4. أوامر الشغل والمدفوع والمتبقي والحالتان فقط
     // ========================================================================
     function computeJobFinancials(job) {
       const partsTotal = (job.partsUsed || []).reduce((s, p) => s + (p.qty * p.clientPrice), 0);
+      const partsCostTotal = (job.partsUsed || []).reduce((s, p) => s + (p.qty * (p.supplyCost || 0)), 0);
       const laborTotal = (job.laborItems || []).reduce((s, l) => s + l.fee, 0);
       const grandTotal = partsTotal + laborTotal;
       const paid = Math.max(0, Number(job.paidAmount || 0));
@@ -2707,7 +2615,7 @@
         payStatus = 'partial';
       }
 
-      return { partsTotal, laborTotal, grandTotal, paid, remaining, payStatus };
+      return { partsTotal, partsCostTotal, laborTotal, grandTotal, paid, remaining, payStatus };
     }
 
     function renderPaymentBadgeHtml(fin) {
@@ -2816,11 +2724,11 @@
                 <button type="button" class="btn btn-sm btn-cobalt" style="flex:1;" onclick="openJobEditorModal('${job.id}')">
                   إدارة أمر الشغل والدفع
                 </button>
-                <button type="button" class="btn btn-sm btn-navy" onclick="openInvoiceExportModal('${job.id}')">
-                  🖨️ فاتورة / PDF
+                <button type="button" class="btn btn-sm btn-navy" onclick="openJobOutputPreview('${job.id}')">
+                  🖨️ طباعة / فاتورة
                 </button>
-                <button type="button" class="btn btn-sm btn-emerald" onclick="sendJobToWhatsApp('${job.id}')">
-                  📲 واتساب
+                <button type="button" class="btn btn-sm btn-emerald" onclick="sendJobWhatsAppDirect('${job.id}')">
+                  💬 واتساب
                 </button>
               </div>
             </div>
@@ -2836,7 +2744,6 @@
       document.getElementById('njPlateNumber').value = '';
       document.getElementById('njStatus').value = 'قيد الإصلاح';
       document.getElementById('njComplaint').value = '';
-      document.getElementById('njCustomerSuggestions').classList.add('hidden');
       openModal('modalNewJob');
     }
 
@@ -2873,7 +2780,7 @@
       };
 
       store.jobCards.unshift(newJob);
-      upsertCustomerRecord(customerName, customerPhone, carModel, true);
+      upsertCenterCustomer(customerName, customerPhone, carModel, plateNumber, true);
       persistStore();
       closeModal('modalNewJob');
       refreshAllViews();
@@ -3059,7 +2966,7 @@
       persistStore();
       renderJobEditorLists();
       refreshAllViews();
-      toast(`تم تسجيل الدفع بالكامل وتحويل ${job.roNumber} إلى "تم التسليم" ✓`);
+      toast(`تم تحصيل المتبقي بالكامل وتحويل ${job.roNumber} إلى "تم التسليم" ✓`);
     }
 
     function changeActiveJobStatus(newStatus) {
@@ -3102,387 +3009,868 @@
     }
 
     // ========================================================================
-    // 7. محرك الطباعة واستخراج PDF وصورة PNG المدمج أوفلاين (APK Ready)
+    // 5. المخزن الداخلي وكتالوج المسميات القياسي
     // ========================================================================
-    function wrapArabicLines(ctx, text, maxWidth) {
-      if (!text) return ['-'];
-      const paragraphs = String(text).split(/\r?\n/);
-      const lines = [];
-      paragraphs.forEach(para => {
-        const words = para.split(' ');
-        let current = '';
-        words.forEach(word => {
-          const test = current ? current + ' ' + word : word;
-          if (ctx.measureText(test).width > maxWidth && current) {
-            lines.push(current);
-            current = word;
-          } else {
-            current = test;
-          }
-        });
-        if (current) lines.push(current);
-      });
-      return lines.length > 0 ? lines : ['-'];
+    function renderCategoryPills(containerId, activeCat, onSelectFnName) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = CATALOG_CATEGORIES.map(cat => `
+        <button type="button" class="cat-pill ${cat === activeCat ? 'active' : ''}" onclick="${onSelectFnName}('${cat}')">
+          ${cat}
+        </button>
+      `).join('');
     }
 
-    function renderInvoiceToCanvas(job) {
-      const fin = computeJobFinancials(job);
-      const cName = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
-      const mName = store.centerInfo.managerName || 'م. مايكل إسحاق';
-      const cPhone = store.centerInfo.phone || '';
-      const cAddr = store.centerInfo.address || '';
-
-      const measureCanvas = document.createElement('canvas');
-      const mCtx = measureCanvas.getContext('2d');
-      mCtx.font = '600 24px Tahoma, Arial, sans-serif';
-      const complaintLines = wrapArabicLines(mCtx, job.complaint || 'غير محدد', 940);
-
-      const allRows = [];
-      (job.partsUsed || []).forEach(p => {
-        allRows.push({
-          title: `${p.name} (قطعة غيار)`,
-          qty: String(p.qty),
-          unit: fmtMoney(p.clientPrice),
-          total: fmtMoney(p.qty * p.clientPrice)
-        });
-      });
-      (job.laborItems || []).forEach(l => {
-        allRows.push({
-          title: `${l.desc} (صيانة / مصنعية)`,
-          qty: '1',
-          unit: fmtMoney(l.fee),
-          total: fmtMoney(l.fee)
-        });
-      });
-      if (allRows.length === 0) {
-        allRows.push({ title: 'كشف وفحص بالمركز', qty: '1', unit: fmtMoney(0), total: fmtMoney(0) });
-      }
-
-      const width = 1080;
-      const complaintHeight = 68 + (complaintLines.length * 34);
-      const tableHeight = 64 + (allRows.length * 54);
-      const height = 430 + complaintHeight + tableHeight + 290;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(24, 24, width - 48, height - 48);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(24, 24, width - 48, 155);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 38px Tahoma, Arial, sans-serif';
-      ctx.fillText(cName, width - 56, 82);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
-      ctx.fillText(`إدارة ${mName}`, width - 56, 122);
-
-      if (cPhone || cAddr) {
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '600 20px Tahoma, Arial, sans-serif';
-        ctx.fillText(`${cPhone ? 'ت: ' + cPhone : ''}  ${cAddr ? '| ' + cAddr : ''}`, width - 56, 156);
-      }
-
-      ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(54, 48, 250, 48);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
-      ctx.fillText('فاتورة / أمر شغل', 179, 80);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 24px monospace';
-      ctx.fillText(job.roNumber, 179, 128);
-      ctx.font = '600 19px Tahoma, Arial, sans-serif';
-      ctx.fillText(job.date, 179, 158);
-
-      let y = 205;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(48, y, width - 96, 165);
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(48, y, width - 96, 165);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
-      ctx.fillText(`العميل: ${job.customerName}`, width - 72, y + 44);
-      ctx.fillText(`الهاتف: ${job.customerPhone || '-'}`, width - 72, y + 88);
-      ctx.fillText(`السيارة: ${job.carModel}`, width - 72, y + 132);
-
-      ctx.textAlign = 'left';
-      ctx.fillText(`اللوحة: ${job.plateNumber || '-'}`, 72, y + 44);
-      ctx.fillText(`الحالة: ${job.status}`, 72, y + 88);
-      const payLabel = fin.payStatus === 'paid' ? 'مدفوع بالكامل' : fin.payStatus === 'partial' ? 'مدفوع جزء' : 'غير مدفوع';
-      ctx.fillStyle = fin.payStatus === 'paid' ? '#059669' : '#dc2626';
-      ctx.fillText(`السداد: ${payLabel}`, 72, y + 132);
-
-      y += 188;
-      ctx.fillStyle = '#fffbeb';
-      ctx.fillRect(48, y, width - 96, complaintHeight);
-      ctx.strokeStyle = '#f59e0b';
-      ctx.strokeRect(48, y, width - 96, complaintHeight);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#92400e';
-      ctx.font = 'bold 23px Tahoma, Arial, sans-serif';
-      ctx.fillText('وصف العطل / شكوى العميل:', width - 72, y + 36);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '600 22px Tahoma, Arial, sans-serif';
-      complaintLines.forEach((line, idx) => {
-        ctx.fillText(line, width - 72, y + 72 + (idx * 34));
-      });
-
-      y += complaintHeight + 24;
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(48, y, width - 96, 54);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px Tahoma, Arial, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('البيان (قطع غيار / أعمال صيانة)', width - 70, y + 35);
-      ctx.textAlign = 'center';
-      ctx.fillText('الكمية', 430, y + 35);
-      ctx.fillText('السعر', 280, y + 35);
-      ctx.textAlign = 'left';
-      ctx.fillText('الإجمالي', 70, y + 35);
-
-      y += 54;
-      allRows.forEach((row, idx) => {
-        ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
-        ctx.fillRect(48, y, width - 96, 52);
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(48, y, width - 96, 52);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '600 21px Tahoma, Arial, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(row.title.slice(0, 44), width - 70, y + 34);
-        ctx.textAlign = 'center';
-        ctx.fillText(row.qty, 430, y + 34);
-        ctx.fillText(row.unit, 280, y + 34);
-        ctx.textAlign = 'left';
-        ctx.font = 'bold 21px Tahoma, Arial, sans-serif';
-        ctx.fillText(row.total, 70, y + 34);
-        y += 52;
-      });
-
-      y += 22;
-      ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(48, y, width - 96, 156);
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(48, y, width - 96, 156);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 25px Tahoma, Arial, sans-serif';
-      ctx.fillText('الإجمالي النهائي:', width - 76, y + 44);
-      ctx.fillStyle = '#059669';
-      ctx.fillText('المبلغ المدفوع:', width - 76, y + 92);
-      ctx.fillStyle = '#dc2626';
-      ctx.fillText('المبلغ المتبقي:', width - 76, y + 140);
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#0f172a';
-      ctx.fillText(fmtMoney(fin.grandTotal), 76, y + 44);
-      ctx.fillStyle = '#059669';
-      ctx.fillText(fmtMoney(fin.paid), 76, y + 92);
-      ctx.fillStyle = '#dc2626';
-      ctx.fillText(fmtMoney(fin.remaining), 76, y + 140);
-
-      y += 188;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#475569';
-      ctx.font = 'bold 20px Tahoma, Arial, sans-serif';
-      ctx.fillText(`شكراً لتعاملكم مع ${cName} — إدارة ${mName}`, width / 2, y);
-
-      return canvas;
+    function setInlineCatalogCategory(cat) {
+      session.inlineCatalogCategory = cat;
+      renderInlineCatalogPicker();
     }
 
-    function buildPdfBlobFromCanvas(canvas) {
-      const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
-      const base64Str = jpegDataUrl.split(',')[1];
-      const binaryStr = atob(base64Str);
-      const imgBytes = new Uint8Array(binaryStr.length);
-      for (let i = 0; i < binaryStr.length; i++) {
-        imgBytes[i] = binaryStr.charCodeAt(i);
+    function renderInlineCatalogPicker() {
+      renderCategoryPills('peCategoryPills', session.inlineCatalogCategory, 'setInlineCatalogCategory');
+      const query = (document.getElementById('peCatalogSearchInput').value || '').toLowerCase().trim();
+      const resultsBox = document.getElementById('peCatalogResults');
+      const catalog = getCombinedCatalog();
+
+      const filtered = catalog.filter(item => {
+        const matchCat = session.inlineCatalogCategory === 'الكل' || item.category === session.inlineCatalogCategory;
+        const matchText = !query || item.name.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+        return matchCat && matchText;
+      }).slice(0, 40);
+
+      if (filtered.length === 0) {
+        resultsBox.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; font-size:12.5px; font-weight:700;">لا يوجد مسمى مطابق — اكتب اسم القطعة مباشرة في الحقل بالأسفل وسيُحفظ في الكتالوج تلقائياً</div>`;
+        return;
       }
 
-      const imgW = canvas.width;
-      const imgH = canvas.height;
-      const pageW = 595;
-      const drawW = 555;
-      const drawH = Math.round((imgH / imgW) * drawW);
-      const pageH = Math.max(842, drawH + 40);
-      const offsetX = 20;
-      const offsetY = pageH - drawH - 20;
-
-      const encoder = new TextEncoder();
-      const parts = [];
-      const offsets = [0];
-      let byteLen = 0;
-
-      function pushText(str) {
-        const bytes = encoder.encode(str);
-        parts.push(bytes);
-        byteLen += bytes.length;
-      }
-
-      function pushBytes(uint8) {
-        parts.push(uint8);
-        byteLen += uint8.length;
-      }
-
-      pushText('%PDF-1.4\n');
-      offsets.push(byteLen);
-      pushText('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-      offsets.push(byteLen);
-      pushText('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
-      offsets.push(byteLen);
-      pushText(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-      offsets.push(byteLen);
-      pushText(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
-      pushBytes(imgBytes);
-      pushText('\nendstream\nendobj\n');
-
-      const contentStream = `q\n${drawW} 0 0 ${drawH} ${offsetX} ${offsetY} cm\n/Im0 Do\nQ\n`;
-      offsets.push(byteLen);
-      pushText(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
-
-      const xrefStart = byteLen;
-      pushText(`xref\n0 ${offsets.length}\n`);
-      pushText('0000000000 65535 f \n');
-      for (let i = 1; i < offsets.length; i++) {
-        pushText(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
-      }
-
-      pushText(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-      return new Blob(parts, { type: 'application/pdf' });
+      resultsBox.innerHTML = filtered.map(item => `
+        <div class="catalog-row-item" onclick="selectCatalogItemForEditor('${item.name.replace(/'/g, "\\'")}', '${item.category.replace(/'/g, "\\'")}')">
+          <span style="font-weight:800; font-size:13px; color:#0f172a;">${item.name}</span>
+          <span class="badge badge-cat">${item.category}</span>
+        </div>
+      `).join('');
     }
 
-    function openInvoiceExportModal(jobId) {
-      const job = store.jobCards.find(j => j.id === jobId);
-      if (!job) return;
-      session.exportJobId = job.id;
-
-      const canvas = renderInvoiceToCanvas(job);
-      session.lastRenderedCanvas = canvas;
-      const previewDataUrl = canvas.toDataURL('image/png');
-      document.getElementById('invoiceCanvasPreviewImg').src = previewDataUrl;
-      document.getElementById('browser-print-sheet').innerHTML = `<img src="${previewDataUrl}" alt="فاتورة" />`;
-
-      openModal('modalInvoiceExport');
+    function selectCatalogItemForEditor(name, category) {
+      document.getElementById('peName').value = name;
+      document.getElementById('peCategory').value = category;
+      toast(`تم اختيار: ${name}`);
+      document.getElementById('peCars').focus();
     }
 
-    async function shareOrDownloadFile(blob, filename, titleText) {
-      try {
-        const file = new File([blob], filename, { type: blob.type });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: titleText,
-            files: [file]
+    function appendCarMake(makeStr) {
+      const inp = document.getElementById('peCars');
+      inp.value = makeStr === 'جميع السيارات' ? 'جميع السيارات' : makeStr;
+      inp.focus();
+    }
+
+    function openCatalogBrowserModal() {
+      session.browserCatalogCategory = 'الكل';
+      document.getElementById('cbSearchInput').value = '';
+      renderFullCatalogBrowser();
+      openModal('modalCatalogBrowser');
+    }
+
+    function setBrowserCatalogCategory(cat) {
+      session.browserCatalogCategory = cat;
+      renderFullCatalogBrowser();
+    }
+
+    function renderFullCatalogBrowser() {
+      renderCategoryPills('cbCategoryPills', session.browserCatalogCategory, 'setBrowserCatalogCategory');
+      const q = (document.getElementById('cbSearchInput').value || '').toLowerCase().trim();
+      const catalog = getCombinedCatalog();
+
+      const filtered = catalog.filter(item => {
+        const matchCat = session.browserCatalogCategory === 'الكل' || item.category === session.browserCatalogCategory;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const tbody = document.getElementById('cbTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b; font-weight:700;">لا توجد نتائج مطابقة</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td style="font-weight:800;">${item.name}</td>
+          <td><span class="badge badge-cat">${item.category}</span></td>
+          <td style="text-align:center;">
+            <button type="button" class="btn btn-sm btn-emerald" onclick="bindCatalogItemToStore('${item.name.replace(/'/g, "\\'")}', '${item.category.replace(/'/g, "\\'")}')">
+              + ربط باركود وتوريد
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function bindCatalogItemToStore(name, category) {
+      closeModal('modalCatalogBrowser');
+      openPartEditorModal(null, '', name, category);
+    }
+
+    function openAddCustomCatalogItemPrompt() {
+      document.getElementById('newCatTermName').value = '';
+      openModal('modalAddCatalogTerm');
+    }
+
+    function saveNewCatalogTerm() {
+      const name = document.getElementById('newCatTermName').value.trim();
+      const category = document.getElementById('newCatTermCategory').value;
+      if (!name) {
+        toast('يرجى إدخال اسم القطعة القياسي', true);
+        return;
+      }
+      const exists = getCombinedCatalog().some(i => i.name.toLowerCase() === name.toLowerCase());
+      if (!exists) {
+        store.customCatalog.unshift({ name, category });
+        persistStore();
+      }
+      closeModal('modalAddCatalogTerm');
+      renderFullCatalogBrowser();
+      toast(`تمت إضافة "${name}" إلى كتالوج قطع الغيار بنجاح`);
+    }
+
+    function setStoreFilterMode(mode) {
+      session.storeFilterMode = mode;
+      document.getElementById('sf-all').className = mode === 'all' ? 'btn btn-sm btn-navy' : 'btn btn-sm btn-outline';
+      document.getElementById('sf-low').className = mode === 'low' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline';
+      renderStoreTable();
+    }
+
+    function renderStoreTable() {
+      const q = (document.getElementById('storeFilterInput').value || '').toLowerCase().trim();
+      const tbody = document.getElementById('storeTableBody');
+
+      const list = store.inventory.filter(p => {
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.barcode.toLowerCase().includes(q) ||
+          (p.category && p.category.toLowerCase().includes(q)) ||
+          (p.compatibleCars && p.compatibleCars.toLowerCase().includes(q)) ||
+          (p.shelf && p.shelf.toLowerCase().includes(q));
+        const matchMode = session.storeFilterMode === 'all' || p.qty <= p.minStock;
+        return matchQ && matchMode;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:26px; color:#64748b; font-weight:800;">لا توجد قطع غيار مطابقة في المخزن الفعلي. اضغط "+ توريد / ربط باركود من الكتالوج" لإضافة بضاعة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const badgeCls = p.qty <= p.minStock ? 'badge-low' : 'badge-ok';
+        return `
+          <tr>
+            <td style="font-family:monospace; font-size:12px;" dir="ltr">${p.barcode}</td>
+            <td style="font-weight:800;">${p.name}</td>
+            <td><span class="badge badge-cat">${p.category || 'عام'}</span></td>
+            <td style="font-size:12px; color:#475569;">${p.compatibleCars || '-'}</td>
+            <td style="font-size:12px; font-weight:700;">${p.shelf || '-'}</td>
+            <td style="text-align:center;"><span class="badge ${badgeCls}">${p.qty} قطعة</span></td>
+            <td>${fmtMoney(p.supplyCost)}</td>
+            <td style="font-weight:800; color:#059669;">${fmtMoney(p.clientPrice)}</td>
+            <td style="text-align:center; white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-soft-emerald" onclick="openStockInModal('${p.id}')">+ توريد</button>
+              <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="openPartEditorModal('${p.id}')">تعديل</button>
+              <button type="button" class="btn btn-sm btn-soft-danger" onclick="promptDeletePart('${p.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openPartEditorModal(partId = null, prefillCode = '', prefillName = '', prefillCat = 'زيوت وفلاتر') {
+      const isEdit = Boolean(partId);
+      document.getElementById('peModalTitle').textContent = isEdit
+        ? 'تعديل بيانات قطعة غيار بالمخزن'
+        : '📦 توريد وربط باركود بكتالوج قطع الغيار';
+      document.getElementById('pePartId').value = partId || '';
+
+      session.inlineCatalogCategory = 'الكل';
+      document.getElementById('peCatalogSearchInput').value = '';
+      renderInlineCatalogPicker();
+
+      if (isEdit) {
+        const p = store.inventory.find(i => i.id === partId);
+        if (!p) return;
+        document.getElementById('peBarcode').value = p.barcode;
+        document.getElementById('peName').value = p.name;
+        document.getElementById('peCategory').value = p.category || 'زيوت وفلاتر';
+        document.getElementById('peCars').value = p.compatibleCars || '';
+        document.getElementById('peShelf').value = p.shelf || '';
+        document.getElementById('peMinStock').value = p.minStock;
+        document.getElementById('peQty').value = p.qty;
+        document.getElementById('peCost').value = p.supplyCost;
+        document.getElementById('pePrice').value = p.clientPrice;
+      } else {
+        document.getElementById('peBarcode').value = prefillCode;
+        document.getElementById('peName').value = prefillName;
+        document.getElementById('peCategory').value = prefillCat;
+        document.getElementById('peCars').value = '';
+        document.getElementById('peShelf').value = '';
+        document.getElementById('peMinStock').value = 2;
+        document.getElementById('peQty').value = 1;
+        document.getElementById('peCost').value = '';
+        document.getElementById('pePrice').value = '';
+      }
+
+      openModal('modalPartEditor');
+    }
+
+    function checkBarcodeInsideEditor() {
+      const code = document.getElementById('peBarcode').value.trim();
+      if (!code) return;
+      const existing = store.inventory.find(p => p.barcode.toLowerCase() === code.toLowerCase());
+      if (existing) {
+        closeModal('modalPartEditor');
+        toast(`هذا الباركود مسجل مسبقاً باسم "${existing.name}" — تم فتح التوريد السريع`);
+        openStockInModal(existing.id);
+      } else {
+        toast('باركود جديد — ابحث في الكتالوج بالأسفل واختر اسم القطعة');
+        document.getElementById('peCatalogSearchInput').focus();
+      }
+    }
+
+    function autoGenBarcode() {
+      document.getElementById('peBarcode').value = 'MC-' + Math.floor(100000 + Math.random() * 900000);
+    }
+
+    function savePartEditor() {
+      const editId = document.getElementById('pePartId').value;
+      let barcode = document.getElementById('peBarcode').value.trim();
+      const name = document.getElementById('peName').value.trim();
+      const category = document.getElementById('peCategory').value;
+      const compatibleCars = document.getElementById('peCars').value.trim();
+      const shelf = document.getElementById('peShelf').value.trim();
+      const minStock = Math.max(0, parseInt(document.getElementById('peMinStock').value) || 0);
+      const qty = Math.max(0, parseInt(document.getElementById('peQty').value) || 0);
+      const supplyCost = Math.max(0, parseFloat(document.getElementById('peCost').value) || 0);
+      const clientPrice = Math.max(0, parseFloat(document.getElementById('pePrice').value) || 0);
+
+      if (!name) {
+        toast('يرجى اختيار اسم القطعة من الكتالوج أو كتابته', true);
+        return;
+      }
+      if (!barcode) {
+        barcode = 'MC-' + Math.floor(100000 + Math.random() * 900000);
+      }
+
+      const inCatalog = getCombinedCatalog().some(c => c.name.toLowerCase() === name.toLowerCase());
+      if (!inCatalog) {
+        store.customCatalog.unshift({ name, category });
+      }
+
+      if (editId) {
+        const idx = store.inventory.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          store.inventory[idx] = {
+            ...store.inventory[idx],
+            barcode, name, category, compatibleCars, shelf, minStock, qty, supplyCost, clientPrice,
+            isDemo: false
+          };
+        }
+        toast('تم تحديث بيانات القطعة بالمخزن');
+      } else {
+        const existingIdx = store.inventory.findIndex(p => p.barcode.toLowerCase() === barcode.toLowerCase());
+        if (existingIdx !== -1) {
+          store.inventory[existingIdx].qty += qty;
+          store.inventory[existingIdx].supplyCost = supplyCost || store.inventory[existingIdx].supplyCost;
+          store.inventory[existingIdx].clientPrice = clientPrice || store.inventory[existingIdx].clientPrice;
+          store.inventory[existingIdx].isDemo = false;
+          toast(`الباركود مسجل مسبقاً — تمت إضافة +${qty} قطعة إلى "${store.inventory[existingIdx].name}"`);
+        } else {
+          store.inventory.unshift({
+            id: 'pt_' + Date.now(),
+            barcode, name, category, compatibleCars, shelf, minStock, qty, supplyCost, clientPrice,
+            isDemo: false
           });
+          toast(`تم ربط الباركود وإضافة "${name}" إلى المخزن بنجاح`);
+        }
+      }
+
+      persistStore();
+      closeModal('modalPartEditor');
+      refreshAllViews();
+    }
+
+    function openStockInModal(partId) {
+      const p = store.inventory.find(i => i.id === partId);
+      if (!p) return;
+      document.getElementById('siPartId').value = p.id;
+      document.getElementById('siPartInfoBox').innerHTML = `
+        <div style="font-weight:900; font-size:15px;">${p.name}</div>
+        <div style="font-size:12px; color:#475569;">الباركود: <span dir="ltr">${p.barcode}</span> | الرصيد الحالي: <b>${p.qty} قطعة</b></div>
+      `;
+      document.getElementById('siQty').value = 1;
+      document.getElementById('siCost').value = p.supplyCost || 0;
+      document.getElementById('siClientPrice').value = p.clientPrice || 0;
+      openModal('modalStockIn');
+    }
+
+    function submitStockInModal() {
+      const id = document.getElementById('siPartId').value;
+      const p = store.inventory.find(i => i.id === id);
+      if (!p) return;
+      const qty = Math.max(1, parseInt(document.getElementById('siQty').value) || 1);
+      const cost = Math.max(0, parseFloat(document.getElementById('siCost').value) || 0);
+      const price = Math.max(0, parseFloat(document.getElementById('siClientPrice').value) || 0);
+
+      p.qty += qty;
+      p.supplyCost = cost;
+      p.clientPrice = price;
+      p.isDemo = false;
+
+      persistStore();
+      closeModal('modalStockIn');
+      refreshAllViews();
+      toast(`تم توريد +${qty} قطعة من "${p.name}" للمخزن`);
+    }
+
+    function promptDeletePart(partId) {
+      const p = store.inventory.find(i => i.id === partId);
+      if (!p) return;
+      askConfirm(
+        'حذف قطعة من المخزن',
+        `هل تريد حذف "${p.name}" من قائمة المخزن الفعلي؟`,
+        () => {
+          store.inventory = store.inventory.filter(i => i.id !== partId);
+          persistStore();
+          refreshAllViews();
+          toast(`تم حذف "${p.name}"`);
+        },
+        'نعم، حذف',
+        true
+      );
+    }
+
+    function handleStoreBarcodeSearch() {
+      const inp = document.getElementById('storeBarcodeField');
+      const code = inp.value.trim();
+      if (!code) return;
+      inp.value = '';
+
+      const found = store.inventory.find(p => p.barcode.toLowerCase() === code.toLowerCase());
+      if (found) {
+        toast(`القطعة مسجلة بالمخزن: ${found.name} (الرصيد: ${found.qty})`);
+        openStockInModal(found.id);
+      } else {
+        toast(`باركود جديد (${code}) — اختر اسم القطعة من الكتالوج لربطه به`);
+        openPartEditorModal(null, code);
+      }
+    }
+
+    // ========================================================================
+    // 6. التقارير الدورية وطباعة جرد المخزون المتبقي (5 أوضاع)
+    // ========================================================================
+    function setReportMode(mode) {
+      session.reportMode = mode;
+      ['today', 'month', 'range', 'all', 'stocktake'].forEach(m => {
+        const btn = document.getElementById(`repMode-${m}`);
+        if (btn) {
+          if (m === 'stocktake') {
+            btn.className = m === mode ? 'btn btn-sm btn-amber' : 'btn btn-sm btn-soft-amber';
+          } else {
+            btn.className = m === mode ? 'btn btn-sm btn-navy' : 'btn btn-sm btn-outline';
+          }
+        }
+      });
+
+      document.getElementById('repFilterMonthBox').classList.toggle('hidden', mode !== 'month');
+      document.getElementById('repFilterRangeBox').classList.toggle('hidden', mode !== 'range');
+      renderReportsTab();
+    }
+
+    function getFilteredReportJobs() {
+      const today = getTodayIso();
+      if (session.reportMode === 'today') {
+        return store.jobCards.filter(j => j.date === today);
+      }
+      if (session.reportMode === 'month') {
+        const m = document.getElementById('repMonthInput').value || today.slice(0, 7);
+        return store.jobCards.filter(j => j.date && j.date.startsWith(m));
+      }
+      if (session.reportMode === 'range') {
+        const from = document.getElementById('repDateFrom').value || '0000-00-00';
+        const to = document.getElementById('repDateTo').value || '9999-12-31';
+        return store.jobCards.filter(j => j.date >= from && j.date <= to);
+      }
+      return store.jobCards;
+    }
+
+    function renderReportsTab() {
+      const kpiGrid = document.getElementById('repKpiSummaryGrid');
+      const thead = document.getElementById('repTableHead');
+      const tbody = document.getElementById('repTableBody');
+
+      if (session.reportMode === 'stocktake') {
+        // وضع 5: طباعة جرد المخزون المتبقي
+        const totalItems = store.inventory.length;
+        const totalRemainingPieces = store.inventory.reduce((s, p) => s + p.qty, 0);
+        const totalSupplyValue = store.inventory.reduce((s, p) => s + (p.qty * p.supplyCost), 0);
+        const totalClientValue = store.inventory.reduce((s, p) => s + (p.qty * p.clientPrice), 0);
+        const lowCount = store.inventory.filter(p => p.qty <= p.minStock).length;
+
+        kpiGrid.innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">إجمالي الأصناف المسجلة</div><div class="kpi-val">${totalItems} صنف</div><div class="kpi-sub">نواقص تحت الحد: ${lowCount}</div></div>
+          <div class="kpi-card"><div class="kpi-label">إجمالي القطع المتبقية</div><div class="kpi-val" style="color:#1d4ed8;">${totalRemainingPieces} قطعة</div><div class="kpi-sub">الرصيد الفعلي بالمخزن</div></div>
+          <div class="kpi-card"><div class="kpi-label">قيمة المتبقي (بسعر التوريد)</div><div class="kpi-val" style="color:#059669; font-size:18px;">${fmtMoney(totalSupplyValue)}</div><div class="kpi-sub">بقيمة التركيب: ${fmtMoney(totalClientValue)}</div></div>
+        `;
+
+        thead.innerHTML = `
+          <tr>
+            <th>#</th>
+            <th>الباركود</th>
+            <th>اسم القطعة</th>
+            <th>القسم</th>
+            <th>السيارات المتوافقة</th>
+            <th>الرف</th>
+            <th style="text-align:center;">المتبقي</th>
+            <th>سعر التوريد</th>
+            <th>سعر التركيب</th>
+            <th>إجمالي التكلفة</th>
+          </tr>
+        `;
+
+        if (store.inventory.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b; font-weight:700;">المخزن فارغ حالياً</td></tr>`;
           return;
         }
-      } catch (e) {}
 
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      toast(`تم تجهيز وحفظ الملف: ${filename}`);
-    }
-
-    function handlePrintInvoiceAction() {
-      const job = store.jobCards.find(j => j.id === session.exportJobId);
-      if (!job || !session.lastRenderedCanvas) return;
-
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      if (isAndroid) {
-        const pdfBlob = buildPdfBlobFromCanvas(session.lastRenderedCanvas);
-        shareOrDownloadFile(pdfBlob, `${job.roNumber}_Print.pdf`, `طباعة فاتورة ${job.roNumber}`);
-      } else {
-        window.print();
+        tbody.innerHTML = store.inventory.map((p, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="font-family:monospace; font-size:12px;" dir="ltr">${p.barcode}</td>
+            <td style="font-weight:800;">${p.name}</td>
+            <td>${p.category || '-'}</td>
+            <td style="font-size:12px;">${p.compatibleCars || '-'}</td>
+            <td>${p.shelf || '-'}</td>
+            <td style="text-align:center; font-weight:900; color:${p.qty <= p.minStock ? '#dc2626' : '#059669'};">${p.qty}</td>
+            <td>${fmtMoney(p.supplyCost)}</td>
+            <td>${fmtMoney(p.clientPrice)}</td>
+            <td style="font-weight:800;">${fmtMoney(p.qty * p.supplyCost)}</td>
+          </tr>
+        `).join('');
+        return;
       }
+
+      // أوضاع تقارير الشغل (اليوم / الشهر / فترة مخصصة / الكل)
+      const jobs = getFilteredReportJobs();
+      let totalBilled = 0;
+      let totalPaid = 0;
+      let totalRemaining = 0;
+      let totalPartsRev = 0;
+      let totalLaborRev = 0;
+      let totalPartsCost = 0;
+
+      jobs.forEach(j => {
+        const fin = computeJobFinancials(j);
+        totalBilled += fin.grandTotal;
+        totalPaid += fin.paid;
+        totalRemaining += fin.remaining;
+        totalPartsRev += fin.partsTotal;
+        totalLaborRev += fin.laborTotal;
+        totalPartsCost += fin.partsCostTotal;
+      });
+
+      const netProfit = totalBilled - totalPartsCost;
+
+      kpiGrid.innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">عدد السيارات / أوامر الشغل</div><div class="kpi-val">${jobs.length}</div><div class="kpi-sub">قطع غيار: ${fmtMoney(totalPartsRev)} | مصنعية: ${fmtMoney(totalLaborRev)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">إجمالي الشغل / المحصل</div><div class="kpi-val" style="color:#059669; font-size:18px;">${fmtMoney(totalBilled)}</div><div class="kpi-sub">محصّل: ${fmtMoney(totalPaid)} | متبقي: ${fmtMoney(totalRemaining)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">صافي ربح التشغيل التقديري</div><div class="kpi-val" style="color:#1d4ed8; font-size:18px;">${fmtMoney(netProfit)}</div><div class="kpi-sub">بعد خصم تكلفة قطع الغيار</div></div>
+      `;
+
+      thead.innerHTML = `
+        <tr>
+          <th>رقم الأمر</th>
+          <th>التاريخ</th>
+          <th>العميل</th>
+          <th>السيارة واللوحة</th>
+          <th>الحالة</th>
+          <th>قطع الغيار</th>
+          <th>المصنعية</th>
+          <th>الإجمالي</th>
+          <th>المدفوع</th>
+          <th>المتبقي</th>
+        </tr>
+      `;
+
+      if (jobs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px; color:#64748b; font-weight:700;">لا توجد أوامر شغل مسجلة في هذه الفترة</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = jobs.map(j => {
+        const fin = computeJobFinancials(j);
+        return `
+          <tr>
+            <td style="font-family:monospace; font-weight:800;">${j.roNumber}</td>
+            <td style="font-size:12px;">${j.date}</td>
+            <td style="font-weight:800;">${j.customerName}</td>
+            <td style="font-size:12px;">${j.carModel} ${j.plateNumber ? '(' + j.plateNumber + ')' : ''}</td>
+            <td><span class="badge ${j.status === 'تم التسليم' ? 'badge-delivered' : 'badge-repair'}">${j.status}</span></td>
+            <td>${fmtMoney(fin.partsTotal)}</td>
+            <td>${fmtMoney(fin.laborTotal)}</td>
+            <td style="font-weight:800;">${fmtMoney(fin.grandTotal)}</td>
+            <td style="color:#059669; font-weight:700;">${fmtMoney(fin.paid)}</td>
+            <td style="color:${fin.remaining > 0 ? '#dc2626' : '#059669'}; font-weight:800;">${fmtMoney(fin.remaining)}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    function handleExportPdfAction() {
-      const job = store.jobCards.find(j => j.id === session.exportJobId);
-      if (!job || !session.lastRenderedCanvas) return;
-      const pdfBlob = buildPdfBlobFromCanvas(session.lastRenderedCanvas);
-      shareOrDownloadFile(pdfBlob, `${job.roNumber}_${job.customerName}.pdf`, `فاتورة ${job.roNumber}`);
+    // ========================================================================
+    // 7. محرك الإخراج والطباعة والمشاركة الآمن 100% للـ APK (بدون Blob URL)
+    // ========================================================================
+    function buildCenterDocHeader(docTitle, rightMeta = '') {
+      const cName = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
+      const mName = store.centerInfo.managerName || 'م. مايكل إسحاق';
+      const phone = store.centerInfo.phone ? `تليفون: ${store.centerInfo.phone}` : '';
+      const addr = store.centerInfo.address ? ` | العنوان: ${store.centerInfo.address}` : '';
+      return `
+        <div class="doc-head">
+          <div>
+            <div style="font-size:18px; font-weight:900; color:#fbbf24;">${cName}</div>
+            <div style="font-size:12.5px; font-weight:700; margin-top:2px;">إدارة ${mName}</div>
+            ${phone || addr ? `<div style="font-size:11px; color:#cbd5e1; margin-top:3px;">${phone}${addr}</div>` : ''}
+          </div>
+          <div style="text-align:left;">
+            <div style="background:#f59e0b; color:#0f172a; padding:3px 10px; border-radius:4px; font-weight:900; font-size:12.5px;">${docTitle}</div>
+            <div style="font-size:11px; margin-top:4px;">${rightMeta || getTodayIso()}</div>
+          </div>
+        </div>
+      `;
     }
 
-    function handleExportPngAction() {
-      const job = store.jobCards.find(j => j.id === session.exportJobId);
-      if (!job || !session.lastRenderedCanvas) return;
-      session.lastRenderedCanvas.toBlob((blob) => {
-        if (blob) {
-          shareOrDownloadFile(blob, `${job.roNumber}_${job.customerName}.png`, `صورة فاتورة ${job.roNumber}`);
-        }
-      }, 'image/png');
+    function buildCenterDocFooter() {
+      const cName = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
+      const mName = store.centerInfo.managerName || 'م. مايكل إسحاق';
+      return `<div class="doc-foot">شكراً لتعاملكم مع ${cName} — إدارة ${mName}</div>`;
     }
 
-    function sendJobToWhatsApp(jobId) {
+    function openUniversalOutputModal({ title, html, text, waPhone = '', filename = 'Document.html' }) {
+      session.activeOutputPayload = { title, html, text, waPhone, filename };
+      document.getElementById('uoModalTitle').textContent = title;
+      document.getElementById('uoVisualPreview').innerHTML = html;
+      document.getElementById('uoRawTextBox').value = text;
+      document.getElementById('print-sheet-area').innerHTML = html;
+      openModal('modalUniversalOutput');
+    }
+
+    function openJobOutputPreview(jobId) {
       const job = store.jobCards.find(j => j.id === jobId);
       if (!job) return;
       const fin = computeJobFinancials(job);
       const cName = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
       const mName = store.centerInfo.managerName || 'م. مايكل إسحاق';
+      const payLabel = fin.payStatus === 'paid' ? 'مدفوع بالكامل' : fin.payStatus === 'partial' ? 'مدفوع جزء' : 'غير مدفوع';
 
-      let msg = `🔧 *${cName}*\n`;
-      msg += `👨‍🔧 *إدارة ${mName}*\n`;
-      msg += `📄 *أمر شغل / فاتورة:* ${job.roNumber} | *التاريخ:* ${job.date}\n`;
-      msg += `👤 *العميل:* ${job.customerName}\n`;
-      msg += `🚗 *السيارة:* ${job.carModel} ${job.plateNumber ? '(' + job.plateNumber + ')' : ''}\n`;
-      msg += `📌 *الحالة:* ${job.status}\n`;
-      if (job.complaint) msg += `📝 *العطل:* ${job.complaint}\n`;
-      msg += `───────────────\n`;
+      let rowsHtml = '';
+      let idx = 1;
+      (job.partsUsed || []).forEach(p => {
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center;">${idx++}</td>
+            <td style="font-weight:700;">${p.name} (قطعة غيار)</td>
+            <td style="text-align:center;">${p.qty}</td>
+            <td>${fmtMoney(p.clientPrice)}</td>
+            <td style="font-weight:800;">${fmtMoney(p.qty * p.clientPrice)}</td>
+          </tr>
+        `;
+      });
+      (job.laborItems || []).forEach(l => {
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center;">${idx++}</td>
+            <td style="font-weight:700;">${l.desc} (صيانة / مصنعية)</td>
+            <td style="text-align:center;">1</td>
+            <td>${fmtMoney(l.fee)}</td>
+            <td style="font-weight:800;">${fmtMoney(l.fee)}</td>
+          </tr>
+        `;
+      });
 
+      const html = `
+        <div class="doc-box">
+          ${buildCenterDocHeader('فاتورة صيانة / أمر شغل', `${job.roNumber} | ${job.date}`)}
+          <div class="doc-meta-grid">
+            <div><b>العميل:</b> ${job.customerName}</div>
+            <div><b>الهاتف:</b> ${job.customerPhone || '-'}</div>
+            <div><b>السيارة:</b> ${job.carModel}</div>
+            <div><b>اللوحة:</b> ${job.plateNumber || '-'}</div>
+            <div><b>الحالة:</b> ${job.status}</div>
+            <div><b>حالة السداد:</b> ${payLabel}</div>
+          </div>
+          <div class="doc-fault-box"><b>وصف العطل / شكوى العميل:</b>\n${job.complaint || 'غير محدد'}</div>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th style="width:32px; text-align:center;">#</th>
+                <th>البيان</th>
+                <th style="text-align:center;">الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center;">لا توجد بنود مسجلة</td></tr>'}</tbody>
+          </table>
+          <div class="doc-totals-box">
+            <span>الإجمالي النهائي: ${fmtMoney(fin.grandTotal)}</span>
+            <span style="color:#059669;">المدفوع: ${fmtMoney(fin.paid)}</span>
+            <span style="color:#dc2626;">المتبقي: ${fmtMoney(fin.remaining)}</span>
+          </div>
+          ${buildCenterDocFooter()}
+        </div>
+      `;
+
+      let text = `🔧 *${cName}*\n`;
+      text += `👨‍🔧 *إدارة ${mName}*\n`;
+      text += `📄 *أمر شغل / فاتورة:* ${job.roNumber} | *التاريخ:* ${job.date}\n`;
+      text += `👤 *العميل:* ${job.customerName}\n`;
+      text += `🚗 *السيارة:* ${job.carModel} ${job.plateNumber ? '(' + job.plateNumber + ')' : ''}\n`;
+      text += `📌 *الحالة:* ${job.status}\n`;
+      if (job.complaint) text += `📝 *العطل:* ${job.complaint}\n`;
+      text += `───────────────\n`;
       (job.partsUsed || []).forEach((p, i) => {
-        msg += `${i + 1}. *${p.name}* (${p.qty} × ${p.clientPrice}) = *${p.qty * p.clientPrice} ج.م*\n`;
+        text += `${i + 1}. *${p.name}* (${p.qty} × ${p.clientPrice}) = *${p.qty * p.clientPrice} ج.م*\n`;
       });
-      (job.laborItems || []).forEach((l, i) => {
-        msg += `• *${l.desc}* = *${l.fee} ج.م*\n`;
+      (job.laborItems || []).forEach(l => {
+        text += `• *${l.desc}* = *${l.fee} ج.م*\n`;
       });
-
-      msg += `───────────────\n`;
-      msg += `💰 *الإجمالي:* ${fin.grandTotal} ج.م\n`;
-      msg += `✅ *المدفوع:* ${fin.paid} ج.م\n`;
+      text += `───────────────\n`;
+      text += `💰 *الإجمالي:* ${fin.grandTotal} ج.م\n`;
+      text += `✅ *المدفوع:* ${fin.paid} ج.م\n`;
       if (fin.remaining > 0) {
-        msg += `⚠️ *المتبقي:* ${fin.remaining} ج.م\n`;
+        text += `⚠️ *المتبقي:* ${fin.remaining} ج.م\n`;
       } else {
-        msg += `✨ *حالة السداد:* مدفوع بالكامل\n`;
+        text += `✨ *حالة السداد:* مدفوع بالكامل\n`;
       }
-      msg += `شكراً لتعاملكم معنا.`;
+      text += `شكراً لتعاملكم معنا.`;
 
-      const cleanPhone = (job.customerPhone || '').replace(/\D/g, '');
-      const waTarget = cleanPhone ? (cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone) : '';
-      const url = waTarget
-        ? `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      openUniversalOutputModal({
+        title: `🖨️ فاتورة أمر الشغل ${job.roNumber}`,
+        html,
+        text,
+        waPhone: job.customerPhone || '',
+        filename: `${job.roNumber}_${job.customerName}.html`
+      });
+    }
+
+    function sendJobWhatsAppDirect(jobId) {
+      openJobOutputPreview(jobId);
+      closeModal('modalUniversalOutput');
+      uoSendWhatsApp();
+    }
+
+    function openCurrentReportOutputModal() {
+      const cName = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
+      const mName = store.centerInfo.managerName || 'م. مايكل إسحاق';
+
+      if (session.reportMode === 'stocktake') {
+        const totalRemainingPieces = store.inventory.reduce((s, p) => s + p.qty, 0);
+        const totalSupplyValue = store.inventory.reduce((s, p) => s + (p.qty * p.supplyCost), 0);
+        const rows = store.inventory.map((p, i) => `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td style="font-family:monospace;">${p.barcode}</td>
+            <td style="font-weight:700;">${p.name}</td>
+            <td>${p.compatibleCars || '-'}</td>
+            <td>${p.shelf || '-'}</td>
+            <td style="text-align:center; font-weight:800;">${p.qty}</td>
+            <td>${fmtMoney(p.supplyCost)}</td>
+            <td>${fmtMoney(p.qty * p.supplyCost)}</td>
+          </tr>
+        `).join('');
+
+        const html = `
+          <div class="doc-box">
+            ${buildCenterDocHeader('تقرير جرد المخزون المتبقي', getTodayIso())}
+            <div class="doc-meta-grid">
+              <div><b>عدد الأصناف:</b> ${store.inventory.length} صنف</div>
+              <div><b>إجمالي القطع المتبقية:</b> ${totalRemainingPieces} قطعة</div>
+              <div style="grid-column:span 2;"><b>إجمالي قيمة المخزون المتبقي (بسعر التوريد):</b> ${fmtMoney(totalSupplyValue)}</div>
+            </div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الباركود</th>
+                  <th>اسم القطعة</th>
+                  <th>السيارات</th>
+                  <th>الرف</th>
+                  <th>المتبقي</th>
+                  <th>التكلفة</th>
+                  <th>الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="8" style="text-align:center;">المخزن فارغ</td></tr>'}</tbody>
+            </table>
+            ${buildCenterDocFooter()}
+          </div>
+        `;
+
+        let text = `📦 *تقرير جرد المخزون المتبقي*\n🏢 *${cName}* — إدارة *${mName}*\n📅 *التاريخ:* ${getTodayIso()}\n───────────────\n`;
+        store.inventory.forEach((p, i) => {
+          text += `${i + 1}. *${p.name}* (${p.compatibleCars || 'عام'}) — المتبقي: *${p.qty} قطعة* | الرف: ${p.shelf || '-'}\n`;
+        });
+        text += `───────────────\nإجمالي القطع المتبقية: *${totalRemainingPieces} قطعة*\nقيمة المخزون بالتكلفة: *${totalSupplyValue} ج.م*`;
+
+        openUniversalOutputModal({
+          title: '📦 تقرير جرد المخزون المتبقي',
+          html,
+          text,
+          filename: `Stocktake_Report_${getTodayIso()}.html`
+        });
+        return;
+      }
+
+      const modeTitles = {
+        today: `تقرير شغل اليوم (${getTodayIso()})`,
+        month: `تقرير شغل شهر (${document.getElementById('repMonthInput').value})`,
+        range: `تقرير شغل الفترة (${document.getElementById('repDateFrom').value} إلى ${document.getElementById('repDateTo').value})`,
+        all: 'تقرير الشغل الشامل (الكل)'
+      };
+      const repTitle = modeTitles[session.reportMode] || 'تقرير الشغل';
+      const jobs = getFilteredReportJobs();
+
+      let totalBilled = 0;
+      let totalPaid = 0;
+      let totalRemaining = 0;
+
+      const rows = jobs.map((j, i) => {
+        const fin = computeJobFinancials(j);
+        totalBilled += fin.grandTotal;
+        totalPaid += fin.paid;
+        totalRemaining += fin.remaining;
+        return `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td style="font-family:monospace; font-weight:800;">${j.roNumber}</td>
+            <td>${j.date}</td>
+            <td style="font-weight:700;">${j.customerName}</td>
+            <td>${j.carModel}</td>
+            <td>${j.status}</td>
+            <td>${fmtMoney(fin.grandTotal)}</td>
+            <td>${fmtMoney(fin.paid)}</td>
+            <td>${fmtMoney(fin.remaining)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const html = `
+        <div class="doc-box">
+          ${buildCenterDocHeader(repTitle, getTodayIso())}
+          <div class="doc-meta-grid">
+            <div><b>عدد السيارات / الأوامر:</b> ${jobs.length}</div>
+            <div><b>إجمالي الفواتير:</b> ${fmtMoney(totalBilled)}</div>
+            <div><b>إجمالي المحصّل:</b> ${fmtMoney(totalPaid)}</div>
+            <div><b>إجمالي المتبقي لدى العملاء:</b> ${fmtMoney(totalRemaining)}</div>
+          </div>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>رقم الأمر</th>
+                <th>التاريخ</th>
+                <th>العميل</th>
+                <th>السيارة</th>
+                <th>الحالة</th>
+                <th>الإجمالي</th>
+                <th>المدفوع</th>
+                <th>المتبقي</th>
+              </tr>
+            </thead>
+            <tbody>${rows || '<tr><td colspan="9" style="text-align:center;">لا توجد بيانات في هذه الفترة</td></tr>'}</tbody>
+          </table>
+          ${buildCenterDocFooter()}
+        </div>
+      `;
+
+      let text = `📊 *${repTitle}*\n🏢 *${cName}* — إدارة *${mName}*\n───────────────\n`;
+      text += `🚗 *عدد السيارات:* ${jobs.length}\n`;
+      text += `💰 *إجمالي الشغل:* ${totalBilled} ج.م\n`;
+      text += `✅ *المحصّل:* ${totalPaid} ج.م\n`;
+      text += `⚠️ *المتبقي لدى العملاء:* ${totalRemaining} ج.م\n───────────────\n`;
+      jobs.forEach((j, i) => {
+        const fin = computeJobFinancials(j);
+        text += `${i + 1}. [${j.roNumber}] *${j.customerName}* (${j.carModel}) = ${fin.grandTotal} ج.م | مدفوع: ${fin.paid} | متبقي: ${fin.remaining}\n`;
+      });
+
+      openUniversalOutputModal({
+        title: `📊 ${repTitle}`,
+        html,
+        text,
+        filename: `Work_Report_${getTodayIso()}.html`
+      });
+    }
+
+    // 1) إرسال واتساب مباشر بدون أخطاء
+    function uoSendWhatsApp() {
+      const { text, waPhone } = session.activeOutputPayload;
+      const cleanPhone = (waPhone || '').replace(/\D/g, '');
+      const phoneParam = cleanPhone ? `phone=${cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone}&` : '';
+      const url = `https://api.whatsapp.com/send?${phoneParam}text=${encodeURIComponent(text)}`;
       window.open(url, '_blank');
     }
 
+    // 2) مشاركة نصية أصلية للأندرويد (تعمل مباشرة مع تطبيقات الطابعات الحرارية RawBT و Print و Telegram بدون خطأ تعذر الوصول)
+    async function uoNativeShareText() {
+      const { title, text } = session.activeOutputPayload;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text });
+          return;
+        } catch (e) {}
+      }
+      uoCopyPlainText();
+    }
+
+    // 3) نسخ النص للحافظة
+    function uoCopyPlainText() {
+      const { text } = session.activeOutputPayload;
+      const box = document.getElementById('uoRawTextBox');
+      box.value = text;
+      box.select();
+      try {
+        document.execCommand('copy');
+        toast('تم نسخ النص بنجاح — يمكنك لصقه في تطبيق الطباعة أو أي محادثة ✓');
+      } catch (e) {
+        toast('اضغط مطولاً داخل مربع النص بالأسفل واختر نسخ', true);
+      }
+    }
+
+    // 4) الطباعة المباشرة على الكمبيوتر أو الأجهزة الداعمة
+    function uoBrowserPrint() {
+      try {
+        window.print();
+      } catch (e) {
+        toast('استخدم زر "طباعة / مشاركة الهاتف (RawBT)" أو "نسخ النص" على الموبايل', true);
+      }
+    }
+
+    // 5) حفظ نسخة HTML قابلة للطباعة عبر data: URI الآمن (بدون Blob URL المرفوض في APK)
+    function uoSaveDataHtml() {
+      const { title, html, filename } = session.activeOutputPayload;
+      const fullHtml = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:16px;direction:rtl;}.doc-box{border:2px solid #0f172a;padding:14px;border-radius:8px;}.doc-head{background:#0f172a;color:#fff;padding:12px;border-radius:6px;display:flex;justify-content:space-between;margin-bottom:12px;}.doc-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f8fafc;padding:10px;border:1px solid #cbd5e1;margin-bottom:12px;font-size:13px;}.doc-fault-box{background:#fffbeb;border:1px solid #f59e0b;padding:10px;margin-bottom:12px;white-space:pre-wrap;}.doc-table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:13px;}.doc-table th,.doc-table td{border:1px solid #0f172a;padding:6px 8px;text-align:right;}.doc-table th{background:#e2e8f0;}.doc-totals-box{display:flex;justify-content:space-between;background:#f1f5f9;padding:10px;border:1.5px solid #0f172a;font-weight:bold;margin-bottom:10px;}.doc-foot{text-align:center;font-size:12px;border-top:1px dashed #333;padding-top:8px;}</style></head><body onload="window.print()">${html}</body></html>`;
+      try {
+        const dataUri = 'data:text/html;charset=utf-8,' + encodeURIComponent(fullHtml);
+        const a = document.createElement('a');
+        a.href = dataUri;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast('تم إرسال الملف للتنزيل — إذا حظره الهاتف استخدم زر "مشاركة الهاتف" أو "نسخ النص"');
+      } catch (e) {
+        uoCopyPlainText();
+      }
+    }
+
     // ========================================================================
-    // 8. شاشة الإحصائيات والعملاء والمديونيات
+    // 8. شاشة الإحصائيات وكشف العملاء والمديونيات
     // ========================================================================
     function clearStatsMonthFilter() {
       document.getElementById('statsMonthPicker').value = '';
@@ -3552,18 +3940,18 @@
       job.status = 'تم التسليم';
       persistStore();
       refreshAllViews();
-      toast(`تم تحصيل المتبقي (${fmtMoney(fin.remaining)}) وتحويل ${job.roNumber} إلى "تم التسليم"`);
+      toast(`تم تحصيل المتبقي (${fmtMoney(fin.remaining)}) وتحويل ${job.roNumber} إلى "تم التسليم" ✓`);
     }
 
     function renderCustomersDirectory() {
       const q = (document.getElementById('customersSearchInput').value || '').toLowerCase().trim();
       const tbody = document.getElementById('customersDirectoryBody');
       const filtered = store.customers.filter(c =>
-        !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q))
+        !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)) || (c.lastCar && c.lastCar.toLowerCase().includes(q))
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:#64748b; font-weight:700;">لا يوجد عملاء مطابقون</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:#64748b; font-weight:700;">لا يوجد عملاء مسجلون مطابقون</td></tr>`;
         return;
       }
 
@@ -3572,11 +3960,11 @@
           <td>${idx + 1}</td>
           <td style="font-weight:800;">${c.name}</td>
           <td dir="ltr" style="font-family:monospace;">${c.phone || '-'}</td>
-          <td style="font-size:12px;">${c.lastCar || '-'}</td>
+          <td style="font-size:12px;">${c.lastCar || '-'} ${c.lastPlate ? '(' + c.lastPlate + ')' : ''}</td>
           <td style="text-align:center; font-weight:800;">${c.visits || 0}</td>
           <td style="text-align:center;">
             <button type="button" class="btn btn-sm btn-soft-cobalt" onclick="startNewJobForCustomer('${c.id}')">
-              + أمر شغل للعميل
+              + أمر شغل جديد
             </button>
           </td>
         </tr>
@@ -3590,10 +3978,219 @@
       document.getElementById('njCustomerName').value = c.name;
       document.getElementById('njCustomerPhone').value = c.phone || '';
       document.getElementById('njCarModel').value = c.lastCar || '';
+      document.getElementById('njPlateNumber').value = c.lastPlate || '';
     }
 
     // ========================================================================
-    // 9. الكاميرا للباركود
+    // 9. النسخ الاحتياطي المقسم (المخزون المتبقي / كشف العملاء والسيارات / الشامل)
+    // ========================================================================
+    function openBackupExportModal(backupType) {
+      session.activeBackupType = backupType;
+      let payload = {};
+      let title = '';
+      let desc = '';
+
+      if (backupType === 'INVENTORY_ONLY') {
+        title = '⬆️ تصدير نسخة المخزون المتبقي فقط';
+        desc = `تحتوي هذه النسخة على (${store.inventory.length}) صنف من قطع الغيار المتبقية بالمخزن والباركود والأسعار.`;
+        payload = {
+          backupType: 'INVENTORY_ONLY',
+          exportedAt: new Date().toISOString(),
+          inventory: store.inventory,
+          customCatalog: store.customCatalog
+        };
+      } else if (backupType === 'CUSTOMERS_CARS_JOBS') {
+        title = '⬆️ تصدير كشف العملاء والسيارات وأوامر الشغل';
+        desc = `تحتوي هذه النسخة على (${store.customers.length}) عميل مسجل بالمركز و(${store.jobCards.length}) أمر شغل بسياراتهم وأعطالهم ومدفوعاتهم.`;
+        payload = {
+          backupType: 'CUSTOMERS_CARS_JOBS',
+          exportedAt: new Date().toISOString(),
+          roCounter: store.roCounter,
+          customers: store.customers,
+          jobCards: store.jobCards
+        };
+      } else {
+        title = '⬆️ تصدير النسخة الاحتياطية الشاملة للنظام بالكامل';
+        desc = `تحتوي على المخزون المتبقي (${store.inventory.length} صنف) + كشف العملاء (${store.customers.length} عميل) + أوامر الشغل (${store.jobCards.length} أمر) + إعدادات المركز.`;
+        payload = {
+          backupType: 'FULL_BACKUP',
+          schemaVersion: '3.0',
+          exportedAt: new Date().toISOString(),
+          centerInfo: store.centerInfo,
+          roCounter: store.roCounter,
+          inventory: store.inventory,
+          customCatalog: store.customCatalog,
+          customers: store.customers,
+          jobCards: store.jobCards
+        };
+      }
+
+      document.getElementById('beModalTitle').textContent = title;
+      document.getElementById('beSummaryDesc').textContent = desc;
+      document.getElementById('beJsonTextBox').value = JSON.stringify(payload, null, 2);
+      openModal('modalBackupExport');
+    }
+
+    async function beShareOrWhatsApp() {
+      const title = document.getElementById('beModalTitle').textContent;
+      const jsonStr = document.getElementById('beJsonTextBox').value;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: jsonStr });
+          return;
+        } catch (e) {}
+      }
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(jsonStr)}`;
+      window.open(url, '_blank');
+    }
+
+    function beCopyJson() {
+      const box = document.getElementById('beJsonTextBox');
+      box.select();
+      try {
+        document.execCommand('copy');
+        toast('تم نسخ كود النسخة الاحتياطية — احفظه في ملاحظة أو أرسله لنفسك ✓');
+      } catch (e) {
+        toast('اضغط مطولاً داخل المربع واختر تحديد الكل ثم نسخ', true);
+      }
+    }
+
+    function beDownloadFileSafe() {
+      const jsonStr = document.getElementById('beJsonTextBox').value;
+      const filename = `Michael_Center_${session.activeBackupType}_${getTodayIso()}.json`;
+      try {
+        const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonStr);
+        const a = document.createElement('a');
+        a.href = dataUri;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast(`تم إرسال ملف ${filename} للتنزيل`);
+      } catch (e) {
+        beCopyJson();
+      }
+    }
+
+    function openBackupRestoreModal(backupType) {
+      session.activeBackupType = backupType;
+      const titles = {
+        INVENTORY_ONLY: '⬇️ استيراد / استرجاع المخزون المتبقي فقط',
+        CUSTOMERS_CARS_JOBS: '⬇️ استيراد / استرجاع كشف العملاء والسيارات وأوامر الشغل',
+        FULL_BACKUP: '⬇️ استيراد / استرجاع النسخة الشاملة الكاملة'
+      };
+      const descs = {
+        INVENTORY_ONLY: 'سيتم استرجاع قطع الغيار المتبقية بالمخزن والباركود فقط دون المساس بكشف العملاء أو أوامر الشغل.',
+        CUSTOMERS_CARS_JOBS: 'سيتم استرجاع كشف العملاء والسيارات وأوامر الشغل والمدفوعات فقط دون المساس برصيد المخزن.',
+        FULL_BACKUP: 'سيتم استرجاع كافة بيانات المخزون والعملاء وأوامر الشغل وإعدادات المركز بالكامل.'
+      };
+      document.getElementById('brModalTitle').textContent = titles[backupType];
+      document.getElementById('brSummaryDesc').textContent = descs[backupType];
+      document.getElementById('brPasteBox').value = '';
+      openModal('modalBackupRestore');
+    }
+
+    function brHandleFileSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('brPasteBox').value = e.target.result || '';
+        brExecuteFromText();
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function brExecuteFromText() {
+      const raw = document.getElementById('brPasteBox').value.trim();
+      if (!raw) {
+        toast('اختر ملف النسخة الاحتياطية أو الصق النص أولاً', true);
+        return;
+      }
+
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        toast('النص أو الملف غير صالح كنسخة احتياطية JSON!', true);
+        return;
+      }
+
+      const mode = session.activeBackupType;
+
+      if (mode === 'INVENTORY_ONLY') {
+        if (!Array.isArray(parsed.inventory)) {
+          toast('هذا الملف لا يحتوي على بيانات المخزون!', true);
+          return;
+        }
+        askConfirm(
+          'تأكيد استرجاع المخزون المتبقي',
+          `سيتم استبدال قائمة المخزون الحالية بـ (${parsed.inventory.length}) صنف من النسخة الاحتياطية. هل تريد المتابعة؟`,
+          () => {
+            store.inventory = parsed.inventory;
+            if (Array.isArray(parsed.customCatalog)) store.customCatalog = parsed.customCatalog;
+            persistStore();
+            closeModal('modalBackupRestore');
+            refreshAllViews();
+            toast('تم استرجاع المخزون المتبقي بنجاح ✓');
+          },
+          'نعم، استرجاع المخزون',
+          false
+        );
+      } else if (mode === 'CUSTOMERS_CARS_JOBS') {
+        if (!Array.isArray(parsed.customers) && !Array.isArray(parsed.jobCards)) {
+          toast('هذا الملف لا يحتوي على بيانات العملاء والسيارات!', true);
+          return;
+        }
+        askConfirm(
+          'تأكيد استرجاع كشف العملاء والسيارات',
+          `سيتم استرجاع (${(parsed.customers || []).length}) عميل و(${(parsed.jobCards || []).length}) أمر شغل بسياراتهم. هل تريد المتابعة؟`,
+          () => {
+            if (Array.isArray(parsed.customers)) store.customers = parsed.customers;
+            if (Array.isArray(parsed.jobCards)) store.jobCards = parsed.jobCards;
+            if (parsed.roCounter) store.roCounter = parsed.roCounter;
+            persistStore();
+            closeModal('modalBackupRestore');
+            refreshAllViews();
+            toast('تم استرجاع كشف العملاء والسيارات بنجاح ✓');
+          },
+          'نعم، استرجاع الكشف',
+          false
+        );
+      } else {
+        if (!Array.isArray(parsed.inventory)) {
+          toast('هذا الملف غير صالح كنسخة احتياطية شاملة!', true);
+          return;
+        }
+        askConfirm(
+          'تأكيد استرجاع النسخة الشاملة',
+          `سيتم استرجاع المخزون (${parsed.inventory.length} صنف) وكشف العملاء (${(parsed.customers || []).length} عميل) وأوامر الشغل (${(parsed.jobCards || []).length} أمر). هل تريد المتابعة؟`,
+          () => {
+            store = {
+              schemaVersion: '3.0',
+              centerInfo: { ...store.centerInfo, ...(parsed.centerInfo || {}) },
+              roCounter: parsed.roCounter || 1001,
+              customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+              phoneContacts: store.phoneContacts,
+              inventory: parsed.inventory,
+              jobCards: Array.isArray(parsed.jobCards) ? parsed.jobCards : [],
+              customCatalog: Array.isArray(parsed.customCatalog) ? parsed.customCatalog : []
+            };
+            persistStore();
+            applyHeaderBranding();
+            closeModal('modalBackupRestore');
+            refreshAllViews();
+            toast('تم استرجاع النسخة الشاملة بنجاح ✓');
+          },
+          'نعم، استرجاع الكل',
+          false
+        );
+      }
+    }
+
+    // ========================================================================
+    // 10. الكاميرا للباركود والإعدادات
     // ========================================================================
     async function openCameraBarcode(ctx) {
       session.camContext = ctx;
@@ -3605,7 +4202,7 @@
       msg.textContent = 'جاري تشغيل الكاميرا...';
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        msg.innerHTML = '⚠️ الكاميرا مقيدة في وضع فتح الملفات المباشر (file://).<br><br>تعمل الكاميرا تلقائياً داخل <b>تطبيق APK</b> بعد منحها صلاحية الكاميرا، ويمكنك حالياً استخدام <b>قارئ الباركود USB</b> أو الكتابة اليدوية.';
+        msg.innerHTML = '⚠️ الكاميرا مقيدة في وضع فتح الملفات المباشر.<br>تعمل الكاميرا تلقائياً داخل <b>تطبيق APK</b> بعد منحها صلاحية الكاميرا، ويمكنك حالياً استخدام <b>قارئ الباركود USB</b> أو الكتابة اليدوية.';
         return;
       }
 
@@ -3662,9 +4259,6 @@
       closeModal('modalCamera');
     }
 
-    // ========================================================================
-    // 10. الإعدادات والنسخ الاحتياطي الكامل (Backup & Restore)
-    // ========================================================================
     function loadSettingsForm() {
       document.getElementById('setCenterName').value = store.centerInfo.centerName || 'مركز مايكل لصيانة السيارات';
       document.getElementById('setManagerName').value = store.centerInfo.managerName || 'م. مايكل إسحاق';
@@ -3683,106 +4277,6 @@
       applyHeaderBranding();
       refreshAllViews();
       toast('تم حفظ بيانات المركز بنجاح');
-    }
-
-    function createFullBackup() {
-      const backupObj = {
-        ...store,
-        backupCreatedAt: new Date().toISOString()
-      };
-      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
-      const filename = `Michael_Center_Full_Backup_${getTodayIso()}.json`;
-      shareOrDownloadFile(blob, filename, 'نسخة احتياطية كاملة - مركز مايكل لصيانة السيارات');
-    }
-
-    function applyRestoredData(parsed) {
-      if (!parsed || !Array.isArray(parsed.inventory)) {
-        toast('ملف النسخة الاحتياطية غير صالح أو تالف!', true);
-        return;
-      }
-      askConfirm(
-        'استرجاع النسخة الاحتياطية الكاملة',
-        `سيتم استرجاع (${parsed.customers ? parsed.customers.length : 0}) عميل، و(${parsed.inventory.length}) قطعة غيار، و(${parsed.jobCards ? parsed.jobCards.length : 0}) أمر شغل. هل تريد المتابعة؟`,
-        () => {
-          store = {
-            schemaVersion: '2.1',
-            centerInfo: { ...store.centerInfo, ...(parsed.centerInfo || {}) },
-            roCounter: parsed.roCounter || 1001,
-            customers: Array.isArray(parsed.customers) ? parsed.customers : [],
-            inventory: parsed.inventory,
-            jobCards: Array.isArray(parsed.jobCards) ? parsed.jobCards : [],
-            customCatalog: Array.isArray(parsed.customCatalog) ? parsed.customCatalog : []
-          };
-          persistStore();
-          applyHeaderBranding();
-          refreshAllViews();
-          toast('تمت استعادة النسخة الاحتياطية بالكامل بنجاح! ✓');
-        },
-        'نعم، استرجاع البيانات',
-        false
-      );
-    }
-
-    function handleRestoreBackupFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          applyRestoredData(parsed);
-        } catch (err) {
-          toast('تعذر قراءة ملف النسخة الاحتياطية', true);
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    function openPasteRestoreModal() {
-      document.getElementById('pasteRestoreTextarea').value = '';
-      openModal('modalPasteRestore');
-    }
-
-    function executePasteRestore() {
-      const raw = document.getElementById('pasteRestoreTextarea').value.trim();
-      if (!raw) {
-        toast('الرجاء لصق نص النسخة الاحتياطية أولاً', true);
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        closeModal('modalPasteRestore');
-        applyRestoredData(parsed);
-      } catch (e) {
-        toast('النص الملصوق غير صالح كنسخة احتياطية JSON', true);
-      }
-    }
-
-    function exportExcelCsvReport() {
-      const lines = ['=== دليل العملاء ==='];
-      lines.push(['اسم العميل', 'الهاتف', 'آخر سيارة', 'عدد الزيارات'].join(','));
-      store.customers.forEach(c => {
-        lines.push([`"${c.name.replace(/"/g, '""')}"`, `"${c.phone || ''}"`, `"${(c.lastCar || '').replace(/"/g, '""')}"`, c.visits || 0].join(','));
-      });
-
-      lines.push('');
-      lines.push('=== مخزن قطع الغيار ===');
-      lines.push(['الباركود', 'اسم القطعة', 'القسم', 'السيارات المتوافقة', 'الرف', 'الكمية', 'سعر التوريد', 'سعر التركيب'].join(','));
-      store.inventory.forEach(p => {
-        lines.push([`"${p.barcode}"`, `"${p.name.replace(/"/g, '""')}"`, `"${p.category || ''}"`, `"${(p.compatibleCars || '').replace(/"/g, '""')}"`, `"${(p.shelf || '').replace(/"/g, '""')}"`, p.qty, p.supplyCost, p.clientPrice].join(','));
-      });
-
-      lines.push('');
-      lines.push('=== أوامر الشغل والمدفوعات ===');
-      lines.push(['رقم الأمر', 'التاريخ', 'العميل', 'السيارة', 'الحالة', 'الإجمالي', 'المدفوع', 'المتبقي'].join(','));
-      store.jobCards.forEach(j => {
-        const fin = computeJobFinancials(j);
-        lines.push([`"${j.roNumber}"`, `"${j.date}"`, `"${j.customerName.replace(/"/g, '""')}"`, `"${j.carModel.replace(/"/g, '""')}"`, `"${j.status}"`, fin.grandTotal, fin.paid, fin.remaining].join(','));
-      });
-
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      shareOrDownloadFile(blob, `Michael_Center_Report_${getTodayIso()}.csv`, 'تقرير المخزن والعملاء Excel');
     }
 
     function promptClearDemoData() {
