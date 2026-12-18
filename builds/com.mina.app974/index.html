@@ -203,6 +203,8 @@ button.kpi{cursor:pointer;font:inherit}
 .help-imgs img{width:100%;border:1px solid var(--line2);border-radius:8px;margin-bottom:8px;display:block}
 .mic-hint{font-size:11.5px;color:var(--blue-d);font-weight:700;margin-top:4px;display:none}
 .mic-hint.show{display:block}
+.chk-row{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.chk-row input[type=checkbox]{width:18px;height:18px;min-height:18px;margin:0;flex-shrink:0;accent-color:var(--blue)}
 
 /* =====================================================================
    6) شكل الفاتورة/التقرير (المعاينة والطباعة)
@@ -405,7 +407,8 @@ button.kpi{cursor:pointer;font:inherit}
     </div>
     <div><label class="lbl">تليفون العميل (واتساب)</label><input id="njPhone" type="tel" dir="ltr" placeholder="010XXXXXXXX"></div>
     <div><label class="lbl">رقم اللوحة</label><input id="njPlate" placeholder="مثال: أ ب ج 4521"></div>
-    <div class="full"><label class="lbl">نوع وموديل السيارة *</label><input id="njCar" list="carList" placeholder="مثال: هيونداي إلنترا HD 2019"></div>
+    <div><label class="lbl">نوع وموديل السيارة *</label><input id="njCar" list="carList" placeholder="مثال: هيونداي إلنترا HD 2019"></div>
+    <div><label class="lbl">عداد الكيلومتر (كم)</label><input id="njOdometer" type="number" inputmode="numeric" min="0" dir="ltr" placeholder="مثال: 125000"></div>
     <div class="full">
       <div class="row between" style="margin-bottom:4px">
         <label class="lbl" style="margin:0">شكوى العميل / وصف العطل</label>
@@ -443,7 +446,10 @@ button.kpi{cursor:pointer;font:inherit}
 
   <div class="box" style="margin-bottom:12px">
     <div class="row between" style="margin-bottom:10px">
-      <div id="jeCust" class="sm"></div>
+      <div class="row" style="gap:8px;align-items:center">
+        <div id="jeCust" class="sm"></div>
+        <button type="button" class="btn btn-sm btn-soft-blue" onclick="openEditJobInfo()">✏️ تعديل البيانات</button>
+      </div>
       <div class="seg" id="jeSeg">
         <button type="button" class="r" data-st="قيد الإصلاح" onclick="setJobStatus(this.dataset.st)">🔧 قيد الإصلاح</button>
         <button type="button" class="d" data-st="تم التسليم" onclick="setJobStatus(this.dataset.st)">✅ تم التسليم</button>
@@ -488,11 +494,57 @@ button.kpi{cursor:pointer;font:inherit}
       <div><small id="jeDueLbl" style="color:#fca5a5">المتبقي</small><b id="jeDue" style="color:#f87171"></b></div>
     </div>
     <div class="row">
+      <button type="button" class="btn btn-primary" onclick="commitJobAndClose()">💾 حفظ وإغلاق</button>
       <button type="button" class="btn btn-green grow" onclick="markPaid()">✅ تحصيل الباقي وتسليم</button>
       <button type="button" class="btn btn-gold" onclick="openJobOutput(ui.activeJobId)">🧾 الفاتورة</button>
       <button type="button" class="btn btn-wa" onclick="sendJobWhatsApp(ui.activeJobId)">💬 واتساب</button>
       <button type="button" class="btn btn-soft-red btn-icon" id="jeDeleteBtn" onclick="deleteJob(ui.activeJobId)" title="حذف أمر الشغل">🗑️</button>
     </div>
+  </div>
+</div></div>
+
+<!-- تعديل بيانات العميل والسيارة داخل أمر الشغل -->
+<div id="mEditJobInfo" class="modal top hidden"><div class="sheet">
+  <div class="sheet-head"><h3>✏️ تعديل بيانات العميل والسيارة</h3><button type="button" class="x" onclick="closeModal('mEditJobInfo')">✕</button></div>
+  <div class="form c2">
+    <div class="full"><label class="lbl">اسم العميل *</label><input id="ejiName" autocomplete="off" placeholder="اسم العميل"></div>
+    <div><label class="lbl">تليفون العميل (واتساب)</label><input id="ejiPhone" type="tel" dir="ltr" placeholder="010XXXXXXXX"></div>
+    <div><label class="lbl">رقم اللوحة</label><input id="ejiPlate" placeholder="مثال: أ ب ج 4521"></div>
+    <div><label class="lbl">نوع وموديل السيارة *</label><input id="ejiCar" list="carList" placeholder="مثال: هيونداي إلنترا HD 2019"></div>
+    <div><label class="lbl">عداد الكيلومتر (كم)</label><input id="ejiOdometer" type="number" inputmode="numeric" min="0" dir="ltr" placeholder="مثال: 125000"></div>
+    <div class="full">
+      <label class="chk-row">
+        <input type="checkbox" id="ejiSyncCust" checked>
+        <span>تحديث الاسم ورقم التليفون في سجل العملاء وأوامر الشغل السابقة لهذا العميل أيضاً</span>
+      </label>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-green" onclick="saveEditJobInfo()">✓ حفظ التعديلات</button>
+    <button type="button" class="btn btn-soft" onclick="closeModal('mEditJobInfo')">إلغاء</button>
+  </div>
+</div></div>
+
+<!-- تعديل بيانات عميل من سجل العملاء -->
+<div id="mEditCustomer" class="modal top hidden"><div class="sheet">
+  <div class="sheet-head"><h3>✏️ تعديل بيانات العميل</h3><button type="button" class="x" onclick="closeModal('mEditCustomer')">✕</button></div>
+  <input type="hidden" id="ecId">
+  <div class="form c2">
+    <div class="full"><label class="lbl">اسم العميل *</label><input id="ecName" autocomplete="off" placeholder="اسم العميل"></div>
+    <div><label class="lbl">تليفون العميل (واتساب)</label><input id="ecPhone" type="tel" dir="ltr" placeholder="010XXXXXXXX"></div>
+    <div><label class="lbl">رقم اللوحة</label><input id="ecPlate" placeholder="مثال: أ ب ج 4521"></div>
+    <div><label class="lbl">السيارة (النوع والموديل)</label><input id="ecCar" list="carList" placeholder="مثال: هيونداي إلنترا HD 2019"></div>
+    <div><label class="lbl">آخر قراءة لعداد الكيلومتر (كم)</label><input id="ecOdometer" type="number" inputmode="numeric" min="0" dir="ltr" placeholder="مثال: 125000"></div>
+    <div class="full">
+      <label class="chk-row">
+        <input type="checkbox" id="ecSyncJobs" checked>
+        <span>تحديث الاسم ورقم التليفون في أوامر الشغل المسجلة لهذا العميل أيضاً</span>
+      </label>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-green" onclick="saveCustomerEdit()">✓ حفظ التعديلات</button>
+    <button type="button" class="btn btn-soft" onclick="closeModal('mEditCustomer')">إلغاء</button>
   </div>
 </div></div>
 
@@ -718,6 +770,16 @@ function normAr(s) {
 function todayIso() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 function money(v) { return num(v).toLocaleString('ar-EG', { maximumFractionDigits: 2 }) + ' ' + (store.centerInfo.currency || 'ج.م'); }
 function count(v) { return Number(v || 0).toLocaleString('ar-EG'); }
+function cleanKm(v) {
+  const s = String(v ?? '').replace(/[^\d.]/g, '').trim();
+  if (!s) return '';
+  const n = Math.max(0, Math.round(num(s)));
+  return isFinite(n) ? String(n) : '';
+}
+function kmText(v) {
+  const k = cleanKm(v);
+  return k ? `${count(k)} كم` : '';
+}
 function cleanFileName(s) { return String(s).replace(/[\\/:*?"<>|#&'%]+/g, '-').replace(/\s+/g, '_').slice(0, 80); }
 
 function toast(msg, isErr = false) {
@@ -895,7 +957,7 @@ function normJob(j) {
     id: safeId(j.id, 'job'), roNumber: String(j.roNumber || 'RO-?'), date: String(j.date || todayIso()),
     status: j.status === ST_DONE ? ST_DONE : ST_REPAIR,
     customerName: String(j.customerName || ''), customerPhone: String(j.customerPhone || ''),
-    carModel: String(j.carModel || ''), plateNumber: String(j.plateNumber || ''), complaint: String(j.complaint || ''),
+    carModel: String(j.carModel || ''), plateNumber: String(j.plateNumber || ''), odometer: cleanKm(j.odometer ?? j.mileage ?? ''), complaint: String(j.complaint || ''),
     partsUsed: arr(j.partsUsed).map(p => ({ partId: p.partId, name: String(p.name || ''), qty: num(p.qty), supplyCost: num(p.supplyCost), clientPrice: num(p.clientPrice) })),
     laborItems: arr(j.laborItems).map(l => ({ id: l.id || uid('lb'), desc: String(l.desc || ''), fee: num(l.fee) })),
     paidAmount: num(j.paidAmount), isDemo: !!j.isDemo
@@ -903,7 +965,7 @@ function normJob(j) {
 }
 function normCustomer(c) {
   c = c || {};
-  return { ...c, id: safeId(c.id, 'cust'), name: String(c.name || ''), phone: String(c.phone || ''), lastCar: String(c.lastCar || ''), lastPlate: String(c.lastPlate || ''), isDemo: !!c.isDemo };
+  return { ...c, id: safeId(c.id, 'cust'), name: String(c.name || ''), phone: String(c.phone || ''), lastCar: String(c.lastCar || ''), lastPlate: String(c.lastPlate || ''), lastOdometer: cleanKm(c.lastOdometer ?? ''), isDemo: !!c.isDemo };
 }
 function normalizeStore(s) {
   const d = defaultStore();
@@ -934,12 +996,12 @@ function demoData() {
       { id: 'pt_4', barcode: '622100500104', name: 'زيت موتور تخليقي 5W-30 (4 لتر)', category: 'زيوت وفلاتر', compatibleCars: 'جميع السيارات', shelf: 'ركن الزيوت', qty: 9, minStock: 4, supplyCost: 920, clientPrice: 1120, isDemo: true }
     ],
     customers: [
-      { id: 'cust_1', name: 'أ. كريم محمود', phone: '01001234567', lastCar: 'هيونداي إلنترا HD 2019', lastPlate: 'أ ب ج 4521', isDemo: true },
-      { id: 'cust_2', name: 'د. هاني سامي', phone: '01229876543', lastCar: 'نيسان صني N17 2021', lastPlate: 'س ص ع 8810', isDemo: true }
+      { id: 'cust_1', name: 'أ. كريم محمود', phone: '01001234567', lastCar: 'هيونداي إلنترا HD 2019', lastPlate: 'أ ب ج 4521', lastOdometer: '84500', isDemo: true },
+      { id: 'cust_2', name: 'د. هاني سامي', phone: '01229876543', lastCar: 'نيسان صني N17 2021', lastPlate: 'س ص ع 8810', lastOdometer: '60000', isDemo: true }
     ],
     jobs: [
-      { id: 'job_demo1', roNumber: 'RO-1001', date: today, status: ST_REPAIR, customerName: 'أ. كريم محمود', customerPhone: '01001234567', carModel: 'هيونداي إلنترا HD 2019', plateNumber: 'أ ب ج 4521', complaint: 'صوت صفارة في الفرامل الأمامية عند الضغط + الكشف على العفشة وتغيير زيت المحرك', partsUsed: [{ partId: 'pt_1', name: 'طقم تيل فرامل أمامي', qty: 1, supplyCost: 450, clientPrice: 600 }], laborItems: [{ id: 'lb_1', desc: 'مصنعية فك وتركيب تيل فرامل + فحص عفشة', fee: 200 }], paidAmount: 400, isDemo: true },
-      { id: 'job_demo2', roNumber: 'RO-1002', date: today, status: ST_DONE, customerName: 'د. هاني سامي', customerPhone: '01229876543', carModel: 'نيسان صني N17 2021', plateNumber: 'س ص ع 8810', complaint: 'صيانة دورية 60 ألف كم وتغيير زيت وفلاتر', partsUsed: [{ partId: 'pt_2', name: 'فلتر زيت موتور', qty: 1, supplyCost: 130, clientPrice: 185 }, { partId: 'pt_4', name: 'زيت موتور تخليقي 5W-30 (4 لتر)', qty: 1, supplyCost: 920, clientPrice: 1120 }], laborItems: [{ id: 'lb_2', desc: 'مصنعية صيانة وتغيير زيت وفلاتر', fee: 150 }], paidAmount: 1455, isDemo: true }
+      { id: 'job_demo1', roNumber: 'RO-1001', date: today, status: ST_REPAIR, customerName: 'أ. كريم محمود', customerPhone: '01001234567', carModel: 'هيونداي إلنترا HD 2019', plateNumber: 'أ ب ج 4521', odometer: '84500', complaint: 'صوت صفارة في الفرامل الأمامية عند الضغط + الكشف على العفشة وتغيير زيت المحرك', partsUsed: [{ partId: 'pt_1', name: 'طقم تيل فرامل أمامي', qty: 1, supplyCost: 450, clientPrice: 600 }], laborItems: [{ id: 'lb_1', desc: 'مصنعية فك وتركيب تيل فرامل + فحص عفشة', fee: 200 }], paidAmount: 400, isDemo: true },
+      { id: 'job_demo2', roNumber: 'RO-1002', date: today, status: ST_DONE, customerName: 'د. هاني سامي', customerPhone: '01229876543', carModel: 'نيسان صني N17 2021', plateNumber: 'س ص ع 8810', odometer: '60000', complaint: 'صيانة دورية 60 ألف كم وتغيير زيت وفلاتر', partsUsed: [{ partId: 'pt_2', name: 'فلتر زيت موتور', qty: 1, supplyCost: 130, clientPrice: 185 }, { partId: 'pt_4', name: 'زيت موتور تخليقي 5W-30 (4 لتر)', qty: 1, supplyCost: 920, clientPrice: 1120 }], laborItems: [{ id: 'lb_2', desc: 'مصنعية صيانة وتغيير زيت وفلاتر', fee: 150 }], paidAmount: 1455, isDemo: true }
     ]
   };
 }
@@ -1081,7 +1143,7 @@ function jobCardHtml(j) {
   const done = j.status === ST_DONE;
   return `<article class="jcard ${done ? 'done' : ''}">
     <div class="jcard-top"><span class="ro">${esc(j.roNumber)}</span><span class="badge ${done ? 'b-green' : 'b-amber'}">${esc(j.status)}</span><span class="date">${esc(j.date)}</span></div>
-    <div class="jcard-car">🚗 ${esc(j.carModel)} ${j.plateNumber ? `<span class="plate">${esc(j.plateNumber)}</span>` : ''}</div>
+    <div class="jcard-car">🚗 ${esc(j.carModel)} ${j.plateNumber ? `<span class="plate">${esc(j.plateNumber)}</span>` : ''} ${j.odometer ? `<span class="badge b-gray">🛣️ ${esc(kmText(j.odometer))}</span>` : ''}</div>
     <div class="sm">👤 <b>${esc(j.customerName)}</b> ${j.customerPhone ? `<span class="mono muted">${esc(j.customerPhone)}</span>` : ''}</div>
     ${j.complaint ? `<div class="jcard-fault">📝 ${esc(j.complaint)}</div>` : ''}
     <div class="jcard-money"><span class="sm">الإجمالي: <b>${money(f.total)}</b></span>${payBadge(f)}</div>
@@ -1100,6 +1162,7 @@ function openNewJob(pre = {}) {
   $('njPhone').value = pre.phone || '';
   $('njCar').value = pre.car || '';
   $('njPlate').value = pre.plate || '';
+  $('njOdometer').value = pre.odometer || '';
   $('njComplaint').value = '';
   openModal('mNewJob');
 }
@@ -1113,15 +1176,16 @@ function createJob() {
   const phone = $('njPhone').value.trim();
   const car = $('njCar').value.trim();
   const plate = $('njPlate').value.trim();
+  const odometer = cleanKm($('njOdometer').value);
   if (!name || !car) return toast('اكتب اسم العميل ونوع السيارة على الأقل', true);
   const job = normJob({
     id: uid('job'), roNumber: 'RO-' + store.roCounter++, date: todayIso(),
     timeStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
-    status: ST_REPAIR, customerName: name, customerPhone: phone, carModel: car, plateNumber: plate,
+    status: ST_REPAIR, customerName: name, customerPhone: phone, carModel: car, plateNumber: plate, odometer,
     complaint: $('njComplaint').value.trim(), partsUsed: [], laborItems: [], paidAmount: 0
   });
   store.jobCards.unshift(job);
-  upsertCustomer(name, phone, car, plate);
+  upsertCustomer(name, phone, car, plate, odometer);
   save();
   closeModal('mNewJob');
   ui.jobFilter = 'all';
@@ -1129,8 +1193,8 @@ function createJob() {
   toast('تم فتح أمر الشغل ' + job.roNumber);
   openJob(job.id);
 }
-function upsertCustomer(name, phone, car, plate) {
-  name = (name || '').trim(); phone = (phone || '').trim();
+function upsertCustomer(name, phone, car, plate, odometer = '') {
+  name = (name || '').trim(); phone = (phone || '').trim(); odometer = cleanKm(odometer);
   if (!name) return;
   const ex = store.customers.find(c => (phone && c.phone === phone) || normAr(c.name) === normAr(name));
   if (ex) {
@@ -1138,9 +1202,10 @@ function upsertCustomer(name, phone, car, plate) {
     if (phone) ex.phone = phone;
     if (car) ex.lastCar = car;
     if (plate) ex.lastPlate = plate;
+    if (odometer) ex.lastOdometer = odometer;
     ex.isDemo = false;
   } else {
-    store.customers.unshift({ id: uid('cust'), name, phone, lastCar: car || '', lastPlate: plate || '', isDemo: false });
+    store.customers.unshift({ id: uid('cust'), name, phone, lastCar: car || '', lastPlate: plate || '', lastOdometer: odometer, isDemo: false });
   }
 }
 
@@ -1264,12 +1329,94 @@ function closeJobModal() {
   stopDictation();
   closeModal('mJob');
 }
+function commitJobAndClose() {
+  stopDictation();
+  const j = activeJob();
+  if (j) {
+    j.complaint = $('jeComplaint').value.trim();
+    const rawPaid = $('jePaid').value;
+    if (rawPaid !== '') {
+      j.paidAmount = Math.max(0, num(rawPaid));
+      const f = jobFin(j);
+      if (f.total > 0 && f.due <= 0 && j.status !== ST_DONE) j.status = ST_DONE;
+    }
+    save();
+    renderAll();
+    toast(`تم حفظ بيانات أمر الشغل ${j.roNumber} ✓`);
+  }
+  closeModal('mJob');
+}
+function openEditJobInfo() {
+  const j = activeJob(); if (!j) return;
+  $('ejiName').value = j.customerName || '';
+  $('ejiPhone').value = j.customerPhone || '';
+  $('ejiPlate').value = j.plateNumber || '';
+  $('ejiCar').value = j.carModel || '';
+  $('ejiOdometer').value = j.odometer || '';
+  $('ejiSyncCust').checked = true;
+  openModal('mEditJobInfo');
+}
+function saveEditJobInfo() {
+  const j = activeJob(); if (!j) return;
+  const newName = $('ejiName').value.trim();
+  const newPhone = $('ejiPhone').value.trim();
+  const newPlate = $('ejiPlate').value.trim();
+  const newCar = $('ejiCar').value.trim();
+  const newOdo = cleanKm($('ejiOdometer').value);
+  if (!newName || !newCar) return toast('اكتب اسم العميل ونوع السيارة على الأقل', true);
+
+  const oldName = j.customerName;
+  const oldPhone = j.customerPhone;
+  const syncAll = $('ejiSyncCust').checked;
+
+  j.customerName = newName;
+  j.customerPhone = newPhone;
+  j.plateNumber = newPlate;
+  j.carModel = newCar;
+  j.odometer = newOdo;
+
+  /* تحديث سجل العميل الحالي (بالاسم أو الرقم القديم عشان ما يحصلش تكرار) */
+  const cust = store.customers.find(c =>
+    (oldPhone && c.phone === oldPhone) ||
+    (oldName && normAr(c.name) === normAr(oldName)) ||
+    (newPhone && c.phone === newPhone) ||
+    normAr(c.name) === normAr(newName)
+  );
+  if (cust) {
+    cust.name = newName;
+    cust.phone = newPhone;
+    cust.lastCar = newCar;
+    cust.lastPlate = newPlate;
+    if (newOdo) cust.lastOdometer = newOdo;
+    cust.isDemo = false;
+  } else {
+    upsertCustomer(newName, newPhone, newCar, newPlate, newOdo);
+  }
+
+  /* مزامنة الاسم ورقم التليفون في أوامر الشغل الأخرى لنفس العميل لو الخيار مفعّل */
+  if (syncAll) {
+    store.jobCards.forEach(x => {
+      if (x.id === j.id) return;
+      const same = (oldPhone && x.customerPhone === oldPhone) || (oldName && normAr(x.customerName) === normAr(oldName));
+      if (same) {
+        x.customerName = newName;
+        x.customerPhone = newPhone;
+      }
+    });
+  }
+
+  save();
+  closeModal('mEditJobInfo');
+  renderJobEditor();
+  renderAll();
+  toast('تم حفظ تعديلات بيانات العميل والسيارة ✓');
+}
 function renderJobEditor(full = false) {
   const j = activeJob();
   if (!j) return;
   $('jeRo').textContent = j.roNumber;
   $('jeTitle').textContent = j.carModel + (j.plateNumber ? ' — ' + j.plateNumber : '');
-  $('jeCust').innerHTML = `👤 <b>${esc(j.customerName)}</b> ${j.customerPhone ? `<span class="mono muted">${esc(j.customerPhone)}</span>` : ''}`;
+  $('jeCust').innerHTML = `👤 <b>${esc(j.customerName)}</b> ${j.customerPhone ? `<span class="mono muted">${esc(j.customerPhone)}</span>` : '<span class="xs muted">(بدون رقم)</span>'}${j.odometer ? ` · <span class="badge b-gray">🛣️ ${esc(kmText(j.odometer))}</span>` : ''}`;
   [...$('jeSeg').children].forEach(b => b.classList.toggle('on', b.dataset.st === j.status));
   if (full) $('jeComplaint').value = j.complaint;
 
@@ -1640,15 +1787,63 @@ function renderCustomers() {
     const visits = customerJobs(c).length;
     return `<div class="item">
       <div><div class="item-title">${esc(c.name)}</div>
-        <div class="item-meta">${c.phone ? `<span class="mono">${esc(c.phone)}</span>` : ''}${c.lastCar ? `<span>🚗 ${esc(c.lastCar)}</span>` : ''}${c.lastPlate ? `<span class="plate">${esc(c.lastPlate)}</span>` : ''}</div></div>
+        <div class="item-meta">${c.phone ? `<span class="mono">${esc(c.phone)}</span>` : '<span class="muted">بدون رقم</span>'}${c.lastCar ? `<span>🚗 ${esc(c.lastCar)}</span>` : ''}${c.lastPlate ? `<span class="plate">${esc(c.lastPlate)}</span>` : ''}${c.lastOdometer ? `<span>🛣️ ${esc(kmText(c.lastOdometer))}</span>` : ''}</div></div>
       <div class="item-side"><span class="badge b-blue">${count(visits)} زيارة</span></div>
       <div class="item-actions">
         <button type="button" class="btn btn-sm btn-soft-blue" onclick="newJobForCustomer('${c.id}')">＋ أمر شغل جديد</button>
+        <button type="button" class="btn btn-sm btn-soft-green" onclick="openEditCustomer('${c.id}')">✏️ تعديل البيانات</button>
         ${visits ? `<button type="button" class="btn btn-sm btn-soft" onclick="showCustomerJobs('${c.id}')">📋 زياراته</button>` : ''}
         ${c.phone ? `<button type="button" class="btn btn-sm btn-wa btn-icon" onclick="custWhatsApp('${c.id}')" title="واتساب">💬</button>` : ''}
         <button type="button" class="btn btn-sm btn-soft-red btn-icon" onclick="deleteCustomer('${c.id}')" title="إزالة العميل من القائمة">🗑️</button>
       </div></div>`;
   }).join('') : `<div class="empty">مفيش عملاء مطابقين</div>`;
+}
+function openEditCustomer(id) {
+  const c = store.customers.find(x => x.id === id); if (!c) return;
+  $('ecId').value = c.id;
+  $('ecName').value = c.name || '';
+  $('ecPhone').value = c.phone || '';
+  $('ecCar').value = c.lastCar || '';
+  $('ecPlate').value = c.lastPlate || '';
+  $('ecOdometer').value = c.lastOdometer || '';
+  $('ecSyncJobs').checked = true;
+  openModal('mEditCustomer');
+}
+function saveCustomerEdit() {
+  const id = $('ecId').value;
+  const c = store.customers.find(x => x.id === id); if (!c) return;
+  const newName = $('ecName').value.trim();
+  const newPhone = $('ecPhone').value.trim();
+  const newCar = $('ecCar').value.trim();
+  const newPlate = $('ecPlate').value.trim();
+  const newOdo = cleanKm($('ecOdometer').value);
+  if (!newName) return toast('اكتب اسم العميل', true);
+
+  const oldName = c.name;
+  const oldPhone = c.phone;
+  const syncJobs = $('ecSyncJobs').checked;
+
+  c.name = newName;
+  c.phone = newPhone;
+  c.lastCar = newCar;
+  c.lastPlate = newPlate;
+  c.lastOdometer = newOdo;
+  c.isDemo = false;
+
+  if (syncJobs) {
+    store.jobCards.forEach(j => {
+      const same = (oldPhone && j.customerPhone === oldPhone) || (oldName && normAr(j.customerName) === normAr(oldName));
+      if (same) {
+        j.customerName = newName;
+        j.customerPhone = newPhone;
+      }
+    });
+  }
+
+  save();
+  closeModal('mEditCustomer');
+  renderAll();
+  toast('تم حفظ تعديلات بيانات العميل ✓');
 }
 function deleteCustomer(id) {
   const c = store.customers.find(x => x.id === id); if (!c) return;
@@ -1764,7 +1959,7 @@ function buildJobDoc(j) {
   j.laborItems.forEach(l => rows.push([count(n++), l.desc + (l.desc.includes('مصنعية') ? '' : ' (مصنعية)'), count(1), money(l.fee), { v: money(l.fee), b: true }]));
   const doc = {
     title: 'فاتورة صيانة', ref: `${j.roNumber}  |  ${j.date}`,
-    info: [['العميل', j.customerName], ['التليفون', j.customerPhone || '-'], ['السيارة', j.carModel], ['اللوحة', j.plateNumber || '-'], ['حالة السيارة', j.status], ['حالة الدفع', payLabel]],
+    info: [['العميل', j.customerName], ['التليفون', j.customerPhone || '-'], ['السيارة', j.carModel], ['اللوحة', j.plateNumber || '-'], ['عداد الكيلومتر', j.odometer ? kmText(j.odometer) : '-'], ['التاريخ', j.date], ['حالة السيارة', j.status], ['حالة الدفع', payLabel]],
     note: j.complaint ? { label: 'وصف العطل / شكوى العميل', text: j.complaint } : null,
     table: {
       cols: [{ h: '#', w: .07, align: 'center' }, { h: 'البيان', w: .45 }, { h: 'الكمية', w: .1, align: 'center' }, { h: 'السعر', w: .18 }, { h: 'الإجمالي', w: .2 }],
@@ -1779,7 +1974,9 @@ function buildJobDoc(j) {
   };
   let text = `🔧 *${c.centerName}*\n👨‍🔧 إدارة ${c.managerName}\n`;
   if (c.phone) text += `📞 ${c.phone}\n`;
-  text += `───────────────\n📄 *فاتورة:* ${j.roNumber} | ${j.date}\n👤 *العميل:* ${j.customerName}\n🚗 *السيارة:* ${j.carModel}${j.plateNumber ? ' (' + j.plateNumber + ')' : ''}\n📌 *الحالة:* ${j.status}\n`;
+  text += `───────────────\n📄 *فاتورة:* ${j.roNumber} | ${j.date}\n👤 *العميل:* ${j.customerName}\n🚗 *السيارة:* ${j.carModel}${j.plateNumber ? ' (' + j.plateNumber + ')' : ''}\n`;
+  if (j.odometer) text += `🛣️ *عداد الكيلومتر:* ${kmText(j.odometer)}\n`;
+  text += `📌 *الحالة:* ${j.status}\n`;
   if (j.complaint) text += `📝 *العطل:* ${j.complaint}\n`;
   text += `───────────────\n`;
   j.partsUsed.forEach(p => text += `▫️ ${p.name} (${count(p.qty)} × ${money(p.clientPrice)}) = *${money(p.qty * p.clientPrice)}*\n`);
