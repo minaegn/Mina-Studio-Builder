@@ -7,7 +7,7 @@
 <title>مركز مايكل لصيانة السيارات</title>
 <style>
 /* =====================================================================
-   1) الألوان والأساسيات — الملف مستقل 100% بدون أي روابط خارجية
+   1) الألوان والأساسيات — الملف مستقل 100% أوفلاين بدون أي روابط خارجية
    ===================================================================== */
 :root{
   --navy:#0f172a; --navy2:#1e293b; --gold:#f59e0b; --gold2:#fbbf24;
@@ -79,9 +79,12 @@ main{padding:14px 0 10px}
 .btn-icon{min-width:44px;padding:0 10px}
 .btn.btn-sm.btn-icon{min-width:36px;padding:0 8px}
 .btn[disabled]{opacity:.55;pointer-events:none}
+.btn-mic{background:#eef2ff;color:#1d4ed8;border:1.5px solid #93c5fd}
+.btn-mic.rec{background:#dc2626;color:#fff;border-color:#dc2626;animation:micpulse 1s infinite}
+@keyframes micpulse{0%,100%{opacity:1}50%{opacity:.65}}
 
 input,select,textarea{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;background:#fff;outline:none;font-size:15px}
-textarea{min-height:84px;resize:vertical;line-height:1.6}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
 .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
 .form{display:grid;grid-template-columns:1fr;gap:12px}
@@ -126,7 +129,7 @@ button.kpi{cursor:pointer;font:inherit}
 .jcard-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .jcard-top .date{margin-inline-start:auto;font-size:12px;color:var(--muted)}
 .jcard-car{font-size:16px;font-weight:800;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.jcard-fault{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;color:#334155;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.jcard-fault{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;color:#334155;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
 .jcard-money{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
 .jcard-actions{display:flex;gap:6px}
 .jcard-actions .btn:first-child{flex:1}
@@ -152,10 +155,19 @@ button.kpi{cursor:pointer;font:inherit}
    5) النوافذ المنبثقة
    ===================================================================== */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.7);display:flex;align-items:flex-end;justify-content:center}
+.modal.top{z-index:130}
 @media(min-width:700px){.modal{align-items:center;padding:16px}}
-.sheet{background:#fff;width:100%;max-width:620px;max-height:94vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--sh2);animation:up .18s ease-out}
+.sheet{background:#fff;width:100%;max-width:620px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--sh2);animation:up .18s ease-out}
 @media(min-width:700px){.sheet{border-radius:18px}}
 .sheet.xl{max-width:980px} .sheet.sm{max-width:440px}
+.sheet.flex-col{display:flex;flex-direction:column;height:88vh;max-height:88vh;overflow:hidden;padding:0}
+.sheet.flex-col .sheet-head{margin:0;position:static;flex-shrink:0}
+.cat-top{padding:12px 16px 10px;border-bottom:1px solid var(--line);background:#f8fafc;flex-shrink:0}
+.cat-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
+.cat-item{width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-weight:700;font-size:14.5px;transition:border-color .12s,background .12s}
+.cat-item:active,.cat-item:hover{border-color:var(--blue);background:var(--blue-s)}
+.cat-item.selected{border-color:var(--green);background:var(--green-s)}
+
 @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-16px -16px 14px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:-16px;background:#fff;z-index:3}
 .sheet-head h3{margin:0;font-size:16px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -182,17 +194,15 @@ button.kpi{cursor:pointer;font:inherit}
 .addrow{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;margin-bottom:8px}
 .addrow.labor{grid-template-columns:minmax(0,1fr) 88px auto}
 .addrow select,.addrow input{min-width:0}
-.suggest{position:relative}
-.suggest-list{position:absolute;top:100%;left:0;right:0;z-index:5;background:#fff;border:1.5px solid var(--blue);border-radius:10px;margin-top:4px;max-height:250px;overflow-y:auto;box-shadow:var(--sh2)}
-.suggest-list div{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-size:14px}
-.suggest-list div:hover{background:var(--blue-s)}
 .out-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
-@media(min-width:620px){.out-btns{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:680px){.out-btns{grid-template-columns:repeat(5,1fr)}}
 .preview{border:1px solid var(--line2);border-radius:12px;padding:10px;background:#e2e8f0;overflow-x:auto}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:300;background:var(--navy);color:#fff;border-right:4px solid var(--gold2);padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--sh2);max-width:92vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1} .toast.err{background:#7f1d1d;border-right-color:#f87171}
 @media(min-width:900px){.toast{bottom:24px}}
 .help-imgs img{width:100%;border:1px solid var(--line2);border-radius:8px;margin-bottom:8px;display:block}
+.mic-hint{font-size:11.5px;color:var(--blue-d);font-weight:700;margin-top:4px;display:none}
+.mic-hint.show{display:block}
 
 /* =====================================================================
    6) شكل الفاتورة/التقرير (المعاينة والطباعة)
@@ -314,7 +324,7 @@ button.kpi{cursor:pointer;font:inherit}
           <input type="date" id="repTo" onchange="renderReports()" style="max-width:170px">
         </div>
         <div id="repKpis" class="kpis"></div>
-        <button type="button" class="btn btn-navy w100" onclick="openReportOutput()">🖨️ طباعة / حفظ PDF / صورة للتقرير ده</button>
+        <button type="button" class="btn btn-navy w100" onclick="openReportOutput()">🖨️ طباعة / حفظ PDF / مشاركة التقرير ده</button>
       </div>
       <div class="table-wrap">
         <table class="tbl"><thead id="repHead"></thead><tbody id="repBody"></tbody></table>
@@ -363,6 +373,7 @@ button.kpi{cursor:pointer;font:inherit}
             <label class="btn btn-soft-blue" style="cursor:pointer">📲 استيراد جهات اتصال الهاتف (.vcf)
               <input type="file" accept=".vcf,text/vcard,text/x-vcard" class="hidden" onchange="importVcf(event)">
             </label>
+            <button type="button" class="btn btn-soft-red" id="clearContactsBtn" onclick="clearPhoneContacts()">🗑️ مسح جهات الاتصال المستوردة</button>
             <button type="button" class="btn btn-soft-red" onclick="clearDemo()">🧹 مسح البيانات التجريبية</button>
             <button type="button" class="btn btn-soft" onclick="loadDemo()">🔄 إضافة بيانات تجريبية</button>
           </div>
@@ -376,14 +387,14 @@ button.kpi{cursor:pointer;font:inherit}
   <nav class="tabs-mob" id="mobTabs"></nav>
 </div>
 
-<!-- منطقة الطباعة (تظهر عند الطباعة فقط) -->
+<!-- منطقة الطباعة (تظهر عند الطباعة من المتصفح) -->
 <div id="printArea"></div>
 
 <!-- ===================== النوافذ ===================== -->
 
 <!-- استقبال سيارة -->
 <div id="mNewJob" class="modal hidden"><div class="sheet">
-  <div class="sheet-head"><h3>🚗 استقبال سيارة جديدة</h3><button type="button" class="x" onclick="closeModal('mNewJob')">✕</button></div>
+  <div class="sheet-head"><h3>🚗 استقبال سيارة جديدة</h3><button type="button" class="x" onclick="closeNewJob()">✕</button></div>
   <div class="form c2">
     <div class="full">
       <div class="row between" style="margin-bottom:4px">
@@ -395,16 +406,23 @@ button.kpi{cursor:pointer;font:inherit}
     <div><label class="lbl">تليفون العميل (واتساب)</label><input id="njPhone" type="tel" dir="ltr" placeholder="010XXXXXXXX"></div>
     <div><label class="lbl">رقم اللوحة</label><input id="njPlate" placeholder="مثال: أ ب ج 4521"></div>
     <div class="full"><label class="lbl">نوع وموديل السيارة *</label><input id="njCar" list="carList" placeholder="مثال: هيونداي إلنترا HD 2019"></div>
-    <div class="full"><label class="lbl">شكوى العميل / وصف العطل</label><textarea id="njComplaint" rows="3" placeholder="اكتب تفاصيل العطل أو الصيانة المطلوبة..."></textarea></div>
+    <div class="full">
+      <div class="row between" style="margin-bottom:4px">
+        <label class="lbl" style="margin:0">شكوى العميل / وصف العطل</label>
+        <button type="button" id="njMicBtn" class="btn btn-sm btn-mic" onclick="toggleDictation('njComplaint','njMicBtn','njMicHint')">🎤 إملاء بالصوت</button>
+      </div>
+      <textarea id="njComplaint" rows="4" placeholder="اكتب تفاصيل العطل أو اضغط «إملاء بالصوت» وتكلم للتحويل لكتابة..."></textarea>
+      <div id="njMicHint" class="mic-hint"></div>
+    </div>
   </div>
   <div class="sheet-foot">
     <button type="button" class="btn btn-primary" onclick="createJob()">✓ فتح أمر الشغل</button>
-    <button type="button" class="btn btn-soft" onclick="closeModal('mNewJob')">إلغاء</button>
+    <button type="button" class="btn btn-soft" onclick="closeNewJob()">إلغاء</button>
   </div>
 </div></div>
 
 <!-- اختيار عميل -->
-<div id="mContacts" class="modal hidden"><div class="sheet">
+<div id="mContacts" class="modal top hidden"><div class="sheet">
   <div class="sheet-head"><h3>📇 اختيار عميل</h3><button type="button" class="x" onclick="closeModal('mContacts')">✕</button></div>
   <div class="row" style="margin-bottom:10px">
     <button type="button" id="pbNativeBtn" class="btn btn-sm btn-primary hidden" onclick="pickNativeContact()">📱 من جهات اتصال الموبايل</button>
@@ -420,7 +438,7 @@ button.kpi{cursor:pointer;font:inherit}
 <div id="mJob" class="modal hidden"><div class="sheet xl">
   <div class="sheet-head">
     <div class="row" style="min-width:0;flex-wrap:nowrap"><span id="jeRo" class="ro"></span><h3 id="jeTitle"></h3></div>
-    <button type="button" class="x" onclick="closeModal('mJob')">✕</button>
+    <button type="button" class="x" onclick="closeJobModal()">✕</button>
   </div>
 
   <div class="box" style="margin-bottom:12px">
@@ -431,8 +449,12 @@ button.kpi{cursor:pointer;font:inherit}
         <button type="button" class="d" data-st="تم التسليم" onclick="setJobStatus(this.dataset.st)">✅ تم التسليم</button>
       </div>
     </div>
-    <label class="lbl">شكوى العميل / وصف العطل</label>
-    <textarea id="jeComplaint" rows="2" onchange="setJobComplaint(this.value)"></textarea>
+    <div class="row between" style="margin-bottom:4px">
+      <label class="lbl" style="margin:0">شكوى العميل / وصف العطل</label>
+      <button type="button" id="jeMicBtn" class="btn btn-sm btn-mic" onclick="toggleDictation('jeComplaint','jeMicBtn','jeMicHint')">🎤 إملاء بالصوت</button>
+    </div>
+    <textarea id="jeComplaint" rows="3" placeholder="اكتب وصف العطل أو اضغط إملاء بالصوت..." oninput="setJobComplaint(this.value)"></textarea>
+    <div id="jeMicHint" class="mic-hint"></div>
   </div>
 
   <div class="grid-2">
@@ -447,11 +469,13 @@ button.kpi{cursor:pointer;font:inherit}
     </div>
     <div class="box">
       <div class="box-title"><span>🔧 المصنعية وبنود الصيانة</span></div>
-      <div class="chips" id="laborPresets" style="margin-bottom:8px"></div>
+      <div style="margin-bottom:8px">
+        <select id="jeLaborPreset" onchange="onLaborPresetChange(this.value)"></select>
+      </div>
       <div class="addrow labor">
-        <input id="jeLaborDesc" placeholder="وصف الشغلانة">
-        <input id="jeLaborFee" type="number" inputmode="decimal" min="0" placeholder="المبلغ" style="text-align:center">
-        <button type="button" class="btn btn-sm btn-gold" onclick="addLabor()">＋</button>
+        <input id="jeLaborDesc" placeholder="وصف الشغلانة أو اختر من القائمة فوق">
+        <input id="jeLaborFee" type="number" inputmode="decimal" min="0" placeholder="السعر" style="text-align:center">
+        <button type="button" class="btn btn-sm btn-gold" onclick="addLabor()">＋ إضافة</button>
       </div>
       <div id="jeLabor"></div>
     </div>
@@ -467,7 +491,7 @@ button.kpi{cursor:pointer;font:inherit}
       <button type="button" class="btn btn-green grow" onclick="markPaid()">✅ تحصيل الباقي وتسليم</button>
       <button type="button" class="btn btn-gold" onclick="openJobOutput(ui.activeJobId)">🧾 الفاتورة</button>
       <button type="button" class="btn btn-wa" onclick="sendJobWhatsApp(ui.activeJobId)">💬 واتساب</button>
-      <button type="button" class="btn btn-soft-red btn-icon" onclick="deleteJob(ui.activeJobId)" title="حذف الأمر">🗑️</button>
+      <button type="button" class="btn btn-soft-red btn-icon" id="jeDeleteBtn" onclick="deleteJob(ui.activeJobId)" title="حذف أمر الشغل">🗑️</button>
     </div>
   </div>
 </div></div>
@@ -481,15 +505,20 @@ button.kpi{cursor:pointer;font:inherit}
       <label class="lbl">الباركود / الكود (اتركه فاضي وهيتعمل كود تلقائي)</label>
       <div class="row" style="flex-wrap:nowrap">
         <input id="peBarcode" dir="ltr" autocomplete="off" placeholder="امسح أو اكتب الكود">
-        <button type="button" class="btn btn-navy btn-icon" onclick="openCamera('part')">📷</button>
+        <button type="button" class="btn btn-navy btn-icon" onclick="openCamera('part')" title="مسح بالكاميرا">📷</button>
       </div>
     </div>
-    <div><label class="lbl">القسم</label><select id="peCategory" onchange="if(document.activeElement!==$('peName'))hideSuggest()"></select></div>
-    <div class="suggest">
-      <label class="lbl">اسم القطعة * <span class="xs">(اكتب وهتظهر اقتراحات من الكتالوج)</span></label>
-      <input id="peName" autocomplete="off" placeholder="مثال: تيل، فلتر، مساعد..." oninput="suggestCatalog()" onfocus="suggestCatalog()" onblur="setTimeout(hideSuggest,150)">
-      <div id="peSuggest" class="suggest-list hidden"></div>
+    <div class="full">
+      <div class="row between" style="margin-bottom:4px">
+        <label class="lbl" style="margin:0">اسم القطعة *</label>
+        <button type="button" class="btn btn-sm btn-primary" onclick="openCatalogPicker()">📚 اختر / غيّر من مكتبة القطع</button>
+      </div>
+      <div class="row" style="flex-wrap:nowrap">
+        <input id="peName" autocomplete="off" placeholder="اختر من المكتبة فوق أو اكتب اسم القطعة يدوياً">
+        <button type="button" class="btn btn-soft btn-icon" onclick="clearPartName()" title="مسح الاسم">✕</button>
+      </div>
     </div>
+    <div class="full"><label class="lbl">القسم</label><select id="peCategory"></select></div>
     <div class="full"><label class="lbl">السيارات المتوافقة</label><input id="peCars" list="carList" placeholder="مثال: هيونداي إلنترا / كيا سيراتو / جميع السيارات"></div>
     <div><label class="lbl">مكان الرف</label><input id="peShelf" placeholder="مثال: رف A - 2"></div>
     <div><label class="lbl">حد التنبيه (نواقص)</label><input id="peMin" type="number" inputmode="numeric" min="0" style="text-align:center"></div>
@@ -502,6 +531,23 @@ button.kpi{cursor:pointer;font:inherit}
     <button type="button" class="btn btn-green" onclick="savePart()">✓ حفظ الصنف</button>
     <button type="button" class="btn btn-soft" onclick="closeModal('mPart')">إلغاء</button>
   </div>
+</div></div>
+
+<!-- مكتبة قطع الغيار القياسية (نافذة مستقلة كاملة الطول وسلسة) -->
+<div id="mCatalog" class="modal top hidden"><div class="sheet flex-col">
+  <div class="sheet-head">
+    <h3>📚 مكتبة قطع الغيار القياسية</h3>
+    <button type="button" class="x" onclick="closeModal('mCatalog')">✕</button>
+  </div>
+  <div class="cat-top">
+    <div class="row" style="flex-wrap:nowrap;margin-bottom:8px">
+      <input id="catSearch" type="search" autocomplete="off" placeholder="🔍 ابحث باسم القطعة (مثال: تيل، فلتر، مساعد، حساس)..." oninput="renderCatalogList()">
+      <button type="button" class="btn btn-soft btn-icon" onclick="clearCatalogSearch()" title="مسح البحث">✕</button>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div id="catResultCount" class="xs muted" style="margin-top:6px"></div>
+  </div>
+  <div id="catList" class="cat-body"></div>
 </div></div>
 
 <!-- توريد كمية -->
@@ -520,13 +566,14 @@ button.kpi{cursor:pointer;font:inherit}
   </div>
 </div></div>
 
-<!-- المعاينة: طباعة / PDF / صورة / واتساب -->
+<!-- المعاينة: طباعة / PDF / مشاركة PDF / صورة / واتساب -->
 <div id="mOut" class="modal hidden"><div class="sheet xl">
   <div class="sheet-head"><h3 id="outTitle">🧾 معاينة</h3><button type="button" class="x" onclick="closeModal('mOut')">✕</button></div>
   <div class="out-btns">
     <button type="button" class="btn btn-navy" data-out onclick="outPrint()">🖨️ طباعة</button>
-    <button type="button" class="btn btn-red" data-out onclick="outPdf()">📄 حفظ PDF</button>
-    <button type="button" class="btn btn-primary" data-out onclick="outImage()">🖼️ حفظ صورة</button>
+    <button type="button" class="btn btn-red" data-out onclick="outPdf(false)">📄 حفظ PDF</button>
+    <button type="button" class="btn btn-gold" data-out onclick="outPdf(true)">📤 مشاركة PDF</button>
+    <button type="button" class="btn btn-primary" data-out onclick="outImage(false)">🖼️ حفظ صورة</button>
     <button type="button" class="btn btn-wa" id="outWaBtn" onclick="outWhatsApp()">💬 واتساب</button>
   </div>
   <div id="outApkNote" class="banner info hidden" style="font-weight:600"></div>
@@ -542,26 +589,21 @@ button.kpi{cursor:pointer;font:inherit}
     <button type="button" class="btn btn-wa" onclick="bkShare()">📤 مشاركة / واتساب</button>
     <button type="button" class="btn btn-gold" onclick="bkCopy()">📋 نسخ الكود</button>
   </div>
-  <p class="xs muted">لو حفظ الملف ما اشتغلش جوه التطبيق: استخدم «نسخ الكود» والصقه في رسالة لنفسك على واتساب — وتقدر ترجعه بعدين من «استرجاع نسخة».</p>
+  <p class="xs muted">لو حفظ الملف ما اشتغلش على جهازك: استخدم «نسخ الكود» والصقه في رسالة لنفسك على واتساب — وتقدر ترجعه بعدين من «استرجاع نسخة».</p>
   <details><summary class="sm" style="cursor:pointer">عرض كود النسخة</summary>
     <textarea id="bkText" dir="ltr" rows="6" readonly style="margin-top:8px;font-size:12px"></textarea>
   </details>
 </div></div>
 
-<!-- مساعدة لو الحفظ ما اشتغلش داخل APK -->
-<div id="mHelp" class="modal hidden"><div class="sheet">
-  <div class="sheet-head"><h3>📄 الملف اتجهز</h3><button type="button" class="x" onclick="closeModal('mHelp')">✕</button></div>
-  <p class="sm" style="margin-top:0">لو لقيت الملف في <b>التنزيلات (Downloads)</b> يبقى تمام ✓<br>لو ما لقيتوش: البرنامج اللي اتعمل بيه الـ APK بيمنع حفظ الملفات. تقدر وقتها:</p>
-  <ul class="sm" style="margin-top:0;padding-inline-start:20px">
-    <li>تبعت الفاتورة بزر <b>واتساب</b> (شغال دايماً).</li>
-    <li>تعمل <b>لقطة شاشة</b> للصورة اللي تحت.</li>
-    <li>تفعّل خيار <b>Download / File support</b> في برنامج تحويل الـ APK وتعيد بناء التطبيق.</li>
-  </ul>
+<!-- مساعدة لو الحفظ ما اشتغلش داخل APK قديم -->
+<div id="mHelp" class="modal top hidden"><div class="sheet">
+  <div class="sheet-head"><h3>📄 الفاتورة جاهزة</h3><button type="button" class="x" onclick="closeModal('mHelp')">✕</button></div>
+  <p class="sm" style="margin-top:0">لو لقيت الملف في <b>التنزيلات (Downloads)</b> يبقى تمام ✓<br>ولو ما ظهرش: اضغط مطولاً على الصورة اللي تحت أو خد لها <b>لقطة شاشة</b>، أو استخدم زر <b>واتساب</b> أو <b>مشاركة PDF</b>.</p>
   <div id="helpImgs" class="help-imgs"></div>
 </div></div>
 
 <!-- الكاميرا -->
-<div id="mCam" class="modal hidden"><div class="sheet sm">
+<div id="mCam" class="modal top hidden"><div class="sheet sm">
   <div class="sheet-head"><h3>📷 مسح الباركود</h3><button type="button" class="x" onclick="closeCamera()">✕</button></div>
   <div style="background:#0f172a;border-radius:12px;min-height:220px;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:12px;overflow:hidden">
     <video id="camVideo" autoplay playsinline muted class="hidden" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px"></video>
@@ -571,7 +613,7 @@ button.kpi{cursor:pointer;font:inherit}
 </div></div>
 
 <!-- تأكيد -->
-<div id="mConfirm" class="modal hidden"><div class="sheet sm">
+<div id="mConfirm" class="modal top hidden"><div class="sheet sm">
   <div class="sheet-head"><h3 id="cfTitle">تأكيد</h3><button type="button" class="x" onclick="closeModal('mConfirm')">✕</button></div>
   <p id="cfText" class="sm" style="margin-top:0;font-weight:600;white-space:pre-line"></p>
   <div class="sheet-foot">
@@ -586,20 +628,21 @@ button.kpi{cursor:pointer;font:inherit}
 <script>
 'use strict';
 /* =========================================================================
-   ملاحظة لمن يبني الـ APK (اختياري):
-   لو غلاف الأندرويد عرّف جسر JavaScript باسم "Android" فيه:
-     Android.saveFile(base64, fileName, mimeType)  ← لحفظ الـ PDF/الصورة/النسخة
-     Android.print()                                ← لفتح شاشة الطباعة
-     Android.pickContact() ثم يستدعي window.onAndroidContactPicked(name, phone)
-   البرنامج هيستخدمها تلقائياً. من غيرها بيستخدم أفضل طريقة متاحة.
+   دعم كامل لجسر Mina APK Studio v1.3 (window.MinaNative):
+     MinaNative.saveBase64File(base64, fileName, mimeType)
+     MinaNative.shareBase64File(base64, fileName, mimeType)
+     MinaNative.openUrl(url)
+   وكذلك توافق كامل مع window.Android والمتصفح العادي على الكمبيوتر والموبايل.
    ========================================================================= */
 
-const DB_KEY = 'michael_auto_center_final_v3';   // نفس مفتاح النسخة القديمة عشان بياناتك تفضل زي ما هي
+const DB_KEY = 'michael_auto_center_final_v3'; // نفس المفتاح للحفاظ على كل بياناتك السابقة
 const ST_REPAIR = 'قيد الإصلاح';
 const ST_DONE = 'تم التسليم';
 const DEFAULT_CENTER = { centerName: 'مركز مايكل لصيانة السيارات', managerName: 'م. مايكل إسحاق', phone: '', address: '', currency: 'ج.م' };
 const UA = navigator.userAgent || '';
-const IS_WEBVIEW = /Android/i.test(UA) && (/; wv\)/.test(UA) || /Version\/\d[\d.]* Chrome\//.test(UA));
+function isAndroidWebView() {
+  return !!(window.MinaNative || window.Android || /; wv\)/i.test(UA) || (/\bAndroid\b/i.test(UA) && /\bVersion\/\d+\.\d+\b/i.test(UA)));
+}
 
 /* ---------------- كتالوج المسميات القياسية ---------------- */
 const CATALOG_BY_CAT = {
@@ -615,7 +658,27 @@ const CATALOG_BY_CAT = {
 const CATEGORIES = Object.keys(CATALOG_BY_CAT);
 const STANDARD_CATALOG = CATEGORIES.flatMap(cat => CATALOG_BY_CAT[cat].map(name => ({ name, category: cat })));
 const CAR_MODELS = ['هيونداي إلنترا','هيونداي أكسنت','هيونداي توسان','كيا سيراتو','كيا سبورتاج','كيا ريو','نيسان صني N17','نيسان سنترا','تويوتا كورولا','تويوتا ياريس','شيفروليه أوبترا','شيفروليه أفيو','شيفروليه لانوس','ميتسوبيشي لانسر شارك','ميتسوبيشي لانسر بومة','رينو لوجان','رينو سانديرو','رينو ميجان','بيجو 301','بيجو 508','فيات تيبو','إم جي 5','إم جي ZS','شيري أريزو 5','شيري تيجو','بي واي دي F3','أوبل أسترا','سكودا أوكتافيا','فولكس فاجن باسات','سوزوكي سويفت','جميع السيارات'];
-const LABOR_PRESETS = [['مصنعية صيانة عامة', 250], ['تغيير زيت وفلاتر', 100], ['كشف كمبيوتر أعطال', 250]];
+
+/* أهم 16 بند مصنعية وصيانة قياسية (بدون أسعار — التسعير حر حسب كل سيارة) */
+const LABOR_PRESETS = [
+  'كشف كمبيوتر وفحص أعطال',
+  'صيانة دورية وتغيير زيت وفلاتر',
+  'فك وتركيب تيل فرامل (أمامي أو خلفي)',
+  'فك وتركيب طنابير فرامل + تيل',
+  'فحص وصيانة عفشة كاملة',
+  'تغيير مساعدين أو بطاحات',
+  'تغيير مقصات أو بيض مقصات',
+  'تغيير طقم سير كاتينة وشدادات',
+  'تغيير سير مجموعة وبلية شداد',
+  'تغيير بوجيهات وتنظيف بوابة ورشاشات',
+  'صيانة دورة تبريد / طلمبة مياه / ريداتير',
+  'تغيير طقم دبرياج كامل',
+  'تغيير كوبلن أو بلية عجل',
+  'شحن فريون وصيانة تكييف',
+  'كهرباء عامة (بطارية / دينامو / مارش)',
+  'خدمات صيانة أخرى'
+];
+
 const TABS = [
   { id: 'jobs', icon: '🔧', label: 'أوامر الشغل', short: 'الشغل' },
   { id: 'store', icon: '📦', label: 'المخزن', short: 'المخزن' },
@@ -627,8 +690,10 @@ const TABS = [
 let store = null;
 const ui = {
   tab: 'jobs', jobFilter: 'all', storeFilter: 'all', repMode: 'today',
-  activeJobId: null, out: null, backup: null, contacts: [], suggest: [],
+  activeJobId: null, out: null, backup: null, contacts: [],
+  catFilter: 'الكل',
   cam: { ctx: 'store', stream: null, timer: null },
+  dict: { rec: null, activeTarget: null, btnId: null, hintId: null, baseText: '' },
   demoHidden: false, backupHidden: false, busy: false
 };
 
@@ -642,6 +707,14 @@ const sum = (list, fn) => arr(list).reduce((s, x) => s + fn(x), 0);
 const uid = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const safeId = (id, p) => (typeof id === 'string' && /^[\w-]+$/.test(id)) ? id : uid(p);
 function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function normAr(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .trim();
+}
 function todayIso() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 function money(v) { return num(v).toLocaleString('ar-EG', { maximumFractionDigits: 2 }) + ' ' + (store.centerInfo.currency || 'ج.م'); }
 function count(v) { return Number(v || 0).toLocaleString('ar-EG'); }
@@ -652,7 +725,7 @@ function toast(msg, isErr = false) {
   t.textContent = msg;
   t.className = 'toast show' + (isErr ? ' err' : '');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.className = 'toast', 3200);
+  toast._t = setTimeout(() => t.className = 'toast', 3400);
 }
 function openModal(id) { $(id).classList.remove('hidden'); }
 function closeModal(id) { $(id).classList.add('hidden'); }
@@ -675,12 +748,117 @@ async function copyText(text) {
     ta.remove(); return ok;
   } catch (e) { return false; }
 }
+function openExternalUrl(url) {
+  if (!url) return;
+  try {
+    if (window.MinaNative && typeof window.MinaNative.openUrl === 'function') {
+      window.MinaNative.openUrl(url);
+      return;
+    }
+  } catch (e) {}
+  if (isAndroidWebView()) {
+    const a = document.createElement('a');
+    a.href = url; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+  } else {
+    window.open(url, '_blank', 'noopener');
+  }
+}
 function openWhatsApp(phone, text) {
   let p = String(phone || '').replace(/\D/g, '');
   if (p.startsWith('00')) p = p.slice(2);
-  else if (p.startsWith('0')) p = '2' + p;            // أرقام مصر 01xxxxxxxxx ← 201xxxxxxxxx
+  else if (p.startsWith('0')) p = '2' + p; // أرقام مصر 01xxxxxxxxx -> 201xxxxxxxxx
   const url = `https://api.whatsapp.com/send?${p ? 'phone=' + p + '&' : ''}text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank');
+  openExternalUrl(url);
+}
+
+/* =========================================================================
+   الإملاء الصوتي (تحويل الكلام إلى نص فقط — بدون تسجيل صوتي)
+   ========================================================================= */
+function stopDictation() {
+  const d = ui.dict;
+  if (d.rec) {
+    try { d.rec.onend = null; d.rec.onerror = null; d.rec.onresult = null; d.rec.stop(); } catch (e) {}
+    d.rec = null;
+  }
+  if (d.btnId && $(d.btnId)) {
+    $(d.btnId).classList.remove('rec');
+    $(d.btnId).textContent = '🎤 إملاء بالصوت';
+  }
+  if (d.hintId && $(d.hintId)) {
+    $(d.hintId).classList.remove('show');
+    $(d.hintId).textContent = '';
+  }
+  d.activeTarget = null; d.btnId = null; d.hintId = null;
+}
+
+function toggleDictation(targetId, btnId, hintId) {
+  if (ui.dict.activeTarget === targetId) {
+    stopDictation();
+    return;
+  }
+  stopDictation();
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    toast('الإملاء المباشر غير مدعوم في هذا المتصفح — يمكنك استخدام زر الميكروفون في لوحة مفاتيح الموبايل 🎙️', true);
+    return;
+  }
+
+  const ta = $(targetId);
+  const btn = $(btnId);
+  const hint = $(hintId);
+  if (!ta) return;
+
+  try {
+    const rec = new SpeechRec();
+    rec.lang = 'ar-EG';
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    const existing = ta.value.trim();
+    ui.dict = { rec, activeTarget: targetId, btnId, hintId, baseText: existing };
+
+    rec.onstart = () => {
+      if (btn) { btn.classList.add('rec'); btn.textContent = '⏹️ إيقاف الإملاء'; }
+      if (hint) { hint.textContent = '🔴 جاري الاستماع... اتكلم بوضوح لكتابة وصف العطل'; hint.classList.add('show'); }
+    };
+
+    rec.onresult = event => {
+      let spoken = '';
+      for (let i = 0; i < event.results.length; i++) {
+        spoken += event.results[i][0].transcript;
+      }
+      spoken = spoken.trim();
+      const combined = ui.dict.baseText ? (ui.dict.baseText + (spoken ? '\n' + spoken : '')) : spoken;
+      ta.value = combined;
+      if (targetId === 'jeComplaint') setJobComplaint(ta.value);
+    };
+
+    rec.onerror = e => {
+      const err = (e && e.error) || '';
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        toast('من فضلك فعّل صلاحية الميكروفون للتطبيق من إعدادات الموبايل (ومن Mina APK Studio)', true);
+      } else if (err === 'no-speech') {
+        toast('لم يتم التقاط صوت — جرّب مرة تانية وتكلم أقرب للمايك', true);
+      } else if (err === 'network') {
+        toast('تحويل الكلام لكتابة يحتاج اتصال بالإنترنت — أو استخدم ميكروفون لوحة المفاتيح', true);
+      } else if (err !== 'aborted') {
+        toast('تعذر تشغيل الإملاء الصوتي — يمكنك استخدام ميكروفون لوحة مفاتيح الموبايل', true);
+      }
+      stopDictation();
+    };
+
+    rec.onend = () => {
+      stopDictation();
+    };
+
+    rec.start();
+  } catch (e) {
+    toast('تعذر بدء الإملاء الصوتي — استخدم ميكروفون لوحة المفاتيح', true);
+    stopDictation();
+  }
 }
 
 /* =========================================================================
@@ -788,7 +966,12 @@ document.addEventListener('DOMContentLoaded', () => {
   $('mobTabs').innerHTML = TABS.map(t => `<button type="button" data-tab="${t.id}" onclick="switchTab('${t.id}')"><span class="ic">${t.icon}</span>${t.short}</button>`).join('');
   $('carList').innerHTML = CAR_MODELS.map(m => `<option value="${esc(m)}">`).join('');
   $('peCategory').innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('laborPresets').innerHTML = LABOR_PRESETS.map(([d, f], i) => `<button type="button" class="chip" onclick="presetLabor(${i})">${esc(d)} (${count(f)})</button>`).join('');
+
+  /* تعبئة القائمة المنسدلة لبنود المصنعية (بدون أسعار — التسعير حر) */
+  $('jeLaborPreset').innerHTML =
+    `<option value="">— اختر بند صيانة / مصنعية (${count(LABOR_PRESETS.length)} بند) —</option>` +
+    LABOR_PRESETS.map((d, i) => `<option value="${i}">${esc(d)}</option>`).join('') +
+    `<option value="__custom__">✏️ كتابة وصف مخصص يدوياً</option>`;
 
   const t = todayIso();
   $('repMonth').value = t.slice(0, 7);
@@ -799,8 +982,11 @@ document.addEventListener('DOMContentLoaded', () => {
   $('peBarcode').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkEditorBarcode(); } });
   $('jeLaborFee').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addLabor(); } });
 
-  if (IS_WEBVIEW) {
-    $('outApkNote').innerHTML = '<span>📱 انت فاتح من تطبيق الموبايل: زرار «حفظ PDF» و«حفظ صورة» بيحفظوا الملف أو بيفتحوا قائمة المشاركة (تقدر منها تختار الطابعة أو Drive أو واتساب). الطباعة هنا بتتم من ملف الـ PDF.</span>';
+  if (isAndroidWebView()) {
+    const hasNative = !!(window.MinaNative && (window.MinaNative.saveBase64File || window.MinaNative.shareBase64File));
+    $('outApkNote').innerHTML = hasNative
+      ? '<span>📱 متصل بنظام الأندرويد بنجاح ✓: اضغط «حفظ PDF» للتنزيل على الموبايل، أو «طباعة / مشاركة PDF» لفتح قائمة الطباعة أو المشاركة مباشرة.</span>'
+      : '<span>📱 وضع تطبيق الموبايل: استخدم «حفظ PDF» أو «مشاركة PDF» لإرسال الفاتورة للطابعة أو واتساب أو حفظها على الجهاز.</span>';
     $('outApkNote').classList.remove('hidden');
   }
 
@@ -809,6 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function switchTab(id) {
+  stopDictation();
   ui.tab = id;
   TABS.forEach(t => $('tab-' + t.id).classList.toggle('hidden', t.id !== id));
   document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
@@ -879,12 +1066,12 @@ function renderJobs() {
   $('kDue').textContent = money(sum(jobs, j => jobFin(j).due));
   $('jobChips').innerHTML = JOB_FILTERS.map(([k, l]) => `<button type="button" class="chip ${ui.jobFilter === k ? 'on' : ''}" onclick="setJobFilter('${k}')">${l}</button>`).join('');
 
-  const q = $('jobSearch').value.trim().toLowerCase();
+  const q = normAr($('jobSearch').value);
   const list = jobs.filter(j => {
     if (ui.jobFilter === 'repair' && j.status !== ST_REPAIR) return false;
     if (ui.jobFilter === 'done' && j.status !== ST_DONE) return false;
     if (ui.jobFilter === 'due' && jobFin(j).due <= 0) return false;
-    return !q || [j.roNumber, j.customerName, j.customerPhone, j.carModel, j.plateNumber].some(v => String(v).toLowerCase().includes(q));
+    return !q || [j.roNumber, j.customerName, j.customerPhone, j.carModel, j.plateNumber].some(v => normAr(v).includes(q));
   });
   $('jobsList').innerHTML = list.length ? list.map(jobCardHtml).join('')
     : `<div class="empty">${jobs.length ? 'مفيش أوامر شغل مطابقة' : 'مفيش أوامر شغل لسه — اضغط «استقبال سيارة جديدة» للبدء'}</div>`;
@@ -902,11 +1089,13 @@ function jobCardHtml(j) {
       <button type="button" class="btn btn-sm btn-primary" onclick="openJob('${j.id}')">فتح أمر الشغل</button>
       <button type="button" class="btn btn-sm btn-navy" onclick="openJobOutput('${j.id}')">🧾 فاتورة</button>
       <button type="button" class="btn btn-sm btn-wa btn-icon" onclick="sendJobWhatsApp('${j.id}')" title="واتساب">💬</button>
+      ${!done ? `<button type="button" class="btn btn-sm btn-soft-red btn-icon" onclick="deleteJob('${j.id}')" title="حذف أمر الشغل القائم">🗑️</button>` : ''}
     </div>
   </article>`;
 }
 
 function openNewJob(pre = {}) {
+  stopDictation();
   $('njName').value = pre.name || '';
   $('njPhone').value = pre.phone || '';
   $('njCar').value = pre.car || '';
@@ -914,7 +1103,12 @@ function openNewJob(pre = {}) {
   $('njComplaint').value = '';
   openModal('mNewJob');
 }
+function closeNewJob() {
+  stopDictation();
+  closeModal('mNewJob');
+}
 function createJob() {
+  stopDictation();
   const name = $('njName').value.trim();
   const phone = $('njPhone').value.trim();
   const car = $('njCar').value.trim();
@@ -938,7 +1132,7 @@ function createJob() {
 function upsertCustomer(name, phone, car, plate) {
   name = (name || '').trim(); phone = (phone || '').trim();
   if (!name) return;
-  const ex = store.customers.find(c => (phone && c.phone === phone) || c.name.toLowerCase() === name.toLowerCase());
+  const ex = store.customers.find(c => (phone && c.phone === phone) || normAr(c.name) === normAr(name));
   if (ex) {
     ex.name = name;
     if (phone) ex.phone = phone;
@@ -953,6 +1147,7 @@ function upsertCustomer(name, phone, car, plate) {
 /* ---------- اختيار عميل / جهات الاتصال ---------- */
 function hasNativeContacts() {
   return !!((window.Android && typeof window.Android.pickContact === 'function') ||
+    (window.MinaNative && typeof window.MinaNative.pickContact === 'function') ||
     (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts) ||
     (navigator.contacts && navigator.contacts.select));
 }
@@ -964,6 +1159,7 @@ function openContacts() {
 }
 async function pickNativeContact() {
   try {
+    if (window.MinaNative && typeof window.MinaNative.pickContact === 'function') { window.MinaNative.pickContact(); return; }
     if (window.Android && typeof window.Android.pickContact === 'function') { window.Android.pickContact(); return; }
     const cap = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts;
     if (cap && cap.pickContact) {
@@ -987,7 +1183,7 @@ function fillContact(name, phone, car = '', plate = '') {
 }
 function chooseContact(i) { const c = ui.contacts[i]; if (c) fillContact(c.name, c.phone, c.car, c.plate); }
 function renderContacts() {
-  const q = $('pbSearch').value.trim().toLowerCase();
+  const q = normAr($('pbSearch').value);
   const all = [], seen = new Set();
   store.customers.forEach(c => {
     all.push({ src: 'عميل سابق', name: c.name, phone: c.phone, car: c.lastCar, plate: c.lastPlate });
@@ -997,7 +1193,7 @@ function renderContacts() {
     if (seen.has(p.name) || (p.phone && seen.has(p.phone))) return;
     all.push({ src: 'جهات الاتصال', name: p.name, phone: p.phone || '', car: '', plate: '' });
   });
-  ui.contacts = all.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q) || (c.car || '').toLowerCase().includes(q)).slice(0, 100);
+  ui.contacts = all.filter(c => !q || normAr(c.name).includes(q) || (c.phone || '').includes(q) || normAr(c.car).includes(q)).slice(0, 120);
   $('pbList').innerHTML = ui.contacts.length ? ui.contacts.map((c, i) => `
     <div class="item" style="cursor:pointer" onclick="chooseContact(${i})">
       <div><div class="item-title">${esc(c.name)}</div>
@@ -1042,17 +1238,31 @@ function importVcf(event) {
   };
   reader.readAsText(file);
 }
+function clearPhoneContacts() {
+  if (!store.phoneContacts.length) return toast('مفيش جهات اتصال مستوردة بالفعل');
+  askConfirm('مسح جهات الاتصال المستوردة', `هيتم مسح ${count(store.phoneContacts.length)} اسم من جهات الاتصال المستوردة (.vcf) فقط.\nعملاء المركز وأوامر الشغل مش هيتأثروا.`, () => {
+    store.phoneContacts = [];
+    save(); loadSettings();
+    toast('تم مسح جهات الاتصال المستوردة ✓');
+  }, 'نعم، امسح');
+}
 
 /* ---------- نافذة أمر الشغل ---------- */
 function activeJob() { return store.jobCards.find(j => j.id === ui.activeJobId); }
 function openJob(id) {
+  stopDictation();
   ui.activeJobId = id;
   if (!activeJob()) return;
   $('jePartQty').value = 1;
+  $('jeLaborPreset').value = '';
   $('jeLaborDesc').value = '';
   $('jeLaborFee').value = '';
   renderJobEditor(true);
   openModal('mJob');
+}
+function closeJobModal() {
+  stopDictation();
+  closeModal('mJob');
 }
 function renderJobEditor(full = false) {
   const j = activeJob();
@@ -1062,6 +1272,9 @@ function renderJobEditor(full = false) {
   $('jeCust').innerHTML = `👤 <b>${esc(j.customerName)}</b> ${j.customerPhone ? `<span class="mono muted">${esc(j.customerPhone)}</span>` : ''}`;
   [...$('jeSeg').children].forEach(b => b.classList.toggle('on', b.dataset.st === j.status));
   if (full) $('jeComplaint').value = j.complaint;
+
+  /* إظهار زر الحذف لأوامر الشغل القائمة فقط لحماية الأرشيف المسلم */
+  $('jeDeleteBtn').classList.toggle('hidden', j.status === ST_DONE);
 
   const sel = $('jePart');
   sel.innerHTML = store.inventory.length
@@ -1114,7 +1327,12 @@ function setJobStatus(st) {
   j.status = st;
   save(); renderJobEditor(); renderAll();
 }
-function setJobComplaint(v) { const j = activeJob(); if (!j) return; j.complaint = v.trim(); save(); renderAll(); }
+function setJobComplaint(v) {
+  const j = activeJob(); if (!j) return;
+  j.complaint = v.trim();
+  save();
+  if (ui.tab === 'jobs') renderJobs();
+}
 function addJobPart(partId, qty) {
   const j = activeJob(); if (!j) return;
   partId = partId || $('jePart').value;
@@ -1139,39 +1357,56 @@ function removeJobPart(i) {
   save(); renderJobEditor(); renderAll();
   toast(p ? `«${it.name}» رجعت للمخزن` : 'تم الحذف');
 }
-function presetLabor(i) { const [d, f] = LABOR_PRESETS[i]; $('jeLaborDesc').value = d; $('jeLaborFee').value = f; }
+function onLaborPresetChange(val) {
+  if (val === '') return;
+  if (val === '__custom__') {
+    $('jeLaborDesc').value = '';
+    $('jeLaborFee').value = '';
+    $('jeLaborDesc').focus();
+    return;
+  }
+  const idx = parseInt(val, 10);
+  const preset = LABOR_PRESETS[idx];
+  if (!preset) return;
+  $('jeLaborDesc').value = preset;
+  $('jeLaborFee').value = '';
+  $('jeLaborFee').focus();
+}
 function addLabor() {
   const j = activeJob(); if (!j) return;
   const desc = $('jeLaborDesc').value.trim();
   const fee = Math.max(0, num($('jeLaborFee').value));
-  if (!desc) return toast('اكتب وصف الشغلانة', true);
+  if (!desc) return toast('اختار بند مصنعية أو اكتب وصف الشغلانة', true);
   j.laborItems.push({ id: uid('lb'), desc, fee });
-  $('jeLaborDesc').value = ''; $('jeLaborFee').value = '';
+  $('jeLaborPreset').value = '';
+  $('jeLaborDesc').value = '';
+  $('jeLaborFee').value = '';
   save(); renderJobEditor(); renderAll();
 }
 function removeLabor(i) { const j = activeJob(); if (!j) return; j.laborItems.splice(i, 1); save(); renderJobEditor(); renderAll(); }
 function deleteJob(id) {
   const j = store.jobCards.find(x => x.id === id); if (!j) return;
-  askConfirm('حذف أمر الشغل', `هيتم حذف ${j.roNumber} ورجوع كل القطع المصروفة فيه للمخزن.\nمتأكد؟`, () => {
+  const partsNote = j.partsUsed.length ? '\nوسيتم إرجاع القطع المصروفة فيه إلى المخزن.' : '';
+  askConfirm('حذف أمر الشغل القائم', `هل تريد حذف أمر الشغل ${j.roNumber} (${j.carModel})؟${partsNote}`, () => {
     j.partsUsed.forEach(pu => { const p = store.inventory.find(x => x.id === pu.partId); if (p) p.qty += num(pu.qty); });
     store.jobCards = store.jobCards.filter(x => x.id !== id);
-    save(); closeModal('mJob'); renderAll();
+    save(); closeJobModal(); renderAll();
     toast(`تم حذف ${j.roNumber}`);
-  }, 'نعم، احذف');
+  }, 'نعم، احذف الأمر');
 }
 
 /* =========================================================================
-   المخزن
+   المخزن + مكتبة قطع الغيار المستقلة
    ========================================================================= */
 function setStoreFilter(k) { ui.storeFilter = k; renderStore(); }
 function partMatches(p, q) {
-  return !q || [p.name, p.barcode, p.category, p.compatibleCars, p.shelf].some(v => String(v).toLowerCase().includes(q));
+  return !q || [p.name, p.barcode, p.category, p.compatibleCars, p.shelf].some(v => normAr(v).includes(q));
 }
 function renderStore() {
   const lowCount = store.inventory.filter(p => p.qty <= p.minStock).length;
   $('storeChips').innerHTML = [['all', 'كل الأصناف'], ['low', `النواقص (${count(lowCount)})`]].map(([k, l]) =>
     `<button type="button" class="chip ${ui.storeFilter === k ? 'on' : ''}" onclick="setStoreFilter('${k}')">${l}</button>`).join('');
-  const q = $('storeSearch').value.trim().toLowerCase();
+  const q = normAr($('storeSearch').value);
   const list = store.inventory.filter(p => partMatches(p, q) && (ui.storeFilter === 'all' || p.qty <= p.minStock));
   $('storeCount').textContent = `${count(list.length)} صنف`;
   $('storeList').innerHTML = list.length ? list.map(p => {
@@ -1198,7 +1433,7 @@ function storeEnter() {
   if (!text) return;
   const p = findByBarcode(text);
   if (p) { $('storeSearch').value = ''; renderStore(); toast(`${p.name} — الرصيد: ${count(p.qty)}`); openStockIn(p.id); return; }
-  if (store.inventory.some(x => partMatches(x, text.toLowerCase()))) return;   // فيه نتائج بحث ظاهرة
+  if (store.inventory.some(x => partMatches(x, normAr(text)))) return;
   $('storeSearch').value = ''; renderStore();
   const looksLikeCode = /^[A-Za-z0-9._\-]+$/.test(text);
   openPartEditor(null, looksLikeCode ? text : '', looksLikeCode ? '' : text);
@@ -1224,8 +1459,12 @@ function openPartEditor(id = null, code = '', name = '', cat = '') {
   $('peQtyLbl').textContent = p ? 'الرصيد الحالي' : 'الكمية الموردة *';
   $('peCost').value = p ? p.supplyCost : '';
   $('pePrice').value = p ? p.clientPrice : '';
-  hideSuggest(); showMargin();
+  showMargin();
   openModal('mPart');
+}
+function clearPartName() {
+  $('peName').value = '';
+  $('peName').focus();
 }
 function showMargin() {
   const c = num($('peCost').value), pr = num($('pePrice').value), el = $('peMargin');
@@ -1233,27 +1472,76 @@ function showMargin() {
   const m = pr - c;
   el.innerHTML = `مكسب القطعة: <b class="${m >= 0 ? 'c-green' : 'c-red'}">${money(m)}</b> (${count(Math.round(m / c * 100))}٪)`;
 }
-function getCatalog() { return [...store.customCatalog, ...STANDARD_CATALOG]; }
-function suggestCatalog() {
-  const q = $('peName').value.trim().toLowerCase();
-  const cat = $('peCategory').value;
-  const words = q.split(/\s+/).filter(Boolean);
-  ui.suggest = words.length
-    ? getCatalog().filter(c => words.every(w => c.name.toLowerCase().includes(w))).slice(0, 12)
-    : getCatalog().filter(c => c.category === cat).slice(0, 40);          // الحقل فاضي ← اعرض أسماء القسم المختار
-  if (!ui.suggest.length || (ui.suggest.length === 1 && ui.suggest[0].name === $('peName').value.trim())) return hideSuggest();
-  $('peSuggest').innerHTML = ui.suggest.map((c, i) =>
-    `<div onpointerdown="event.preventDefault();chooseCatalog(${i})"><span>${esc(c.name)}</span><span class="badge b-blue">${esc(c.category)}</span></div>`).join('');
-  $('peSuggest').classList.remove('hidden');
+function getCatalog() {
+  const seen = new Set();
+  const out = [];
+  [...store.customCatalog, ...STANDARD_CATALOG].forEach(c => {
+    const key = normAr(c.name);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push(c);
+  });
+  return out;
 }
-function hideSuggest() { $('peSuggest').classList.add('hidden'); }
-function chooseCatalog(i) {
-  const c = ui.suggest[i]; if (!c) return;
+
+/* ---------- نافذة مكتبة قطع الغيار الكاملة ---------- */
+function openCatalogPicker() {
+  ui.catFilter = 'الكل';
+  $('catSearch').value = '';
+  renderCatalogChips();
+  renderCatalogList();
+  openModal('mCatalog');
+  $('catList').scrollTop = 0;
+}
+function setCatalogFilter(cat) {
+  ui.catFilter = cat;
+  renderCatalogChips();
+  renderCatalogList();
+  $('catList').scrollTop = 0;
+}
+function clearCatalogSearch() {
+  $('catSearch').value = '';
+  renderCatalogList();
+  $('catSearch').focus();
+}
+function renderCatalogChips() {
+  const all = getCatalog();
+  const cats = ['الكل', ...CATEGORIES];
+  $('catChips').innerHTML = cats.map(c => {
+    const cnt = c === 'الكل' ? all.length : all.filter(x => x.category === c).length;
+    return `<button type="button" class="chip ${ui.catFilter === c ? 'on' : ''}" onclick="setCatalogFilter('${esc(c)}')">${esc(c)} (${count(cnt)})</button>`;
+  }).join('');
+}
+function renderCatalogList() {
+  const q = normAr($('catSearch').value);
+  const words = q.split(/\s+/).filter(Boolean);
+  const currentName = normAr($('peName').value);
+  const all = getCatalog();
+  const filtered = all.filter(c => {
+    if (ui.catFilter !== 'الكل' && c.category !== ui.catFilter) return false;
+    if (!words.length) return true;
+    const hay = normAr(c.name + ' ' + c.category);
+    return words.every(w => hay.includes(w));
+  });
+  $('catResultCount').textContent = `معروض ${count(filtered.length)} من إجمالي ${count(all.length)} قطعة`;
+  ui._catFiltered = filtered;
+  $('catList').innerHTML = filtered.length ? filtered.map((c, i) => {
+    const isSel = currentName && normAr(c.name) === currentName;
+    return `<button type="button" class="cat-item ${isSel ? 'selected' : ''}" onclick="pickCatalogItem(${i})">
+      <span>${isSel ? '✓ ' : ''}${esc(c.name)}</span>
+      <span class="badge b-blue">${esc(c.category)}</span>
+    </button>`;
+  }).join('') : `<div class="empty">مفيش قطعة بالاسم ده في المكتبة — تقدر تقفل وتكتبها يدوياً وهتتحفظ تلقائياً في المكتبة.</div>`;
+}
+function pickCatalogItem(i) {
+  const c = ui._catFiltered && ui._catFiltered[i];
+  if (!c) return;
   $('peName').value = c.name;
   setCategoryValue(c.category);
-  hideSuggest();
-  $('peCars').focus();
+  closeModal('mCatalog');
+  toast(`تم اختيار: ${c.name}`);
 }
+
 function checkEditorBarcode() {
   const code = $('peBarcode').value.trim();
   if (!code) return;
@@ -1263,8 +1551,7 @@ function checkEditorBarcode() {
     toast(`الباركود ده مسجل باسم «${ex.name}» — اتفتح التوريد`);
     openStockIn(ex.id);
   } else if (!ex) {
-    toast('باركود جديد — اكتب اسم القطعة');
-    $('peName').focus();
+    toast('باركود جديد — اختار اسم القطعة من المكتبة أو اكتبه');
   }
 }
 function savePart() {
@@ -1273,7 +1560,7 @@ function savePart() {
   const name = $('peName').value.trim();
   const category = $('peCategory').value;
   const price = Math.max(0, num($('pePrice').value));
-  if (!name) return toast('اكتب اسم القطعة', true);
+  if (!name) return toast('اكتب اسم القطعة أو اخترها من المكتبة', true);
   if (!price) return toast('اكتب سعر البيع للعميل', true);
   if (!barcode) barcode = genCode();
   const data = {
@@ -1296,7 +1583,7 @@ function savePart() {
     store.inventory.unshift({ id: uid('pt'), ...data });
     toast(`تم إضافة «${name}» للمخزن ✓`);
   }
-  if (!getCatalog().some(c => c.name.toLowerCase() === name.toLowerCase())) store.customCatalog.unshift({ name, category });
+  if (!getCatalog().some(c => normAr(c.name) === normAr(name))) store.customCatalog.unshift({ name, category });
   save(); closeModal('mPart'); renderAll();
 }
 function openStockIn(id) {
@@ -1329,7 +1616,7 @@ function deletePart(id) {
 /* =========================================================================
    العملاء والمبالغ المتبقية
    ========================================================================= */
-function customerJobs(c) { return store.jobCards.filter(j => (c.phone && j.customerPhone === c.phone) || j.customerName === c.name); }
+function customerJobs(c) { return store.jobCards.filter(j => (c.phone && j.customerPhone === c.phone) || normAr(j.customerName) === normAr(c.name)); }
 function renderCustomers() {
   const due = store.jobCards.filter(j => jobFin(j).due > 0);
   $('dueTotal').textContent = money(sum(due, j => jobFin(j).due));
@@ -1346,9 +1633,9 @@ function renderCustomers() {
       </div></div>`;
   }).join('') : `<div class="empty">✓ ممتاز — مفيش أي مبالغ متبقية عند العملاء</div>`;
 
-  const q = $('custSearch').value.trim().toLowerCase();
+  const q = normAr($('custSearch').value);
   $('custCount').textContent = count(store.customers.length);
-  const list = store.customers.filter(c => !q || [c.name, c.phone, c.lastCar, c.lastPlate].some(v => String(v).toLowerCase().includes(q)));
+  const list = store.customers.filter(c => !q || [c.name, c.phone, c.lastCar, c.lastPlate].some(v => normAr(v).includes(q)));
   $('custList').innerHTML = list.length ? list.map(c => {
     const visits = customerJobs(c).length;
     return `<div class="item">
@@ -1358,9 +1645,23 @@ function renderCustomers() {
       <div class="item-actions">
         <button type="button" class="btn btn-sm btn-soft-blue" onclick="newJobForCustomer('${c.id}')">＋ أمر شغل جديد</button>
         ${visits ? `<button type="button" class="btn btn-sm btn-soft" onclick="showCustomerJobs('${c.id}')">📋 زياراته</button>` : ''}
-        ${c.phone ? `<button type="button" class="btn btn-sm btn-wa btn-icon" onclick="custWhatsApp('${c.id}')">💬</button>` : ''}
+        ${c.phone ? `<button type="button" class="btn btn-sm btn-wa btn-icon" onclick="custWhatsApp('${c.id}')" title="واتساب">💬</button>` : ''}
+        <button type="button" class="btn btn-sm btn-soft-red btn-icon" onclick="deleteCustomer('${c.id}')" title="إزالة العميل من القائمة">🗑️</button>
       </div></div>`;
   }).join('') : `<div class="empty">مفيش عملاء مطابقين</div>`;
+}
+function deleteCustomer(id) {
+  const c = store.customers.find(x => x.id === id); if (!c) return;
+  askConfirm(
+    'إزالة عميل من القائمة',
+    `هل تريد إزالة «${c.name}» من سجل العملاء فقط؟\n(أوامر الشغل المسجلة والمخزون والحسابات لن تتأثر نهائياً)`,
+    () => {
+      store.customers = store.customers.filter(x => x.id !== id);
+      save(); renderAll();
+      toast(`تمت إزالة «${c.name}» من قائمة العملاء ✓`);
+    },
+    'نعم، إزالة العميل'
+  );
 }
 function collectDue(id) {
   const j = store.jobCards.find(x => x.id === id); if (!j) return;
@@ -1453,7 +1754,7 @@ function renderReports() {
 }
 
 /* =========================================================================
-   الفاتورة والتقارير: نموذج مستند واحد ← معاينة HTML + طباعة + PDF + صورة
+   الفاتورة والتقارير: نموذج مستند واحد -> معاينة HTML + طباعة + PDF + صورة
    ========================================================================= */
 function buildJobDoc(j) {
   const f = jobFin(j), c = store.centerInfo;
@@ -1635,7 +1936,7 @@ function docLayout(doc, W) {
     setText(ctx, refF, '#ffffff', 'left'); ctx.fillText(doc.ref, M + hp, y + hp + 36 * s, leftW + rightW / 2);
   } });
 
-  // 2) مربع البيانات (عمودين)
+  // 2) مربع البيانات
   if (doc.info && doc.info.length) {
     const pad = 11 * s, gap = 14 * s, lh = 20 * s, colW = (CW - 2 * pad - gap) / 2;
     const labF = F(12.5, true), valF = F(12.5);
@@ -1660,7 +1961,7 @@ function docLayout(doc, W) {
     } });
   }
 
-  // 3) ملاحظة / وصف العطل
+  // 3) وصف العطل
   if (doc.note) {
     const pad = 11 * s, lh = 20 * s;
     const lines = wrap(doc.note.text, F(12.5), CW - 2 * pad);
@@ -1777,14 +2078,14 @@ function canvasBlob(cv, type, q) {
     else fetch(cv.toDataURL(type, q)).then(r => r.blob()).then(res, rej);
   });
 }
-/* بناء ملف PDF يدوياً (صفحات صور JPEG) — بدون أي مكتبة خارجية */
+/* بناء ملف PDF يدوياً (صفحات JPEG عالية الدقة) — بدون أي مكتبة خارجية */
 function buildPdf(pages) {
   const enc = new TextEncoder(), chunks = [], offsets = [];
   let len = 0;
   const push = d => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); len += b.length; };
   const obj = (n, body) => { offsets[n] = len; push(`${n} 0 obj\n`); body(); push('\nendobj\n'); };
   const PW = 595.28;
-  push('%PDF-1.4\n%âãÏÓ\n');
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
   obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
   obj(2, () => push(`<< /Type /Pages /Kids [${pages.map((_, i) => `${3 + 3 * i} 0 R`).join(' ')}] /Count ${pages.length} >>`));
   pages.forEach((p, i) => {
@@ -1811,33 +2112,79 @@ function downloadHref(href, name) {
   document.body.appendChild(a); a.click();
   setTimeout(() => a.remove(), 1000);
 }
-/* تسليم الملفات بأفضل طريقة متاحة حسب المكان اللي البرنامج شغال فيه */
-async function deliverFiles(files, previews = []) {
+
+/* تسليم الملفات: مربوط مباشرة مع MinaNative الخاص بـ Mina APK Studio v1.3 */
+async function deliverFiles(files, previews = [], preferShare = false) {
+  const MN = window.MinaNative;
   const A = window.Android;
-  if (A && typeof A.saveFile === 'function') {                                   // 1) جسر الـ APK لو موجود
-    for (const f of files) { const d = await blobToDataUrl(f); A.saveFile(d.split(',')[1], f.name, f.type); }
-    toast('تم حفظ الملف ✓'); return;
+
+  /* 1) جسر Mina APK Studio (MinaNative) — الحفظ والمشاركة الفعلية على أندرويد */
+  if (MN) {
+    if (preferShare && typeof MN.shareBase64File === 'function') {
+      try {
+        for (const f of files) {
+          const b64 = (await blobToDataUrl(f)).split(',')[1];
+          MN.shareBase64File(b64, f.name, f.type);
+        }
+        toast('تم فتح قائمة المشاركة / الطباعة ✓');
+        return;
+      } catch (e) { console.error(e); }
+    }
+    if (typeof MN.saveBase64File === 'function') {
+      try {
+        for (const f of files) {
+          const b64 = (await blobToDataUrl(f)).split(',')[1];
+          MN.saveBase64File(b64, f.name, f.type);
+        }
+        toast('تم حفظ الملف على الموبايل ✓ (شوف التنزيلات)');
+        return;
+      } catch (e) { console.error(e); }
+    }
+    if (typeof MN.shareBase64File === 'function') {
+      try {
+        for (const f of files) {
+          const b64 = (await blobToDataUrl(f)).split(',')[1];
+          MN.shareBase64File(b64, f.name, f.type);
+        }
+        toast('تم فتح قائمة المشاركة ✓');
+        return;
+      } catch (e) { console.error(e); }
+    }
   }
-  if (!IS_WEBVIEW) {                                                             // 2) كمبيوتر / Chrome: تنزيل مباشر
-    files.forEach((f, i) => setTimeout(() => {
-      const url = URL.createObjectURL(f);
-      downloadHref(url, f.name);
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    }, i * 500));
-    toast(files.length > 1 ? `تم تنزيل ${count(files.length)} ملفات ✓` : 'تم تنزيل الملف ✓ (شوف التنزيلات)');
+
+  /* 2) جسر Android بديل لو موجود */
+  if (A && typeof A.saveFile === 'function') {
+    for (const f of files) { const d = await blobToDataUrl(f); A.saveFile(d.split(',')[1], f.name, f.type); }
+    toast('تم حفظ الملف ✓');
     return;
   }
-  if (navigator.share && navigator.canShare) {                                   // 3) داخل APK: قائمة المشاركة
+
+  /* 3) قائمة المشاركة القياسية للموبايل أو عند طلب المشاركة */
+  if ((preferShare || isAndroidWebView()) && navigator.share && navigator.canShare) {
     try {
       if (navigator.canShare({ files })) { await navigator.share({ files, title: files[0].name }); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
   }
-  for (const f of files) downloadHref(await blobToDataUrl(f), f.name);           // 4) محاولة تنزيل + عرض بديل
+
+  /* 4) متصفح الكمبيوتر / Chrome: تنزيل مباشر */
+  if (!isAndroidWebView()) {
+    files.forEach((f, i) => setTimeout(() => {
+      const url = URL.createObjectURL(f);
+      downloadHref(url, f.name);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }, i * 450));
+    toast(files.length > 1 ? `تم تنزيل ${count(files.length)} ملفات ✓` : 'تم تنزيل الملف ✓ (شوف التنزيلات)');
+    return;
+  }
+
+  /* 5) آخر بديل داخل WebView بدون جسر */
+  for (const f of files) downloadHref(await blobToDataUrl(f), f.name);
   if (!previews.length) { toast('لو الملف ما ظهرش في التنزيلات استخدم «نسخ الكود»', true); return; }
   $('helpImgs').innerHTML = '';
   previews.forEach(cv => { const img = new Image(); img.src = cv.toDataURL('image/png'); $('helpImgs').appendChild(img); });
   openModal('mHelp');
 }
+
 async function runExport(btnLabel, fn) {
   if (ui.busy) return;
   ui.busy = true;
@@ -1847,9 +2194,9 @@ async function runExport(btnLabel, fn) {
   catch (e) { console.error(e); toast('حصلت مشكلة أثناء تجهيز الملف — جرّب تاني', true); }
   finally { ui.busy = false; document.querySelectorAll('[data-out]').forEach(b => b.disabled = false); }
 }
-function outPdf() {
+function outPdf(preferShare = false) {
   if (!ui.out) return;
-  return runExport('جاري تجهيز الـ PDF...', async () => {
+  return runExport(preferShare ? 'جاري تجهيز الـ PDF للمشاركة / الطباعة...' : 'جاري تجهيز وحفظ الـ PDF...', async () => {
     const canvases = renderDocCanvases(ui.out.doc, 'pdf');
     const pages = [];
     for (const cv of canvases) {
@@ -1857,10 +2204,10 @@ function outPdf() {
       pages.push({ bytes: new Uint8Array(await b.arrayBuffer()), w: cv.width, h: cv.height });
     }
     const pdf = buildPdf(pages);
-    await deliverFiles([new File([pdf], ui.out.filename + '.pdf', { type: 'application/pdf' })], canvases);
+    await deliverFiles([new File([pdf], ui.out.filename + '.pdf', { type: 'application/pdf' })], canvases, preferShare);
   });
 }
-function outImage() {
+function outImage(preferShare = false) {
   if (!ui.out) return;
   return runExport('جاري تجهيز الصورة...', async () => {
     const canvases = renderDocCanvases(ui.out.doc, 'image');
@@ -1869,17 +2216,21 @@ function outImage() {
       const b = await canvasBlob(canvases[i], 'image/png');
       files.push(new File([b], ui.out.filename + (canvases.length > 1 ? `_${i + 1}` : '') + '.png', { type: 'image/png' }));
     }
-    await deliverFiles(files, canvases);
+    await deliverFiles(files, canvases, preferShare);
   });
 }
 function outPrint() {
   if (!ui.out) return;
   $('printArea').innerHTML = docToHtml(ui.out.doc);
-  const A = window.Android;
-  if (A && typeof A.print === 'function') { try { A.print(); return; } catch (e) {} }
-  if (IS_WEBVIEW) {
-    toast('الطباعة المباشرة مش متاحة جوه التطبيق — هنجهزلك PDF تطبع منه');
-    return outPdf();
+  if (window.MinaNative && typeof window.MinaNative.print === 'function') {
+    try { window.MinaNative.print(); return; } catch (e) {}
+  }
+  if (window.Android && typeof window.Android.print === 'function') {
+    try { window.Android.print(); return; } catch (e) {}
+  }
+  if (isAndroidWebView()) {
+    /* داخل الـ APK: تجهيز PDF وفتحه عبر مشاركة الأندرويد للطباعة الفورية على أي طابعة */
+    return outPdf(true);
   }
   setTimeout(() => window.print(), 60);
 }
@@ -1893,6 +2244,7 @@ function loadSettings() {
   $('setPhone').value = c.phone || ''; $('setCurrency').value = c.currency || 'ج.م'; $('setAddress').value = c.address || '';
   $('lastBackupLbl').textContent = store.lastBackupAt ? new Date(store.lastBackupAt).toLocaleDateString('ar-EG') : 'لم تُعمل بعد';
   $('contactsCountLbl').textContent = store.phoneContacts.length ? `جهات اتصال مستوردة: ${count(store.phoneContacts.length)}` : '';
+  $('clearContactsBtn').classList.toggle('hidden', !store.phoneContacts.length);
 }
 function saveSettings() {
   const c = store.centerInfo;
@@ -1931,16 +2283,27 @@ function markBackup() {
 }
 async function bkSave() {
   if (!ui.backup) return;
-  try { await deliverFiles([new File([ui.backup.json], ui.backup.filename, { type: 'application/json' })]); markBackup(); }
-  catch (e) { toast('حفظ الملف ما نجحش — استخدم «نسخ الكود»', true); }
+  try {
+    await deliverFiles([new File([ui.backup.json], ui.backup.filename, { type: 'application/json' })], [], false);
+    markBackup();
+  } catch (e) { toast('حفظ الملف ما نجحش — استخدم «نسخ الكود»', true); }
 }
 async function bkShare() {
   if (!ui.backup) return;
+  if (window.MinaNative && typeof window.MinaNative.shareBase64File === 'function') {
+    try {
+      const f = new File([ui.backup.json], ui.backup.filename, { type: 'application/json' });
+      const b64 = (await blobToDataUrl(f)).split(',')[1];
+      window.MinaNative.shareBase64File(b64, ui.backup.filename, 'application/json');
+      markBackup();
+      return;
+    } catch (e) {}
+  }
   if (navigator.share) {
     try { await navigator.share({ title: ui.backup.filename, text: ui.backup.json }); markBackup(); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
-  if (ui.backup.json.length > 60000) toast('النسخة كبيرة على واتساب — لو ما اتبعتتش استخدم «نسخ الكود» أو «حفظ ملف»', true);
+  if (ui.backup.json.length > 60000) toast('النسخة كبيرة على واتساب — لو ما اتبعتتش استخدم «حفظ ملف» أو «نسخ الكود»', true);
   openWhatsApp('', ui.backup.json);
   markBackup();
 }
