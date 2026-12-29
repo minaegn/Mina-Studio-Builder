@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f2342">
+<title>اتحاد ملاك برج طيبة 2</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root {
+    --navy: #0f2342;
+    --navy-light: #16325c;
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --teal: #0d9488;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --amber: #d97706;
+    --amber-dark: #92400e;
+    --amber-soft: #fef3c7;
+    --amber-border: #fcd34d;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 35, 66, 0.06);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+  }
+
+  input:disabled, select:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+    border-color: var(--border-light);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: #fff;
+    padding: 12px 12px;
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+    box-shadow: 0 4px 14px rgba(15, 35, 66, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+  }
+
+  .header-inner {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: clamp(0.98rem, 3.8vw, 1.18rem);
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Main Container */
+  .app-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 10px calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tab-panel { display: none; width: 100%; }
+  .tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating Fixed Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid #dbe4ee;
+    box-shadow: 0 -4px 20px rgba(15, 35, 66, 0.12);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    padding: 6px 2px;
+    min-height: 52px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, transform 0.08s;
+  }
+
+  .nav-btn:active { transform: scale(0.95); }
+  .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; flex-shrink: 0; }
+
+  .nav-btn.active {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(15, 35, 66, 0.22);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: transform 0.08s, opacity 0.15s;
+    white-space: nowrap;
+    max-width: 100%;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--emerald); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-soft { background: #e2e8f0; color: var(--navy); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
+  .btn-sm { min-height: 34px; padding: 4px 9px; font-size: 0.78rem; border-radius: 8px; }
+  .btn-icon { min-height: 36px; min-width: 36px; padding: 4px; border-radius: 8px; flex-shrink: 0; }
+  .btn-block { width: 100%; }
+
+  /* 2x2 Summary Cards + Elevator Bar */
+  .summary-wrap { margin-bottom: 12px; width: 100%; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .sum-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 10px 8px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-light);
+    border-right: 4px solid var(--navy);
+    text-align: center;
+    min-width: 0;
+  }
+
+  .sum-card.c-emerald { border-right-color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); }
+  .sum-card.c-slate { border-right-color: var(--navy-light); }
+  .sum-card.c-navy { border-right-color: var(--navy); background: #eff6ff; border-color: #bfdbfe; }
+  .sum-card.c-teal { border-right-color: var(--teal); background: #f0fdfa; border-color: #99f6e4; }
+
+  .sum-label { font-size: clamp(0.7rem, 2.8vw, 0.8rem); font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .sum-val { font-size: clamp(1.05rem, 4.5vw, 1.45rem); font-weight: 800; color: var(--navy); margin-top: 2px; overflow-wrap: anywhere; }
+  .sum-card.c-emerald .sum-val { color: var(--emerald-dark); }
+  .sum-sub { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+
+  .elevator-strip {
+    margin-top: 8px;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-right: 4px solid var(--amber);
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--amber-dark);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-light);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .card-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--navy);
+    min-width: 0;
+  }
+
+  .sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0 8px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .sub-title { font-size: 0.86rem; font-weight: 800; color: var(--navy-light); }
+
+  /* Grids & Flex */
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
+  .grid-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
+  @media (min-width: 640px) {
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+  .flex-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-width: 0; }
+
+  .field { min-width: 0; }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-navy { background: #dbeafe; color: var(--navy); }
+  .badge-emerald { background: #d1fae5; color: var(--emerald-dark); }
+  .badge-amber { background: #fef3c7; color: var(--amber-dark); }
+  .badge-red { background: #fee2e2; color: var(--danger); }
+  .badge-gray { background: #e2e8f0; color: #334155; }
+
+  /* Responsive Expense Items */
+  .item-row {
+    background: #f8fafc;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 9px;
+    margin-bottom: 8px;
+    width: 100%;
+  }
+  .item-row.is-fixed { border-right: 3px solid var(--navy); }
+  .item-row.is-emerg { border-right: 3px solid var(--amber); }
+  .item-row.is-water { border-right: 3px solid var(--emerald); }
+  .item-row.is-ded { border-right: 3px solid var(--danger); background: #fffafb; }
+
+  .item-name-input { width: 100%; margin-bottom: 7px; }
+  .item-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .item-amt-input { flex: 1 1 110px; min-width: 90px; }
+  @media (min-width: 640px) {
+    .item-grid-desktop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .item-grid-desktop .item-name-input { margin-bottom: 0; }
+    .item-grid-desktop .item-controls { flex-wrap: nowrap; width: auto; }
+  }
+
+  .item-note-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    width: 100%;
+  }
+  .item-note-wrap input { flex: 1; min-width: 0; background: #fff; border-color: #94a3b8; }
+
+  .empty-hint {
+    background: #f8fafc;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .calc-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-top: 9px;
+    width: 100%;
+  }
+
+  .calc-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+  }
+  .calc-line.total {
+    border-top: 1px dashed var(--border);
+    margin-top: 5px;
+    padding-top: 7px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: var(--navy);
+  }
+
+  /* Switch */
+  .switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--navy);
+  }
+  .switch-label input[type="checkbox"],
+  .switch-label input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    min-height: 19px;
+    accent-color: var(--emerald);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* === APARTMENTS TAB (Portrait Mobile First) === */
+  .sub-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 11px;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+  .sub-tab-btn {
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sub-tab-btn.active {
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(15, 35, 66, 0.14);
+  }
+
+  .stats-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+  @media (max-width: 379px) {
+    .stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-pill {
+    background: #f8fafc;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 7px 4px;
+    text-align: center;
+    min-width: 0;
+  }
+  .stat-pill .sp-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .stat-pill .sp-val { font-size: 1rem; font-weight: 800; color: var(--navy); }
+  .stat-pill.sp-paid .sp-val { color: var(--emerald-dark); }
+  .stat-pill.sp-unpaid .sp-val { color: var(--danger); }
+  .stat-pill.sp-closed .sp-val { color: var(--amber-dark); }
+
+  .chips {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .chip {
+    background: #e2e8f0;
+    color: var(--navy);
+    border: none;
+    border-radius: 99px;
+    padding: 5px 11px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--navy); color: #fff; }
+
+  /* Building Map Floor Card */
+  .floor-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 8px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .floor-head {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .floor-head.odd { background: var(--navy-light); }
+  .floor-head.even { background: var(--emerald-dark); }
+
+  .apt-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  @media (min-width: 600px) {
+    .floor-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .floor-head {
+      width: 92px;
+      flex-shrink: 0;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  .apt-tile {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 4px;
+    background: #f8fafc;
+    cursor: pointer;
+    text-align: center;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    transition: transform 0.08s;
+  }
+  .apt-tile:active { transform: scale(0.96); }
+  .apt-tile.st-paid { background: #dcfce7; border-color: #4ade80; }
+  .apt-tile.st-closed { background: #fef3c7; border-color: #fcd34d; }
+  .apt-tile.st-vacant { background: #f1f5f9; border-color: #e2e8f0; opacity: 0.72; }
+
+  .apt-num { font-weight: 800; color: var(--navy); font-size: 0.86rem; line-height: 1.2; }
+  .apt-owner {
+    font-size: 0.68rem;
+    color: var(--muted);
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .apt-icons { font-size: 0.72rem; line-height: 1.2; min-height: 14px; }
+  .apt-due { font-size: 0.74rem; font-weight: 800; color: var(--emerald-dark); }
+  .apt-tile.st-closed .apt-due { color: var(--amber-dark); }
+
+  .floor-one-note {
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  /* Collection Cards List (No wide HTML tables on mobile!) */
+  .coll-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+  @media (min-width: 720px) {
+    .coll-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+  .coll-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-right: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+  .coll-card.is-paid { border-right-color: var(--emerald); background: #f0fdf4; }
+  .coll-card.is-closed { border-right-color: var(--amber); background: #fffbeb; }
+  .coll-card.is-vacant { border-right-color: #94a3b8; opacity: 0.78; }
+
+  .coll-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .coll-due { font-size: 1.05rem; font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .coll-toggles {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 7px 0;
+  }
+  .toggle-pill {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toggle-pill.on { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
+  .toggle-pill.on-paid { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .coll-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* Invoice Preview */
+  .invoice-sheet {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .inv-head {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .inv-head h2 { margin: 0; font-size: 1.2rem; }
+  .inv-head p { margin: 3px 0 0; opacity: 0.9; font-size: 0.86rem; }
+  .inv-body { padding: 12px; }
+  .inv-sec-title {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 0.86rem;
+    padding: 6px 10px;
+    border-right: 4px solid var(--navy);
+    border-radius: 6px;
+    margin: 12px 0 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .inv-sec-title.emerald { border-right-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-dark); }
+  .inv-sec-title.amber { border-right-color: var(--amber); background: var(--amber-soft); color: var(--amber-dark); }
+
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    table-layout: fixed;
+  }
+  .inv-table th, .inv-table td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: right;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .inv-table th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+  .inv-amt { text-align: left !important; font-weight: 800; white-space: nowrap; width: 92px; }
+  .inv-note { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  .inv-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+    margin-top: 6px;
+  }
+
+  .inv-footer {
+    text-align: center;
+    padding: 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f8fafc;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .wa-box {
+    width: 100%;
+    min-height: 250px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  /* App Footer */
+  .app-footer {
+    text-align: center;
+    padding: 14px 8px 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Modals / Bottom Sheets */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    z-index: 1200;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; padding: 12px; }
+  }
+  .modal {
+    background: #fff;
+    border-radius: 18px 18px 0 0;
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+  }
+  @media (min-width: 600px) {
+    .modal { border-radius: 16px; }
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-light);
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .modal-head h3 { margin: 0; font-size: 0.98rem; color: var(--navy); }
+  .modal-body { padding: 12px 14px; }
+  .modal-foot {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: #f8fafc;
+    flex-wrap: wrap;
+  }
+  .close-btn {
+    background: #e2e8f0;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--navy);
+  }
+
+  .opt-card {
+    background: #f8fafc;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .opt-card.selected {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+  }
+
+  .warn-box {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: var(--amber-dark);
+    font-weight: 700;
+  }
+
+  /* Toast (Top of Screen, auto-hide 2.5s) */
+  .toast {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 1600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    max-width: 92vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Print Styles (A4 Portrait) */
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    body { background: #fff !important; font-size: 12px; }
+    .app-header, .bottom-nav, .no-print, .app-footer, .modal-backdrop, .toast {
+      display: none !important;
+    }
+    .app-container { max-width: 100%; padding: 0; margin: 0; }
+    .tab-panel { display: none !important; }
+    #tab-invoice { display: block !important; }
+    #tab-receipt-print { display: block !important; }
+    body.printing-receipt #tab-invoice { display: none !important; }
+    body.printing-receipt #tab-receipt-print { display: block !important; }
+    body:not(.printing-receipt) #tab-receipt-print { display: none !important; }
+    .invoice-sheet { border: none; box-shadow: none; }
+    .inv-head, .inv-sec-title, .sum-card, .elevator-strip, .inv-footer {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+  #tab-receipt-print { display: none; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <path d="M9 22v-4h6v4"></path>
+          <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path>
+        </svg>
+      </div>
+      <div style="min-width:0;">
+        <h1 class="brand-title" id="hdr-title">اتحاد ملاك برج طيبة 2</h1>
+        <div class="brand-sub" id="hdr-month">كشف شهر —</div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" data-action="open-new-month">+ شهر جديد</button>
+  </div>
+</header>
+
+<main class="app-container">
+  <!-- TAB 1: الحسبة -->
+  <section id="tab-calc" class="tab-panel active">
+    <!-- 2x2 Summary Cards + Elevator Bar -->
+    <div class="summary-wrap" aria-label="ملخص المطلوب الشهري">
+      <div class="summary-grid">
+        <div class="sum-card c-emerald">
+          <div class="sum-label">شقة مشترك مياه</div>
+          <div class="sum-val" id="top-due-water">0 جم</div>
+          <div class="sum-sub" id="top-sub-water">—</div>
+        </div>
+        <div class="sum-card c-slate">
+          <div class="sum-label">شقة غير مشترك مياه</div>
+          <div class="sum-val" id="top-due-nonwater">0 جم</div>
+          <div class="sum-sub" id="top-sub-nonwater">—</div>
+        </div>
+        <div class="sum-card c-navy">
+          <div class="sum-label">مشترك مياه + غسيل سيارة</div>
+          <div class="sum-val" id="top-due-water-car">—</div>
+          <div class="sum-sub" id="top-sub-car1">غسيل غير مفعل</div>
+        </div>
+        <div class="sum-card c-teal">
+          <div class="sum-label">غير مشترك مياه + غسيل سيارة</div>
+          <div class="sum-val" id="top-due-nonwater-car">—</div>
+          <div class="sum-sub" id="top-sub-car2">غسيل غير مفعل</div>
+        </div>
+      </div>
+      <div class="elevator-strip" id="top-elevator-strip" style="display:none;"></div>
+    </div>
+
+    <!-- Quick Settings Card -->
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:8px;">
+        <div class="card-title">إعدادات الشهر والتقريب</div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-teal btn-sm" data-action="open-import-prev">استيراد من شهر سابق</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-lock" data-action="toggle-lock">🔒 الثوابت مقفلة (اضغط للتعديل)</button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="sel-month-name">الشهر</label>
+          <select id="sel-month-name"></select>
+        </div>
+        <div class="field">
+          <label for="inp-month-year">السنة</label>
+          <input type="text" id="inp-month-year" inputmode="numeric" placeholder="2026">
+        </div>
+        <div class="field">
+          <label for="sel-rounding">نظام التقريب</label>
+          <select id="sel-rounding">
+            <option value="5">أقرب 5 جنيه</option>
+            <option value="10">أقرب 10 جنيه</option>
+            <option value="1">أقرب جنيه</option>
+            <option value="0">بدون تقريب</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field">
+          <label for="inp-ovr-gen">تعديل يدوي لنصيب الشقة قبل المياه (اختياري)</label>
+          <input type="text" id="inp-ovr-gen" inputmode="decimal" placeholder="تلقائي">
+        </div>
+        <div class="field">
+          <label for="inp-ovr-water">تعديل يدوي لنصيب الصيانة/القسط في المياه (اختياري)</label>
+          <input type="text" id="inp-ovr-water" inputmode="decimal" placeholder="تلقائي">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: General Expenses -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">أولاً: المصروفات العمومية للبرج</div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-amber btn-sm" data-action="add-emerg">+ بند طارئ</button>
+          <button type="button" class="btn btn-navy btn-sm" data-action="add-fixed">+ بند ثابت</button>
+        </div>
+      </div>
+      <div id="general-items-list"></div>
+
+      <div class="sub-header">
+        <div class="sub-title">خصم الشقق المغلقة</div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-soft btn-sm" data-action="pull-closed">مزامنة من خريطة الشقق</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="add-closed">+ إضافة خصم شقة مغلقة</button>
+        </div>
+      </div>
+      <div id="closed-ded-list"></div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field">
+          <label for="sel-active-count">عدد الشقق النشطة للتوزيع (تلقائي / 1–30)</label>
+          <select id="sel-active-count"></select>
+        </div>
+        <div class="calc-box" style="margin-top:0;">
+          <div class="calc-line"><span>الإجمالي قبل الخصومات</span><strong id="out-gen-total">0 جم</strong></div>
+          <div class="calc-line"><span>إجمالي خصم الشقق المغلقة</span><strong id="out-gen-ded">0 جم</strong></div>
+          <div class="calc-line"><span>الصافي للتوزيع</span><strong id="out-gen-net">0 جم</strong></div>
+          <div class="calc-line total"><span>نصيب الشقة قبل المياه</span><span id="out-gen-share">0 جم</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Water -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">ثانياً: بند المياه (مستقل)</div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="inp-water-monthly">اشتراك المياه الشهري الثابت للشقة (فاتورة + خزانات)</label>
+          <input type="text" id="inp-water-monthly" inputmode="decimal" placeholder="مثال: 120">
+        </div>
+        <div class="field">
+          <label for="sel-water-subs">عدد مشتركي المياه (تلقائي / 1–30)</label>
+          <select id="sel-water-subs"></select>
+        </div>
+      </div>
+
+      <div class="sub-header">
+        <div class="sub-title">بنود مياه إضافية (أعطال / صيانة / قسط)</div>
+        <button type="button" class="btn btn-primary btn-sm" data-action="add-water-extra">+ إضافة بند مياه</button>
+      </div>
+      <div id="water-extra-list"></div>
+
+      <div class="sub-header">
+        <div class="sub-title">خصومات مياه (متحصلات محلات / رصيد سابق)</div>
+        <button type="button" class="btn btn-outline btn-sm" data-action="add-water-ded">+ إضافة خصم مياه</button>
+      </div>
+      <div id="water-ded-list"></div>
+
+      <div class="calc-box">
+        <div class="calc-line"><span>الاشتراك الشهري الثابت للشقة</span><strong id="out-water-monthly">0 جم</strong></div>
+        <div id="out-water-extra-summary" style="display:none;">
+          <div class="calc-line"><span>إجمالي البنود الإضافية</span><strong id="out-water-extra-gross">0 جم</strong></div>
+          <div class="calc-line"><span>إجمالي الخصومات (محلات / رصيد)</span><strong id="out-water-ded-total">0 جم</strong></div>
+          <div class="calc-line"><span>صافي البنود الإضافية للشقة</span><strong id="out-water-extra-share">0 جم</strong></div>
+        </div>
+        <div class="calc-line total" style="color:var(--emerald-dark);">
+          <span>إجمالي نصيب الشقة المشتركة في المياه</span>
+          <span id="out-water-total">0 جم</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Elevator -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">ثالثاً: صيانة الأسانسير (بند مستقل)</div>
+        <label class="switch-label">
+          <input type="checkbox" id="chk-el-enabled">
+          تفعيل صيانة أسانسير
+        </label>
+      </div>
+      <div id="elevator-body" style="display:none;">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <span style="font-size:0.8rem;color:var(--muted);">حدد نوع الصيانة وعدد الشقق</span>
+          <button type="button" class="btn btn-amber btn-sm" data-action="add-el-item">+ إضافة بند أسانسير</button>
+        </div>
+        <div id="el-items-list"></div>
+      </div>
+    </div>
+
+    <!-- Section 4: Car Wash -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">رابعاً: غسيل السيارات (اختياري)</div>
+        <label class="switch-label">
+          <input type="checkbox" id="chk-car-enabled">
+          تفعيل غسيل السيارات
+        </label>
+      </div>
+      <div id="car-body" style="display:none;">
+        <div class="grid-3">
+          <div class="field">
+            <label for="inp-car-wash">قيمة الغسيل للشقة (جم)</label>
+            <input type="text" id="inp-car-wash" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="inp-car-clean">أدوات نظافة السيارة (جم)</label>
+            <input type="text" id="inp-car-clean" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="sel-car-subs">عدد المشتركين (اختياري)</label>
+            <select id="sel-car-subs"></select>
+          </div>
+        </div>
+        <div class="flex-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-car-note">+ ملاحظة</button>
+        </div>
+        <div id="car-note-wrap" class="item-note-wrap" style="display:none;">
+          <input type="text" id="inp-car-note" placeholder="اكتب ملاحظة لبند غسيل السيارات...">
+          <button type="button" class="btn btn-soft btn-icon" data-action="clear-car-note" title="مسح وإخفاء">×</button>
+        </div>
+        <div class="calc-box">
+          <div class="calc-line total"><span>إجمالي غسيل السيارة لكل مشترك</span><span id="out-car-total">0 جم</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block" style="min-height:46px;font-size:0.95rem;" data-action="go-invoice">
+      عرض الفاتورة ومشاركة واتساب ←
+    </button>
+  </section>
+
+  <!-- TAB 2: الفاتورة -->
+  <section id="tab-invoice" class="tab-panel">
+    <div class="card no-print">
+      <div style="margin-bottom:8px;">
+        <label class="switch-label">
+          <input type="checkbox" id="chk-wa-details" checked>
+          تضمين تفاصيل جميع البنود والمصروفات
+        </label>
+      </div>
+      <div class="flex-row">
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-wa">نسخ الرسالة</button>
+        <button type="button" class="btn btn-navy btn-sm" data-action="share-wa">مشاركة واتساب</button>
+        <button type="button" class="btn btn-amber btn-sm" data-action="export-png">حفظ / مشاركة صورة PNG</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="print-pdf">طباعة PDF</button>
+      </div>
+    </div>
+
+    <div id="invoice-preview" class="invoice-sheet"></div>
+
+    <div class="card no-print" style="margin-top:12px;">
+      <div class="card-header">
+        <div class="card-title">نص رسالة الواتساب</div>
+        <button type="button" class="btn btn-soft btn-sm" data-action="copy-wa">نسخ</button>
+      </div>
+      <textarea id="wa-text" class="wa-box" readonly dir="rtl"></textarea>
+    </div>
+  </section>
+
+  <!-- Printable Single Apartment Receipt -->
+  <section id="tab-receipt-print"></section>
+
+  <!-- TAB 3: الشقق -->
+  <section id="tab-apts" class="tab-panel">
+    <div class="card">
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-apt-view="map">خريطة البرج</button>
+        <button type="button" class="sub-tab-btn" data-apt-view="list">قائمة التحصيل والفواتير</button>
+      </div>
+
+      <div class="stats-4" id="apts-stats-4"></div>
+
+      <input type="text" id="inp-apt-search" placeholder="ابحث برقم الشقة أو اسم المالك..." style="margin-top:4px;">
+
+      <div class="chips" id="apts-filter-chips">
+        <button type="button" class="chip active" data-filter="all">الكل</button>
+        <button type="button" class="chip" data-filter="active">نشط</button>
+        <button type="button" class="chip" data-filter="closed">مغلق</button>
+        <button type="button" class="chip" data-filter="vacant">خالي</button>
+        <button type="button" class="chip" data-filter="unpaid">لم يسدد</button>
+        <button type="button" class="chip" data-filter="paid">سدد</button>
+      </div>
+    </div>
+
+    <div id="apts-map-container"></div>
+    <div id="apts-list-container" style="display:none;"></div>
+  </section>
+
+  <!-- TAB 4: الأرشيف -->
+  <section id="tab-more" class="tab-panel">
+    <!-- Archive -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">أرشيف الشهور السابقة</div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-teal btn-sm" data-action="open-import-prev">استيراد من شهر سابق</button>
+          <button type="button" class="btn btn-navy btn-sm" data-action="save-archive">حفظ الشهر الحالي</button>
+        </div>
+      </div>
+      <div id="archive-list"></div>
+    </div>
+
+    <!-- Treasury -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">الخزنة ومتحصلات المحلات / الدفعات السنوية</div>
+        <span class="badge badge-emerald" id="treasury-balance-badge">الرصيد: 0 جم</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <div class="field">
+          <label for="tr-type">نوع الحركة</label>
+          <select id="tr-type">
+            <option value="shop_in">دخل / متحصلات محلات</option>
+            <option value="annual_closed">دفعة سنوية شقة مغلقة</option>
+            <option value="expense">مصروف من الخزنة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tr-amt">المبلغ (جم)</label>
+          <input type="text" id="tr-amt" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="tr-date">التاريخ</label>
+          <input type="date" id="tr-date">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label for="tr-desc">الوصف</label>
+        <input type="text" id="tr-desc" placeholder="مثال: متحصلات مياه محلات أو دفعة شقة مغلقة">
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" data-action="add-treasury">+ تسجيل حركة</button>
+      <div id="treasury-list" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- Settings & Backup -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">النسخ الاحتياطي وإعدادات البرج</div>
+      </div>
+      <div class="flex-row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-amber btn-sm" data-action="export-csv">تصدير Excel (CSV)</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="export-json">تصدير نسخة JSON</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="trigger-import-json">استيراد JSON</button>
+        <input type="file" id="inp-import-json" accept=".json,application/json" style="display:none;">
+        <button type="button" class="btn btn-soft btn-sm" data-action="open-text-backup">نسخ / لصق يدوي (للـ APK)</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border-light);margin:12px 0;">
+      <div class="flex-row">
+        <button type="button" class="btn btn-outline btn-sm" data-action="load-sample">تحميل بيانات مثال للتجربة (ديسمبر 2026)</button>
+        <button type="button" class="btn btn-danger btn-sm" data-action="clear-all">تفريغ كل البيانات</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    جميع الحقوق محفوظة • Developed By Mina Eid Nakhla
+  </footer>
+</main>
+
+<!-- Floating Bottom Nav -->
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button type="button" class="nav-btn active" data-tab="calc">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+      <line x1="8" y1="6" x2="16" y2="6"></line>
+      <line x1="8" y1="10" x2="10" y2="10"></line>
+      <line x1="14" y1="10" x2="16" y2="10"></line>
+      <line x1="8" y1="14" x2="10" y2="14"></line>
+      <line x1="14" y1="14" x2="16" y2="14"></line>
+      <line x1="8" y1="18" x2="16" y2="18"></line>
+    </svg>
+    <span>الحسبة</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="invoice">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+      <line x1="8" y1="13" x2="16" y2="13"></line>
+      <line x1="8" y1="17" x2="13" y2="17"></line>
+    </svg>
+    <span>الفاتورة</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="apts">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+      <path d="M9 21v-4h6v4"></path>
+      <path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"></path>
+    </svg>
+    <span>الشقق</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="more">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="21 8 21 21 3 21 3 8"></polyline>
+      <rect x="1" y="3" width="22" height="5"></rect>
+      <line x1="10" y1="12" x2="14" y2="12"></line>
+    </svg>
+    <span>الأرشيف</span>
+  </button>
+</nav>
+
+<!-- Modal: New Month / Clone Previous -->
+<div class="modal-backdrop" id="modal-new-month">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>بدء شهر جديد</h3>
+      <button type="button" class="close-btn" data-close="modal-new-month">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field">
+          <label for="nm-month">الشهر الجديد</label>
+          <select id="nm-month"></select>
+        </div>
+        <div class="field">
+          <label for="nm-year">السنة</label>
+          <input type="text" id="nm-year" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="opt-card selected" id="nm-card-copy">
+        <label class="switch-label">
+          <input type="radio" name="nm-mode" id="nm-mode-copy" value="copy" checked>
+          تحميل بيانات الشهر السابق تلقائياً للتعديل عليها (موصى به)
+        </label>
+        <div id="nm-copy-opts" style="margin-top:8px;padding-right:4px;">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="nm-source">اختر الشهر المراد تحميل بياناته:</label>
+            <select id="nm-source"></select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <label class="switch-label"><input type="checkbox" id="nm-c-gen" checked> المصروفات العمومية (الأسماء والمبالغ)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-notes"> نسخ الملاحظات المكتوبة في البنود السابقة أيضاً (اختياري)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-closed" checked> الشقق المغلقة وخصوماتها الثابتة (الأسماء والمبالغ)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-water" checked> بند المياه (الاشتراك + البنود الإضافية + الخصومات + الأعداد)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-car" checked> غسيل السيارات (قيمة الغسيل والمنظفات وعدد المشتركين)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-el" checked> صيانة الأسانسير (الحالة والمبلغ والنوع والعدد)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-apts" checked> قائمة الشقق وحالاتها واشتراكاتها وأسماء الملاك (تصفير السداد)</label>
+            <label class="switch-label"><input type="checkbox" id="nm-c-settings" checked> إعدادات التقريب والأعداد (النشطة / مشتركي المياه)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="opt-card" id="nm-card-blank">
+        <label class="switch-label">
+          <input type="radio" name="nm-mode" id="nm-mode-blank" value="blank">
+          بدء شهر جديد فارغ (البنود الثابتة الخمسة بدون مبالغ)
+        </label>
+        <div id="nm-blank-opts" style="margin-top:6px;display:none;padding-right:4px;">
+          <label class="switch-label"><input type="checkbox" id="nm-b-keep-owners" checked> الإبقاء على أسماء الملاك وأرقام هواتفهم في خريطة البرج</label>
+        </div>
+      </div>
+
+      <div class="warn-box" id="nm-exists-warn" style="display:none;">
+        <div>هذا الشهر موجود بالفعل — هل تريد فتحه أم استبداله؟</div>
+        <div class="flex-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-navy btn-sm" data-action="nm-open-existing">فتح الموجود</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="nm-overwrite">إنشاء واستبدال</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-soft" data-close="modal-new-month">إلغاء</button>
+      <button type="button" class="btn btn-primary" data-action="confirm-new-month">إنشاء الشهر الجديد</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Import From Previous Month into Current -->
+<div class="modal-backdrop" id="modal-import-prev">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>استيراد من شهر سابق</h3>
+      <button type="button" class="close-btn" data-close="modal-import-prev">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:10px;">
+        <label for="imp-source">اختر الشهر المؤرشف:</label>
+        <select id="imp-source"></select>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <label class="switch-label"><input type="checkbox" id="imp-c-gen" checked> المصروفات العمومية (الأسماء والمبالغ)</label>
+        <label class="switch-label"><input type="checkbox" id="imp-c-notes"> نسخ الملاحظات المكتوبة في البنود السابقة أيضاً</label>
+        <label class="switch-label"><input type="checkbox" id="imp-c-closed" checked> الشقق المغلقة وخصوماتها الثابتة</label>
+        <label class="switch-label"><input type="checkbox" id="imp-c-water" checked> بند المياه بالكامل</label>
+        <label class="switch-label"><input type="checkbox" id="imp-c-car" checked> غسيل السيارات</label>
+        <label class="switch-label"><input type="checkbox" id="imp-c-el" checked> صيانة الأسانسير</label>
+        <label class="switch-label"><input type="checkbox" id="imp-c-settings" checked> إعدادات التقريب والأعداد</label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-soft" data-close="modal-import-prev">إلغاء</button>
+      <button type="button" class="btn btn-primary" data-action="confirm-import-prev">سحب البيانات للشهر الحالي</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Edit Apartment -->
+<div class="modal-backdrop" id="modal-apt">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="apt-modal-title">بيانات الشقة</h3>
+      <button type="button" class="close-btn" data-close="modal-apt">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="apt-edit-id">
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field">
+          <label for="apt-owner">اسم المالك / الساكن</label>
+          <input type="text" id="apt-owner" placeholder="اختياري">
+        </div>
+        <div class="field">
+          <label for="apt-phone">رقم الواتساب</label>
+          <input type="tel" id="apt-phone" placeholder="010xxxxxxxx">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field">
+          <label for="apt-status">حالة الشقة</label>
+          <select id="apt-status">
+            <option value="active">نشط</option>
+            <option value="closed">مغلق</option>
+            <option value="vacant">خالي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="apt-closed-fee">مبلغ ثابت للشقة المغلقة (جم)</label>
+          <input type="text" id="apt-closed-fee" inputmode="decimal" placeholder="0">
+        </div>
+      </div>
+      <div class="flex-row" style="margin:10px 0;gap:14px;">
+        <label class="switch-label"><input type="checkbox" id="apt-water"> مشترك مياه</label>
+        <label class="switch-label"><input type="checkbox" id="apt-car"> مشترك غسيل سيارة</label>
+        <label class="switch-label"><input type="checkbox" id="apt-paid"> تم السداد</label>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label for="apt-note">ملاحظات</label>
+        <input type="text" id="apt-note" placeholder="اختياري">
+      </div>
+      <div class="calc-box" id="apt-bill-preview"></div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between;">
+      <div class="flex-row">
+        <button type="button" class="btn btn-amber btn-sm" data-action="send-apt-wa">فاتورة واتساب</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="print-apt-receipt">إيصال PDF</button>
+      </div>
+      <div class="flex-row">
+        <button type="button" class="btn btn-soft btn-sm" data-close="modal-apt">إلغاء</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="save-apt">حفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: PNG Preview -->
+<div class="modal-backdrop" id="modal-png">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head">
+      <h3>معاينة صورة الفاتورة</h3>
+      <button type="button" class="close-btn" data-close="modal-png">×</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
+        اضغط مطولاً على الصورة لحفظها في المعرض أو مشاركتها مباشرة.
+      </div>
+      <img id="png-preview-img" alt="صورة الفاتورة" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:10px;">
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" data-close="modal-png">تم</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Text Backup (APK friendly) -->
+<div class="modal-backdrop" id="modal-text-backup">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>نسخ / لصق النسخة الاحتياطية</h3>
+      <button type="button" class="close-btn" data-close="modal-text-backup">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="txt-backup-area">نص النسخة الاحتياطية (JSON)</label>
+        <textarea id="txt-backup-area" style="min-height:180px;direction:ltr;text-align:left;"></textarea>
+      </div>
+      <div class="flex-row" style="margin-top:10px;">
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-text-backup">نسخ النص</button>
+        <button type="button" class="btn btn-amber btn-sm" data-action="restore-text-backup">استعادة من النص</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-soft" data-close="modal-text-backup">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "tayba2_molak_v4";
+  var OLD_STORAGE_KEY = "tayba2_molak_v3";
+  var MONTHS_AR = [
+    "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+    "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+  ];
+  var aptView = "map";
+  var aptFilter = "all";
+  var aptSearch = "";
+  var state = null;
+
+  // SafeStorage wrapper for file:// and Android WebView
+  var SafeStorage = (function () {
+    var mem = {};
+    var canLS = false;
+    try {
+      var k = "__tayba2_test__";
+      window.localStorage.setItem(k, "1");
+      window.localStorage.removeItem(k);
+      canLS = true;
+    } catch (e) { canLS = false; }
+    return {
+      get: function (key) {
+        try { if (canLS) return window.localStorage.getItem(key); } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
+      },
+      set: function (key, val) {
+        try { if (canLS) { window.localStorage.setItem(key, val); return; } } catch (e) {}
+        mem[key] = String(val);
+      }
+    };
+  })();
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function parseNum(val, fallback) {
+    if (fallback === undefined) fallback = 0;
+    if (val === null || val === undefined || val === "") return fallback;
+    var map = {
+      "٠":"0","١":"1","٢":"2","٣":"3","٤":"4",
+      "٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+      "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4",
+      "۵":"5","۶":"6","۷":"7","۸":"8","۹":"9",
+      "٫":".","٬":"","،":""
+    };
+    var s = String(val).replace(/[٠-٩۰-۹٫٬،]/g, function (ch) { return map[ch] !== undefined ? map[ch] : ch; });
+    s = s.replace(/,/g, "").trim();
+    if (s === "") return fallback;
+    var n = parseFloat(s);
+    return isNaN(n) ? fallback : n;
+  }
+
+  function fmt(n) {
+    var num = Number(n);
+    if (!isFinite(num)) num = 0;
+    return (Math.round(num * 100) / 100).toLocaleString("en-US");
+  }
+
+  function roundBy(val, mode) {
+    if (!isFinite(val)) return 0;
+    if (mode === "5") return Math.round(val / 5) * 5;
+    if (mode === "10") return Math.round(val / 10) * 10;
+    if (mode === "1") return Math.round(val);
+    return Math.round(val * 100) / 100;
+  }
+
+  function escHtml(str) {
+    return String(str === null || str === undefined ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function uid(p) {
+    return (p || "id") + "_" + Math.random().toString(36).slice(2, 8) + "_" + Date.now().toString(36);
+  }
+
+  function monthKey(monthIdx, year) {
+    return String(year) + "-" + String(Number(monthIdx) + 1).padStart(2, "0");
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { el.classList.remove("show"); }, 2500);
+  }
+
+  function openModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  }
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
+
+  function buildApartments() {
+    var list = [];
+    for (var f = 2; f <= 11; f++) {
+      var ftype = (f % 2 === 1) ? "odd" : "even";
+      for (var u = 1; u <= 3; u++) {
+        var num = String(f * 100 + u);
+        list.push({
+          id: "apt_" + num,
+          floor: f,
+          num: num,
+          ftype: ftype,
+          owner: "",
+          phone: "",
+          status: "active",
+          closedFee: "",
+          waterSub: false,
+          carSub: false,
+          paid: false,
+          note: ""
+        });
+      }
+    }
+    return list;
+  }
+
+  function defaultFixedItems() {
+    return [
+      { id: uid("g"), name: "كهرباء", amount: "", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "مرتب وبدل حارس البرج", amount: "", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "أسانسير وزيت", amount: "", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "نت وباقات كاميرات", amount: "", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "أدوات نظافة", amount: "", isFixed: true, note: "", showNote: false }
+    ];
+  }
+
+  function createFreshState() {
+    var now = new Date();
+    return {
+      settings: { buildingName: "اتحاد ملاك برج طيبة 2" },
+      fixedLocked: true,
+      currentMonth: {
+        monthIdx: now.getMonth(),
+        year: String(now.getFullYear()),
+        rounding: "5",
+        overrideGenShare: "",
+        overrideWaterExtraShare: "",
+        activeCountOverride: "",
+        generalItems: defaultFixedItems(),
+        closedDeductions: [],
+        water: { monthlyFee: "", subscriberCount: "", extraItems: [], deductions: [] },
+        elevator: { enabled: false, items: [] },
+        carWash: { enabled: false, washFee: "", cleaningFee: "", subscriberCount: "", note: "", showNote: false }
+      },
+      apartments: buildApartments(),
+      treasury: [],
+      archive: []
+    };
+  }
+
+  function createSampleState() {
+    var s = createFreshState();
+    s.currentMonth.monthIdx = 11;
+    s.currentMonth.year = "2026";
+    s.currentMonth.activeCountOverride = "17";
+    s.currentMonth.generalItems = [
+      { id: uid("g"), name: "كهرباء", amount: "0", isFixed: true, note: "متبقي رصيد من الشهر السابق", showNote: true },
+      { id: uid("g"), name: "مرتب وبدل حارس البرج", amount: "5200", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "أسانسير وزيت", amount: "350", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "نت وباقات كاميرات", amount: "1000", isFixed: true, note: "4 كاميرات لخدمات البرج", showNote: true },
+      { id: uid("g"), name: "أدوات نظافة", amount: "250", isFixed: true, note: "", showNote: false },
+      { id: uid("g"), name: "صيانة وقطع غيار العجلة", amount: "150", isFixed: false, note: "", showNote: false }
+    ];
+    s.currentMonth.closedDeductions = [
+      { id: uid("c"), name: "شقة مغلقة 1", amount: "250", note: "", showNote: false },
+      { id: uid("c"), name: "شقة مغلقة 2", amount: "250", note: "", showNote: false },
+      { id: uid("c"), name: "شقة مغلقة 3", amount: "250", note: "", showNote: false }
+    ];
+    s.currentMonth.water = {
+      monthlyFee: "120",
+      subscriberCount: "13",
+      extraItems: [
+        { id: uid("wx"), name: "قسط تغيير حساسات مواتير المياه", amount: "1250", subscriberCount: "", note: "القسط الثاني من 2", showNote: true }
+      ],
+      deductions: []
+    };
+    s.currentMonth.elevator = {
+      enabled: true,
+      items: [
+        { id: uid("el"), name: "قطعة غيار وتركيب صيانة أدوار فردي", amount: "900", scope: "odd", count: "12", note: "", showNote: false }
+      ]
+    };
+    s.currentMonth.carWash = {
+      enabled: true,
+      washFee: "150",
+      cleaningFee: "25",
+      subscriberCount: "",
+      note: "",
+      showNote: false
+    };
+    return s;
+  }
+
+  function loadState() {
+    var raw = SafeStorage.get(STORAGE_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.currentMonth && parsed.settings) return parsed;
+      } catch (e) {}
+    }
+    // Safe migration from tayba2_molak_v3
+    var oldRaw = SafeStorage.get(OLD_STORAGE_KEY);
+    if (oldRaw) {
+      try {
+        var oldP = JSON.parse(oldRaw);
+        if (oldP && oldP.currentMonth) {
+          if (!oldP.settings) oldP.settings = { buildingName: "اتحاد ملاك برج طيبة 2" };
+          oldP.settings.buildingName = "اتحاد ملاك برج طيبة 2";
+          if (!oldP.archive) oldP.archive = [];
+          if (!oldP.treasury) oldP.treasury = [];
+          if (!oldP.apartments || !oldP.apartments.length) oldP.apartments = buildApartments();
+          SafeStorage.set(STORAGE_KEY, JSON.stringify(oldP));
+          return oldP;
+        }
+      } catch (e) {}
+    }
+    return createFreshState();
+  }
+
+  function saveState() {
+    try { SafeStorage.set(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function saveMonthToArchive(monthObj, aptsSnapshot) {
+    var key = monthKey(monthObj.monthIdx, monthObj.year);
+    var entry = deepClone(monthObj);
+    entry.key = key;
+    entry.savedAt = new Date().toISOString().slice(0, 10);
+    if (aptsSnapshot) entry.apartmentsSnapshot = deepClone(aptsSnapshot);
+    var idx = -1;
+    for (var i = 0; i < state.archive.length; i++) {
+      var a = state.archive[i];
+      var aKey = a.key || monthKey(a.monthIdx, a.year);
+      if (aKey === key) { idx = i; break; }
+    }
+    if (idx >= 0) state.archive[idx] = entry;
+    else state.archive.push(entry);
+  }
+
+  function currentMonthLabel() {
+    var m = state.currentMonth;
+    return (MONTHS_AR[m.monthIdx] || MONTHS_AR[0]) + " " + (m.year || new Date().getFullYear());
+  }
+
+  function scopeLabel(scope) {
+    if (scope === "odd") return "أدوار فردية";
+    if (scope === "even") return "أدوار زوجية";
+    return "عمومي البرج";
+  }
+
+  function countAptStats() {
+    var active = 0, closed = 0, vacant = 0, waterActive = 0, carActive = 0, oddActive = 0, evenActive = 0, paid = 0, unpaid = 0;
+    for (var i = 0; i < state.apartments.length; i++) {
+      var a = state.apartments[i];
+      if (a.status === "active") {
+        active++;
+        if (a.waterSub) waterActive++;
+        if (a.carSub) carActive++;
+        if (a.ftype === "odd") oddActive++;
+        else evenActive++;
+      } else if (a.status === "closed") closed++;
+      else vacant++;
+      if (a.status !== "vacant") {
+        if (a.paid) paid++; else unpaid++;
+      }
+    }
+    return {
+      active: active, closed: closed, vacant: vacant,
+      waterActive: waterActive, carActive: carActive,
+      oddActive: oddActive, evenActive: evenActive,
+      paid: paid, unpaid: unpaid
+    };
+  }
+
+  function compute() {
+    var m = state.currentMonth;
+    var mode = m.rounding || "5";
+    var stats = countAptStats();
+
+    var genTotal = 0;
+    for (var i = 0; i < m.generalItems.length; i++) {
+      genTotal += parseNum(m.generalItems[i].amount, 0);
+    }
+    var closedDedTotal = 0;
+    for (var j = 0; j < m.closedDeductions.length; j++) {
+      closedDedTotal += parseNum(m.closedDeductions[j].amount, 0);
+    }
+    var genNet = Math.max(0, genTotal - closedDedTotal);
+    var activeCount = m.activeCountOverride !== "" ? (parseInt(m.activeCountOverride, 10) || 0) : stats.active;
+    var rawGenShare = activeCount > 0 ? (genNet / activeCount) : 0;
+    var genShare = m.overrideGenShare !== "" ? parseNum(m.overrideGenShare, 0) : roundBy(rawGenShare, mode);
+
+    // Water
+    var w = m.water;
+    var waterMonthly = parseNum(w.monthlyFee, 0);
+    var waterSubCount = w.subscriberCount !== "" ? (parseInt(w.subscriberCount, 10) || 0) : stats.waterActive;
+
+    var waterExtraGross = 0, defaultExtraPool = 0, customExtraPerSub = 0;
+    for (var wi = 0; wi < w.extraItems.length; wi++) {
+      var ex = w.extraItems[wi];
+      var exAmt = parseNum(ex.amount, 0);
+      waterExtraGross += exAmt;
+      var exCnt = ex.subscriberCount !== "" ? (parseInt(ex.subscriberCount, 10) || 0) : 0;
+      if (exCnt > 0) customExtraPerSub += roundBy(exAmt / exCnt, mode);
+      else defaultExtraPool += exAmt;
+    }
+
+    var waterDedTotal = 0;
+    for (var wd = 0; wd < w.deductions.length; wd++) {
+      waterDedTotal += parseNum(w.deductions[wd].amount, 0);
+    }
+    var netDefaultPool = Math.max(0, defaultExtraPool - waterDedTotal);
+    var defaultPoolShare = waterSubCount > 0 ? roundBy(netDefaultPool / waterSubCount, mode) : 0;
+    var waterExtraShare = m.overrideWaterExtraShare !== ""
+      ? parseNum(m.overrideWaterExtraShare, 0)
+      : (defaultPoolShare + customExtraPerSub);
+
+    var effectiveMonthly = waterMonthly;
+    if (w.extraItems.length === 0 && waterDedTotal > 0 && waterSubCount > 0) {
+      effectiveMonthly = Math.max(0, waterMonthly - roundBy(waterDedTotal / waterSubCount, mode));
+    }
+    var waterTotal = Math.max(0, effectiveMonthly + waterExtraShare);
+    var nonWaterCount = activeCount > 0 ? Math.max(0, activeCount - waterSubCount) : 0;
+
+    // Elevator
+    var elItemsComputed = [];
+    if (m.elevator.enabled) {
+      for (var ei = 0; ei < m.elevator.items.length; ei++) {
+        var elItem = m.elevator.items[ei];
+        var elAmt = parseNum(elItem.amount, 0);
+        if (elAmt <= 0 && !elItem.name.trim()) continue;
+        var elCount = elItem.count !== "" ? (parseInt(elItem.count, 10) || 0) : 0;
+        if (elCount === 0) {
+          if (elItem.scope === "odd") elCount = stats.oddActive;
+          else if (elItem.scope === "even") elCount = stats.evenActive;
+          else elCount = activeCount;
+        }
+        var elShare = elCount > 0 ? roundBy(elAmt / elCount, mode) : 0;
+        elItemsComputed.push({ item: elItem, amount: elAmt, count: elCount, share: elShare });
+      }
+    }
+
+    // Car Wash
+    var cw = m.carWash;
+    var carWashFee = parseNum(cw.washFee, 0);
+    var carCleanFee = parseNum(cw.cleaningFee, 0);
+    var carTotal = cw.enabled ? (carWashFee + carCleanFee) : 0;
+
+    return {
+      stats: stats,
+      genTotal: genTotal, closedDedTotal: closedDedTotal, genNet: genNet,
+      activeCount: activeCount, genShare: genShare,
+      waterMonthly: waterMonthly, effectiveMonthly: effectiveMonthly,
+      waterSubCount: waterSubCount, nonWaterCount: nonWaterCount,
+      waterExtraGross: waterExtraGross, waterDedTotal: waterDedTotal,
+      waterExtraShare: waterExtraShare, waterTotal: waterTotal,
+      elEnabled: !!m.elevator.enabled, elItems: elItemsComputed,
+      carEnabled: !!cw.enabled, carWashFee: carWashFee, carCleanFee: carCleanFee, carTotal: carTotal,
+      dueWater: genShare + waterTotal,
+      dueNonWater: genShare,
+      dueWaterCar: genShare + waterTotal + carTotal,
+      dueNonWaterCar: genShare + carTotal
+    };
+  }
+
+  function fillCountSelect(sel, val, blankText) {
+    if (!sel) return;
+    var html = '<option value="">' + escHtml(blankText || "تلقائي") + "</option>";
+    for (var i = 1; i <= 30; i++) {
+      html += '<option value="' + i + '"' + (String(val) === String(i) ? " selected" : "") + ">" + i + "</option>";
+    }
+    sel.innerHTML = html;
+  }
+
+  function renderNoteRowHtml(noteVal, showNote, kind, idx) {
+    var visible = showNote || (noteVal && String(noteVal).trim() !== "");
+    if (!visible) return "";
+    return '<div class="item-note-wrap">'
+      + '<input type="text" data-field="' + kind + '-note" data-idx="' + idx + '" value="' + escHtml(noteVal || "") + '" placeholder="اكتب ملاحظة اختيارية...">'
+      + '<button type="button" class="btn btn-soft btn-icon" data-action="clear-note" data-kind="' + kind + '" data-idx="' + idx + '" title="مسح وإخفاء">×</button>'
+      + '</div>';
+  }
+
+  function renderGeneralItems() {
+    var box = document.getElementById("general-items-list");
+    var locked = !!state.fixedLocked;
+    document.getElementById("btn-toggle-lock").textContent = locked ? "🔒 الثوابت مقفلة (اضغط للتعديل)" : "🔓 الثوابت مفتوحة للتعديل";
+
+    var html = "";
+    var list = state.currentMonth.generalItems;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      var dis = (e.isFixed && locked) ? " disabled" : "";
+      var rowCls = e.isFixed ? "item-row is-fixed" : "item-row is-emerg";
+      html += '<div class="' + rowCls + '">'
+        + '<div class="item-grid-desktop">'
+        + '<input type="text" class="item-name-input" data-field="gen-name" data-idx="' + i + '" value="' + escHtml(e.name) + '" placeholder="اسم البند"' + dis + '>'
+        + '<input type="text" class="item-amt-input" data-field="gen-amt" data-idx="' + i + '" inputmode="decimal" value="' + escHtml(e.amount) + '" placeholder="المبلغ"' + dis + '>'
+        + '<div class="item-controls">'
+        + '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-note" data-kind="gen" data-idx="' + i + '">+ ملاحظة</button>'
+        + '<button type="button" class="btn btn-outline btn-sm" data-action="toggle-gen-fixed" data-idx="' + i + '"' + dis + '>' + (e.isFixed ? "ثابت" : "طارئ") + '</button>'
+        + '<button type="button" class="btn btn-danger btn-sm" data-action="del-gen" data-idx="' + i + '"' + dis + '>حذف</button>'
+        + '</div></div>'
+        + renderNoteRowHtml(e.note, e.showNote, "gen", i)
+        + '</div>';
+    }
+    box.innerHTML = html || '<div class="empty-hint">لا توجد مصروفات مضافة بعد.</div>';
+  }
+
+  function renderClosedDeductions() {
+    var box = document.getElementById("closed-ded-list");
+    var list = state.currentMonth.closedDeductions;
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-hint">لا توجد خصومات شقق مغلقة مضافة حالياً.</div>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      html += '<div class="item-row is-fixed">'
+        + '<div class="item-grid-desktop">'
+        + '<input type="text" class="item-name-input" data-field="cl-name" data-idx="' + i + '" value="' + escHtml(c.name) + '" placeholder="وصف / اسم الشقة المغلقة">'
+        + '<input type="text" class="item-amt-input" data-field="cl-amt" data-idx="' + i + '" inputmode="decimal" value="' + escHtml(c.amount) + '" placeholder="المبلغ">'
+        + '<div class="item-controls">'
+        + '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-note" data-kind="cl" data-idx="' + i + '">+ ملاحظة</button>'
+        + '<button type="button" class="btn btn-danger btn-sm" data-action="del-cl" data-idx="' + i + '">حذف</button>'
+        + '</div></div>'
+        + renderNoteRowHtml(c.note, c.showNote, "cl", i)
+        + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderWaterLists() {
+    var exBox = document.getElementById("water-extra-list");
+    var exList = state.currentMonth.water.extraItems;
+    if (!exList.length) {
+      exBox.innerHTML = '<div class="empty-hint">لا توجد بنود مياه إضافية لهذا الشهر.</div>';
+    } else {
+      var html = "";
+      for (var i = 0; i < exList.length; i++) {
+        var it = exList[i];
+        var opts = '<option value="">تلقائي (مشتركي المياه)</option>';
+        for (var k = 1; k <= 30; k++) {
+          opts += '<option value="' + k + '"' + (String(it.subscriberCount) === String(k) ? " selected" : "") + ">" + k + "</option>";
+        }
+        html += '<div class="item-row is-water">'
+          + '<div class="item-grid-desktop">'
+          + '<input type="text" class="item-name-input" data-field="wx-name" data-idx="' + i + '" value="' + escHtml(it.name) + '" placeholder="اسم البند (أعطال / صيانة / قسط)">'
+          + '<input type="text" class="item-amt-input" data-field="wx-amt" data-idx="' + i + '" inputmode="decimal" value="' + escHtml(it.amount) + '" placeholder="المبلغ">'
+          + '<div class="item-controls">'
+          + '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-note" data-kind="wx" data-idx="' + i + '">+ ملاحظة</button>'
+          + '<button type="button" class="btn btn-danger btn-sm" data-action="del-wx" data-idx="' + i + '">حذف</button>'
+          + '</div></div>'
+          + '<div style="margin-top:7px;"><select data-field="wx-cnt" data-idx="' + i + '">' + opts + '</select></div>'
+          + renderNoteRowHtml(it.note, it.showNote, "wx", i)
+          + '</div>';
+      }
+      exBox.innerHTML = html;
+    }
+
+    var dedBox = document.getElementById("water-ded-list");
+    var dedList = state.currentMonth.water.deductions;
+    if (!dedList.length) {
+      dedBox.innerHTML = '<div class="empty-hint">لا توجد خصومات مياه مضافة حالياً.</div>';
+    } else {
+      var dHtml = "";
+      for (var j = 0; j < dedList.length; j++) {
+        var d = dedList[j];
+        dHtml += '<div class="item-row is-ded">'
+          + '<div class="item-grid-desktop">'
+          + '<input type="text" class="item-name-input" data-field="wd-name" data-idx="' + j + '" value="' + escHtml(d.name) + '" placeholder="وصف الخصم (متحصلات محلات / رصيد سابق)">'
+          + '<input type="text" class="item-amt-input" data-field="wd-amt" data-idx="' + j + '" inputmode="decimal" value="' + escHtml(d.amount) + '" placeholder="المبلغ">'
+          + '<div class="item-controls">'
+          + '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-note" data-kind="wd" data-idx="' + j + '">+ ملاحظة</button>'
+          + '<button type="button" class="btn btn-danger btn-sm" data-action="del-wd" data-idx="' + j + '">حذف</button>'
+          + '</div></div>'
+          + renderNoteRowHtml(d.note, d.showNote, "wd", j)
+          + '</div>';
+      }
+      dedBox.innerHTML = dHtml;
+    }
+  }
+
+  function renderElevatorItems() {
+    document.getElementById("elevator-body").style.display = state.currentMonth.elevator.enabled ? "block" : "none";
+    var box = document.getElementById("el-items-list");
+    var list = state.currentMonth.elevator.items;
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-hint">اضغط "+ إضافة بند أسانسير" لإضافة صيانة أو قطعة غيار.</div>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var cntOpts = '<option value="">تلقائي</option>';
+      for (var k = 1; k <= 30; k++) {
+        cntOpts += '<option value="' + k + '"' + (String(it.count) === String(k) ? " selected" : "") + ">" + k + "</option>";
+      }
+      html += '<div class="item-row is-emerg">'
+        + '<div class="item-grid-desktop">'
+        + '<input type="text" class="item-name-input" data-field="el-name" data-idx="' + i + '" value="' + escHtml(it.name) + '" placeholder="وصف صيانة الأسانسير">'
+        + '<input type="text" class="item-amt-input" data-field="el-amt" data-idx="' + i + '" inputmode="decimal" value="' + escHtml(it.amount) + '" placeholder="المبلغ">'
+        + '<div class="item-controls">'
+        + '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-note" data-kind="el" data-idx="' + i + '">+ ملاحظة</button>'
+        + '<button type="button" class="btn btn-danger btn-sm" data-action="del-el" data-idx="' + i + '">حذف</button>'
+        + '</div></div>'
+        + '<div class="grid-2" style="margin-top:7px;">'
+        + '<select data-field="el-scope" data-idx="' + i + '">'
+        + '<option value="odd"' + (it.scope === "odd" ? " selected" : "") + '>أدوار فردية</option>'
+        + '<option value="even"' + (it.scope === "even" ? " selected" : "") + '>أدوار زوجية</option>'
+        + '<option value="all"' + (it.scope === "all" ? " selected" : "") + '>عمومي البرج</option>'
+        + '</select>'
+        + '<select data-field="el-cnt" data-idx="' + i + '">' + cntOpts + '</select>'
+        + '</div>'
+        + renderNoteRowHtml(it.note, it.showNote, "el", i)
+        + '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function syncTopInputs() {
+    var m = state.currentMonth;
+    var mSel = document.getElementById("sel-month-name");
+    var mHtml = "";
+    for (var i = 0; i < MONTHS_AR.length; i++) {
+      mHtml += '<option value="' + i + '"' + (Number(m.monthIdx) === i ? " selected" : "") + ">" + MONTHS_AR[i] + "</option>";
+    }
+    mSel.innerHTML = mHtml;
+    document.getElementById("inp-month-year").value = m.year || "";
+    document.getElementById("sel-rounding").value = m.rounding || "5";
+    document.getElementById("inp-ovr-gen").value = m.overrideGenShare || "";
+    document.getElementById("inp-ovr-water").value = m.overrideWaterExtraShare || "";
+    fillCountSelect(document.getElementById("sel-active-count"), m.activeCountOverride, "تلقائي");
+
+    document.getElementById("inp-water-monthly").value = m.water.monthlyFee || "";
+    fillCountSelect(document.getElementById("sel-water-subs"), m.water.subscriberCount, "تلقائي");
+
+    document.getElementById("chk-el-enabled").checked = !!m.elevator.enabled;
+    document.getElementById("chk-car-enabled").checked = !!m.carWash.enabled;
+    document.getElementById("car-body").style.display = m.carWash.enabled ? "block" : "none";
+    document.getElementById("inp-car-wash").value = m.carWash.washFee || "";
+    document.getElementById("inp-car-clean").value = m.carWash.cleaningFee || "";
+    fillCountSelect(document.getElementById("sel-car-subs"), m.carWash.subscriberCount, "غير محدد");
+    document.getElementById("inp-car-note").value = m.carWash.note || "";
+    document.getElementById("car-note-wrap").style.display = (m.carWash.showNote || (m.carWash.note && m.carWash.note.trim())) ? "flex" : "none";
+  }
+
+  // Updates outputs ONLY (never rebuilds inputs while typing!)
+  function updateSummaryAndOutputs() {
+    var c = compute();
+    document.getElementById("hdr-title").textContent = "اتحاد ملاك برج طيبة 2";
+    document.getElementById("hdr-month").textContent = "كشف شهر " + currentMonthLabel();
+
+    document.getElementById("top-due-water").textContent = fmt(c.dueWater) + " جم";
+    document.getElementById("top-sub-water").textContent = c.waterSubCount > 0 ? (c.waterSubCount + " شقة") : "—";
+    document.getElementById("top-due-nonwater").textContent = fmt(c.dueNonWater) + " جم";
+    document.getElementById("top-sub-nonwater").textContent = c.nonWaterCount > 0 ? (c.nonWaterCount + " شقق") : "—";
+
+    if (c.carEnabled && c.carTotal > 0) {
+      document.getElementById("top-due-water-car").textContent = fmt(c.dueWaterCar) + " جم";
+      document.getElementById("top-due-nonwater-car").textContent = fmt(c.dueNonWaterCar) + " جم";
+      document.getElementById("top-sub-car1").textContent = "يشمل " + fmt(c.carTotal) + " جم غسيل";
+      document.getElementById("top-sub-car2").textContent = "يشمل " + fmt(c.carTotal) + " جم غسيل";
+    } else {
+      document.getElementById("top-due-water-car").textContent = "—";
+      document.getElementById("top-due-nonwater-car").textContent = "—";
+      document.getElementById("top-sub-car1").textContent = "غسيل غير مفعل";
+      document.getElementById("top-sub-car2").textContent = "غسيل غير مفعل";
+    }
+
+    var elStrip = document.getElementById("top-elevator-strip");
+    var validEl = c.elItems.filter(function (x) { return x.amount > 0; });
+    if (c.elEnabled && validEl.length > 0) {
+      elStrip.style.display = "block";
+      elStrip.innerHTML = validEl.map(function (x) {
+        var lbl = x.item.name || "صيانة الأسانسير";
+        if (x.count > 0) {
+          return lbl + " (بند مستقل): يُضاف " + fmt(x.share) + " جم لملاك " + scopeLabel(x.item.scope) + " (" + fmt(x.amount) + " ÷ " + x.count + " شقة)";
+        }
+        return lbl + " (بند مستقل): إجمالي " + fmt(x.amount) + " جم — " + scopeLabel(x.item.scope);
+      }).join("<br>");
+    } else {
+      elStrip.style.display = "none";
+    }
+
+    document.getElementById("out-gen-total").textContent = fmt(c.genTotal) + " جم";
+    document.getElementById("out-gen-ded").textContent = fmt(c.closedDedTotal) + " جم";
+    document.getElementById("out-gen-net").textContent = fmt(c.genNet) + " جم";
+    document.getElementById("out-gen-share").textContent = fmt(c.genShare) + " جم";
+
+    document.getElementById("out-water-monthly").textContent = fmt(c.effectiveMonthly) + " جم";
+    var wSum = document.getElementById("out-water-extra-summary");
+    if (c.waterExtraGross > 0 || c.waterDedTotal > 0 || state.currentMonth.overrideWaterExtraShare !== "") {
+      wSum.style.display = "block";
+      document.getElementById("out-water-extra-gross").textContent = fmt(c.waterExtraGross) + " جم";
+      document.getElementById("out-water-ded-total").textContent = fmt(c.waterDedTotal) + " جم";
+      document.getElementById("out-water-extra-share").textContent = fmt(c.waterExtraShare) + " جم";
+    } else {
+      wSum.style.display = "none";
+    }
+    document.getElementById("out-water-total").textContent = fmt(c.waterTotal) + " جم";
+    document.getElementById("out-car-total").textContent = fmt(c.carTotal) + " جم";
+
+    var invTab = document.getElementById("tab-invoice");
+    if (invTab && invTab.classList.contains("active")) renderInvoiceAndWA();
+  }
+
+  function calcAptBill(apt) {
+    var c = compute();
+    if (apt.status === "vacant") return { total: 0, lines: ["شقة خالية — لا توجد مطالبات"] };
+    if (apt.status === "closed") {
+      var cf = parseNum(apt.closedFee, 0);
+      return { total: cf, lines: ["شقة مغلقة — مبلغ ثابت: " + fmt(cf) + " جم"] };
+    }
+    var total = c.genShare;
+    var lines = ["نصيب الشقة قبل المياه: " + fmt(c.genShare) + " جم"];
+    if (apt.waterSub && c.waterTotal > 0) {
+      total += c.waterTotal;
+      lines.push("بند المياه: " + fmt(c.waterTotal) + " جم");
+    }
+    if (apt.carSub && c.carEnabled && c.carTotal > 0) {
+      total += c.carTotal;
+      lines.push("غسيل السيارة: " + fmt(c.carTotal) + " جم");
+    }
+    if (c.elEnabled) {
+      for (var i = 0; i < c.elItems.length; i++) {
+        var ex = c.elItems[i];
+        if (ex.amount > 0 && ex.count > 0 && (ex.item.scope === "all" || ex.item.scope === apt.ftype)) {
+          total += ex.share;
+          lines.push((ex.item.name || "صيانة أسانسير") + " (" + scopeLabel(ex.item.scope) + "): " + fmt(ex.share) + " جم");
+        }
+      }
+    }
+    return { total: total, lines: lines };
+  }
+
+  function filterApartments() {
+    var q = aptSearch.trim().toLowerCase();
+    return state.apartments.filter(function (a) {
+      if (aptFilter === "active" && a.status !== "active") return false;
+      if (aptFilter === "closed" && a.status !== "closed") return false;
+      if (aptFilter === "vacant" && a.status !== "vacant") return false;
+      if (aptFilter === "paid" && !(a.status !== "vacant" && a.paid)) return false;
+      if (aptFilter === "unpaid" && !(a.status !== "vacant" && !a.paid)) return false;
+      if (q) {
+        var hit = String(a.num).indexOf(q) >= 0 || String(a.owner || "").toLowerCase().indexOf(q) >= 0;
+        if (!hit) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderApartmentsView() {
+    var stats = countAptStats();
+    document.getElementById("apts-stats-4").innerHTML =
+      '<div class="stat-pill"><div class="sp-lbl">نشط</div><div class="sp-val">' + stats.active + '</div></div>'
+      + '<div class="stat-pill sp-closed"><div class="sp-lbl">مغلق</div><div class="sp-val">' + stats.closed + '</div></div>'
+      + '<div class="stat-pill sp-paid"><div class="sp-lbl">مسدد</div><div class="sp-val">' + stats.paid + '</div></div>'
+      + '<div class="stat-pill sp-unpaid"><div class="sp-lbl">متبقي</div><div class="sp-val">' + stats.unpaid + '</div></div>';
+
+    var filtered = filterApartments();
+    var mapWrap = document.getElementById("apts-map-container");
+    var listWrap = document.getElementById("apts-list-container");
+
+    if (aptView === "map") {
+      mapWrap.style.display = "block";
+      listWrap.style.display = "none";
+      var mapHtml = "";
+      for (var f = 11; f >= 2; f--) {
+        var ftype = (f % 2 === 1) ? "odd" : "even";
+        var rowCards = "";
+        var countInFloor = 0;
+        for (var u = 1; u <= 3; u++) {
+          var num = String(f * 100 + u);
+          var apt = filtered.find(function (x) { return x.num === num; });
+          if (!apt) continue;
+          countInFloor++;
+          var bill = calcAptBill(apt);
+          var stCls = "apt-tile" + (apt.status === "closed" ? " st-closed" : (apt.status === "vacant" ? " st-vacant" : "")) + (apt.status !== "vacant" && apt.paid ? " st-paid" : "");
+          var stBadge = apt.status === "active"
+            ? '<span class="badge badge-navy" style="font-size:0.62rem;">نشط</span>'
+            : (apt.status === "closed" ? '<span class="badge badge-amber" style="font-size:0.62rem;">مغلق</span>' : '<span class="badge badge-gray" style="font-size:0.62rem;">خالي</span>');
+          var icons = "";
+          if (apt.status === "active" && apt.waterSub) icons += "💧";
+          if (apt.status === "active" && apt.carSub) icons += " 🚗";
+          if (apt.status !== "vacant" && apt.paid) icons += " ✓";
+
+          rowCards += '<div class="' + stCls + '" data-action="open-apt" data-id="' + apt.id + '">'
+            + '<div class="apt-num">' + apt.num + '</div>'
+            + stBadge
+            + '<div class="apt-owner">' + escHtml(apt.owner || "—") + '</div>'
+            + '<div class="apt-icons">' + icons + '</div>'
+            + '<div class="apt-due">' + (apt.status === "vacant" ? "—" : (fmt(bill.total) + " جم")) + '</div>'
+            + '</div>';
+        }
+        if (countInFloor > 0) {
+          mapHtml += '<div class="floor-card">'
+            + '<div class="floor-head ' + ftype + '"><span>الدور ' + f + '</span><span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">' + (ftype === "odd" ? "فردي" : "زوجي") + '</span></div>'
+            + '<div class="apt-grid-3">' + rowCards + '</div>'
+            + '</div>';
+        }
+      }
+      if (!mapHtml) mapHtml = '<div class="empty-hint">لا توجد شقق مطابقة للبحث أو الفلتر.</div>';
+      mapHtml += '<div class="floor-one-note">الدور الأول: غير سكني / مغلق بدون تحصيلات</div>';
+      mapWrap.innerHTML = mapHtml;
+    } else {
+      mapWrap.style.display = "none";
+      listWrap.style.display = "block";
+      if (!filtered.length) {
+        listWrap.innerHTML = '<div class="empty-hint">لا توجد شقق مطابقة للبحث أو الفلتر.</div>';
+        return;
+      }
+      var lHtml = '<div class="coll-grid">';
+      for (var i = 0; i < filtered.length; i++) {
+        var a = filtered[i];
+        var b = calcAptBill(a);
+        var cls = "coll-card" + (a.status === "closed" ? " is-closed" : (a.status === "vacant" ? " is-vacant" : "")) + (a.status !== "vacant" && a.paid ? " is-paid" : "");
+        var stB = a.status === "active"
+          ? '<span class="badge badge-navy">نشط</span>'
+          : (a.status === "closed" ? '<span class="badge badge-amber">مغلق</span>' : '<span class="badge badge-gray">خالي</span>');
+
+        lHtml += '<div class="' + cls + '">'
+          + '<div class="coll-top">'
+          + '<div style="min-width:0;">'
+          + '<div class="flex-row"><strong>شقة ' + a.num + '</strong>' + stB + '<span class="badge badge-gray">' + (a.ftype === "odd" ? "فردي" : "زوجي") + '</span></div>'
+          + '<div style="font-size:0.8rem;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(a.owner || "بدون اسم مالك") + '</div>'
+          + '</div>'
+          + '<div class="coll-due">' + (a.status === "vacant" ? "—" : (fmt(b.total) + " جم")) + '</div>'
+          + '</div>';
+
+        if (a.status !== "vacant") {
+          lHtml += '<div class="coll-toggles">'
+            + (a.status === "active" ? '<button type="button" class="toggle-pill' + (a.waterSub ? " on" : "") + '" data-action="quick-toggle" data-prop="waterSub" data-id="' + a.id + '">مياه ' + (a.waterSub ? "✓" : "") + '</button>' : '')
+            + (a.status === "active" ? '<button type="button" class="toggle-pill' + (a.carSub ? " on" : "") + '" data-action="quick-toggle" data-prop="carSub" data-id="' + a.id + '">سيارة ' + (a.carSub ? "✓" : "") + '</button>' : '')
+            + '<button type="button" class="toggle-pill' + (a.paid ? " on-paid" : "") + '" data-action="quick-toggle" data-prop="paid" data-id="' + a.id + '">' + (a.paid ? "سدد ✓" : "سدد؟") + '</button>'
+            + '</div>';
+        }
+        lHtml += '<div class="coll-actions">'
+          + '<button type="button" class="btn btn-soft btn-sm" data-action="open-apt" data-id="' + a.id + '">تعديل</button>'
+          + (a.status !== "vacant" ? '<button type="button" class="btn btn-primary btn-sm" data-action="quick-wa" data-id="' + a.id + '">واتساب</button>' : '')
+          + (a.status !== "vacant" ? '<button type="button" class="btn btn-outline btn-sm" data-action="quick-receipt" data-id="' + a.id + '">إيصال</button>' : '')
+          + '</div></div>';
+      }
+      lHtml += '</div>';
+      listWrap.innerHTML = lHtml;
+    }
+  }
+
+  function buildWhatsAppText() {
+    var m = state.currentMonth;
+    var c = compute();
+    var withDetails = document.getElementById("chk-wa-details").checked;
+    var lines = [];
+
+    lines.push("🏢 *اتحاد ملاك برج طيبة 2*");
+    lines.push("📋 *كشف شهر " + currentMonthLabel() + "*");
+    lines.push("────────────");
+
+    if (withDetails) {
+      var activeGen = m.generalItems.filter(function (e) {
+        return parseNum(e.amount, 0) > 0 || (e.note && e.note.trim() !== "");
+      });
+      if (activeGen.length) {
+        lines.push("*أولاً: المصروفات العمومية*");
+        for (var i = 0; i < activeGen.length; i++) {
+          var e = activeGen[i];
+          var n = (e.note && e.note.trim()) ? (" (" + e.note.trim() + ")") : "";
+          lines.push("• " + (e.name || "بند") + ": *" + fmt(parseNum(e.amount, 0)) + " جم*" + n);
+        }
+        lines.push("▫️ *الإجمالي قبل الخصومات:* " + fmt(c.genTotal) + " جم");
+      }
+      if (m.closedDeductions.length && c.closedDedTotal > 0) {
+        lines.push("➖ *خصم الشقق المغلقة:*");
+        for (var j = 0; j < m.closedDeductions.length; j++) {
+          var cl = m.closedDeductions[j];
+          if (parseNum(cl.amount, 0) <= 0) continue;
+          var cn = (cl.note && cl.note.trim()) ? (" (" + cl.note.trim() + ")") : "";
+          lines.push("• " + (cl.name || "شقة مغلقة") + ": " + fmt(parseNum(cl.amount, 0)) + " جم" + cn);
+        }
+      }
+      if (c.activeCount > 0 || c.genShare > 0) {
+        lines.push("▫️ *الصافي للتوزيع:* " + fmt(c.genNet) + " جم" + (c.activeCount > 0 ? (" ÷ " + c.activeCount + " شقة") : "") + " = *" + fmt(c.genShare) + " جم* قبل المياه");
+      }
+      if (c.waterMonthly > 0 || c.waterExtraGross > 0 || c.waterDedTotal > 0) {
+        lines.push("────────────");
+        lines.push("💧 *ثانياً: بند المياه*");
+        if (c.waterMonthly > 0) lines.push("• الاشتراك الشهري الثابت: *" + fmt(c.waterMonthly) + " جم*");
+        for (var wi = 0; wi < m.water.extraItems.length; wi++) {
+          var wx = m.water.extraItems[wi];
+          var wa = parseNum(wx.amount, 0);
+          if (wa <= 0 && (!wx.note || !wx.note.trim())) continue;
+          lines.push("• " + (wx.name || "بند مياه إضافي") + ": " + fmt(wa) + " جم" + (wx.note && wx.note.trim() ? " (" + wx.note.trim() + ")" : ""));
+        }
+        for (var wd = 0; wd < m.water.deductions.length; wd++) {
+          var wdd = m.water.deductions[wd];
+          var wda = parseNum(wdd.amount, 0);
+          if (wda <= 0) continue;
+          lines.push("• خصم (" + (wdd.name || "خصم مياه") + "): -" + fmt(wda) + " جم");
+        }
+        lines.push("▫️ *إجمالي نصيب الشقة المشتركة في المياه:* *" + fmt(c.waterTotal) + " جم*");
+      }
+      var validEl = c.elItems.filter(function (x) { return x.amount > 0; });
+      if (c.elEnabled && validEl.length) {
+        lines.push("────────────");
+        lines.push("🛗 *ثالثاً: صيانة الأسانسير (بند مستقل)*");
+        for (var ei = 0; ei < validEl.length; ei++) {
+          var ex = validEl[ei];
+          lines.push("• " + (ex.item.name || "صيانة أسانسير") + ": " + fmt(ex.amount) + " جم" + (ex.count > 0 ? (" ÷ " + ex.count + " شقة = *" + fmt(ex.share) + " جم*") : "") + " — " + scopeLabel(ex.item.scope));
+        }
+      }
+      if (c.carEnabled && c.carTotal > 0) {
+        lines.push("────────────");
+        lines.push("🚗 *رابعاً: غسيل السيارات*");
+        lines.push("• غسيل " + fmt(c.carWashFee) + " جم + منظفات " + fmt(c.carCleanFee) + " جم = *" + fmt(c.carTotal) + " جم*" + (m.carWash.note && m.carWash.note.trim() ? " (" + m.carWash.note.trim() + ")" : ""));
+      }
+      lines.push("────────────");
+    }
+
+    lines.push("📌 *ملخص المطلوب الشهري:*");
+    lines.push("1️⃣ *مشترك مياه*" + (c.waterSubCount > 0 ? " (" + c.waterSubCount + " شقة)" : "") + ": *" + fmt(c.dueWater) + " جم*");
+    lines.push("2️⃣ *غير مشترك مياه*" + (c.nonWaterCount > 0 ? " (" + c.nonWaterCount + " شقق)" : "") + ": *" + fmt(c.dueNonWater) + " جم*");
+    if (c.carEnabled && c.carTotal > 0) {
+      lines.push("3️⃣ *مشترك مياه + غسيل سيارة*: *" + fmt(c.dueWaterCar) + " جم*");
+      lines.push("4️⃣ *غير مشترك مياه + غسيل سيارة*: *" + fmt(c.dueNonWaterCar) + " جم*");
+    }
+    var validEl2 = c.elItems.filter(function (x) { return x.amount > 0; });
+    if (c.elEnabled && validEl2.length) {
+      for (var k = 0; k < validEl2.length; k++) {
+        if (validEl2[k].count > 0) {
+          lines.push("🛗 *صيانة الأسانسير (بند مستقل):* يُضاف *" + fmt(validEl2[k].share) + " جم* لملاك " + scopeLabel(validEl2[k].item.scope));
+        }
+      }
+    }
+    lines.push("────────────");
+    lines.push("جميع الحقوق محفوظة • Developed By Mina Eid Nakhla");
+    return lines.join("\n");
+  }
+
+  function renderInvoiceAndWA() {
+    var m = state.currentMonth;
+    var c = compute();
+    var today = new Date();
+    var dateStr = today.getFullYear() + "/" + String(today.getMonth() + 1).padStart(2, "0") + "/" + String(today.getDate()).padStart(2, "0");
+
+    var html = '<div class="inv-head"><div><h2>اتحاد ملاك برج طيبة 2</h2><p>كشف شهر ' + escHtml(currentMonthLabel()) + '</p></div><div style="font-size:0.8rem;opacity:0.9;">التاريخ: ' + dateStr + '</div></div><div class="inv-body">';
+
+    var activeGen = m.generalItems.filter(function (e) { return parseNum(e.amount, 0) > 0 || (e.note && e.note.trim()); });
+    html += '<div class="inv-sec-title"><span>أولاً: المصروفات العمومية</span><span>' + fmt(c.genTotal) + ' جم</span></div>';
+    if (activeGen.length) {
+      html += '<table class="inv-table"><thead><tr><th>البند</th><th class="inv-amt">المبلغ</th></tr></thead><tbody>';
+      for (var i = 0; i < activeGen.length; i++) {
+        var e = activeGen[i];
+        html += '<tr><td><strong>' + escHtml(e.name || "بند") + '</strong>' + (e.note && e.note.trim() ? '<div class="inv-note">' + escHtml(e.note.trim()) + '</div>' : '') + '</td><td class="inv-amt">' + fmt(parseNum(e.amount, 0)) + ' جم</td></tr>';
+      }
+      html += '</tbody></table>';
+    } else {
+      html += '<div class="empty-hint">لم يتم إدخال مبالغ بعد.</div>';
+    }
+
+    html += '<div class="inv-box">';
+    if (m.closedDeductions.length && c.closedDedTotal > 0) {
+      html += '<div style="font-weight:700;margin-bottom:3px;color:var(--navy);">خصم الشقق المغلقة:</div>';
+      for (var j = 0; j < m.closedDeductions.length; j++) {
+        var cl = m.closedDeductions[j];
+        if (parseNum(cl.amount, 0) <= 0) continue;
+        html += '<div class="calc-line"><span>' + escHtml(cl.name || "شقة مغلقة") + '</span><strong>-' + fmt(parseNum(cl.amount, 0)) + ' جم</strong></div>';
+      }
+    }
+    html += '<div class="calc-line total"><span>الصافي (' + fmt(c.genNet) + (c.activeCount > 0 ? (" ÷ " + c.activeCount + " شقة") : "") + ')</span><span>قبل المياه: ' + fmt(c.genShare) + ' جم</span></div></div>';
+
+    if (c.waterMonthly > 0 || c.waterExtraGross > 0 || c.waterDedTotal > 0) {
+      html += '<div class="inv-sec-title emerald"><span>ثانياً: بند المياه</span><span>' + fmt(c.waterTotal) + ' جم / مشترك</span></div><div class="inv-box">';
+      if (c.waterMonthly > 0) html += '<div class="calc-line"><span>الاشتراك الشهري الثابت</span><strong>' + fmt(c.waterMonthly) + ' جم</strong></div>';
+      for (var wi = 0; wi < m.water.extraItems.length; wi++) {
+        var wx = m.water.extraItems[wi];
+        if (parseNum(wx.amount, 0) <= 0) continue;
+        html += '<div class="calc-line"><span>' + escHtml(wx.name || "بند مياه إضافي") + (wx.note && wx.note.trim() ? '<div class="inv-note">' + escHtml(wx.note.trim()) + '</div>' : '') + '</span><strong>' + fmt(parseNum(wx.amount, 0)) + ' جم</strong></div>';
+      }
+      for (var wd = 0; wd < m.water.deductions.length; wd++) {
+        var wdd = m.water.deductions[wd];
+        if (parseNum(wdd.amount, 0) <= 0) continue;
+        html += '<div class="calc-line"><span>خصم: ' + escHtml(wdd.name || "خصم مياه") + '</span><strong>-' + fmt(parseNum(wdd.amount, 0)) + ' جم</strong></div>';
+      }
+      html += '<div class="calc-line total" style="color:var(--emerald-dark);"><span>إجمالي نصيب الشقة المشتركة</span><span>' + fmt(c.waterTotal) + ' جم</span></div></div>';
+    }
+
+    var validEl = c.elItems.filter(function (x) { return x.amount > 0; });
+    if (c.elEnabled && validEl.length) {
+      html += '<div class="inv-sec-title amber"><span>ثالثاً: صيانة الأسانسير (بند مستقل)</span></div><div class="inv-box">';
+      for (var ei = 0; ei < validEl.length; ei++) {
+        var ex = validEl[ei];
+        html += '<div class="calc-line"><span>' + escHtml(ex.item.name || "صيانة أسانسير") + " — " + scopeLabel(ex.item.scope) + '</span><strong>' + (ex.count > 0 ? (fmt(ex.share) + " جم") : (fmt(ex.amount) + " جم")) + '</strong></div>';
+      }
+      html += '</div>';
+    }
+
+    if (c.carEnabled && c.carTotal > 0) {
+      html += '<div class="inv-sec-title"><span>رابعاً: غسيل السيارات</span><span>' + fmt(c.carTotal) + ' جم / مشترك</span></div><div class="inv-box"><div class="calc-line"><span>غسيل (' + fmt(c.carWashFee) + ' جم) + منظفات (' + fmt(c.carCleanFee) + ' جم)</span><strong>' + fmt(c.carTotal) + ' جم</strong></div></div>';
+    }
+
+    html += '<div class="inv-sec-title"><span>ملخص المطلوب الشهري</span></div><div class="summary-grid">'
+      + '<div class="sum-card c-emerald"><div class="sum-label">مشترك مياه</div><div class="sum-val">' + fmt(c.dueWater) + ' جم</div><div class="sum-sub">' + (c.waterSubCount > 0 ? c.waterSubCount + " شقة" : "—") + '</div></div>'
+      + '<div class="sum-card c-slate"><div class="sum-label">غير مشترك مياه</div><div class="sum-val">' + fmt(c.dueNonWater) + ' جم</div><div class="sum-sub">' + (c.nonWaterCount > 0 ? c.nonWaterCount + " شقق" : "—") + '</div></div>'
+      + '<div class="sum-card c-navy"><div class="sum-label">مشترك مياه + غسيل سيارة</div><div class="sum-val">' + (c.carEnabled && c.carTotal > 0 ? fmt(c.dueWaterCar) + " جم" : "—") + '</div><div class="sum-sub">' + (c.carEnabled && c.carTotal > 0 ? "يشمل " + fmt(c.carTotal) + " جم غسيل" : "غير مفعل") + '</div></div>'
+      + '<div class="sum-card c-teal"><div class="sum-label">غير مشترك مياه + غسيل سيارة</div><div class="sum-val">' + (c.carEnabled && c.carTotal > 0 ? fmt(c.dueNonWaterCar) + " جم" : "—") + '</div><div class="sum-sub">' + (c.carEnabled && c.carTotal > 0 ? "يشمل " + fmt(c.carTotal) + " جم غسيل" : "غير مفعل") + '</div></div>'
+      + '</div>';
+
+    if (c.elEnabled && validEl.length) {
+      html += '<div class="elevator-strip">' + validEl.map(function (x) {
+        return x.count > 0
+          ? ("صيانة الأسانسير (بند مستقل): يُضاف " + fmt(x.share) + " جم لملاك " + scopeLabel(x.item.scope) + " (" + fmt(x.amount) + " ÷ " + x.count + " شقة)")
+          : ("صيانة الأسانسير (بند مستقل): إجمالي " + fmt(x.amount) + " جم — " + scopeLabel(x.item.scope));
+      }).join("<br>") + '</div>';
+    }
+
+    html += '</div><div class="inv-footer">جميع الحقوق محفوظة • Developed By Mina Eid Nakhla</div>';
+    document.getElementById("invoice-preview").innerHTML = html;
+    document.getElementById("wa-text").value = buildWhatsAppText();
+  }
+
+  function renderArchive() {
+    var box = document.getElementById("archive-list");
+    if (!state.archive.length) {
+      box.innerHTML = '<div class="empty-hint">لا توجد أشهر محفوظة في الأرشيف بعد.</div>';
+      return;
+    }
+    var html = "";
+    for (var i = state.archive.length - 1; i >= 0; i--) {
+      var a = state.archive[i];
+      var lbl = (MONTHS_AR[a.monthIdx] || "") + " " + (a.year || "");
+      html += '<div class="item-row"><div class="flex-between">'
+        + '<div><strong>' + escHtml(lbl) + '</strong><div class="inv-note">حُفظ: ' + escHtml(a.savedAt || "") + '</div></div>'
+        + '<div class="flex-row">'
+        + '<button type="button" class="btn btn-outline btn-sm" data-action="restore-arch" data-idx="' + i + '">فتح</button>'
+        + '<button type="button" class="btn btn-teal btn-sm" data-action="clone-arch" data-idx="' + i + '">نسخ كشهر جديد</button>'
+        + '<button type="button" class="btn btn-danger btn-sm" data-action="del-arch" data-idx="' + i + '">حذف</button>'
+        + '</div></div></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderTreasury() {
+    var box = document.getElementById("treasury-list");
+    var bal = 0;
+    var html = "";
+    for (var i = 0; i < state.treasury.length; i++) {
+      var t = state.treasury[i];
+      var amt = parseNum(t.amount, 0);
+      var isExp = t.type === "expense";
+      bal += isExp ? -amt : amt;
+      var tLbl = t.type === "shop_in" ? "متحصلات محلات" : (t.type === "annual_closed" ? "دفعة سنوية مغلقة" : "مصروف خزنة");
+      html += '<div class="item-row ' + (isExp ? "is-ded" : "is-water") + '"><div class="flex-between">'
+        + '<div><strong>' + escHtml(t.desc || tLbl) + '</strong><div class="inv-note">' + tLbl + (t.date ? " • " + escHtml(t.date) : "") + '</div></div>'
+        + '<div class="flex-row"><strong style="color:' + (isExp ? "var(--danger)" : "var(--emerald-dark)") + ';">' + (isExp ? "-" : "+") + fmt(amt) + ' جم</strong>'
+        + '<button type="button" class="btn btn-danger btn-sm" data-action="del-tr" data-idx="' + i + '">حذف</button></div></div></div>';
+    }
+    box.innerHTML = html || '<div class="empty-hint">لا توجد حركات مسجلة في الخزنة.</div>';
+    document.getElementById("treasury-balance-badge").textContent = "الرصيد: " + fmt(bal) + " جم";
+    var dInp = document.getElementById("tr-date");
+    if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+  }
+
+  function exportInvoicePNG() {
+    try {
+      var m = state.currentMonth;
+      var c = compute();
+      var W = 1080, pad = 44;
+      var activeGen = m.generalItems.filter(function (e) { return parseNum(e.amount, 0) > 0 || (e.note && e.note.trim()); });
+      var validEl = c.elItems.filter(function (x) { return x.amount > 0; });
+      var rowsEst = activeGen.length + m.closedDeductions.length + m.water.extraItems.length + m.water.deductions.length + validEl.length;
+      var H = Math.max(920, 740 + rowsEst * 58 + (c.carEnabled && c.carTotal > 0 ? 110 : 0) + (validEl.length ? 90 : 0));
+
+      var canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.direction = "rtl"; ctx.textAlign = "right";
+
+      var grad = ctx.createLinearGradient(0, 0, W, 130);
+      grad.addColorStop(0, "#0f2342"); grad.addColorStop(1, "#16325c");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, 130);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 40px Tahoma, Arial, sans-serif";
+      ctx.fillText("اتحاد ملاك برج طيبة 2", W - pad, 56);
+      ctx.font = "24px Tahoma, Arial, sans-serif"; ctx.fillStyle = "#e2e8f0";
+      ctx.fillText("كشف شهر " + currentMonthLabel() + " — تفاصيل المصروفات والمطلوب", W - pad, 100);
+
+      var y = 172;
+      function drawSec(title, bg, fg) {
+        ctx.fillStyle = bg; ctx.fillRect(pad, y - 32, W - pad * 2, 46);
+        ctx.fillStyle = fg; ctx.fillRect(W - pad - 8, y - 32, 8, 46);
+        ctx.font = "bold 24px Tahoma, Arial, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(title, W - pad - 22, y); y += 38;
+      }
+      function drawRow(label, val, note, bold) {
+        ctx.fillStyle = "#0f172a"; ctx.font = (bold ? "bold " : "") + "22px Tahoma, Arial, sans-serif";
+        ctx.textAlign = "right"; ctx.fillText(label, W - pad - 12, y);
+        ctx.textAlign = "left"; ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+        ctx.fillText(val, pad + 12, y);
+        if (note) {
+          y += 22; ctx.textAlign = "right"; ctx.fillStyle = "#64748b";
+          ctx.font = "17px Tahoma, Arial, sans-serif"; ctx.fillText(note, W - pad - 12, y);
+        }
+        y += 14; ctx.strokeStyle = "#e2e8f0";
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke(); y += 28;
+      }
+
+      drawSec("أولاً: المصروفات العمومية (الإجمالي: " + fmt(c.genTotal) + " جم)", "#f1f5f9", "#0f2342");
+      for (var i = 0; i < activeGen.length; i++) drawRow(activeGen[i].name || "بند", fmt(parseNum(activeGen[i].amount, 0)) + " جم", activeGen[i].note || "", false);
+      for (var j = 0; j < m.closedDeductions.length; j++) {
+        var cl = m.closedDeductions[j];
+        if (parseNum(cl.amount, 0) <= 0) continue;
+        drawRow("خصم: " + (cl.name || "شقة مغلقة"), "-" + fmt(parseNum(cl.amount, 0)) + " جم", cl.note || "", false);
+      }
+      drawRow("الصافي للتوزيع" + (c.activeCount > 0 ? (" (" + fmt(c.genNet) + " ÷ " + c.activeCount + " شقة)") : "") + " — قبل المياه", fmt(c.genShare) + " جم", "", true);
+
+      if (c.waterMonthly > 0 || c.waterExtraGross > 0 || c.waterDedTotal > 0) {
+        y += 8; drawSec("ثانياً: بند المياه (" + fmt(c.waterTotal) + " جم / مشترك)", "#ecfdf5", "#047857");
+        if (c.waterMonthly > 0) drawRow("الاشتراك الشهري الثابت", fmt(c.waterMonthly) + " جم", "", false);
+        for (var wi = 0; wi < m.water.extraItems.length; wi++) {
+          var wx = m.water.extraItems[wi];
+          if (parseNum(wx.amount, 0) <= 0) continue;
+          drawRow(wx.name || "بند مياه إضافي", fmt(parseNum(wx.amount, 0)) + " جم", wx.note || "", false);
+        }
+        for (var wd = 0; wd < m.water.deductions.length; wd++) {
+          var wdd = m.water.deductions[wd];
+          if (parseNum(wdd.amount, 0) <= 0) continue;
+          drawRow("خصم: " + (wdd.name || "خصم مياه"), "-" + fmt(parseNum(wdd.amount, 0)) + " جم", "", false);
+        }
+        drawRow("إجمالي نصيب الشقة المشتركة في المياه", fmt(c.waterTotal) + " جم", "", true);
+      }
+
+      if (c.carEnabled && c.carTotal > 0) {
+        y += 8; drawSec("غسيل السيارات", "#f1f5f9", "#0f2342");
+        drawRow("غسيل " + fmt(c.carWashFee) + " + منظفات " + fmt(c.carCleanFee), fmt(c.carTotal) + " جم", m.carWash.note || "", true);
+      }
+
+      y += 12; drawSec("ملخص المطلوب الشهري", "#f1f5f9", "#0f2342");
+      var boxW = (W - pad * 2 - 20) / 2, boxH = 92;
+      function drawCard(x, cy, title, val, bg, border) {
+        ctx.fillStyle = bg; ctx.fillRect(x, cy, boxW, boxH);
+        ctx.strokeStyle = border; ctx.lineWidth = 3; ctx.strokeRect(x, cy, boxW, boxH);
+        ctx.textAlign = "center"; ctx.fillStyle = "#334155"; ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+        ctx.fillText(title, x + boxW / 2, cy + 32);
+        ctx.fillStyle = border; ctx.font = "bold 32px Tahoma, Arial, sans-serif";
+        ctx.fillText(val, x + boxW / 2, cy + 72);
+      }
+      drawCard(pad + boxW + 20, y, "شقة مشترك مياه", fmt(c.dueWater) + " جم", "#ecfdf5", "#059669");
+      drawCard(pad, y, "شقة غير مشترك مياه", fmt(c.dueNonWater) + " جم", "#f8fafc", "#16325c");
+      y += boxH + 16;
+      drawCard(pad + boxW + 20, y, "مشترك مياه + غسيل سيارة", c.carEnabled && c.carTotal > 0 ? fmt(c.dueWaterCar) + " جم" : "—", "#eff6ff", "#0f2342");
+      drawCard(pad, y, "غير مشترك مياه + غسيل سيارة", c.carEnabled && c.carTotal > 0 ? fmt(c.dueNonWaterCar) + " جم" : "—", "#f0fdfa", "#0d9488");
+      y += boxH + 18;
+
+      if (c.elEnabled && validEl.length) {
+        ctx.fillStyle = "#fef3c7"; ctx.fillRect(pad, y, W - pad * 2, 54);
+        ctx.strokeStyle = "#fcd34d"; ctx.lineWidth = 2; ctx.strokeRect(pad, y, W - pad * 2, 54);
+        ctx.textAlign = "center"; ctx.fillStyle = "#92400e"; ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+        var el0 = validEl[0];
+        ctx.fillText(el0.count > 0 ? ("صيانة الأسانسير (بند مستقل): يُضاف " + fmt(el0.share) + " جم لملاك " + scopeLabel(el0.item.scope)) : ("صيانة الأسانسير (بند مستقل): " + fmt(el0.amount) + " جم"), W / 2, y + 34);
+      }
+
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(0, H - 56, W, 56);
+      ctx.textAlign = "center"; ctx.fillStyle = "#475569"; ctx.font = "bold 19px Tahoma, Arial, sans-serif";
+      ctx.fillText("جميع الحقوق محفوظة • Developed By Mina Eid Nakhla", W / 2, H - 22);
+
+      var dataUrl = canvas.toDataURL("image/png");
+      document.getElementById("png-preview-img").src = dataUrl;
+      openModal("modal-png");
+      showToast("تم تجهيز صورة الفاتورة ✓");
+    } catch (e) {
+      showToast("تعذر إنشاء الصورة");
+    }
+  }
+
+  function applyClonedMonth(srcMonth, targetMonthIdx, targetYear, opts) {
+    var src = deepClone(srcMonth);
+    var copyNotes = !!opts.notes;
+
+    var newGen = opts.gen
+      ? src.generalItems.map(function (g) {
+          return {
+            id: uid("g"),
+            name: g.name,
+            amount: g.amount,
+            isFixed: !!g.isFixed,
+            note: copyNotes ? (g.note || "") : "",
+            showNote: copyNotes && !!(g.note && g.note.trim())
+          };
+        })
+      : defaultFixedItems();
+
+    var newClosed = opts.closed
+      ? src.closedDeductions.map(function (c) {
+          return {
+            id: uid("c"),
+            name: c.name,
+            amount: c.amount,
+            note: copyNotes ? (c.note || "") : "",
+            showNote: copyNotes && !!(c.note && c.note.trim())
+          };
+        })
+      : [];
+
+    var newWater = opts.water
+      ? {
+          monthlyFee: src.water.monthlyFee || "",
+          subscriberCount: src.water.subscriberCount || "",
+          extraItems: (src.water.extraItems || []).map(function (wx) {
+            return {
+              id: uid("wx"),
+              name: wx.name,
+              amount: wx.amount,
+              subscriberCount: wx.subscriberCount || "",
+              note: copyNotes ? (wx.note || "") : "",
+              showNote: copyNotes && !!(wx.note && wx.note.trim())
+            };
+          }),
+          deductions: (src.water.deductions || []).map(function (wd) {
+            return {
+              id: uid("wd"),
+              name: wd.name,
+              amount: wd.amount,
+              note: copyNotes ? (wd.note || "") : "",
+              showNote: copyNotes && !!(wd.note && wd.note.trim())
+            };
+          })
+        }
+      : { monthlyFee: "", subscriberCount: "", extraItems: [], deductions: [] };
+
+    var newEl = opts.el
+      ? {
+          enabled: !!src.elevator.enabled,
+          items: (src.elevator.items || []).map(function (el) {
+            return {
+              id: uid("el"),
+              name: el.name,
+              amount: el.amount,
+              scope: el.scope || "odd",
+              count: el.count || "",
+              note: copyNotes ? (el.note || "") : "",
+              showNote: copyNotes && !!(el.note && el.note.trim())
+            };
+          })
+        }
+      : { enabled: false, items: [] };
+
+    var newCar = opts.car
+      ? {
+          enabled: !!src.carWash.enabled,
+          washFee: src.carWash.washFee || "",
+          cleaningFee: src.carWash.cleaningFee || "",
+          subscriberCount: src.carWash.subscriberCount || "",
+          note: copyNotes ? (src.carWash.note || "") : "",
+          showNote: copyNotes && !!(src.carWash.note && src.carWash.note.trim())
+        }
+      : { enabled: false, washFee: "", cleaningFee: "", subscriberCount: "", note: "", showNote: false };
+
+    return {
+      monthIdx: targetMonthIdx,
+      year: String(targetYear),
+      rounding: opts.settings ? (src.rounding || "5") : "5",
+      overrideGenShare: "",
+      overrideWaterExtraShare: "",
+      activeCountOverride: opts.settings ? (src.activeCountOverride || "") : "",
+      generalItems: newGen,
+      closedDeductions: newClosed,
+      water: newWater,
+      elevator: newEl,
+      carWash: newCar
+    };
+  }
+
+  function populateNewMonthModal(preselectArchIdx) {
+    var m = state.currentMonth;
+    var nextIdx = (Number(m.monthIdx) + 1) % 12;
+    var nextYear = Number(m.monthIdx) === 11 ? String((parseInt(m.year, 10) || 2026) + 1) : String(m.year || 2026);
+    var mSel = document.getElementById("nm-month");
+    var mHtml = "";
+    for (var i = 0; i < MONTHS_AR.length; i++) {
+      mHtml += '<option value="' + i + '"' + (i === nextIdx ? " selected" : "") + ">" + MONTHS_AR[i] + "</option>";
+    }
+    mSel.innerHTML = mHtml;
+    document.getElementById("nm-year").value = nextYear;
+
+    var srcSel = document.getElementById("nm-source");
+    var sHtml = '<option value="current">الشهر الحالي: ' + escHtml(currentMonthLabel()) + '</option>';
+    for (var a = state.archive.length - 1; a >= 0; a--) {
+      var ar = state.archive[a];
+      var lbl = (MONTHS_AR[ar.monthIdx] || "") + " " + (ar.year || "");
+      sHtml += '<option value="arch_' + a + '"' + (preselectArchIdx === a ? " selected" : "") + '>أرشيف: ' + escHtml(lbl) + '</option>';
+    }
+    srcSel.innerHTML = sHtml;
+    document.getElementById("nm-mode-copy").checked = true;
+    document.getElementById("nm-copy-opts").style.display = "block";
+    document.getElementById("nm-blank-opts").style.display = "none";
+    document.getElementById("nm-card-copy").classList.add("selected");
+    document.getElementById("nm-card-blank").classList.remove("selected");
+    document.getElementById("nm-exists-warn").style.display = "none";
+  }
+
+  function findArchiveIndexByMonth(monthIdx, year) {
+    var k = monthKey(monthIdx, year);
+    for (var i = 0; i < state.archive.length; i++) {
+      var ak = state.archive[i].key || monthKey(state.archive[i].monthIdx, state.archive[i].year);
+      if (ak === k) return i;
+    }
+    return -1;
+  }
+
+  function executeCreateNewMonth(allowOverwrite) {
+    var targetIdx = parseInt(document.getElementById("nm-month").value, 10) || 0;
+    var targetYear = document.getElementById("nm-year").value.trim() || String(new Date().getFullYear());
+    var existIdx = findArchiveIndexByMonth(targetIdx, targetYear);
+    if (existIdx >= 0 && !allowOverwrite) {
+      document.getElementById("nm-exists-warn").style.display = "block";
+      return;
+    }
+
+    // Auto-archive current month before switching
+    saveMonthToArchive(state.currentMonth, state.apartments);
+
+    var mode = document.getElementById("nm-mode-copy").checked ? "copy" : "blank";
+    if (mode === "copy") {
+      var srcVal = document.getElementById("nm-source").value;
+      var srcMonth = state.currentMonth;
+      if (srcVal.indexOf("arch_") === 0) {
+        var aIdx = parseInt(srcVal.slice(5), 10);
+        if (state.archive[aIdx]) srcMonth = state.archive[aIdx];
+      }
+      var opts = {
+        gen: document.getElementById("nm-c-gen").checked,
+        notes: document.getElementById("nm-c-notes").checked,
+        closed: document.getElementById("nm-c-closed").checked,
+        water: document.getElementById("nm-c-water").checked,
+        car: document.getElementById("nm-c-car").checked,
+        el: document.getElementById("nm-c-el").checked,
+        settings: document.getElementById("nm-c-settings").checked
+      };
+      state.currentMonth = applyClonedMonth(srcMonth, targetIdx, targetYear, opts);
+      if (document.getElementById("nm-c-apts").checked) {
+        for (var i = 0; i < state.apartments.length; i++) state.apartments[i].paid = false;
+      } else {
+        state.apartments = buildApartments();
+      }
+    } else {
+      var keepOwners = document.getElementById("nm-b-keep-owners").checked;
+      state.currentMonth = {
+        monthIdx: targetIdx,
+        year: targetYear,
+        rounding: "5",
+        overrideGenShare: "",
+        overrideWaterExtraShare: "",
+        activeCountOverride: "",
+        generalItems: defaultFixedItems(),
+        closedDeductions: [],
+        water: { monthlyFee: "", subscriberCount: "", extraItems: [], deductions: [] },
+        elevator: { enabled: false, items: [] },
+        carWash: { enabled: false, washFee: "", cleaningFee: "", subscriberCount: "", note: "", showNote: false }
+      };
+      if (keepOwners) {
+        for (var j = 0; j < state.apartments.length; j++) state.apartments[j].paid = false;
+      } else {
+        state.apartments = buildApartments();
+      }
+    }
+
+    saveState();
+    closeModal("modal-new-month");
+    fullRender();
+    switchTab("calc");
+    showToast("تم بدء شهر " + currentMonthLabel() + " ✓");
+  }
+
+  function sendAptWhatsApp(apt) {
+    var bill = calcAptBill(apt);
+    var msg = "🏢 *اتحاد ملاك برج طيبة 2*\n"
+      + "فاتورة شقة *" + apt.num + "*" + (apt.owner ? (" (" + apt.owner + ")") : "") + "\n"
+      + "عن شهر *" + currentMonthLabel() + "*\n"
+      + "────────────\n"
+      + bill.lines.map(function (l) { return "• " + l; }).join("\n") + "\n"
+      + "────────────\n"
+      + "📌 *الإجمالي المطلوب:* *" + fmt(bill.total) + " جم*\n"
+      + "جميع الحقوق محفوظة • Developed By Mina Eid Nakhla";
+    var phone = String(apt.phone || "").replace(/\D/g, "");
+    if (phone && phone.indexOf("0") === 0) phone = "2" + phone;
+    var url = phone ? ("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg)) : ("https://wa.me/?text=" + encodeURIComponent(msg));
+    window.open(url, "_blank");
+  }
+
+  function printAptReceipt(apt) {
+    var bill = calcAptBill(apt);
+    var box = document.getElementById("tab-receipt-print");
+    box.innerHTML = '<div class="invoice-sheet">'
+      + '<div class="inv-head"><div><h2>اتحاد ملاك برج طيبة 2</h2><p>إيصال سداد — شهر ' + escHtml(currentMonthLabel()) + '</p></div><div>شقة ' + escHtml(apt.num) + '</div></div>'
+      + '<div class="inv-body">'
+      + '<div class="inv-box"><div><strong>المالك / الساكن:</strong> ' + escHtml(apt.owner || "—") + '</div><div><strong>الدور:</strong> ' + apt.floor + ' (' + (apt.ftype === "odd" ? "فردي" : "زوجي") + ')</div></div>'
+      + '<div class="inv-sec-title"><span>تفاصيل المطالبة</span></div><div class="inv-box">'
+      + bill.lines.map(function (l) { return '<div class="calc-line"><span>' + escHtml(l) + '</span></div>'; }).join("")
+      + '<div class="calc-line total"><span>الإجمالي</span><span>' + fmt(bill.total) + ' جم</span></div></div>'
+      + '</div><div class="inv-footer">جميع الحقوق محفوظة • Developed By Mina Eid Nakhla</div></div>';
+    document.body.classList.add("printing-receipt");
+    window.print();
+    setTimeout(function () { document.body.classList.remove("printing-receipt"); }, 400);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(function () { fallbackCopy(text, msg); });
+    } else fallbackCopy(text, msg);
+  }
+  function fallbackCopy(text, msg) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(msg); } catch (e) { showToast("تعذر النسخ التلقائي"); }
+    document.body.removeChild(ta);
+  }
+
+  function downloadFile(content, filename, mime) {
+    try {
+      var blob = new Blob([content], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast("تم تحميل الملف ✓");
+    } catch (e) { showToast("تعذر التحميل المباشر"); }
+  }
+
+  function switchTab(name) {
+    var btns = document.querySelectorAll(".bottom-nav .nav-btn");
+    var panels = document.querySelectorAll(".tab-panel");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === name);
+    for (var j = 0; j < panels.length; j++) panels[j].classList.toggle("active", panels[j].id === "tab-" + name);
+    if (name === "invoice") renderInvoiceAndWA();
+    if (name === "apts") renderApartmentsView();
+    if (name === "more") { renderArchive(); renderTreasury(); }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function fullRender() {
+    syncTopInputs();
+    renderGeneralItems();
+    renderClosedDeductions();
+    renderWaterLists();
+    renderElevatorItems();
+    updateSummaryAndOutputs();
+    renderApartmentsView();
+    renderArchive();
+    renderTreasury();
+  }
+
+  function getItemByKind(kind, idx) {
+    var m = state.currentMonth;
+    if (kind === "gen") return m.generalItems[idx];
+    if (kind === "cl") return m.closedDeductions[idx];
+    if (kind === "wx") return m.water.extraItems[idx];
+    if (kind === "wd") return m.water.deductions[idx];
+    if (kind === "el") return m.elevator.items[idx];
+    return null;
+  }
+
+  function handleAction(action, el) {
+    var m = state.currentMonth;
+    var idx = el && el.getAttribute("data-idx") !== null ? parseInt(el.getAttribute("data-idx"), 10) : -1;
+    var kind = el ? el.getAttribute("data-kind") : "";
+
+    switch (action) {
+      case "go-invoice": switchTab("invoice"); break;
+      case "toggle-lock":
+        state.fixedLocked = !state.fixedLocked;
+        saveState(); renderGeneralItems();
+        showToast(state.fixedLocked ? "تم قفل الثوابت 🔒" : "تم فتح الثوابت للتعديل 🔓");
+        break;
+      case "add-fixed":
+        state.fixedLocked = false;
+        m.generalItems.push({ id: uid("g"), name: "", amount: "", isFixed: true, note: "", showNote: false });
+        saveState(); renderGeneralItems(); updateSummaryAndOutputs(); break;
+      case "add-emerg":
+        m.generalItems.push({ id: uid("g"), name: "", amount: "", isFixed: false, note: "", showNote: false });
+        saveState(); renderGeneralItems(); updateSummaryAndOutputs(); break;
+      case "toggle-gen-fixed":
+        if (m.generalItems[idx]) { m.generalItems[idx].isFixed = !m.generalItems[idx].isFixed; saveState(); renderGeneralItems(); }
+        break;
+      case "del-gen":
+        m.generalItems.splice(idx, 1); saveState(); renderGeneralItems(); updateSummaryAndOutputs(); break;
+      case "add-closed":
+        m.closedDeductions.push({ id: uid("c"), name: "", amount: "", note: "", showNote: false });
+        saveState(); renderClosedDeductions(); updateSummaryAndOutputs(); break;
+      case "pull-closed": {
+        var pulled = 0;
+        m.closedDeductions = [];
+        for (var i = 0; i < state.apartments.length; i++) {
+          var a = state.apartments[i];
+          if (a.status === "closed" && parseNum(a.closedFee, 0) > 0) {
+            m.closedDeductions.push({ id: uid("c"), name: "شقة " + a.num + (a.owner ? " - " + a.owner : ""), amount: String(parseNum(a.closedFee, 0)), note: "", showNote: false });
+            pulled++;
+          }
+        }
+        saveState(); renderClosedDeductions(); updateSummaryAndOutputs();
+        showToast(pulled ? ("تمت مزامنة " + pulled + " شقة مغلقة ✓") : "لا توجد شقق مغلقة بمبلغ ثابت");
+        break;
+      }
+      case "del-cl":
+        m.closedDeductions.splice(idx, 1); saveState(); renderClosedDeductions(); updateSummaryAndOutputs(); break;
+      case "add-water-extra":
+        m.water.extraItems.push({ id: uid("wx"), name: "", amount: "", subscriberCount: "", note: "", showNote: false });
+        saveState(); renderWaterLists(); updateSummaryAndOutputs(); break;
+      case "del-wx":
+        m.water.extraItems.splice(idx, 1); saveState(); renderWaterLists(); updateSummaryAndOutputs(); break;
+      case "add-water-ded":
+        m.water.deductions.push({ id: uid("wd"), name: "", amount: "", note: "", showNote: false });
+        saveState(); renderWaterLists(); updateSummaryAndOutputs(); break;
+      case "del-wd":
+        m.water.deductions.splice(idx, 1); saveState(); renderWaterLists(); updateSummaryAndOutputs(); break;
+      case "add-el-item":
+        m.elevator.items.push({ id: uid("el"), name: "", amount: "", scope: "odd", count: "", note: "", showNote: false });
+        saveState(); renderElevatorItems(); updateSummaryAndOutputs(); break;
+      case "del-el":
+        m.elevator.items.splice(idx, 1); saveState(); renderElevatorItems(); updateSummaryAndOutputs(); break;
+      case "toggle-note": {
+        var it = getItemByKind(kind, idx);
+        if (!it) return;
+        it.showNote = !it.showNote; saveState();
+        if (kind === "gen") renderGeneralItems();
+        else if (kind === "cl") renderClosedDeductions();
+        else if (kind === "wx" || kind === "wd") renderWaterLists();
+        else if (kind === "el") renderElevatorItems();
+        break;
+      }
+      case "clear-note": {
+        var it2 = getItemByKind(kind, idx);
+        if (!it2) return;
+        it2.note = ""; it2.showNote = false; saveState();
+        if (kind === "gen") renderGeneralItems();
+        else if (kind === "cl") renderClosedDeductions();
+        else if (kind === "wx" || kind === "wd") renderWaterLists();
+        else if (kind === "el") renderElevatorItems();
+        updateSummaryAndOutputs();
+        break;
+      }
+      case "toggle-car-note":
+        m.carWash.showNote = !m.carWash.showNote;
+        document.getElementById("car-note-wrap").style.display = (m.carWash.showNote || (m.carWash.note && m.carWash.note.trim())) ? "flex" : "none";
+        saveState(); break;
+      case "clear-car-note":
+        m.carWash.note = ""; m.carWash.showNote = false;
+        document.getElementById("inp-car-note").value = "";
+        document.getElementById("car-note-wrap").style.display = "none";
+        saveState(); updateSummaryAndOutputs(); break;
+      case "copy-wa": copyText(buildWhatsAppText(), "تم نسخ رسالة الواتساب ✓"); break;
+      case "share-wa": window.open("https://wa.me/?text=" + encodeURIComponent(buildWhatsAppText()), "_blank"); break;
+      case "export-png": exportInvoicePNG(); break;
+      case "print-pdf":
+        document.body.classList.remove("printing-receipt");
+        renderInvoiceAndWA(); window.print(); break;
+      case "open-new-month":
+        populateNewMonthModal(-1); openModal("modal-new-month"); break;
+      case "confirm-new-month":
+        executeCreateNewMonth(false); break;
+      case "nm-overwrite":
+        executeCreateNewMonth(true); break;
+      case "nm-open-existing": {
+        var ti = parseInt(document.getElementById("nm-month").value, 10) || 0;
+        var ty = document.getElementById("nm-year").value.trim();
+        var exi = findArchiveIndexByMonth(ti, ty);
+        if (exi >= 0) {
+          saveMonthToArchive(state.currentMonth, state.apartments);
+          state.currentMonth = deepClone(state.archive[exi]);
+          saveState(); closeModal("modal-new-month"); fullRender(); switchTab("calc");
+          showToast("تم فتح شهر " + currentMonthLabel() + " ✓");
+        }
+        break;
+      }
+      case "open-import-prev": {
+        if (!state.archive.length) {
+          showToast("لا توجد أشهر محفوظة في الأرشيف للاستيراد منها");
+          return;
+        }
+        var sel = document.getElementById("imp-source");
+        var html = "";
+        for (var ai = state.archive.length - 1; ai >= 0; ai--) {
+          var ar = state.archive[ai];
+          html += '<option value="' + ai + '">' + escHtml((MONTHS_AR[ar.monthIdx] || "") + " " + (ar.year || "")) + '</option>';
+        }
+        sel.innerHTML = html;
+        openModal("modal-import-prev");
+        break;
+      }
+      case "confirm-import-prev": {
+        var srcIdx = parseInt(document.getElementById("imp-source").value, 10);
+        var src = state.archive[srcIdx];
+        if (!src) return;
+        var opts = {
+          gen: document.getElementById("imp-c-gen").checked,
+          notes: document.getElementById("imp-c-notes").checked,
+          closed: document.getElementById("imp-c-closed").checked,
+          water: document.getElementById("imp-c-water").checked,
+          car: document.getElementById("imp-c-car").checked,
+          el: document.getElementById("imp-c-el").checked,
+          settings: document.getElementById("imp-c-settings").checked
+        };
+        state.currentMonth = applyClonedMonth(src, m.monthIdx, m.year, opts);
+        saveState(); closeModal("modal-import-prev"); fullRender(); switchTab("calc");
+        showToast("تم سحب بيانات الشهر السابق إلى الشهر الحالي ✓");
+        break;
+      }
+      case "open-apt": {
+        var aptId = el.getAttribute("data-id");
+        var apt = state.apartments.find(function (x) { return x.id === aptId; });
+        if (!apt) return;
+        document.getElementById("apt-edit-id").value = apt.id;
+        document.getElementById("apt-modal-title").textContent = "شقة " + apt.num + " — الدور " + apt.floor + " (" + (apt.ftype === "odd" ? "فردي" : "زوجي") + ")";
+        document.getElementById("apt-owner").value = apt.owner || "";
+        document.getElementById("apt-phone").value = apt.phone || "";
+        document.getElementById("apt-status").value = apt.status || "active";
+        document.getElementById("apt-closed-fee").value = apt.closedFee || "";
+        document.getElementById("apt-water").checked = !!apt.waterSub;
+        document.getElementById("apt-car").checked = !!apt.carSub;
+        document.getElementById("apt-paid").checked = !!apt.paid;
+        document.getElementById("apt-note").value = apt.note || "";
+        var b = calcAptBill(apt);
+        document.getElementById("apt-bill-preview").innerHTML = b.lines.map(function (l) { return '<div class="calc-line"><span>' + escHtml(l) + '</span></div>'; }).join("") + '<div class="calc-line total"><span>الإجمالي</span><span>' + fmt(b.total) + ' جم</span></div>';
+        openModal("modal-apt");
+        break;
+      }
+      case "save-apt": {
+        var eid = document.getElementById("apt-edit-id").value;
+        var a2 = state.apartments.find(function (x) { return x.id === eid; });
+        if (!a2) return;
+        a2.owner = document.getElementById("apt-owner").value.trim();
+        a2.phone = document.getElementById("apt-phone").value.trim();
+        a2.status = document.getElementById("apt-status").value;
+        a2.closedFee = document.getElementById("apt-closed-fee").value.trim();
+        a2.waterSub = document.getElementById("apt-water").checked;
+        a2.carSub = document.getElementById("apt-car").checked;
+        a2.paid = document.getElementById("apt-paid").checked;
+        a2.note = document.getElementById("apt-note").value.trim();
+        saveState(); closeModal("modal-apt"); renderApartmentsView(); updateSummaryAndOutputs();
+        showToast("تم حفظ بيانات الشقة ✓");
+        break;
+      }
+      case "quick-toggle": {
+        var qid = el.getAttribute("data-id");
+        var prop = el.getAttribute("data-prop");
+        var aq = state.apartments.find(function (x) { return x.id === qid; });
+        if (!aq) return;
+        aq[prop] = !aq[prop];
+        saveState(); renderApartmentsView(); updateSummaryAndOutputs();
+        break;
+      }
+      case "quick-wa": {
+        var aw = state.apartments.find(function (x) { return x.id === el.getAttribute("data-id"); });
+        if (aw) sendAptWhatsApp(aw);
+        break;
+      }
+      case "quick-receipt": {
+        var ar = state.apartments.find(function (x) { return x.id === el.getAttribute("data-id"); });
+        if (ar) printAptReceipt(ar);
+        break;
+      }
+      case "send-apt-wa": {
+        var as = state.apartments.find(function (x) { return x.id === document.getElementById("apt-edit-id").value; });
+        if (as) sendAptWhatsApp(as);
+        break;
+      }
+      case "print-apt-receipt": {
+        var ap = state.apartments.find(function (x) { return x.id === document.getElementById("apt-edit-id").value; });
+        if (ap) printAptReceipt(ap);
+        break;
+      }
+      case "save-archive":
+        saveMonthToArchive(state.currentMonth, state.apartments);
+        saveState(); renderArchive(); showToast("تم حفظ الشهر الحالي في الأرشيف ✓"); break;
+      case "restore-arch":
+        if (state.archive[idx]) {
+          state.currentMonth = deepClone(state.archive[idx]);
+          saveState(); fullRender(); switchTab("calc"); showToast("تم فتح الشهر من الأرشيف ✓");
+        }
+        break;
+      case "clone-arch":
+        populateNewMonthModal(idx); openModal("modal-new-month"); break;
+      case "del-arch":
+        state.archive.splice(idx, 1); saveState(); renderArchive(); showToast("تم الحذف من الأرشيف"); break;
+      case "add-treasury": {
+        var amt = document.getElementById("tr-amt").value;
+        if (parseNum(amt, 0) <= 0) { showToast("أدخل مبلغاً صحيحاً"); return; }
+        state.treasury.push({ id: uid("tr"), type: document.getElementById("tr-type").value, amount: amt, date: document.getElementById("tr-date").value, desc: document.getElementById("tr-desc").value.trim() });
+        document.getElementById("tr-amt").value = ""; document.getElementById("tr-desc").value = "";
+        saveState(); renderTreasury(); showToast("تم تسجيل الحركة ✓"); break;
+      }
+      case "del-tr":
+        state.treasury.splice(idx, 1); saveState(); renderTreasury(); break;
+      case "export-csv": {
+        var rows = [["الشقة", "الدور", "المالك", "الحالة", "مياه", "غسيل سيارة", "السداد", "المطلوب"]];
+        for (var r = 0; r < state.apartments.length; r++) {
+          var ra = state.apartments[r];
+          var rb = calcAptBill(ra);
+          rows.push([ra.num, ra.floor, ra.owner, ra.status === "active" ? "نشط" : (ra.status === "closed" ? "مغلق" : "خالي"), ra.waterSub ? "نعم" : "لا", ra.carSub ? "نعم" : "لا", ra.paid ? "سدد" : "لم يسدد", rb.total]);
+        }
+        var csv = "\uFEFF" + rows.map(function (row) { return row.map(function (cell) { return '"' + String(cell || "").replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+        downloadFile(csv, "tayba2_apartments.csv", "text/csv;charset=utf-8"); break;
+      }
+      case "export-json":
+        downloadFile(JSON.stringify(state, null, 2), "tayba2_backup.json", "application/json"); break;
+      case "trigger-import-json":
+        document.getElementById("inp-import-json").click(); break;
+      case "open-text-backup":
+        document.getElementById("txt-backup-area").value = JSON.stringify(state);
+        openModal("modal-text-backup"); break;
+      case "copy-text-backup":
+        copyText(document.getElementById("txt-backup-area").value, "تم نسخ النسخة الاحتياطية ✓"); break;
+      case "restore-text-backup":
+        try {
+          var parsed = JSON.parse(document.getElementById("txt-backup-area").value.trim());
+          if (!parsed || !parsed.currentMonth) throw new Error("invalid");
+          state = parsed; saveState(); closeModal("modal-text-backup"); fullRender(); showToast("تمت استعادة البيانات ✓");
+        } catch (e) { showToast("نص JSON غير صحيح"); }
+        break;
+      case "load-sample":
+        state = createSampleState();
+        saveState(); fullRender(); switchTab("calc"); showToast("تم تحميل بيانات مثال ديسمبر 2026 ✓"); break;
+      case "clear-all":
+        state = createFreshState();
+        saveState(); fullRender(); switchTab("calc"); showToast("تم تفريغ كل البيانات ✓"); break;
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", function (ev) {
+      var closeId = ev.target.getAttribute && ev.target.getAttribute("data-close");
+      if (closeId) { closeModal(closeId); return; }
+      if (ev.target.classList && ev.target.classList.contains("modal-backdrop")) {
+        ev.target.classList.remove("open"); return;
+      }
+
+      var navBtn = ev.target.closest(".bottom-nav .nav-btn");
+      if (navBtn) { switchTab(navBtn.getAttribute("data-tab")); return; }
+
+      var subBtn = ev.target.closest(".sub-tab-btn");
+      if (subBtn) {
+        aptView = subBtn.getAttribute("data-apt-view");
+        var allS = document.querySelectorAll(".sub-tab-btn");
+        for (var i = 0; i < allS.length; i++) allS[i].classList.remove("active");
+        subBtn.classList.add("active");
+        renderApartmentsView();
+        return;
+      }
+
+      var chip = ev.target.closest("#apts-filter-chips .chip");
+      if (chip) {
+        aptFilter = chip.getAttribute("data-filter");
+        var allC = document.querySelectorAll("#apts-filter-chips .chip");
+        for (var j = 0; j < allC.length; j++) allC[j].classList.remove("active");
+        chip.classList.add("active");
+        renderApartmentsView();
+        return;
+      }
+
+      var actEl = ev.target.closest("[data-action]");
+      if (actEl) { ev.stopPropagation(); handleAction(actEl.getAttribute("data-action"), actEl); }
+    });
+
+    // Input delegation: NEVER rebuilds focused DOM inputs
+    document.addEventListener("input", function (ev) {
+      var t = ev.target;
+      var m = state.currentMonth;
+      if (t.id === "inp-apt-search") { aptSearch = t.value; renderApartmentsView(); return; }
+
+      var df = t.getAttribute("data-field");
+      if (df) {
+        var idx = parseInt(t.getAttribute("data-idx"), 10);
+        if (df === "gen-name") m.generalItems[idx].name = t.value;
+        else if (df === "gen-amt") m.generalItems[idx].amount = t.value;
+        else if (df === "gen-note") m.generalItems[idx].note = t.value;
+        else if (df === "cl-name") m.closedDeductions[idx].name = t.value;
+        else if (df === "cl-amt") m.closedDeductions[idx].amount = t.value;
+        else if (df === "cl-note") m.closedDeductions[idx].note = t.value;
+        else if (df === "wx-name") m.water.extraItems[idx].name = t.value;
+        else if (df === "wx-amt") m.water.extraItems[idx].amount = t.value;
+        else if (df === "wx-note") m.water.extraItems[idx].note = t.value;
+        else if (df === "wd-name") m.water.deductions[idx].name = t.value;
+        else if (df === "wd-amt") m.water.deductions[idx].amount = t.value;
+        else if (df === "wd-note") m.water.deductions[idx].note = t.value;
+        else if (df === "el-name") m.elevator.items[idx].name = t.value;
+        else if (df === "el-amt") m.elevator.items[idx].amount = t.value;
+        else if (df === "el-note") m.elevator.items[idx].note = t.value;
+        saveState(); updateSummaryAndOutputs();
+        return;
+      }
+
+      switch (t.id) {
+        case "inp-month-year": m.year = t.value; break;
+        case "inp-ovr-gen": m.overrideGenShare = t.value.trim(); break;
+        case "inp-ovr-water": m.overrideWaterExtraShare = t.value.trim(); break;
+        case "inp-water-monthly": m.water.monthlyFee = t.value; break;
+        case "inp-car-wash": m.carWash.washFee = t.value; break;
+        case "inp-car-clean": m.carWash.cleaningFee = t.value; break;
+        case "inp-car-note": m.carWash.note = t.value; break;
+        default: return;
+      }
+      saveState(); updateSummaryAndOutputs();
+    });
+
+    document.addEventListener("change", function (ev) {
+      var t = ev.target;
+      var m = state.currentMonth;
+      if (t.name === "nm-mode") {
+        var isCopy = document.getElementById("nm-mode-copy").checked;
+        document.getElementById("nm-copy-opts").style.display = isCopy ? "block" : "none";
+        document.getElementById("nm-blank-opts").style.display = isCopy ? "none" : "block";
+        document.getElementById("nm-card-copy").classList.toggle("selected", isCopy);
+        document.getElementById("nm-card-blank").classList.toggle("selected", !isCopy);
+        return;
+      }
+
+      var df = t.getAttribute("data-field");
+      if (df) {
+        var idx = parseInt(t.getAttribute("data-idx"), 10);
+        if (df === "wx-cnt") m.water.extraItems[idx].subscriberCount = t.value;
+        else if (df === "el-scope") m.elevator.items[idx].scope = t.value;
+        else if (df === "el-cnt") m.elevator.items[idx].count = t.value;
+        saveState(); updateSummaryAndOutputs();
+        return;
+      }
+
+      switch (t.id) {
+        case "sel-month-name": m.monthIdx = parseInt(t.value, 10) || 0; break;
+        case "sel-rounding": m.rounding = t.value; break;
+        case "sel-active-count": m.activeCountOverride = t.value; break;
+        case "sel-water-subs": m.water.subscriberCount = t.value; break;
+        case "chk-el-enabled":
+          m.elevator.enabled = t.checked;
+          saveState(); renderElevatorItems(); updateSummaryAndOutputs(); return;
+        case "chk-car-enabled":
+          m.carWash.enabled = t.checked;
+          document.getElementById("car-body").style.display = t.checked ? "block" : "none";
+          break;
+        case "sel-car-subs": m.carWash.subscriberCount = t.value; break;
+        case "chk-wa-details":
+          document.getElementById("wa-text").value = buildWhatsAppText(); return;
+        case "inp-import-json": {
+          var file = t.files && t.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              var p = JSON.parse(e.target.result);
+              if (!p || !p.currentMonth) throw new Error("invalid");
+              state = p; saveState(); fullRender(); showToast("تم استيراد النسخة الاحتياطية ✓");
+            } catch (err) { showToast("الملف غير صالح"); }
+          };
+          reader.readAsText(file); t.value = ""; return;
+        }
+        default: return;
+      }
+      saveState(); updateSummaryAndOutputs();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      state = loadState();
+      bindEvents();
+      fullRender();
+    } catch (e) {
+      showToast("حدث خطأ أثناء التشغيل");
+    }
+  });
+})();
+</script>
+</body>
+</html>
